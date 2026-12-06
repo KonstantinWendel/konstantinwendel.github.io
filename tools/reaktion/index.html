@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaktionstraining: 6 Spiele aus der Forschung (Stroop, Flanker, Go/No-Go)</title>
+<meta name="description" content="Trainiere und miss deine Reaktionszeit mit sechs Spielen aus der kognitiven Forschung: einfache Reaktion, Wahlreaktion, Go/No-Go, Flanker, Stroop und Blickfeld-Tempo. Mit Verlauf und ehrlicher Einordnung, was Training bringt. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/reaktion/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=2">
+<style>
+/* VOICE short commands while playing, honest numbers afterwards
+   IDEA a small lab bench: six classic paradigms from cognitive psychology, playable in a minute each
+   PICTURE game cards; a dark arena with one big stimulus; a result card with your median and trend
+   COLOUR ultramarine desk, white paper; arena near-black so green/red stimuli pop; yellow for highlights
+   TYPE system sans, tabular numbers for times; serif for headings
+   LAYOUT tabs Spielen / Fortschritt / Was bringt das? */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-bottom:20px}
+.games button{text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:12px 14px;cursor:pointer;font:inherit;min-height:96px}
+.games button:hover{border-color:var(--btn)}
+.games button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.games b{display:block;font:700 17px/1.25 var(--serif);margin-bottom:3px}
+.games span{display:block;font-size:13.5px;color:var(--mute)}
+.games em{font-style:normal;font-size:12.5px;color:var(--mute);display:block;margin-top:6px}
+.arena{position:relative;height:clamp(280px,52vh,420px);border-radius:12px;background:#0e0f17;color:#f2f2f7;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden;cursor:pointer;outline:none}
+.arena:focus-visible{box-shadow:0 0 0 3px #ffe94d}
+.arena.go{background:#138a3e}
+.arena.early{background:#8a1c1c}
+.arena .msg{font:600 clamp(18px,2.6vw,24px)/1.35 var(--sans);text-align:center;padding:0 20px;max-width:34ch}
+.arena .msg small{display:block;font-weight:400;font-size:15px;opacity:.75;margin-top:6px}
+.fix{font:300 48px var(--sans);opacity:.7}
+.dot{width:clamp(70px,12vw,110px);height:clamp(70px,12vw,110px);border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}
+.sq{width:clamp(70px,12vw,110px);height:clamp(70px,12vw,110px);border-radius:8px}
+.arrows{font:700 clamp(44px,9vw,84px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+.word{font:800 clamp(44px,9vw,84px)/1 var(--sans);letter-spacing:.02em}
+.ring{position:absolute;inset:0}
+.ring .p{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;font-size:30px;line-height:1}
+.ring button.p{border-radius:50%;border:2px solid #6b6f8a;background:#1b1d2b;color:#fff;cursor:pointer;font-size:14px;width:48px;height:48px;margin:-24px 0 0 -24px}
+.ring button.p:hover{border-color:#ffe94d}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.mask{font:700 22px/1 ui-monospace,Menlo,monospace;letter-spacing:2px;opacity:.65;white-space:pre;text-align:center}
+.pad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.pad button{min-width:96px;min-height:56px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 17px var(--sans);cursor:pointer;touch-action:manipulation}
+.pad button kbd{display:block;font:500 11.5px var(--sans);color:var(--mute)}
+.hud{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 8px;font-size:14px;color:var(--mute)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.res div{border:1.5px solid var(--line);border-radius:10px;padding:12px}
+.res b{display:block;font:700 30px/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.res span{font-size:13.5px;color:var(--mute)}
+.res .main{background:var(--mark);border-color:transparent}
+.res .main span{color:inherit}
+.prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.prog svg{width:100%;height:80px;display:block;margin-top:6px}
+.kv{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:4px}
+.kv b{color:var(--ink);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span style="display:flex;gap:18px"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a></span></nav>
+  <h1>Reaktionstraining</h1>
+  <p class="lead">Sechs kurze Spiele, die in der Forschung seit Jahrzehnten genutzt werden, um Reaktion, Aufmerksamkeit und Selbstkontrolle zu messen. Jede Runde dauert etwa eine Minute. Dein Verlauf zeigt, ob du schneller wirst.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="spielen">Spielen</button>
+      <button type="button" role="tab" data-t="verlauf">Fortschritt</button>
+      <button type="button" role="tab" data-t="wissen">Was bringt das?</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+    <div><h3>Miss dich nur mit dir selbst</h3><p>Bildschirm, Maus und Browser verzögern jede Messung um etwa 10 bis 80 Millisekunden. Vergleiche deshalb nur Werte vom selben Gerät.</p></div>
+    <div><h3>Der Median zählt</h3><p>Statt des Durchschnitts zeigt das Werkzeug den Median. Ein einzelner verschlafener Versuch verzerrt ihn kaum.</p></div>
+    <div><h3>Kein Wundermittel</h3><p>Wer übt, wird in genau diesen Spielen schneller. Ob das auf den Alltag übergeht, ist nur für manche Trainingsformen belegt. Mehr dazu unter „Was bringt das?“.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Ergebnisse bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const G={
+ simple:{n:'Einfache Reaktion',d:'Tippe, sobald das Feld grün wird.',src:'Klassiker seit Donders (1868)',lower:true,unit:'ms',lab:'Median',how:'Warte, bis das Feld grün wird, dann tippe so schnell wie möglich hinein oder drück die Leertaste. Nicht zu früh!',pad:[['go','Jetzt!','Leertaste']]},
+ choice:{n:'Wahlreaktion',d:'Links oder rechts? Drück die passende Seite.',src:'Hick (1952)',lower:true,unit:'ms',lab:'Median',how:'Ein Kreis erscheint links oder rechts. Drück die passende Seite: Taste F oder Pfeil links, Taste J oder Pfeil rechts.',pad:[['l','◀ Links','F'],['r','Rechts ▶','J']]},
+ gonogo:{n:'Go/No-Go',d:'Grün: tippen. Rot: nichts tun.',src:'Klassischer Test für Selbstkontrolle',lower:true,unit:'ms',lab:'Median bei Grün',how:'Erscheint ein grüner Kreis, tippe sofort. Erscheint ein rotes Quadrat, halte dich zurück. Das trainiert, Impulse zu bremsen.',pad:[['go','Tippen','Leertaste']]},
+ flanker:{n:'Flanker',d:'Wohin zeigt der mittlere Pfeil?',src:'Eriksen & Eriksen (1974)',lower:true,unit:'ms',lab:'Median',how:'Fünf Pfeile erscheinen. Nur der mittlere zählt. Lass dich von den äußeren nicht ablenken.',pad:[['l','◀ Links','F'],['r','Rechts ▶','J']]},
+ stroop:{n:'Stroop',d:'Welche Farbe hat die Schrift? Nicht das Wort lesen!',src:'Stroop (1935)',lower:true,unit:'ms',lab:'Median',how:'Ein Farbwort erscheint in einer Schriftfarbe. Wähle die Schriftfarbe, nicht das Wort. Aus „ROT“ in blauer Schrift wird also Blau. Tasten 1 bis 4.',pad:[['0','Rot','1'],['1','Grün','2'],['2','Blau','3'],['3','Gelb','4']]},
+ ufov:{n:'Blickfeld-Tempo',d:'Mitte und Rand gleichzeitig erfassen, immer kürzer.',src:'Nach dem UFOV-Training (ACTIVE-Studie)',lower:true,unit:'ms',lab:'Anzeigedauer',how:'Ganz kurz erscheint in der Mitte ein Kreis oder ein Quadrat, gleichzeitig am Rand ein Stern zwischen Dreiecken. Danach sagst du, was in der Mitte war und wo der Stern stand. Wird es zu leicht, wird die Anzeige kürzer.',pad:[]}
+};
+const COL=[['Rot','#ff4b4b'],['Grün','#2fcf62'],['Blau','#4f8bff'],['Gelb','#ffd93b']];
+const REF={simple:'Am Computer liegen viele Menschen bei etwa 250 bis 320 ms.',choice:'Typisch sind etwa 330 bis 450 ms.',gonogo:'Gut ist, wenn weniger als 10 % der roten Quadrate einen Fehlklick auslösen.',flanker:'Typisch ist ein Ablenkungs-Effekt von etwa 30 bis 80 ms.',stroop:'Typisch ist ein Stroop-Effekt von etwa 50 bis 150 ms.',ufov:'Jüngere Erwachsene schaffen oft unter 100 ms, mit dem Alter steigt der Wert.'};
+let S=Object.assign({g:'simple',hist:[]},LS.get('reaktion',{}));
+const save=()=>LS.set('reaktion',S);
+const stage=$('#stage');let show;
+const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return Math.round(s.length%2?s[m]:(s[m-1]+s[m])/2)};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- runner ---------- */
+let run=null,waiter=null;
+function press(timeout){return new Promise(res=>{waiter=res;if(timeout)setTimeout(()=>{if(waiter===res){waiter=null;res(null)}},timeout)})}
+function input(k,t){if(!run||!run.active)return;if(waiter){const w=waiter;waiter=null;w({k,t})}}
+const chk=()=>{if(!run||!run.active)throw 'abort'};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)).then(chk);
+const paint=()=>new Promise(r=>requestAnimationFrame(()=>r(performance.now())));
+function A(html,cls){const a=$('#arena');a.className='arena'+(cls?' '+cls:'');a.innerHTML=html;return paint()}
+const msg=(t,s)=>'<div class="msg">'+t+(s?'<small>'+s+'</small>':'')+'</div>';
+function hud(i,n){$('#hud').innerHTML='<span>'+G[S.g].n+'</span><span>Versuch '+Math.min(i+1,n)+' von '+n+'</span>'}
+document.addEventListener('keydown',e=>{
+  if(!run||!run.active||e.repeat)return;
+  const m={' ':'go',Enter:'go',f:'l',F:'l',ArrowLeft:'l',j:'r',J:'r',ArrowRight:'r','1':'0','2':'1','3':'2','4':'3'};
+  let k=m[e.key];if(k===undefined)return;
+  const OK={simple:['go'],gonogo:['go'],choice:['l','r'],flanker:['l','r'],stroop:['0','1','2','3'],ufov:[]};if(!OK[S.g].includes(k))return;
+  e.preventDefault();input(k,performance.now());
+});
+
+async function gSimple(){const R=[];let early=0;const N=10;
+  for(let i=0;i<N;){hud(i,N);await A(msg('Warte auf Grün …','Nicht vorher tippen'));
+    const pr=press();let tid;const d=new Promise(r=>tid=setTimeout(()=>r('go'),rnd(1500,4000)));
+    const first=await Promise.race([d,pr.then(x=>x?'early':'abort')]);chk();
+    if(first==='early'){clearTimeout(tid);early++;await A(msg('Zu früh!','Warte auf Grün'),'early');await sleep(1100);continue}
+    const t0=await A(msg('Jetzt!'),'go');const x=await pr;chk();
+    R.push(Math.round(x.t-t0));await A(msg(Math.round(x.t-t0)+' ms'));await sleep(700);i++}
+  return {v:med(R),stats:[['Median',med(R)+' ms',1],['Schnellster',Math.min(...R)+' ms'],['Zu früh',early+'×']]};
+}
+async function gChoice(){const R=[];let ok=0;const N=20;
+  for(let i=0;i<N;i++){hud(i,N);await A('<span class="fix">+</span>');await sleep(rnd(600,1300));
+    const side=Math.random()<.5?'l':'r';const t0=await A('<div class="dot" style="left:'+(side==='l'?'22%':'78%')+';background:#ffe94d"></div>');
+    const x=await press(1500);chk();
+    if(x&&x.k===side){ok++;R.push(x.t-t0);await A('')}else await A(msg(x?'Falsche Seite':'Zu langsam'));
+    await sleep(x&&x.k===side?250:700)}
+  return {v:med(R),acc:ok/N,stats:[['Median',med(R)+' ms',1],['Treffer',Math.round(ok/N*100)+' %'],['Schnellster',R.length?Math.round(Math.min(...R))+' ms':'–']]};
+}
+async function gGonogo(){const R=[];let fa=0,miss=0,nNo=0;const N=40;
+  const T=shuffle(Array.from({length:N},(_,i)=>i<30));
+  for(let i=0;i<N;i++){hud(i,N);await A('<span class="fix">+</span>');await sleep(rnd(500,1000));
+    const go=T[i];if(!go)nNo++;
+    const t0=await A(go?'<div class="dot" style="left:50%;background:#2fcf62"></div>':'<div class="sq" style="background:#ff4b4b"></div>');
+    const x=await press(700);chk();
+    if(go){if(x){R.push(x.t-t0);await A('')}else{miss++;await A(msg('Verpasst'))}}
+    else{if(x){fa++;await A(msg('Stopp! Das war Rot.'),'early')}else await A('')}
+    await sleep(x&&go?200:500)}
+  return {v:med(R),acc:1-(fa+miss)/N,stats:[['Median bei Grün',med(R)+' ms',1],['Fehlklicks bei Rot',fa+' von '+nNo],['Verpasst bei Grün',miss+'×']]};
+}
+async function gFlanker(){const C=[],I=[];let ok=0;const N=24;
+  const T=shuffle(Array.from({length:N},(_,i)=>[i%2?'l':'r',i%4<2]));
+  for(let i=0;i<N;i++){hud(i,N);await A('<span class="fix">+</span>');await sleep(rnd(500,900));
+    const [d,con]=T[i],c=d==='l'?'&lt;':'&gt;',o=con?c:(d==='l'?'&gt;':'&lt;');
+    const t0=await A('<span class="arrows">'+o+o+c+o+o+'</span>');const x=await press(2000);chk();
+    if(x&&x.k===d){ok++;(con?C:I).push(x.t-t0);await A('')}else await A(msg(x?'Daneben: Nur der mittlere Pfeil zählt':'Zu langsam'));
+    await sleep(x&&x.k===d?250:900)}
+  const mc=med(C),mi=med(I);
+  return {v:med(C.concat(I)),acc:ok/N,stats:[['Median',med(C.concat(I))+' ms',1],['Ablenkungs-Effekt',(mi!=null&&mc!=null?Math.round(mi-mc):'–')+' ms'],['Treffer',Math.round(ok/N*100)+' %']],note:'Der Ablenkungs-Effekt zeigt, wie viel langsamer du bist, wenn die äußeren Pfeile in die andere Richtung zeigen. Je kleiner, desto besser filterst du Störungen.'};
+}
+async function gStroop(){const C=[],I=[];let ok=0;const N=24;
+  const T=shuffle(Array.from({length:N},(_,i)=>i%2===0));
+  for(let i=0;i<N;i++){hud(i,N);await A('<span class="fix">+</span>');await sleep(rnd(500,900));
+    const ink=Math.floor(Math.random()*4);let w=ink;if(!T[i])while(w===ink)w=Math.floor(Math.random()*4);
+    const t0=await A('<span class="word" style="color:'+COL[ink][1]+'">'+COL[w][0].toUpperCase()+'</span>');const x=await press(3000);chk();
+    if(x&&+x.k===ink){ok++;(T[i]?C:I).push(x.t-t0);await A('')}else await A(msg(x?'Daneben: Es zählt die Schriftfarbe':'Zu langsam'));
+    await sleep(x&&+x.k===ink?250:900)}
+  const mc=med(C),mi=med(I);
+  return {v:med(C.concat(I)),acc:ok/N,stats:[['Median',med(C.concat(I))+' ms',1],['Stroop-Effekt',(mi!=null&&mc!=null?Math.round(mi-mc):'–')+' ms'],['Treffer',Math.round(ok/N*100)+' %']],note:'Der Stroop-Effekt zeigt, wie viel länger du brauchst, wenn Wort und Farbe nicht zusammenpassen. Er misst, wie gut du eine automatische Reaktion (Lesen) unterdrückst.'};
+}
+async function gUfov(){let dur=S.ufovStart||250,streak=0,ok=0;const N=16,D=[];
+  const pos=[...Array(8)].map((_,i)=>{const a=i/8*2*Math.PI-Math.PI/2;return [50+38*Math.cos(a),50+40*Math.sin(a)]});
+  for(let i=0;i<N;i++){hud(i,N);await A('<span class="fix">+</span>');await sleep(700);
+    const sh=Math.random()<.5?'k':'q',tp=Math.floor(Math.random()*8);
+    const ring='<div class="ring">'+pos.map((p,j)=>'<span class="p" style="left:'+p[0]+'%;top:'+p[1]+'%;color:'+(j===tp?'#ffe94d':'#8c90ad')+'">'+(j===tp?'★':'△')+'</span>').join('')+'</div>';
+    const ctr='<div class="center">'+(sh==='k'?'<div style="width:56px;height:56px;border-radius:50%;background:#fff"></div>':'<div style="width:52px;height:52px;background:#fff"></div>')+'</div>';
+    const t0=await A(ring+ctr);let t;do{t=await paint()}while(t-t0<dur-8);chk();
+    const m='<div class="ring">'+pos.map(p=>'<span class="p mask" style="left:'+p[0]+'%;top:'+p[1]+'%">▓</span>').join('')+'</div><div class="center mask">▓▓▓\n▓▓▓\n▓▓▓</div>';
+    await A(m);await sleep(250);
+    await A('<div class="center">'+msg('Was war in der Mitte?')+'</div>');
+    $('#pad').innerHTML='<button type="button" data-k="k">● Kreis</button><button type="button" data-k="q">■ Quadrat</button>';bindPad();
+    const a1=await press();chk();
+    $('#pad').innerHTML='';
+    await A('<div class="center">'+msg('Wo war der Stern?')+'</div><div class="ring">'+pos.map((p,j)=>'<button type="button" class="p" data-k="p'+j+'" style="left:'+p[0]+'%;top:'+p[1]+'%" aria-label="Position '+(j+1)+'">'+(j+1)+'</button>').join('')+'</div>');
+    $$('#arena [data-k]').forEach(b=>b.onclick=e=>{e.stopPropagation();input(b.dataset.k,performance.now())});
+    const a2=await press();chk();
+    const right=a1.k===sh&&a2.k==='p'+tp;D.push(dur);
+    if(right){ok++;streak++;if(streak>=2){dur=Math.max(17,Math.round(dur*.8));streak=0}}else{streak=0;dur=Math.min(500,Math.round(dur*1.25))}
+    await A(msg(right?'Richtig':'Nicht ganz',right?'':'Mitte: '+(sh==='k'?'Kreis':'Quadrat')+' · Stern auf '+(tp+1)));await sleep(800)}
+  const th=Math.round(D.slice(-6).reduce((a,b)=>a+b,0)/6);S.ufovStart=Math.max(17,Math.round(th*1.3));
+  return {v:th,acc:ok/N,stats:[['Anzeigedauer',th+' ms',1],['Richtig',ok+' von '+N],['Kürzeste Anzeige',Math.min(...D)+' ms']],note:'Der Wert ist die Anzeigedauer, bei der du am Ende noch zuverlässig beides erkennst. Je kleiner, desto schneller verarbeitest du, was du siehst.'};
+}
+const RUN={simple:gSimple,choice:gChoice,gonogo:gGonogo,flanker:gFlanker,stroop:gStroop,ufov:gUfov};
+
+function bindPad(){$$('#pad [data-k]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();input(b.dataset.k,performance.now())}))}
+function stop(){if(run)run.active=false;if(waiter){const w=waiter;waiter=null;w(null)}}
+
+async function start(){
+  if(run){stop();if(run.p)await run.p.catch(()=>{})}
+  const g=S.g,my={active:true};run=my;
+  $('#startrow').hidden=true;$('#result').innerHTML='';
+  $('#pad').innerHTML=G[g].pad.map(p=>'<button type="button" data-k="'+p[0]+'"'+(g==='stroop'?' style="border-color:'+COL[+p[0]][1]+';border-width:3px"':'')+'>'+p[1]+'<kbd>'+p[2]+'</kbd></button>').join('');bindPad();
+  const ar=$('#arena');ar.onpointerdown=(g==='simple'||g==='gonogo')?e=>{e.preventDefault();input('go',performance.now())}:null;ar.focus();
+  await A(msg('3'));await sleep(600).catch(()=>{});if(!my.active)return;await A(msg('2'));await sleep(600).catch(()=>{});if(!my.active)return;await A(msg('1'));await sleep(600).catch(()=>{});if(!my.active)return;
+  let r;try{my.p=RUN[g]();r=await my.p}catch(e){if(e==='abort')return;throw e}
+  if(run!==my)return;my.active=false;
+  $('#pad').innerHTML='';ar.onpointerdown=null;
+  const prev=S.hist.filter(h=>h.g===g);const best=prev.length?Math.min(...prev.map(h=>h.v)):null;
+  S.hist.push({g,d:dkey(),ts:Date.now(),v:r.v,acc:r.acc==null?1:+r.acc.toFixed(2)});save();
+  await A(msg('Fertig!',r.v!=null?G[g].lab+': '+r.v+' ms':''));
+  const cmp=best==null?'Erste Runde. Ab jetzt siehst du hier deinen Fortschritt.':r.v<best?'Neue Bestleistung! Vorher: '+best+' ms.':'Deine Bestleistung: '+best+' ms ('+(r.v-best)+' ms Abstand).';
+  $('#result').innerHTML='<div class="res">'+r.stats.map(s=>'<div class="'+(s[2]?'main':'')+'"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>').join('')+'</div><p><b>'+cmp+'</b></p>'+(r.note?'<p class="note">'+r.note+'</p>':'')+'<p class="note">Zur Einordnung: '+REF[g]+' Das hängt aber stark vom Gerät ab.</p>';
+  $('#startrow').hidden=false;$('#go').textContent='Nochmal';
+}
+function vSpielen(){
+  stop();
+  stage.innerHTML='<div class="games" role="group" aria-label="Spiel wählen">'+Object.entries(G).map(([k,g])=>'<button type="button" data-g="'+k+'" aria-pressed="'+(S.g===k)+'"><b>'+g.n+'</b><span>'+g.d+'</span><em>'+g.src+'</em></button>').join('')+'</div>'
+   +'<div id="hud" class="hud"></div><div class="arena" id="arena" tabindex="0" aria-label="Spielfeld"></div><div class="pad" id="pad"></div>'
+   +'<div class="row" id="startrow" style="justify-content:center;margin-top:14px"><button type="button" class="btn" id="go">Start</button></div><div id="result" aria-live="polite"></div>';
+  const intro=()=>{const g=G[S.g];$('#hud').innerHTML='<span>'+g.n+'</span><span>'+g.src+'</span>';A(msg(g.how,'Drück Start, wenn du bereit bist.'));$('#pad').innerHTML='';$('#result').innerHTML='';$('#startrow').hidden=false;$('#go').textContent='Start'};
+  $$('[data-g]').forEach(b=>b.onclick=()=>{stop();S.g=b.dataset.g;save();$$('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));intro()});
+  $('#go').onclick=start;intro();
+}
+function spark(L){
+  if(L.length<2)return '<p class="note">Noch zu wenige Runden für einen Verlauf.</p>';
+  const v=L.map(h=>h.v),mn=Math.min(...v),mx=Math.max(...v),W=300,H=70,r=mx-mn||1;
+  const pts=v.map((y,i)=>[10+i*(W-20)/(v.length-1),8+(y-mn)/r*(H-16)]);
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf, unten ist schneller"><polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(v[i]===mn?5:3)+'" fill="'+(v[i]===mn?'#ffe94d':'currentColor')+'" stroke="currentColor"/>').join('')+'</svg><p class="note" style="margin:0">Je tiefer der Punkt, desto schneller. Gelb ist deine Bestleistung.</p>';
+}
+function vVerlauf(){
+  stop();
+  const any=S.hist.length;
+  stage.innerHTML='<h2>Dein Fortschritt</h2><p class="intro">Alle Runden auf diesem Gerät. Spiel lieber ein paar Minuten an mehreren Tagen als eine Stunde am Stück.</p>'
+   +(any?'<div class="prog">'+Object.entries(G).map(([k,g])=>{const L=S.hist.filter(h=>h.g===k).slice(-20);if(!L.length)return '';const v=L.map(h=>h.v),first=L.slice(0,3).map(h=>h.v),last=L.slice(-3).map(h=>h.v);const diff=L.length>=4?med(last)-med(first):null;
+      return '<article class="card"><h3>'+g.n+'</h3><div class="kv"><span>Runden <b>'+S.hist.filter(h=>h.g===k).length+'</b></span><span>Beste <b>'+Math.min(...v)+' ms</b></span><span>Letzte <b>'+v[v.length-1]+' ms</b></span>'+(diff!=null?'<span>Trend <b>'+(diff<=0?'':'+')+diff+' ms</b></span>':'')+'</div>'+spark(L)+'</article>'}).join('')+'</div>'
+      +'<div class="row" style="margin-top:16px"><button type="button" class="btn alt" id="del">Verlauf löschen</button></div>'
+     :'<p class="empty">Noch keine Runden. Starte unter „Spielen“ mit der einfachen Reaktion.</p>');
+  if($('#del'))$('#del').onclick=()=>{if(confirm('Den ganzen Verlauf löschen?')){S.hist=[];delete S.ufovStart;save();vVerlauf()}};
+}
+function vWissen(){
+  stop();
+  const C=[
+   ['g','Schlaf ist der größte Hebel','Schon wenige Nächte mit sechs Stunden Schlaf machen die Reaktion messbar langsamer und unzuverlässiger. Betroffene merken das oft selbst nicht. Kein Training gleicht Schlafmangel aus.','Van Dongen u. a. (2003), Sleep','schlaf'],
+   ['s','Blickfeld-Training wirkt im Alltag','In der großen ACTIVE-Studie mit fast 2800 älteren Menschen verbesserte ein Training der Verarbeitungsgeschwindigkeit, ähnlich wie „Blickfeld-Tempo“, die trainierte Fähigkeit über Jahre. Trainierte verursachten später seltener Autounfälle. Ob es auch Demenz vorbeugt, ist umstritten.','Ball u. a. (2002), JAMA; Ball u. a. (2010); Rebok u. a. (2014)',''],
+   ['s','Übung macht schneller, aber vor allem im geübten Spiel','Wer ein Spiel übt, wird darin besser. Dass „Gehirntraining“ allgemein schlauer oder schneller im Alltag macht, ist laut großen Übersichtsarbeiten kaum belegt. Sieh diese Spiele als Messinstrument und kurzes Fokustraining, nicht als Wundermittel.','Simons u. a. (2016), Psychological Science in the Public Interest',''],
+   ['s','Schnelle Actionspiele schärfen die Aufmerksamkeit','Eine Meta-Analyse zeigt, dass schnelle Actionspiele Aufmerksamkeit und Wahrnehmung leicht bis mittel verbessern. Der Effekt ist größer als bei typischen Gehirntrainings-Apps.','Bediou u. a. (2018), Psychological Bulletin',''],
+   ['g','Koffein macht kurzfristig schneller','Eine moderate Menge Koffein verkürzt die Reaktionszeit und hilft vor allem bei Müdigkeit. Am späten Nachmittag kostet es dich dafür Schlaf.','McLellan u. a. (2016), Neuroscience & Biobehavioral Reviews','schlaf'],
+   ['s','Bewegung hilft dem Kopf','Schon eine kurze Einheit Ausdauertraining verbessert die geistige Leistung leicht, auch die Reaktionszeit. Langfristig bleiben fitte Menschen im Alter schneller.','Chang u. a. (2012), Brain Research; Hillman u. a. (2008)','training'],
+   ['g','Reaktion verändert sich mit Alter und Tageszeit','Die Reaktionszeit wird ab etwa Mitte 20 langsam länger, bei Wahlreaktionen deutlicher als bei einfachen. Auch die Tageszeit spielt eine Rolle. Spiel deshalb möglichst immer zur ähnlichen Zeit.','Der & Deary (2006), Psychology and Aging',''],
+   ['','Woher die Spiele kommen','Einfache und Wahlreaktion (Donders, Hick), Go/No-Go, Flanker (Eriksen & Eriksen, 1974) und Stroop (1935) sind Standardaufgaben der Kognitionsforschung. „Blickfeld-Tempo“ ist eine vereinfachte Version des UFOV-Trainings von Ball und Owsley.','Lehrbuchwissen der Kognitionspsychologie','']
+  ];
+  stage.innerHTML='<h2>Was bringt Reaktionstraining?</h2><p class="intro">Die ehrliche Antwort: Du wirst in den Spielen schneller, und manche Effekte sind gut belegt. Die größten Hebel für deine Reaktion liegen aber außerhalb des Bildschirms.</p><div class="cards">'
+   +C.map(c=>'<article class="card"><h3>'+c[1]+' <span class="ev '+c[0]+'">'+({g:'gut belegt',s:'Studien','':'Praxis'})[c[0]]+'</span></h3><p>'+c[2]+'</p><p class="src">'+c[3]+'</p>'+(c[4]?'<a class="btn alt sm" href="/tools/'+c[4]+'/">Zum Werkzeug '+(c[4]==='schlaf'?'Schlaf':'Training')+' →</a>':'')+'</article>').join('')+'</div>';
+}
+show=makeTabs({spielen:vSpielen,verlauf:vVerlauf,wissen:vWissen},'spielen');
+}
+</script>
+</body>
+</html>
