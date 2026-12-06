@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erkenntnisse aus 50 Sachbüchern, nach Lebensbereichen sortiert</title>
+<meta name="description" content="Die wichtigsten Erkenntnisse aus 50 Sachbüchern zu Gewohnheiten, Fokus, Gesundheit, Lernen, Entscheidungen, Gesprächen, Haltung, Sinn und Geld. Zusammengeführt, in eigenen Worten und mit konkreten Schritten zum Umsetzen.">
+<link rel="canonical" href="https://konstantinwendel.de/erkenntnisse/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE plain, direct, second person; the insight is the headline, books are footnotes
+   IDEA a field guide: nine areas of life, in each the few ideas many good books agree on
+   PICTURE a grid of nine area tiles; below, insight cards that open to "So setzt du es um"
+   COLOUR ultramarine desk, white paper, highlighter yellow for the insight of the day and agreement dots
+   TYPE system serif for insights, system sans for everything else
+   LAYOUT header; insight of the day; area tiles; search + sort; grouped list; method note */
+.today{background:var(--markS);color:#14110f;border-radius:10px;padding:clamp(16px,2.6vw,24px);margin:0 0 26px}
+.today .k{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.today p.t{font:700 clamp(22px,3vw,30px)/1.25 var(--serif);margin:6px 0 6px;text-wrap:balance}
+.today p{margin:0;max-width:70ch}
+.today button{margin-top:10px;background:transparent;border:1.5px solid #14110f;color:#14110f}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin:0 0 18px}
+.fields button{text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:10px 12px;cursor:pointer;min-height:64px;font:inherit}
+.fields button b{display:block;font:700 16px/1.25 var(--serif)}
+.fields button span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.fields button:hover{border-color:var(--btn)}
+.fields button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.fields button[aria-pressed=true] span{color:inherit;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.bar input[type=search]{flex:1 1 240px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:16px var(--sans)}
+.bar select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:15px var(--sans);padding:0 10px}
+.count{font-size:14px;color:var(--mute);margin:0 0 14px}
+.grp{margin:0 0 30px}
+.grp>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.grp>h2 small{font:400 15px var(--sans);color:var(--mute)}
+.ins{border:1.5px solid var(--line);border-radius:10px;background:var(--paper);margin:0 0 10px}
+.ins[open]{border-color:var(--ink)}
+.ins summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.ins summary::-webkit-details-marker{display:none}
+.ins summary .t{font:700 clamp(18px,2vw,21px)/1.3 var(--serif);text-wrap:balance}
+.ins summary .s{grid-column:1;color:var(--mute);font-size:15px}
+.ins summary .m{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dots{display:flex;gap:3px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--markS);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.agree{font-size:12px;color:var(--mute);white-space:nowrap}
+.ins .body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.ins .body p{max-width:72ch}
+.ins h3{font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+.ins ol{margin:0;padding-left:1.3em}
+.ins ol li{margin:4px 0}
+.ins .foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px}
+.books{font-size:14px;color:var(--mute);margin:0;padding:0;list-style:none}
+.books li{display:inline}
+.books li+li::before{content:" · "}
+.star{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;min-height:40px;padding:0 12px;font:600 14px var(--sans);cursor:pointer}
+.star[aria-pressed=true]{background:var(--mark);border-color:transparent;color:#14110f}
+.caveat{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.lib{columns:2 280px;column-gap:28px;font-size:14.5px;padding-left:1.2em}
+.lib li{break-inside:avoid;margin:3px 0}
+.lib small{color:var(--mute)}
+@media (max-width:560px){.ins summary{grid-template-columns:minmax(0,1fr)}.ins summary .m{grid-row:auto;grid-column:1;flex-direction:row;align-items:center}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span style="display:flex;gap:18px"><a href="/#tools">Werkzeuge</a><a href="/erkenntnisse/" aria-current="page">Erkenntnisse</a></span></nav>
+  <h1>Erkenntnisse</h1>
+  <p class="lead">Was gute Sachbücher übereinstimmend sagen, zusammengeführt nach Lebensbereichen. Im Vordergrund steht die Erkenntnis und was du morgen damit machst. Die Bücher sind nur die Quelle.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="today" id="today" aria-live="polite"></div>
+    <h2 class="sr" style="position:absolute;left:-9999px">Handlungsfelder</h2>
+    <div class="fields" id="fields" role="group" aria-label="Handlungsfeld wählen"></div>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Suchen, z. B. Nein sagen, Schlaf, Verhandeln" aria-label="Erkenntnisse durchsuchen" autocomplete="off">
+      <label>Sortieren <select id="sort"><option value="feld">nach Handlungsfeld</option><option value="konsens">größte Übereinstimmung zuerst</option></select></label>
+      <button type="button" class="chip" id="onlyfav" aria-pressed="false">★ Nur gemerkte</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+    <div class="row" id="favbar" hidden style="margin-top:8px"><button type="button" class="btn" id="copyfav">Gemerkte kopieren</button><button type="button" class="btn alt" id="printfav">Drucken</button></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Wie diese Seite entstanden ist</h2>
+  <div class="sci">
+    <div><h3>Zusammengeführt statt nacherzählt</h3><p>Grundlage sind 50 Sachbücher. Statt jedes Buch einzeln zusammenzufassen, sind ähnliche Aussagen zu einer Erkenntnis verschmolzen. Die Punkte zeigen, in wie vielen der Bücher sie vorkommt.</p></div>
+    <div><h3>In eigenen Worten</h3><p>Alle Texte sind sinngemäß und selbst formuliert, ohne wörtliche Zitate. Sie beruhen auf Zusammenfassungen, nicht in jedem Fall auf dem vollständigen Original.</p></div>
+    <div><h3>Ehrlich eingeordnet</h3><p>Viele Gedanken werden durch Studien gestützt, andere sind Erfahrungswissen. Wo Aussagen eines Buchs in der Fachwelt umstritten sind, steht ein Hinweis dabei.</p></div>
+    <div><h3>Zum Ausprobieren</h3><p>Wo es passt, führt ein Link zu einem <a href="/#tools">Werkzeug</a>, mit dem du die Erkenntnis direkt umsetzen kannst.</p></div>
+  </div>
+  <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Alle 50 Quellen ansehen</summary><ol class="lib" id="lib"></ol></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Gemerkte Erkenntnisse bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const B={mfn:'A Mind for Numbers (Barbara Oakley)',rw:'A Random Walk Down Wall Street (Burton G. Malkiel)',af:'Antifragile (Nassim Nicholas Taleb)',ah:'Atomic Habits (James Clear)',br:'Breath (James Nestor)',cc:'Crucial Conversations (Kerry Patterson u. a.)',dg:'Daring Greatly (Brené Brown)',dw:'Deep Work (Cal Newport)',dyl:'Designing Your Life (Bill Burnett, Dave Evans)',dc:'Difficult Conversations (Douglas Stone, Bruce Patton, Sheila Heen)',dm:'Digital Minimalism (Cal Newport)',es:'Essentialism (Greg McKeown)',fl:'Flow (Mihaly Csikszentmihalyi)',ftw:'Four Thousand Weeks (Oliver Burkeman)',gtd:'Getting Things Done (David Allen)',gr:'Grit (Angela Duckworth)',hw:'How to Win Friends and Influence People (Dale Carnegie)',inf:'Influence (Robert B. Cialdini)',mis:'Make It Stick (Peter C. Brown u. a.)',mt:'Make Time (Jake Knapp, John Zeratsky)',msm:'Man’s Search for Meaning (Viktor E. Frankl)',ma:'Mastery (Robert Greene)',med:'Meditations (Marc Aurel)',mi:'Mindset (Carol S. Dweck)',nsd:'Never Split the Difference (Chris Voss)',nvc:'Nonviolent Communication (Marshall B. Rosenberg)',nu:'Nudge (Richard H. Thaler, Cass R. Sunstein)',ou:'Outlive (Peter Attia)',pe:'Peak (Anders Ericsson, Robert Pool)',ra:'Range (David Epstein)',sg:'So Good They Can’t Ignore You (Cal Newport)',sp:'Spark (John J. Ratey)',sf:'Superforecasting (Philip E. Tetlock, Dan Gardner)',h7:'The 7 Habits of Highly Effective People (Stephen R. Covey)',bs:'The Black Swan (Nassim Nicholas Taleb)',cd:'The Courage to Be Disliked (Ichiro Kishimi, Fumitake Koga)',mm:'The Great Mental Models, Vol. 1 (Shane Parrish, Rhiannon Beaubien)',ii:'The Intelligent Investor (Benjamin Graham)',lb:'The Little Book of Common Sense Investing (John C. Bogle)',one:'The ONE Thing (Gary Keller, Jay Papasan)',ob:'The Obstacle Is the Way (Ryan Holiday)',pfe:'The Power of Full Engagement (Jim Loehr, Tony Schwartz)',ph:'The Power of Habit (Charles Duhigg)',pm:'The Psychology of Money (Morgan Housel)',spw:'The Simple Path to Wealth (JL Collins)',tib:'Thinking in Bets (Annie Duke)',tfs:'Thinking, Fast and Slow (Daniel Kahneman)',th:'Tiny Habits (BJ Fogg)',ul:'Ultralearning (Scott H. Young)',wws:'Why We Sleep (Matthew Walker)'};
+const F=[
+ ['gewohn','Gewohnheiten & Veränderung','Wie aus Vorsätzen Alltag wird'],
+ ['fokus','Fokus, Zeit & Prioritäten','Weniger, aber das Richtige'],
+ ['energie','Körper & Energie','Bewegung, Schlaf, Atem, Erholung'],
+ ['lernen','Lernen & Können','Schneller lernen, besser werden'],
+ ['denken','Denken & Entscheiden','Klarer urteilen bei Unsicherheit'],
+ ['bez','Gespräche & Beziehungen','Verstehen, ehrlich reden, verhandeln'],
+ ['haltung','Haltung & Resilienz','Gelassen bleiben, wenn es schwer wird'],
+ ['weg','Sinn, Arbeit & Lebensweg','Wofür und wohin'],
+ ['geld','Geld & Vermögen','Ruhig und langfristig aufbauen']
+];
+const T={gewohnheiten:'Gewohnheiten-Tracker',morgenroutine:'Morgenroutine','7-wege':'7 Wege zur Effektivität',training:'Training',schlaf:'Schlaf',atmung:'Atemübungen',gedaechtnis:'Gedächtnistraining',lesetempo:'Lesetempo',logiktest:'Logiktest',gespraeche:'Gespräche',gefuehle:'Gefühle',resilienz:'Resilienz',sinn:'Sinn',glueck:'Glück','werte-test':'Werte-Test',naval:'Naval Ravikant',rao:'Srikumar Rao',klarschreiben:'Klar schreiben',supplements:'Supplements & Makros','feel-good':'Feel-Good',robbins:'Tony Robbins',if:'„If—“'};
+/* [id, Feld, Erkenntnis, Kurz, Erklärung, [Schritte], [Bücher], Werkzeug, Hinweis] */
+const I=[
+['klein','gewohn','Fang lächerlich klein an.','Klein genug, dass es keine Willenskraft braucht.','Neue Gewohnheiten scheitern selten am Wissen, sondern daran, dass sie zu groß starten. Wenn ein Verhalten so leicht ist, dass du es auch an einem schlechten Tag schaffst, wird es zur Routine. Wachsen darf es danach von allein.',['Schrumpf die Gewohnheit auf eine Zwei-Minuten-Version: eine Liegestütze, eine Seite, ein Satz.','Häng sie an etwas, das du sowieso tust: „Nach dem Zähneputzen …“.','Feier sofort danach, mit einer Geste oder einem Satz. Das Gefühl verankert die Gewohnheit.'],['th','ah','ob'],'gewohnheiten'],
+['umgebung','gewohn','Deine Umgebung entscheidet mehr als deine Willenskraft.','Mach das Gute zum Standard und das Schlechte umständlich.','Verhalten folgt den Reizen und Voreinstellungen um uns herum. Wer auf Disziplin setzt, kämpft jeden Tag neu. Wer die Umgebung umbaut, muss sich seltener entscheiden.',['Leg sichtbar hin, was du öfter tun willst: Buch aufs Kopfkissen, Laufschuhe an die Tür.','Versteck, was du seltener tun willst: Handy in einen anderen Raum, Süßes nicht auf Augenhöhe.','Richte gute Voreinstellungen ein, die ohne dich laufen, etwa einen automatischen Sparplan.'],['ah','nu','dm'],'gewohnheiten'],
+['schleife','gewohn','Ersetze die Routine, nicht den Auslöser.','Auslöser und Belohnung bleiben, nur das Verhalten dazwischen ändert sich.','Jede Gewohnheit folgt einer Schleife: Auslöser, Handlung, Belohnung. Schlechte Gewohnheiten lassen sich kaum wegdrücken, aber umleiten. Und Verhalten entsteht nur, wenn Motivation, Leichtigkeit und ein Impuls zusammenkommen.',['Schreib bei einer Gewohnheit, die du loswerden willst, auf: Was löst sie aus? Was bringt sie dir eigentlich?','Such eine neue Handlung, die dieselbe Belohnung liefert, etwa kurz rausgehen statt Snack bei Langeweile.','Fehlt etwas, prüfe der Reihe nach: Fehlt der Impuls, die Leichtigkeit oder die Motivation?'],['ph','ah','th'],'gewohnheiten'],
+['identitaet','gewohn','Werde jemand, statt etwas zu erreichen.','Gewohnheiten halten, wenn sie zu dem passen, wer du sein willst.','Ziele sind nach dem Erreichen vorbei, eine Identität bleibt. Jede kleine Ausführung ist wie eine Stimme für das Bild, das du von dir hast. Auch effektive Menschen starten beim Charakter, nicht bei Techniken.',['Formuliere einen Satz: „Ich bin jemand, der …“, zum Beispiel „… sich jeden Tag bewegt“.','Frag bei Entscheidungen: Was würde so ein Mensch jetzt tun?','Zähle Ausführungen, nicht Ergebnisse.'],['ah','h7'],'werte-test'],
+['system','gewohn','Systeme schlagen Ziele, und Kleines summiert sich.','Regelmäßigkeit vor Intensität.','Ein Prozent besser pro Tag wirkt unspektakulär, ist aber über Monate enorm. Wer an Systemen arbeitet, also an dem, was er täglich tut, kommt weiter als wer nur große Ziele setzt. Das gilt für Training und Geld genauso wie für Fähigkeiten.',['Übersetze ein Ziel in eine tägliche oder wöchentliche Handlung.','Miss, ob du die Handlung gemacht hast, nicht wie weit du vom Ziel weg bist.','Plane für schlechte Tage eine Minimalversion, damit die Kette nicht reißt.'],['ah','gr','sp','pm'],'gewohnheiten'],
+['keystone','gewohn','Eine Schlüsselgewohnheit zieht andere mit.','Manche Gewohnheiten verändern ganze Bereiche.','Einige Gewohnheiten lösen Kettenreaktionen aus. Regelmäßige Bewegung etwa verbessert oft auch Schlaf, Ernährung und Stimmung. Statt zehn Dinge gleichzeitig zu ändern, lohnt es sich, die eine Gewohnheit mit der größten Hebelwirkung zu finden.',['Frag dich: Welche eine Gewohnheit würde viele andere leichter machen?','Bau nur diese eine auf, vier Wochen lang.','Beobachte, was sich nebenbei mitverändert.'],['ph','sp','one'],'training'],
+
+['grenzen','fokus','Du schaffst nie alles. Wähle bewusst, was du lässt.','Ein Leben hat rund 4000 Wochen.','Effizienztricks machen die Liste oft nur länger. Wer akzeptiert, dass Zeit begrenzt ist, kann bewusst entscheiden, was er nicht tut. Verbesserung entsteht oft durch Weglassen, nicht durch Hinzufügen.',['Schreib eine „Nicht-tun-Liste“ für diesen Monat.','Begrenze, wie viele Projekte gleichzeitig laufen dürfen, zum Beispiel höchstens drei.','Frag bei Überforderung zuerst: Was kann ganz wegfallen?'],['ftw','es','af'],'7-wege'],
+['eins','fokus','Mach das Wichtigste zuerst.','Eine Sache pro Tag, die zählt.','Wer morgens mit dem Dringenden startet, kommt selten zum Wichtigen. Die Frage nach der einen Sache, die alles andere leichter macht, schafft Klarheit. Große Brocken gehören zuerst in den Kalender, der Kleinkram füllt den Rest.',['Frag jeden Morgen: Was ist heute mein eines Highlight?','Plane es in die ersten Stunden des Tages, bevor Mails und Chats kommen.','Frag zu Wochenbeginn: Was ist das Eine, das diese Woche alles leichter macht?'],['one','mt','h7'],'morgenroutine'],
+['tief','fokus','Tiefe Konzentration ist selten und deshalb wertvoll.','Ablenkungsfreie Blöcke für die wirklich schwere Arbeit.','Anspruchsvolle Aufgaben brauchen lange, ungestörte Phasen. Wer ständig zwischen Mails und Aufgaben springt, arbeitet viel, aber flach. Mit passender Herausforderung kann aus tiefer Arbeit sogar Flow werden: Die Zeit verfliegt und die Leistung steigt.',['Blocke feste Zeiten von 60 bis 90 Minuten im Kalender, mit Ort und Startritual.','Handy in einen anderen Raum, Benachrichtigungen aus.','Bündele flache Aufgaben wie Mails in zwei feste Zeitfenster am Tag.'],['dw','fl','mt','pfe'],'morgenroutine'],
+['nein','fokus','Kein klares Ja ist ein Nein.','Weniger zusagen, mehr Puffer lassen.','Jedes Ja zu etwas ist ein Nein zu etwas anderem. Wer nur zusagt, was er klar will, hat Zeit für das Wesentliche. Und wer Puffer einplant, gerät nicht bei jeder Überraschung ins Schleudern.',['Bewerte neue Anfragen: Ist das ein klares Ja? Wenn nicht, sag freundlich ab.','Ersetze „Ich muss“ durch „Ich wähle“ und prüf, ob das noch stimmt.','Lass in deiner Wochenplanung bewusst Lücken.'],['es','ftw'],'7-wege'],
+['kopf','fokus','Raus aus dem Kopf, rein ins System.','Offene Schleifen kosten Aufmerksamkeit.','Alles, was du dir merken musst, läuft im Hintergrund mit und stört die Konzentration. Ein verlässliches System, das du regelmäßig durchsiehst, nimmt dem Kopf diese Last ab.',['Schreib alles Offene an einen einzigen Ort.','Entscheide zu jedem Punkt: Was ist der nächste konkrete Schritt? Oder kann es weg?','Plane einmal pro Woche 30 Minuten für einen Rückblick.'],['gtd','mt'],'7-wege'],
+['digital','fokus','Entrümple dein digitales Leben.','Nur behalten, was deinen Werten dient.','Apps sind darauf gebaut, Aufmerksamkeit zu binden. Statt sie einzeln zu zähmen, hilft eine Pause: alles Unnötige weglassen und danach nur zurückholen, was echten Nutzen hat. Langeweile auszuhalten trainiert dabei die Konzentration.',['Mach 30 Tage Pause von allen Apps und Diensten, die nicht nötig sind.','Hol danach nur zurück, was einen klaren Zweck erfüllt, und leg Regeln dafür fest.','Plane Freizeit ohne Bildschirm: Sport, Treffen, ein Handwerk.'],['dm','dw'],'gewohnheiten'],
+
+['bewegung','energie','Bewegung ist der stärkste Hebel für Körper und Kopf.','Ausdauer, Kraft und Stabilität gehören zusammen.','Kein anderer Faktor wirkt so breit auf ein langes, gesundes Leben wie Training. Bewegung verbessert außerdem Konzentration, Lernen und Stimmung. Regelmäßigkeit zählt dabei mehr als Härte.',['Plane mindestens drei Einheiten pro Woche, mit Ausdauer und Kraft.','Beweg dich 20 bis 30 Minuten vor einer anspruchsvollen Denkaufgabe.','Ergänze einmal pro Woche Übungen für Gleichgewicht und Stabilität.'],['ou','sp','ph'],'training'],
+['achtzig','energie','Trainiere für dein 80-jähriges Ich.','Nicht nur länger leben, sondern länger gesund.','Was du mit 80 noch können willst, etwa Enkel hochheben, Treppen steigen oder Koffer tragen, bestimmt, was du heute trainieren solltest. Die Fähigkeiten nehmen mit dem Alter ab, also brauchst du jetzt einen Vorsprung.',['Schreib fünf Dinge auf, die du mit 80 noch können willst.','Leite daraus ab, welche Kraft, Ausdauer und Beweglichkeit du heute brauchst.','Lass Blutwerte und Risiken für Herz und Stoffwechsel regelmäßig prüfen.'],['ou'],'training'],
+['schlaf','energie','Schlaf ist die Grundlage, kein Luxus.','Feste Zeiten, dunkle Abende, wenig Alkohol.','Schlaf festigt Gelerntes und stabilisiert die Stimmung. Wer regelmäßig zu wenig schläft, merkt es oft selbst nicht mehr. Die einfachsten Hebel sind feste Zeiten, weniger Licht am Abend und kein Koffein am Nachmittag.',['Steh jeden Tag zur gleichen Zeit auf, auch am Wochenende.','Dimm abends das Licht und leg Bildschirme früher weg.','Kein Koffein nach dem frühen Nachmittag, wenig Alkohol am Abend.'],['wws','mfn'],'schlaf','Einige Zahlen und Aussagen aus „Why We Sleep“ werden in der Fachwelt kritisiert. Die Grundregeln oben sind gut belegt.'],
+['atem','energie','Atme langsam und durch die Nase.','Ein langes Ausatmen beruhigt.','Die Atmung ist der direkteste Weg, das eigene Nervensystem zu beeinflussen. Langsames Atmen mit betontem Ausatmen kann in Stressmomenten schnell helfen.',['Atme im Alltag bewusst durch die Nase.','Bei Stress: einige Male langsam ein und doppelt so lang aus.','Probier eine kurze Atemübung vor schwierigen Gesprächen oder Prüfungen.'],['br'],'atmung','Teile von „Breath“ sind eher anekdotisch. Gut belegt ist vor allem, dass langsames Ausatmen beruhigt.'],
+['wellen','energie','Arbeite in Wellen: Anspannung, dann echte Pause.','Energie ist die knappe Ressource, nicht Zeit.','Wer ohne Pause durcharbeitet, wird langsamer und schlechter. Leistung entsteht im Wechsel aus Belastung und Erholung, wie beim Sport. Und in der Pause arbeitet das Gehirn im Hintergrund weiter.',['Arbeite in Blöcken von 25 bis 90 Minuten und mach danach eine echte Pause ohne Bildschirm.','Leg ein festes Ritual für Start und Ende des Arbeitstags fest.','Achte auf alle vier Energiequellen: Körper, Gefühle, Kopf und Sinn.'],['pfe','mfn','mt'],'morgenroutine'],
+
+['abruf','lernen','Abrufen bringt mehr als Wiederlesen.','Was du aus dem Kopf holst, bleibt.','Wiederlesen fühlt sich produktiv an, bringt aber wenig. Wer sich selbst abfragt, stärkt das Gedächtnis deutlich mehr. Das Gefühl „Das kann ich doch“ täuscht dabei oft.',['Schließ nach jedem Lernblock das Buch und schreib auf, was du behalten hast.','Arbeite mit Fragen oder Karteikarten statt mit Markern.','Prüf dich mit echten Aufgaben, bevor du dich sicher fühlst.'],['mis','ul','mfn'],'gedaechtnis'],
+['verteilt','lernen','Verteile und mische, statt zu pauken.','Mehrere kurze Runden schlagen eine lange.','Lernen über mehrere Tage verteilt hält deutlich länger als Pauken am Vorabend. Themen zu mischen fühlt sich zäher an, bringt aber mehr. Pausen und Schlaf festigen das Gelernte.',['Teil den Stoff auf mehrere Tage auf und wiederhole in wachsenden Abständen.','Misch verschiedene Aufgabentypen in einer Übungsrunde.','Lern in 25-Minuten-Blöcken und plane danach bewusst eine Pause.'],['mis','mfn'],'gedaechtnis'],
+['gezielt','lernen','Übe gezielt am Rand deines Könnens.','Zeit allein macht niemanden zum Experten.','Wer immer nur übt, was er schon kann, stagniert. Fortschritt entsteht, wenn du klar benennst, was schwierig ist, dich genau dort forderst und Rückmeldung bekommst. Die Aufgabe sollte fordern, aber nicht überfordern.',['Zerleg eine Fähigkeit in Teile und übe gezielt den schwächsten.','Organisier Feedback: einen Coach, eine Aufnahme, einen Test.','Steigere die Schwierigkeit, sobald es leicht wird.'],['pe','fl','ul','ma'],'lesetempo'],
+['direkt','lernen','Lerne so, wie du es später brauchst.','Anwenden statt nur Theorie.','Wissen überträgt sich schlecht von der Theorie in die Praxis. Wer gleich in der echten Situation übt, also spricht statt Vokabeln liest oder programmiert statt Tutorials schaut, lernt schneller.',['Plane ein Lernprojekt von 4 bis 12 Wochen mit einem klaren, anwendbaren Ziel.','Mach vor dem Start eine Karte: Was genau, warum, womit?','Starte früh mit echten Aufgaben, auch wenn es holprig ist.'],['ul','mfn'],'lesetempo'],
+
+['ergebnis','denken','Bewerte Entscheidungen nicht nur am Ergebnis.','Gute Entscheidungen können schlecht ausgehen.','Jede Entscheidung ist eine Wette auf eine unsichere Zukunft. Glück und Zufall spielen eine größere Rolle, als wir im Nachhinein zugeben. Wer nur aufs Ergebnis schaut, lernt die falschen Lektionen.',['Notier bei wichtigen Entscheidungen vorher deine Annahmen und Gründe.','Bewerte später getrennt: War die Entscheidung gut? War das Ergebnis Glück oder Pech?','Misstrau glatten Erklärungen im Nachhinein.'],['tib','pm','bs'],'logiktest'],
+['wahrscheinlich','denken','Denk in Wahrscheinlichkeiten, nicht in Gewissheiten.','Starte bei der Basisrate.','Gute Prognosen beginnen mit der Frage: Wie geht so etwas normalerweise aus? Erst dann kommen die Besonderheiten des Falls. Wer Zahlen statt „vielleicht“ nutzt und seine Einschätzung in kleinen Schritten anpasst, liegt deutlich öfter richtig.',['Frag zuerst nach der Außensicht: Wie oft klappt so etwas generell?','Schreib Prognosen mit Prozentzahl und Datum auf und prüf sie später.','Pass deine Einschätzung an, wenn neue Informationen kommen.'],['sf','tib','mm'],'logiktest'],
+['intuition','denken','Prüf deine Intuition, bevor sie entscheidet.','Schnelles Denken ist nützlich, aber voller Fallen.','Unser schnelles, automatisches Denken liefert Eindrücke, die sich wie Wahrheit anfühlen. Bei wichtigen Entscheidungen lohnt es sich, bewusst langsamer zu werden. Auch Verkäufer und Umgebung nutzen diese Automatismen.',['Schlaf bei wichtigen Entscheidungen eine Nacht darüber.','Such aktiv nach Gründen, warum du falschliegen könntest.','Frag dich bei Angeboten: Welcher Druck wirkt hier gerade, etwa Knappheit oder Gruppenzwang?'],['tfs','inf','nu'],'logiktest'],
+['umkehr','denken','Denk vom Scheitern her.','Frag, was sicher schiefgeht, und vermeide es.','Oft ist es leichter zu sagen, was ein Projekt sicher scheitern lässt, als was es erfolgreich macht. Wer zuerst Fehler vermeidet, ist meist schon weit gekommen.',['Mach vor einem Projekt ein Pre-Mortem: Stell dir vor, es ist gescheitert. Warum?','Dreh die Frage um: Was müsste ich tun, damit es garantiert schiefgeht? Und dann das Gegenteil.','Streich zuerst, was schadet, bevor du etwas hinzufügst.'],['mm','tib','af'],'logiktest'],
+['asymmetrie','denken','Begrenze den Schaden, lass den Gewinn offen.','Kleine Wetten mit großem möglichen Gewinn.','Seltene Ereignisse haben oft riesige Wirkung und sind kaum vorherzusagen. Statt auf Prognosen zu setzen, hilft es, so aufgestellt zu sein, dass Überraschungen wenig schaden und viel nützen können. Manche Dinge werden durch Stress sogar stärker.',['Bevorzuge Entscheidungen mit begrenztem Verlust und offenem Gewinn.','Kombiniere sehr Sicheres mit kleinen mutigen Wetten, statt alles mittelmäßig riskant zu machen.','Prüf Pläne auf Extremszenarien: Was passiert im schlimmsten Fall?'],['af','bs'],'naval'],
+['modelle','denken','Nutze mehrere Denkmodelle.','Wer nur einen Hammer hat, sieht überall Nägel.','Jedes Modell zeigt nur einen Ausschnitt. Wer verschiedene Werkzeuge kennt, etwa Folgen zweiter Ordnung, Grundprinzipien oder den eigenen Kompetenzkreis, hat weniger blinde Flecken. Gute Prognostiker denken breit und holen Vergleiche aus anderen Feldern.',['Wende vor einer Entscheidung bewusst zwei Modelle an, etwa: „Und was folgt danach?“','Grenz ehrlich ab, wo dein Wissen endet.','Such Vergleiche aus ganz anderen Bereichen.'],['mm','sf','ra'],'logiktest'],
+
+['verstehen','bez','Erst verstehen, dann verstanden werden.','Echtes Interesse öffnet jedes Gespräch.','Menschen spüren, ob du wirklich zuhörst. Wer Fragen stellt, Gefühle benennt und die Sicht des anderen zusammenfasst, schafft Vertrauen. Erst dann wird die eigene Sicht gehört.',['Stell im nächsten Gespräch mehr Fragen, als du Aussagen machst.','Benenne, was du beim anderen wahrnimmst: „Klingt, als wärst du enttäuscht.“','Fass die Sicht des anderen zusammen, bevor du deine erklärst.'],['hw','nsd','h7','cc'],'gespraeche'],
+['beobachtung','bez','Trenne, was passiert ist, von deiner Geschichte darüber.','Fakten, Gefühle und Deutungen auseinanderhalten.','In Konflikten vermischen wir schnell, was jemand getan hat, mit dem, was wir darüber denken. Absichten sind für andere unsichtbar. Wer bei Beobachtungen bleibt und Deutungen als solche kennzeichnet, entschärft Konflikte.',['Formuliere Kritik als Beobachtung: „Du bist dreimal zu spät gekommen“ statt „Du bist unzuverlässig“.','Sag, wie es auf dich gewirkt hat, und frag nach der Absicht.','Unterscheide: Was weiß ich sicher? Was vermute ich nur?'],['nvc','cc','dc'],'gespraeche'],
+['sicherheit','bez','In schwierigen Gesprächen zuerst Sicherheit schaffen.','Gemeinsames Ziel und Respekt vor dem Inhalt.','Wenn viel auf dem Spiel steht, kippen Gespräche schnell in Schweigen oder Angriff. Dann hilft kein besseres Argument, sondern nur, wieder Sicherheit herzustellen: Was wollen wir beide? Ich respektiere dich.',['Kläre vor dem Gespräch: Was will ich für mich, für den anderen, für die Beziehung?','Achte auf Warnzeichen wie Schweigen, Sarkasmus oder Lautwerden.','Sag dann klar, was du nicht willst und was du willst.'],['cc','dc','dg'],'gespraeche'],
+['beitrag','bez','Such deinen eigenen Beitrag statt nach Schuld.','Konflikte entstehen fast immer im Zusammenspiel.','Die Schuldfrage führt in ein Beweisspiel, das niemand gewinnt. Ergiebiger ist die Frage, wie beide zur Lage beigetragen haben. Dahinter steckt oft auch die Angst: Bin ich kompetent? Bin ich ein guter Mensch?',['Beginne ein schwieriges Gespräch mit: „Mein Anteil daran war …“','Frag dich, welche Angst um dein Selbstbild das Gespräch gerade auslöst.','Mach aus dem Streit ein Lerngespräch: Was sehe ich, was du nicht siehst, und umgekehrt?'],['dc'],'gespraeche'],
+['bitte','bez','Mach aus Forderungen Bitten.','Konkret, erfüllbar und offen für ein Nein.','Hinter jedem Vorwurf steckt ein Bedürfnis, das nicht erfüllt ist. Wer es benennt und eine konkrete Bitte daraus macht, wird eher gehört. Offene Wie-und-Was-Fragen lassen dem anderen das Gefühl von Kontrolle.',['Schreib deinen Ärger in vier Schritten auf: Beobachtung, Gefühl, Bedürfnis, Bitte.','Formuliere die Bitte so konkret, dass man Ja oder Nein sagen kann.','Frag „Wie können wir …?“ statt „Warum machst du nie …?“.'],['nvc','nsd'],'gespraeche'],
+['verhandeln','bez','Verhandle auf ein gutes Ergebnis, nicht auf die Mitte.','Der Kompromiss in der Mitte ist oft schlecht für beide.','Wer sich nur in der Mitte trifft, lässt Möglichkeiten liegen. Besser ist, die Interessen hinter den Positionen zu verstehen und eine Lösung zu suchen, bei der beide gewinnen. Dabei helfen Empathie und gute Fragen mehr als Druck.',['Bereite vor einer Verhandlung offene Fragen vor, die mit Wie oder Was beginnen.','Frag nach dem Warum hinter jeder Forderung.','Kenn deine beste Alternative, falls ihr euch nicht einigt.'],['nsd','h7','inf'],'7-wege'],
+['offenheit','bez','Sich verletzlich zu zeigen ist Mut, keine Schwäche.','Nähe entsteht durch Offenheit.','Wer sich nie angreifbar macht, bleibt auch nie wirklich verbunden. Schuld sagt „Ich habe etwas falsch gemacht“, Scham sagt „Ich bin falsch“. Das Erste hilft beim Wachsen, das Zweite lähmt.',['Geh diese Woche ein kleines Risiko ein: um Hilfe bitten, etwas Persönliches erzählen.','Achte bei Fehlern auf deine innere Stimme: Kritisiert sie das Verhalten oder dich als Person?','Sag öfter „Ich weiß es nicht“.'],['dg','cd'],'gefuehle'],
+['anerkennung','bez','Anerkennen wirkt stärker als Kritisieren.','Menschen wollen gesehen werden.','Kritik weckt fast immer Abwehr, ehrliche Anerkennung dagegen Motivation. Wer sich Namen merkt, über die Interessen des anderen spricht und Anliegen aus dessen Sicht formuliert, gewinnt Menschen.',['Sprich jeden Tag eine ehrliche, konkrete Anerkennung aus.','Merk dir Namen und benutze sie.','Formuliere deine Anliegen aus Sicht des anderen: Was hat er davon?'],['hw','inf'],'gespraeche'],
+
+['kontrolle','haltung','Trenne, was du beeinflussen kannst, von dem, was du nicht beeinflussen kannst.','Nur deine Reaktionen gehören wirklich dir.','Viel Ärger entsteht durch Dinge, auf die wir keinen Einfluss haben. Wer seine Kraft auf den eigenen Einflussbereich lenkt, wird ruhiger und wirksamer. Dieser Gedanke verbindet die Stoiker mit modernen Ratgebern.',['Teile ein Problem in zwei Spalten: beeinflussbar und nicht beeinflussbar.','Handle nur in der ersten Spalte.','Frag dich abends: Worauf hatte ich heute Einfluss, worauf nicht?'],['med','h7','ob'],'resilienz'],
+['urteil','haltung','Nicht das Ereignis belastet dich, sondern dein Urteil darüber.','Zwischen Reiz und Reaktion liegt deine Freiheit.','Dieselbe Situation kann zwei Menschen völlig verschieden treffen. Den Unterschied macht die Bewertung. Auch in extremen Lagen bleibt die Freiheit, die eigene Haltung zu wählen.',['Halte bei starkem Ärger kurz inne und frag: Was genau erzähle ich mir gerade?','Such eine zweite, genauso plausible Deutung.','Frag in Krisen: Welche Haltung will ich hier zeigen?'],['ob','med','msm','cd'],'resilienz'],
+['hindernis','haltung','Das Hindernis kann zum Weg werden.','Rückschläge sind Material, nicht nur Pech.','Was im Weg steht, zeigt oft, woran du wachsen kannst. Manche Systeme, auch Menschen, werden durch Stress sogar stärker. Wer Fehler als Lernquelle sieht, kommt aus Rückschlägen besser heraus.',['Frag bei einem Rückschlag: Was kann ich genau daraus lernen?','Zerleg das Problem in den nächsten kleinen Schritt.','Erinnere dich an eine frühere Krise, die dich stärker gemacht hat.'],['ob','af','mi'],'resilienz'],
+['wachstum','haltung','Fähigkeiten wachsen durch Einsatz.','Talent ist der Anfang, nicht das Ende.','Wer glaubt, Fähigkeiten seien festgelegt, meidet Herausforderungen und fürchtet Fehler. Wer glaubt, man könne wachsen, übt mehr und wird besser. Anstrengung zählt dabei doppelt: Sie macht aus Talent Können und aus Können Leistung.',['Ergänze bei „Das kann ich nicht“ ein „noch“.','Notier, in welchen Situationen du denkst, du seist einfach nicht begabt.','Lob bei anderen die Anstrengung und den Weg, nicht nur das Talent.'],['mi','gr','pe'],'resilienz'],
+['dranbleiben','haltung','Dranbleiben an den unspektakulären Tagen.','Leidenschaft plus Ausdauer schlägt Talent.','Der Unterschied liegt selten im großen Moment, sondern in den vielen normalen Tagen, an denen man trotzdem weitermacht. Meisterschaft braucht lange Phasen geduldigen Übens, und die innere Stärke, nicht aufzugeben.',['Benenne ein langfristiges Ziel und verbinde deine Alltagsaufgaben damit.','Leg fest, was du auch an schlechten Tagen mindestens machst.','Plane Lehrjahre bewusst als Aufbauzeit, nicht als Wartezeit.'],['gr','ob','ma'],'gewohnheiten'],
+['gefallen','haltung','Du musst nicht allen gefallen.','Freiheit beginnt, wo das Bedürfnis nach Zustimmung aufhört.','Wer jede Entscheidung davon abhängig macht, was andere denken, lebt deren Leben. Hilfreich ist die Frage, wessen Aufgabe etwas ist: Wie andere auf dich reagieren, ist ihre Aufgabe, nicht deine.',['Frag bei Konflikten: Wessen Aufgabe ist das? Wer trägt am Ende die Folgen?','Triff diese Woche eine kleine Entscheidung nach deinen Werten, auch wenn jemand sie nicht mag.','Mach dir klar, dass du genug bist, ohne es dir erst verdienen zu müssen.'],['cd','dg'],'werte-test'],
+['bilanz','haltung','Zieh jeden Abend kurz Bilanz.','Kleine Selbstprüfung, große Wirkung.','Schon die Stoiker beendeten den Tag mit ein paar Fragen an sich selbst. Ein kurzer Rückblick zeigt, was funktioniert, und hält dich auf Kurs, bevor Kleinigkeiten zu Gewohnheiten werden.',['Beantworte abends drei Fragen: Was lief gut? Was mach ich morgen anders? Wofür bin ich dankbar?','Prüf einmal pro Woche, ob deine Woche zu deinen Prioritäten gepasst hat.','Halte es kurz: fünf Minuten reichen.'],['med','mt','gtd'],'glueck'],
+
+['sinnquellen','weg','Sinn entsteht durch Tun, Lieben und Haltung.','Sinn findet man eher, als dass man ihn erfindet.','Menschen halten fast alles aus, wenn sie ein Wofür haben. Sinn entsteht auf drei Wegen: durch etwas, das du schaffst, durch Menschen, die du liebst, und durch die Haltung, mit der du Unvermeidliches trägst. Sinn ist auch eine Energiequelle.',['Schreib zu jedem der drei Wege auf, was ihn in deinem Leben gerade füllt.','Frag in schweren Phasen: Wofür lohnt es sich, das durchzustehen?','Plane jede Woche Zeit für das, was dir wirklich wichtig ist.'],['msm','pfe'],'sinn'],
+['ende','weg','Beginne mit dem Ende im Blick.','Wie willst du gewesen sein?','Wer weiß, wohin er will, kann Wichtiges von Dringendem unterscheiden. Ein Blick auf das Ende, etwa die eigene Rede zum 80. Geburtstag, macht klar, worauf es wirklich ankommt. Die Endlichkeit ist dabei kein Schreckgespenst, sondern ein Kompass.',['Schreib auf, was Menschen an deinem 80. Geburtstag über dich sagen sollen.','Leite daraus drei Leitsätze ab.','Prüf deine Woche: Passt, was du tust, zu diesen Sätzen?'],['h7','ftw','ou'],'7-wege'],
+['prototyp','weg','Probier dein Leben aus, statt es perfekt zu planen.','Kleine Experimente statt großer Entscheidungen.','Den einen richtigen Lebensplan gibt es nicht. Besser funktioniert, mehrere Varianten zu entwerfen und klein zu testen, etwa mit Gesprächen, Probetagen oder Nebenprojekten. Wechsel und Umwege sind dabei kein Scheitern, sondern Daten.',['Skizzier drei ganz verschiedene Fünf-Jahres-Pläne.','Teste jeden mit einem kleinen Prototyp, zum Beispiel einem Gespräch mit jemandem, der so lebt.','Führ zwei Wochen ein Energie-Tagebuch: Was gibt dir Energie, was kostet sie?'],['dyl','ra'],'sinn'],
+['koennen','weg','Leidenschaft folgt dem Können.','Erst seltene Fähigkeiten aufbauen, dann wählen.','Der Rat „Folge deiner Leidenschaft“ hilft wenig, wenn man sie noch nicht kennt. Häufiger wächst Begeisterung mit wachsender Kompetenz. Wer seltene, wertvolle Fähigkeiten aufbaut, kann später über Autonomie und Richtung verhandeln. Mentoren beschleunigen diesen Weg.',['Frag nicht nur „Was will ich?“, sondern auch „Was biete ich?“.','Wähl eine seltene Fähigkeit und vertiefe sie gezielt.','Such dir aktiv eine Mentorin oder einen Mentor.'],['sg','ma','gr','pe'],'naval'],
+['breite','weg','Breite ist kein Umweg.','Späte Spezialisierung kann ein Vorteil sein.','In unklaren, sich wandelnden Feldern sind Menschen mit breiter Erfahrung oft im Vorteil. Sie übertragen Ideen von einem Gebiet ins andere und finden ungewöhnliche Lösungen.',['Mach bewusst ein Projekt außerhalb deines Kerngebiets.','Lies regelmäßig etwas aus einem fremden Fach.','Betrachte Berufswechsel als Experiment, nicht als Scheitern.'],['ra','mm'],'naval'],
+
+['verhalten','geld','Beim Geld zählt Verhalten mehr als Wissen.','Wer in der Panik ruhig bleibt, gewinnt.','Die meisten Fehler beim Geld sind keine Rechenfehler, sondern Gefühle: Gier im Hoch, Panik im Tief. Der Markt schwankt wie ein launischer Geschäftspartner. Seine Angebote kannst du nutzen, du musst ihnen aber nicht folgen.',['Leg vorher schriftlich fest, wie du auf einen Kurssturz von 30 Prozent reagierst.','Plane deine Geldanlage so, dass du auch in schlechten Jahren dabei bleiben kannst.','Trenne Investieren von Spekulieren und benenne, was was ist.'],['pm','ii','spw'],''],
+['heuhaufen','geld','Kauf den Heuhaufen, nicht die Nadel.','Breit gestreut, günstig und lange halten.','Kurse sind kaum vorherzusagen, und die meisten aktiven Fonds schlagen den Markt auf Dauer nicht. Kosten dagegen fressen sicher Rendite. Breite Indexfonds sind deshalb für die meisten Anleger eine starke Basis.',['Liste für jeden Fonds die Gesamtkosten auf.','Setz auf breit gestreute Indexfonds als Kern.','Leg eine einfache Regel fürs Umschichten fest und halte dich daran, statt den Markt zu timen.'],['lb','rw','spw'],''],
+['sparquote','geld','Die Sparquote ist wichtiger als die Rendite, und definiere „genug“.','Zeit und Zinseszins machen den Rest.','Wie viel du sparst, liegt in deiner Hand, die Rendite nicht. Wer früh anfängt und lange dabeibleibt, lässt den Zinseszins arbeiten. Und wer weiß, wann es genug ist, entkommt dem ewigen Vergleichen.',['Leg eine feste Sparquote fest und richte einen automatischen Sparplan ein.','Schreib auf, was „genug“ für dich bedeutet.','Erhöhe die Sparquote bei jeder Gehaltserhöhung ein Stück.'],['pm','spw','nu'],''],
+['puffer','geld','Plane Einbrüche ein, bevor sie kommen.','Notgroschen und Sicherheitsabstand.','Krisen und Kursstürze kommen sicher, nur nicht planbar. Wer einen Notgroschen hat, keine teuren Schulden und einen Sicherheitsabstand beim Kaufen, muss in der Krise nicht verkaufen. Extreme Ereignisse sind häufiger, als Modelle annehmen.',['Bau einen Notgroschen von drei bis sechs Monatsausgaben auf.','Zahl teure Konsumschulden zuerst ab.','Kauf nur mit Sicherheitsabstand zum geschätzten Wert, und prüf das Depot auf Extremszenarien.'],['spw','ii','bs'],'']
+];
+const byF=k=>F.find(f=>f[0]===k);
+let S=Object.assign({f:'all',fav:[],sort:'feld',only:false},LS.get('erkenntnisse',{}));
+const save=()=>LS.set('erkenntnisse',S);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u');
+const dots=n=>'<span class="dots" aria-hidden="true">'+[1,2,3,4].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
+const agree=n=>n===1?'aus 1 Buch':'in '+n+' Büchern';
+function card(x){
+  const f=S.fav.includes(x[0]);
+  return '<details class="ins" id="e-'+x[0]+'"><summary><span class="t">'+x[2]+'</span><span class="s">'+x[3]+'</span><span class="m">'+dots(x[6].length)+'<span class="agree">'+agree(x[6].length)+'</span></span></summary><div class="body">'
+   +'<p>'+x[4]+(x[8]?'<span class="caveat"><span class="ev w">umstritten</span> '+x[8]+'</span>':'')+'</p>'
+   +'<h3>So setzt du es um</h3><ol>'+x[5].map(s=>'<li>'+s+'</li>').join('')+'</ol>'
+   +'<h3>Steckt in</h3><ul class="books">'+x[6].map(b=>'<li>'+B[b]+'</li>').join('')+'</ul>'
+   +'<div class="foot"><button type="button" class="star" data-fav="'+x[0]+'" aria-pressed="'+f+'">'+(f?'★ Gemerkt':'☆ Merken')+'</button>'+(x[7]?'<a class="btn alt sm" href="/tools/'+x[7]+'/">Werkzeug: '+T[x[7]]+' →</a>':'')+'</div></div></details>';
+}
+function render(){
+  const q=norm($('#q').value.trim());
+  $('#fields').innerHTML=[['all','Alle Felder',I.length+' Erkenntnisse']].concat(F.map(f=>[f[0],f[1],f[2]+' · '+I.filter(x=>x[1]===f[0]).length])).map(f=>'<button type="button" data-f="'+f[0]+'" aria-pressed="'+(S.f===f[0])+'"><b>'+f[1]+'</b><span>'+f[2]+'</span></button>').join('');
+  $$('#fields button').forEach(b=>b.onclick=()=>{S.f=b.dataset.f;save();render()});
+  let L=I.filter(x=>(S.f==='all'||x[1]===S.f)&&(!S.only||S.fav.includes(x[0]))&&(!q||(h=>q.split(/\s+/).every(w=>h.includes(w.replace(/eln$/,'l').replace(/(en|n|e)$/,''))))(norm([x[2],x[3],x[4],x[5].join(' '),x[6].map(b=>B[b]).join(' '),byF(x[1])[1]].join(' ')))));
+  $('#count').textContent=L.length+' von '+I.length+' Erkenntnissen';
+  let h='';
+  if(!L.length)h='<p class="empty">Nichts gefunden. '+(S.only?'Du hast hier noch nichts gemerkt.':'Probier einen anderen Begriff.')+'</p>';
+  else if(S.sort==='konsens'){h=[...L].sort((a,b)=>b[6].length-a[6].length).map(card).join('')}
+  else F.forEach(f=>{const G=L.filter(x=>x[1]===f[0]);if(G.length)h+='<section class="grp"><h2>'+f[1]+' <small>'+f[2]+'</small></h2>'+G.map(card).join('')+'</section>'});
+  $('#list').innerHTML=h;
+  if(q&&L.length<=3)$$('#list details').forEach(d=>d.open=true);
+  $$('[data-fav]').forEach(b=>b.onclick=()=>{const k=b.dataset.fav,on=S.fav.includes(k);S.fav=on?S.fav.filter(y=>y!==k):[...S.fav,k];save();b.setAttribute('aria-pressed',!on);b.textContent=on?'☆ Merken':'★ Gemerkt';$('#favbar').hidden=!S.fav.length;if(S.only)render()});
+  $('#onlyfav').setAttribute('aria-pressed',S.only);$('#sort').value=S.sort;$('#favbar').hidden=!S.fav.length;
+}
+function today(n){
+  const x=I[n%I.length];
+  $('#today').innerHTML='<span class="k">Erkenntnis des Tages · '+byF(x[1])[1]+'</span><p class="t">'+x[2]+'</p><p>'+x[5][0]+'</p><button type="button" class="btn sm" id="tmore">Mehr dazu</button> <button type="button" class="btn sm" id="tnext">Andere zeigen</button>';
+  $('#tmore').onclick=()=>{S.f='all';S.only=false;$('#q').value='';save();render();const d=$('#e-'+x[0]);d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})};
+  $('#tnext').onclick=()=>today(n+1+Math.floor(Math.random()*(I.length-1)));
+}
+const d0=Math.floor(Date.now()/864e5);today(d0);
+$('#q').oninput=render;
+$('#sort').onchange=e=>{S.sort=e.target.value;save();render()};
+$('#onlyfav').onclick=()=>{S.only=!S.only;save();render()};
+$('#copyfav').onclick=()=>copyText(I.filter(x=>S.fav.includes(x[0])).map(x=>x[2]+'\n'+x[5].map(s=>'– '+s).join('\n')).join('\n\n'));
+$('#printfav').onclick=()=>{S.only=true;render();setTimeout(print,50)};
+const used={};I.forEach(x=>x[6].forEach(b=>(used[b]=used[b]||[]).push(x)));
+$('#lib').innerHTML=Object.keys(B).sort((a,b)=>B[a].localeCompare(B[b])).map(k=>'<li>'+B[k]+' <small>· '+(used[k]||[]).length+' Erkenntnis'+((used[k]||[]).length===1?'':'se')+'</small></li>').join('');
+const hk=location.hash.slice(1);
+if(F.find(f=>f[0]===hk)){S.f=hk}
+render();
+if(hk.startsWith('e-')&&$('#'+hk)){$('#'+hk).open=true;$('#'+hk).scrollIntoView()}
+}
+</script>
+</body>
+</html>
