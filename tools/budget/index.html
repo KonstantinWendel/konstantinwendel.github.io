@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget-Rechner: 50/30/20-Regel, Sparziel und Notgroschen</title>
+<meta name="description" content="Budget-Rechner mit der 50/30/20-Regel: Wohin geht dein Geld? Dazu ein Sparziel-Rechner (wie lange bis zum Ziel, welche Sparrate nötig) und ein Notgroschen-Rechner. Reine Rechner, keine Anlageberatung. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/budget/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE calm and non-judgemental about money
+   IDEA one stacked bar for the whole month: needs, wants, savings; target marks on top
+   PICTURE income field, three groups of expense rows, a stacked bar vs. target bar
+   COLOUR needs blue, wants yellow, savings green
+   LAYOUT inputs left, result right */
+.grp h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:16px}
+.grp h3 span{font:600 15px var(--sans);font-variant-numeric:tabular-nums}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:6px;align-items:center;margin:4px 0}
+.ln input[type=number]{text-align:right}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--soft);margin:6px 0}
+.stack i{display:block;height:100%}
+.c1{background:#1d2bd8}.c2{background:#ffd93b}.c3{background:#2e9e5b}.c0{background:#9a9cb0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.cmp td,.cmp th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp .bad{color:var(--warn);font-weight:700}
+.ch svg{width:100%;height:auto;display:block}
+.money{position:relative}
+.money input{padding-right:30px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.money.pc::after{content:"%"}
+.money::after{content:"€";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Budget &amp; Sparziel</h1>
+  <p class="lead">Drei einfache Rechner für mehr Überblick: Wie verteilt sich dein Geld auf Nötiges, Wünsche und Sparen? Wie lange dauert es bis zu deinem Sparziel? Und wie groß sollte dein Notgroschen sein?</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="budget">50/30/20</button>
+      <button type="button" role="tab" data-t="ziel">Sparziel</button>
+      <button type="button" role="tab" data-t="not">Notgroschen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Die 50/30/20-Regel</h3><p>Eine einfache Faustregel aus dem Buch „All Your Worth“ von Elizabeth Warren und Amelia Warren Tyagi: etwa 50 Prozent des Nettoeinkommens für Nötiges, 30 Prozent für Wünsche, 20 Prozent zum Sparen und Schuldenabbau. Das ist ein Richtwert, kein Gesetz. In teuren Städten ist der Anteil fürs Nötige oft höher.</p></div>
+    <div><h3>Sparquote vor Rendite</h3><p>Am Anfang entscheidet vor allem, wie viel du regelmäßig zurücklegst. Die Rendite spielt erst bei größeren Beträgen und langen Zeiträumen die Hauptrolle.</p><small>Morgan Housel, „Über die Psychologie des Geldes“</small></div>
+    <div><h3>Automatisch sparen</h3><p>Ein Dauerauftrag direkt nach dem Gehaltseingang erhöht die Sparquote verlässlich, weil die Entscheidung nicht jeden Monat neu fällt.</p><small>Thaler &amp; Benartzi 2004, „Save More Tomorrow“</small></div>
+    <div><h3>Keine Anlageberatung</h3><p>Die Rechner zeigen nur Rechenbeispiele. Ein Zinssatz ist eine Annahme, keine Prognose. Für Entscheidungen über Geldanlagen wende dich an eine unabhängige Beratung, zum Beispiel die Verbraucherzentrale.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Zahlen bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='budget';
+const DEF={inc:'',rows:{1:[['Miete und Nebenkosten',''],['Strom, Internet, Handy',''],['Lebensmittel',''],['Versicherungen',''],['Mobilität (Ticket, Auto)',''],['Kredite (Mindestraten)','']],2:[['Essen gehen und Ausgehen',''],['Shopping und Kleidung',''],['Abos und Streaming',''],['Hobbys und Urlaub','']],3:[['Sparen (Dauerauftrag)',''],['Altersvorsorge',''],['Schulden extra tilgen','']]},goal:{name:'',amt:'',have:'',rate:'',zins:'0',by:''},not:{fix:'',m:'3',have:''}};
+const S=Object.assign(JSON.parse(JSON.stringify(DEF)),LS.get(K,{}));
+const save=()=>LS.set(K,S);
+const num=v=>{const x=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isFinite(x)?x:0};
+const nv=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+const eur=v=>(Math.round(v)).toLocaleString('de-DE')+' €';
+const G={1:['Nötiges','c1',50,'Was du zum Leben brauchst und nicht einfach weglassen kannst.'],2:['Wünsche','c2',30,'Was das Leben schöner macht, aber verzichtbar wäre.'],3:['Sparen','c3',20,'Rücklagen, Vorsorge und zusätzliche Tilgung.']};
+let cur='budget';
+function V_budget(){
+  $('#stage').innerHTML=`<div class="split"><div>
+   <label class="f" for="inc" style="margin-top:0">Nettoeinkommen pro Monat</label><div class="money"><input type="number" id="inc" min="0" step="10" value="${esc(S.inc)}" placeholder="z. B. 2800"></div>
+   ${[1,2,3].map(g=>`<div class="grp"><h3>${G[g][0]} <span id="s${g}"></span></h3><p class="note" style="margin:0 0 4px">${G[g][3]}</p>
+     ${S.rows[g].map((r,i)=>`<div class="ln"><input type="text" data-n="${g}_${i}" value="${esc(r[0])}" maxlength="40" aria-label="Posten"><div class="money"><input type="number" data-v="${g}_${i}" min="0" step="5" value="${esc(r[1])}" placeholder="0" aria-label="Betrag für ${esc(r[0])}"></div><button class="udel" data-x="${g}_${i}" aria-label="Zeile entfernen">×</button></div>`).join('')}
+     <button class="btn alt sm" data-a="${g}" style="margin-top:4px">+ Posten</button></div>`).join('')}
+  </div><div id="res" style="position:sticky;top:16px"></div></div>`;
+  $('#inc').oninput=e=>{S.inc=e.target.value;save();res()};
+  $$('[data-n]').forEach(e=>e.oninput=()=>{const[g,i]=e.dataset.n.split('_');S.rows[g][i][0]=e.value;save()});
+  $$('[data-v]').forEach(e=>e.oninput=()=>{const[g,i]=e.dataset.v.split('_');S.rows[g][i][1]=e.value;save();res()});
+  $$('[data-x]').forEach(b=>b.onclick=()=>{const[g,i]=b.dataset.x.split('_');S.rows[g].splice(i,1);save();draw()});
+  $$('[data-a]').forEach(b=>b.onclick=()=>{S.rows[b.dataset.a].push(['','']);save();draw();$$('[data-n^="'+b.dataset.a+'_"]').pop().focus()});
+  res()}
+function res(){const inc=nv(S.inc),sum={};[1,2,3].forEach(g=>{sum[g]=S.rows[g].reduce((a,r)=>a+nv(r[1]),0);$('#s'+g).textContent=sum[g]?eur(sum[g]):''});
+  const tot=sum[1]+sum[2]+sum[3],rest=inc-tot;const base=Math.max(inc,tot)||1;
+  const pct=g=>inc?sum[g]/inc*100:0;
+  let tip='';if(inc){if(rest<0)tip='Deine Ausgaben liegen <b>'+eur(-rest)+'</b> über dem Einkommen. Schau zuerst bei den Wünschen, wo du kürzen kannst.';
+    else if(pct(3)+(rest/inc*100)<10)tip='Es bleibt wenig zum Sparen. Schon ein kleiner Dauerauftrag, zum Beispiel 5 Prozent, macht einen Unterschied.';
+    else if(pct(1)>60)tip='Nötiges nimmt über 60 Prozent ein, meist wegen der Miete. Das ist in teuren Städten normal. Dann sind 20 Prozent Sparen oft nicht realistisch, und 10 Prozent sind auch gut.';
+    else if(pct(3)>=20)tip='Stark: Du sparst mindestens 20 Prozent deines Einkommens.';
+    else tip='Gute Basis. Wenn noch Geld übrig ist, leg es per Dauerauftrag direkt am Monatsanfang zur Seite, statt am Monatsende zu schauen, was bleibt.'}
+  $('#res').innerHTML=`<div class="box"><h3>Deine Verteilung</h3>
+   ${inc?`<div class="stack" role="img" aria-label="Verteilung deines Einkommens">${[1,2,3].map(g=>`<i class="${G[g][1]}" style="width:${sum[g]/base*100}%"></i>`).join('')}${rest>0?`<i class="c0" style="width:${rest/base*100}%;opacity:.35"></i>`:''}</div>
+   <div class="stack" aria-hidden="true" style="height:12px"><i class="c1" style="width:50%;opacity:.5"></i><i class="c2" style="width:30%;opacity:.5"></i><i class="c3" style="width:20%;opacity:.5"></i></div>
+   <p class="note" style="margin:0 0 6px">Oben deine Verteilung, unten die Faustregel 50/30/20. Grau: noch nicht verplant.</p>
+   <table class="cmp"><tr><th></th><th>Du</th><th>Anteil</th><th>Richtwert</th></tr>
+   ${[1,2,3].map(g=>`<tr><td><i class="sw ${G[g][1]}"></i>${G[g][0]}</td><td>${eur(sum[g])}</td><td class="${(g<3&&pct(g)>G[g][2]+5)||(g===3&&pct(g)<G[g][2]-5)?'bad':''}">${pct(g).toFixed(0)} %</td><td>${eur(inc*G[g][2]/100)}</td></tr>`).join('')}
+   <tr><td>${rest>=0?'Nicht verplant':'Fehlbetrag'}</td><td class="${rest<0?'bad':''}">${eur(rest)}</td><td>${(rest/inc*100).toFixed(0)} %</td><td></td></tr></table>
+   <p style="margin:12px 0 0;font-size:15.5px">${tip}</p>`:'<p class="empty">Trag dein Nettoeinkommen ein.</p>'}</div>`;}
+function sim(start,rate,zins,months){const r=zins/100/12;let b=start;const P=[b];for(let m=0;m<months;m++){b=b*(1+r)+rate;P.push(b)}return P}
+function V_ziel(){const g=S.goal;
+  $('#stage').innerHTML=`<div class="split"><div>
+   <label class="f" for="gn" style="margin-top:0">Wofür sparst du?</label><input type="text" id="gn" maxlength="50" value="${esc(g.name)}" placeholder="z. B. Reise nach Japan">
+   <label class="f" for="ga">Zielbetrag</label><div class="money"><input type="number" id="ga" min="0" step="50" value="${esc(g.amt)}" placeholder="z. B. 5000"></div>
+   <label class="f" for="gh">Schon gespart</label><div class="money"><input type="number" id="gh" min="0" step="50" value="${esc(g.have)}" placeholder="0"></div>
+   <label class="f" for="gr">Sparrate pro Monat</label><div class="money"><input type="number" id="gr" min="0" step="10" value="${esc(g.rate)}" placeholder="z. B. 200"></div>
+   <label class="f" for="gz">Angenommener Zins pro Jahr <small>(optional, z. B. Tagesgeld)</small></label><div class="money pc"><input type="number" id="gz" min="0" max="15" step="0.1" value="${esc(g.zins)}"></div>
+   <p class="note">Zins ist eine Annahme, kein Versprechen. Für Ziele unter drei Jahren rechnen viele lieber mit 0 bis 2 Prozent.</p>
+   <label class="f" for="gb">Oder: Ich will es erreichen bis</label><input type="month" id="gb" value="${esc(g.by)}" style="width:auto">
+  </div><div id="zr"></div></div>`;
+  const map={gn:'name',ga:'amt',gh:'have',gr:'rate',gz:'zins',gb:'by'};
+  Object.entries(map).forEach(([id,k])=>$('#'+id).oninput=e=>{g[k]=e.target.value;save();zr()});
+  zr()}
+function zr(){const g=S.goal,A=nv(g.amt),H=nv(g.have),R=nv(g.rate),Z=nv(g.zins);let html='<div class="box">';
+  if(!A){$('#zr').innerHTML='<div class="box"><p class="empty">Trag einen Zielbetrag ein.</p></div>';return}
+  const need=Math.max(0,A-H);
+  if(!need)html+=`<h3>Ziel schon erreicht</h3><p>Du hast bereits ${eur(H)} von ${eur(A)}.</p>`;
+  else{
+    if(R>0){let m=0,b=H;const r=Z/100/12;while(b<A&&m<1200){b=b*(1+r)+R;m++}
+      const d=new Date();d.setMonth(d.getMonth()+m);
+      html+=`<h3>${m>=1200?'Mit dieser Rate über 100 Jahre':'In '+(m>=24?(m/12).toFixed(1).replace('.',',')+' Jahren':m+' Monat'+(m===1?'':'en'))}</h3><p style="margin:0">erreichst du ${g.name?'„'+esc(g.name)+'“':'dein Ziel'}, voraussichtlich im <b>${d.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}</b>.${Z>0&&m<1200?' Davon sind etwa '+eur(b-H-R*m)+' Zinsen.':''}</p>`;
+      const P=sim(H,R,Z,Math.min(m,1200));html+=chart(P,A)}
+    if(g.by){const[y,mo]=g.by.split('-').map(Number);const now=new Date();const months=(y-now.getFullYear())*12+(mo-1-now.getMonth());
+      if(months>0){const r=Z/100/12;const f=r?((Math.pow(1+r,months)-1)/r):months;const rate=Math.max(0,(A-H*Math.pow(1+r,months))/f);
+        html+=`<p style="margin-top:14px">Bis ${new Date(y,mo-1).toLocaleDateString('de-DE',{month:'long',year:'numeric'})} brauchst du <b>${eur(Math.ceil(rate))} pro Monat</b> (${months} Monate).</p>`}
+      else html+='<p class="note">Das Zieldatum liegt nicht in der Zukunft.</p>'}
+    if(!R&&!g.by)html+='<p class="empty">Trag eine Sparrate oder ein Zieldatum ein.</p>'}
+  html+=`<div class="umeter" style="margin-top:14px;height:14px"><i style="width:${Math.min(100,H/A*100)}%;background:#2e9e5b"></i></div><p class="note" style="margin-top:4px">${eur(H)} von ${eur(A)} gespart (${Math.round(Math.min(100,H/A*100))} %)</p></div>`;
+  $('#zr').innerHTML=html}
+function chart(P,A){const W=520,H=180,x0=50,pw=W-x0-10,ph=H-30;const mx=Math.max(A,P[P.length-1])*1.05;const X=i=>x0+i/(P.length-1||1)*pw,Y=v=>10+ph-v/mx*ph;
+  const st=Math.max(1,Math.ceil(P.length/80));const idx=[];for(let i=0;i<P.length;i+=st)idx.push(i);if(idx[idx.length-1]!==P.length-1)idx.push(P.length-1);const pts=idx.map(i=>X(i).toFixed(1)+','+Y(P[i]).toFixed(1));
+  return `<figure class="ch" style="margin:14px 0 0"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf des Ersparten bis zum Ziel"><line x1="${x0}" x2="${W-10}" y1="${Y(A)}" y2="${Y(A)}" stroke="#2e9e5b" stroke-dasharray="5 4"/><text x="${x0-6}" y="${Y(A)+4}" text-anchor="end" font-size="13" fill="var(--mute)">Ziel</text><text x="${x0-6}" y="${Y(0)+4}" text-anchor="end" font-size="13" fill="var(--mute)">0</text><polyline points="${pts.join(' ')}" fill="none" stroke="var(--btn)" stroke-width="3"/><text x="${x0}" y="${H-4}" font-size="13" fill="var(--mute)">heute</text><text x="${W-10}" y="${H-4}" text-anchor="end" font-size="13" fill="var(--mute)">nach ${P.length-1} Monaten</text></svg></figure>`}
+function V_not(){const n=S.not;
+  $('#stage').innerHTML=`<div class="split"><div>
+   <p class="intro" style="margin-top:0">Ein Notgroschen fängt Überraschungen ab: kaputte Waschmaschine, Autoreparatur, ein paar Monate ohne Einkommen. Er liegt am besten auf einem eigenen Tagesgeldkonto, schnell verfügbar, aber getrennt vom Girokonto.</p>
+   <label class="f" for="nf">Feste Kosten pro Monat <small>(Miete, Versicherungen, Lebensmittel, Verträge)</small></label><div class="money"><input type="number" id="nf" min="0" step="50" value="${esc(n.fix)}" placeholder="z. B. 1600"></div>
+   <button class="btn alt sm" id="nfb" style="margin-top:6px">Aus „Nötiges“ im 50/30/20-Rechner übernehmen</button>
+   <label class="f" for="nm">Wie viele Monate absichern?</label>
+   <select id="nm">${[['3','3 Monate: sicheres Einkommen, z. B. Beamte, unbefristet angestellt'],['4','4 Monate'],['6','6 Monate: Selbstständige, Familie, unsicherer Job'],['9','9 Monate: sehr unregelmäßiges Einkommen']].map(([v,t])=>`<option value="${v}" ${n.m===v?'selected':''}>${t}</option>`).join('')}</select>
+   <label class="f" for="nh">Schon vorhanden</label><div class="money"><input type="number" id="nh" min="0" step="50" value="${esc(n.have)}" placeholder="0"></div>
+  </div><div id="nr"></div></div>`;
+  const up=()=>{const F=nv(n.fix),M=+n.m,Hv=nv(n.have),T=F*M;$('#nr').innerHTML=F?`<div class="box"><h3>Dein Notgroschen</h3><div class="ubig" style="font-size:clamp(36px,6vw,52px)">${eur(T)}</div><p>${M} Monate × ${eur(F)} feste Kosten.</p>
+     <div class="umeter" style="height:14px"><i style="width:${Math.min(100,Hv/T*100)}%;background:#2e9e5b"></i></div><p class="note">${Hv>=T?'Erledigt: Dein Notgroschen steht. Alles darüber kannst du für andere Ziele nutzen.':'Es fehlen noch '+eur(T-Hv)+'. Mit 100 € im Monat dauert das '+Math.ceil((T-Hv)/100)+' Monate, mit 250 € '+Math.ceil((T-Hv)/250)+' Monate.'}</p></div>`:'<div class="box"><p class="empty">Trag deine festen Kosten ein.</p></div>'};
+  $('#nf').oninput=e=>{n.fix=e.target.value;save();up()};$('#nm').onchange=e=>{n.m=e.target.value;save();up()};$('#nh').oninput=e=>{n.have=e.target.value;save();up()};
+  $('#nfb').onclick=()=>{const v=S.rows[1].reduce((a,r)=>a+nv(r[1]),0);if(!v){toast('Im 50/30/20-Rechner ist noch nichts eingetragen');return}n.fix=String(Math.round(v));save();draw()};
+  up()}
+const views={budget:()=>{cur='budget';V_budget()},ziel:()=>{cur='ziel';V_ziel()},not:()=>{cur='not';V_not()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,'budget');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Leben in Wochen: jede Woche ein Kästchen</title>
+<meta name="description" content="Dein Leben in Wochen: Jede Woche deines Lebens als Kästchen, gelebte Wochen ausgefüllt, mit Lebensphasen in Farbe. Dazu Zahlen wie verbleibende Sommer und Wochenenden und eine Frage für die nächsten 52 Wochen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/lebenswochen/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE quiet and serious, never morbid
+   IDEA one sheet with every week of a life; past weeks filled, this week glowing yellow
+   PICTURE a dense grid of tiny squares with decade labels; phases as colours
+   COLOUR filled = ink, future = outline, current = yellow, phases in soft distinct hues
+   LAYOUT numbers on top, the grid full width, print-friendly */
+.lw svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:12px;height:12px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
+.ph{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ph i{width:18px;height:18px;border-radius:4px}
+.pf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.pf label{font-size:13.5px;font-weight:600;display:grid;gap:4px}
+@media(max-width:640px){.pf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pf label:first-child{grid-column:1/-1}.ph{grid-template-columns:20px minmax(0,1fr) auto}.ph .d{grid-column:2/-1}}
+@media print{.lw svg{max-height:95vh}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Dein Leben in Wochen</h1>
+  <p class="lead">Ein Menschenleben hat rund 4.000 Wochen. Hier siehst du alle auf einem Blatt: jede Zeile ein Jahr, jedes Kästchen eine Woche. Nicht, um Angst zu machen, sondern um klarer zu sehen, wofür die nächsten da sind.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="raster">Raster</button>
+      <button type="button" role="tab" data-t="phasen">Lebensphasen</button>
+      <button type="button" role="tab" data-t="naechste">Die nächsten 52 Wochen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>4.000 Wochen</h3><p>Wer 80 Jahre alt wird, lebt etwa 4.170 Wochen. Der Autor Oliver Burkeman nennt das den Ausgangspunkt für ein ehrlicheres Verhältnis zur Zeit: Du wirst nie alles schaffen, also wähle bewusst.</p><small>Oliver Burkeman, „4000 Wochen“ (2021)</small></div>
+    <div><h3>Die Idee mit dem Raster</h3><p>Das Raster mit einem Kästchen pro Woche wurde durch einen Blogbeitrag von Tim Urban (Wait But Why, 2014) bekannt. Viele hängen es sich als Erinnerung an die Wand.</p></div>
+    <div><h3>Endlichkeit macht klarer</h3><p>Wer sich bewusst macht, dass Zeit begrenzt ist, richtet sich stärker auf das aus, was emotional wichtig ist: enge Beziehungen statt vieler loser Kontakte.</p><small>Carstensen 2006, sozioemotionale Selektivitätstheorie</small></div>
+    <div><h3>Lebenserwartung</h3><p>In Deutschland liegt die Lebenserwartung bei Geburt bei etwa 78 Jahren für Männer und 83 für Frauen. Wer heute 40 ist, hat statistisch noch etwas mehr vor sich. Der Regler ist eine Annahme, keine Vorhersage.</p><small>Statistisches Bundesamt, Sterbetafel 2021/23</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Dein Geburtsdatum und deine Notizen bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='lebenswochen';
+const COL=['#7aa2ff','#ffb86b','#6fd39a','#e58fd8','#ffd93b','#8fd3e5','#ff8f8f','#b9a6ff'];
+const S=Object.assign({birth:'',life:85,phases:[],q:{}},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+let cur='raster';
+const wkMs=7*864e5;
+function weeks(){if(!S.birth)return null;const b=new Date(S.birth+'T00:00');const n=new Date();const lived=Math.floor((n-b)/wkMs);return{b,lived,total:S.life*52}}
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+function need(){$('#stage').innerHTML=`<div class="box" style="max-width:560px"><h3>Wann bist du geboren?</h3><p class="note" style="margin:0 0 8px">Das Datum bleibt nur in diesem Browser.</p><div class="row"><input type="date" id="bd" style="width:auto" max="${dkey()}"><button class="btn" id="bs">Raster zeigen</button></div></div>`;
+  $('#bs').onclick=()=>{const v=$('#bd').value;if(!v||v>dkey()){$('#bd').focus();return}S.birth=v;save();draw()}}
+function phaseOf(d){for(let i=S.phases.length-1;i>=0;i--){const p=S.phases[i];if(d>=p.from&&d<=(p.to||'9999'))return i}return -1}
+function V_raster(){const W=weeks();if(!W)return need();
+  const left=Math.max(0,W.total-W.lived),age=(new Date()-W.b)/(365.25*864e5);const yl=Math.max(0,S.life-age);
+  const cell=10,gap=2,ox=30,oy=18,Wd=ox+52*(cell+gap)+4,Hd=oy+S.life*(cell+gap)+4;let r='';
+  for(let y=0;y<S.life;y++){if(y%5===0)r+=`<text x="${ox-6}" y="${oy+y*(cell+gap)+cell-1}" text-anchor="end" font-size="9" fill="var(--mute)">${y}</text>`;
+    for(let w=0;w<52;w++){const i=y*52+w;const d=dkey(new Date(W.b.getTime()+i*wkMs));const pi=phaseOf(d);
+      const past=i<W.lived,now=i===W.lived;
+      const fill=now?'#ffe94d':past?(pi>=0?COL[pi%COL.length]:'var(--ink)'):(pi>=0?COL[pi%COL.length]:'none');
+      const op=!past&&!now&&pi>=0?' fill-opacity=".3"':'';
+      r+=`<rect x="${ox+w*(cell+gap)}" y="${oy+y*(cell+gap)}" width="${cell}" height="${cell}" rx="1.5" fill="${fill}"${op} stroke="${now?'#14110f':'var(--line)'}" stroke-width="${now?1.5:.8}"/>`}}
+  [0,10,20,30,40,51].forEach(w=>r+=`<text x="${ox+w*(cell+gap)+cell/2}" y="11" text-anchor="middle" font-size="9" fill="var(--mute)">${w+1}</text>`);
+  $('#stage').innerHTML=`<div class="ustats"><div><b>${fmt(W.lived)}</b><span>Wochen gelebt</span></div><div><b>${fmt(left)}</b><span>Wochen bis ${S.life}</span></div><div><b>${fmt(Math.floor(yl))}</b><span>Sommer, wenn du ${S.life} wirst</span></div><div><b>${Math.round(W.lived/W.total*100)} %</b><span>der Wochen bis ${S.life}</span></div></div>
+   <div class="row" style="margin-top:14px"><label>Rechnen bis zum Alter <select id="lf">${[70,75,80,85,90,95,100].map(v=>`<option ${S.life===v?'selected':''}>${v}</option>`).join('')}</select></label><label>Geburtsdatum <input type="date" id="bd" value="${S.birth}" max="${dkey()}" style="width:auto"></label><button class="btn alt sm" onclick="print()">Drucken</button></div>
+   <div class="leg"><span><i style="background:var(--ink)"></i>gelebt</span><span><i style="background:#ffe94d"></i>diese Woche</span><span><i></i>noch vor dir</span>${S.phases.map((p,i)=>`<span><i style="background:${COL[i%COL.length]}"></i>${esc(p.n)}</span>`).join('')}</div>
+   <figure class="lw" style="margin:0"><svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${fmt(W.lived)} von ${fmt(W.total)} Wochen gelebt">${r}</svg><figcaption class="note">Jede Zeile ist ein Lebensjahr mit 52 Wochen, links das Alter.</figcaption></figure>`;
+  $('#lf').onchange=e=>{S.life=+e.target.value;save();draw()};
+  $('#bd').onchange=e=>{if(e.target.value&&e.target.value<=dkey()){S.birth=e.target.value;save();draw()}}}
+function V_phasen(){if(!S.birth)return need();
+  $('#stage').innerHTML=`<p class="intro">Trag Abschnitte deines Lebens ein, zum Beispiel Schule, Ausbildung, Studium, Jobs, Städte, Beziehungen oder ein geplantes Sabbatical. Sie erscheinen farbig im Raster, auch in der Zukunft.</p>
+   <form id="pf" class="box"><div class="pf"><label>Name<input type="text" id="pn" maxlength="40" placeholder="z. B. Studium in Köln" required></label><label>von<input type="date" id="pa" required></label><label>bis <input type="date" id="pb"></label><button class="btn">Hinzufügen</button></div><p class="note">„bis“ leer lassen, wenn der Abschnitt noch andauert.</p></form>
+   <div style="margin-top:14px">${S.phases.map((p,i)=>`<div class="ph"><i style="background:${COL[i%COL.length]}"></i><b>${esc(p.n)}</b><span class="d note" style="margin:0">${new Date(p.from+'T12:00').toLocaleDateString('de-DE')} bis ${p.to?new Date(p.to+'T12:00').toLocaleDateString('de-DE'):'heute'}</span><span class="note d" style="margin:0">${fmt(((p.to?new Date(p.to+'T12:00'):new Date())-new Date(p.from+'T12:00'))/wkMs)} Wochen</span><button class="udel" data-x="${i}" aria-label="Entfernen">×</button></div>`).join('')||'<p class="empty">Noch keine Lebensphasen.</p>'}</div>`;
+  $('#pf').onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim(),a=$('#pa').value,b=$('#pb').value;if(!n||!a)return;if(b&&b<a){toast('„bis“ liegt vor „von“');return}S.phases.push({n,from:a,to:b});S.phases.sort((x,y)=>x.from.localeCompare(y.from));save();draw()};
+  $$('[data-x]').forEach(b=>b.onclick=()=>{S.phases.splice(b.dataset.x,1);save();draw()})}
+const QS=[['wer','Mit wem willst du in den nächsten 52 Wochen mehr Zeit verbringen?'],['was','Was willst du in den nächsten 52 Wochen erleben, lernen oder beginnen?'],['weg','Was willst du weglassen, um dafür Platz zu haben?'],['jetzt','Was kannst du schon diese Woche dafür tun?']];
+function V_naechste(){const W=weeks();
+  $('#stage').innerHTML=`<div style="max-width:760px"><p class="intro">Ein Jahr sind nur 52 Kästchen. Statt über das ganze Leben nachzudenken, plan nur diese eine Zeile.</p>
+   <svg viewBox="0 0 640 24" style="width:100%;height:auto;margin-bottom:6px" aria-hidden="true">${Array.from({length:52},(_,i)=>`<rect x="${i*12.3}" y="2" width="10" height="20" rx="2" fill="${i===0?'#ffe94d':'none'}" stroke="var(--line)"/>`).join('')}</svg>
+   ${QS.map(([k,q])=>`<label class="f" for="n_${k}">${q}</label><textarea id="n_${k}" data-k="${k}" maxlength="1500" style="min-height:70px">${esc(S.q[k]||'')}</textarea>`).join('')}
+   <div class="row" style="margin-top:12px"><button class="btn alt" id="cp">Kopieren</button></div>
+   <p class="note">Passt gut zum <a href="/tools/sinn/">Sinn-Kompass</a> und zum <a href="/tools/wochenrueckblick/">Wochenrückblick</a>.</p></div>`;
+  $$('[data-k]').forEach(t=>t.oninput=()=>{S.q[t.dataset.k]=t.value;save()});
+  $('#cp').onclick=()=>copyText('Meine nächsten 52 Wochen\n\n'+QS.map(([k,q])=>q+'\n'+(S.q[k]||'–')).join('\n\n'))}
+const views={raster:()=>{cur='raster';V_raster()},phasen:()=>{cur='phasen';V_phasen()},naechste:()=>{cur='naechste';V_naechste()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,'raster');
+}
+</script>
+</body>
+</html>

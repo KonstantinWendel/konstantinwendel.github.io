@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abo-Check: alle Abos und Verträge auf einen Blick, mit Jahreskosten</title>
+<meta name="description" content="Abo-Check: Trag alle Abos und Verträge ein und sieh die Kosten pro Monat und Jahr, anstehende Verlängerungen und dein Sparpotenzial. Mit Checkliste oft vergessener Abos und Tipps zum Kündigen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/abos/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE practical, a little cheeky about forgotten subscriptions
+   IDEA a bank statement turned into a clear table with yearly totals
+   PICTURE big yearly number, category bars, a table with keep/maybe/cancel buttons
+   COLOUR green keep, yellow maybe, red cancel
+   LAYOUT summary on top, form, list */
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sub b{font-weight:600;overflow-wrap:anywhere}
+.sub .m{font-size:13px;color:var(--mute);display:block;font-weight:400}
+.sub .p{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sub .p small{display:block;color:var(--mute);font-size:12.5px}
+.kp{display:flex;gap:3px}
+.kp button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;min-height:34px;padding:0 8px;font:600 13px var(--sans);cursor:pointer}
+.kp button[aria-pressed=true].k1{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.kp button[aria-pressed=true].k2{background:var(--markS);border-color:var(--markS);color:#14110f}
+.kp button[aria-pressed=true].k3{background:#d0453c;border-color:#d0453c;color:#fff}
+.form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.3fr) auto;gap:8px;align-items:end}
+.form label{font-size:13.5px;font-weight:600;display:grid;gap:4px}
+.form select{width:100%}
+.cat{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:14.5px;margin:4px 0}
+.cat span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cl{columns:2 260px;gap:24px}
+.cl label{display:flex;gap:8px;align-items:flex-start;break-inside:avoid;padding:5px 0;font-size:15.5px}
+.cl input{width:20px;height:20px;flex:none;margin-top:2px}
+@media(max-width:820px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form label:first-child{grid-column:1/-1}}
+@media(max-width:560px){.sub{grid-template-columns:minmax(0,1fr) auto}.sub .kp{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Abo-Check</h1>
+  <p class="lead">Kleine Monatsbeträge summieren sich unauffällig. Trag alle Abos und Verträge ein, markiere, was du wirklich nutzt, und sieh auf einen Blick, was dich das im Jahr kostet und wo du sparen kannst.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="liste">Meine Abos</button>
+      <button type="button" role="tab" data-t="check">Vergessene Abos finden</button>
+      <button type="button" role="tab" data-t="tipps">Kündigen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Warum Abos übersehen werden</h3><p>Abbuchungen, die automatisch laufen, nehmen wir kaum noch wahr. Viele Menschen schätzen ihre monatlichen Abokosten deutlich zu niedrig ein, oft um mehr als die Hälfte.</p><small>Umfragen von Verbraucherzentralen und Marktforschern, z. B. C+R Research 2022</small></div>
+    <div><h3>Kündigen ist einfacher geworden</h3><p>Verträge, die seit dem 1. März 2022 geschlossen wurden, verlängern sich nach der Mindestlaufzeit nur noch unbefristet und sind dann monatlich kündbar. Seit Juli 2022 müssen Anbieter auf ihrer Website einen Kündigungsbutton haben.</p><small>Gesetz für faire Verbraucherverträge (§ 309 Nr. 9, § 312k BGB)</small></div>
+    <div><h3>Der Jahresblick hilft</h3><p>9,99 € im Monat wirken klein, 120 € im Jahr nicht. Das Werkzeug rechnet darum alles auf Monat und Jahr um.</p></div>
+    <div><h3>Nur ein Rechner</h3><p>Das Werkzeug gibt keine Rechts- oder Finanzberatung. Kündigungsfristen stehen im jeweiligen Vertrag.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Abos bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='abos';
+const IV={m:[1,'monatlich'],j:[1/12,'jährlich'],q:[1/3,'vierteljährlich'],w:[52/12,'wöchentlich'],h:[1/6,'halbjährlich']};
+const CAT=['Streaming & Medien','Musik & Hörbücher','Software & Cloud','Handy & Internet','Fitness & Gesundheit','Zeitungen & Magazine','Versicherungen','Mobilität','Spenden & Mitgliedschaften','Sonstiges'];
+const CHK=[['Video-Streaming (Netflix, Disney+, Prime Video, …)','Streaming & Medien'],['Musik-Streaming','Musik & Hörbücher'],['Hörbücher und Podcasts (Audible, …)','Musik & Hörbücher'],['Cloud-Speicher (iCloud, Google One, Dropbox)','Software & Cloud'],['App-Abos im App Store oder Google Play','Software & Cloud'],['Office, Bildbearbeitung, Passwortmanager, VPN','Software & Cloud'],['KI-Assistenten und Schreibhilfen','Software & Cloud'],['Handyvertrag, Internet, Festnetz','Handy & Internet'],['Fitnessstudio, Sportverein, Kurse','Fitness & Gesundheit'],['Gesundheits- und Meditations-Apps','Fitness & Gesundheit'],['Zeitungen, Magazine, Newsletter mit Bezahlung','Zeitungen & Magazine'],['Online-Shopping-Mitgliedschaften (Prime, …)','Sonstiges'],['Lieferdienste und Kochboxen','Sonstiges'],['Gaming (PlayStation Plus, Game Pass, …)','Streaming & Medien'],['Rundfunkbeitrag','Streaming & Medien'],['Versicherungen (Haftpflicht, Hausrat, Handy, …)','Versicherungen'],['Deutschlandticket, Carsharing, E-Scooter','Mobilität'],['Mitgliedschaften (ADAC, Vereine, Gewerkschaft)','Spenden & Mitgliedschaften'],['Dating-Apps','Sonstiges'],['Probeabos, die nach dem Test weiterlaufen','Sonstiges']];
+const S=Object.assign({subs:[],chk:{}},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+const eur=v=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:v>=1000?0:2});
+const mon=s=>s.p*IV[s.i][0];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let cur='liste',edit=null,sort='preis';
+function V_liste(){const L=S.subs,M=L.reduce((a,s)=>a+mon(s),0),cut=L.filter(s=>s.k===3).reduce((a,s)=>a+mon(s),0),may=L.filter(s=>s.k===2).reduce((a,s)=>a+mon(s),0);
+  const soon=L.filter(s=>s.r&&s.r>=dkey()&&s.r<=dkey(new Date(Date.now()+30*864e5))).sort((a,b)=>a.r.localeCompare(b.r));
+  const byC={};L.forEach(s=>byC[s.c]=(byC[s.c]||0)+mon(s));const cm=Math.max(1,...Object.values(byC));
+  const e=edit&&L.find(s=>s.id===edit);
+  const sorted=L.slice().sort(sort==='preis'?(a,b)=>mon(b)-mon(a):sort==='name'?(a,b)=>a.n.localeCompare(b.n,'de'):(a,b)=>(a.r||'9').localeCompare(b.r||'9'));
+  $('#stage').innerHTML=`${L.length?`<div class="ustats"><div><b>${eur(M)}</b><span>pro Monat</span></div><div><b>${eur(M*12)}</b><span>pro Jahr</span></div><div><b>${L.length}</b><span>Abos und Verträge</span></div><div style="background:var(--markS);color:#14110f"><b>${eur((cut)*12)}</b><span style="color:#14110f">Sparpotenzial im Jahr${may?' (+ '+eur(may*12)+' bei „vielleicht“)':''}</span></div></div>`:''}
+   ${soon.length?`<div class="warn" style="margin-top:14px"><b>Bald fällig:</b> ${soon.map(s=>esc(s.n)+' am '+dfmt(s.r)+(s.k===3?' (kündigen!)':'')).join(' · ')}</div>`:''}
+   <form id="sf" class="box" style="margin-top:16px"><h3 style="margin-bottom:8px">${e?'Abo bearbeiten':'Abo hinzufügen'}</h3><div class="form">
+     <label>Name<input type="text" id="sn" maxlength="50" placeholder="z. B. Netflix" value="${esc(e?e.n:'')}" required></label>
+     <label>Preis (€)<input type="number" id="sp" min="0" step="0.01" placeholder="9,99" value="${e?e.p:''}" required></label>
+     <label>Abrechnung<select id="si">${Object.entries(IV).map(([k,v])=>`<option value="${k}" ${(e?e.i:'m')===k?'selected':''}>${v[1]}</option>`).join('')}</select></label>
+     <label>Kategorie<select id="sc">${CAT.map(c=>`<option ${(e?e.c:'Sonstiges')===c?'selected':''}>${c}</option>`).join('')}</select></label>
+     <label>Nächste Verlängerung <input type="date" id="sr" value="${e&&e.r?e.r:''}"></label>
+     <button class="btn">${e?'Speichern':'Hinzufügen'}</button></div>
+     ${e?'<button type="button" class="btn alt sm" id="se" style="margin-top:8px">Abbrechen</button>':''}</form>
+   ${L.length?`<div class="row" style="justify-content:space-between;margin-top:20px"><h3 style="margin:0">Deine Abos</h3><label class="note" style="margin:0">Sortieren <select id="so"><option value="preis" ${sort==='preis'?'selected':''}>nach Kosten</option><option value="name" ${sort==='name'?'selected':''}>nach Name</option><option value="datum" ${sort==='datum'?'selected':''}>nach Verlängerung</option></select></label></div>
+   <p class="note" style="margin:4px 0 6px">Frag dich bei jedem Abo: Habe ich es im letzten Monat genutzt? Würde ich es heute neu abschließen?</p>
+   ${sorted.map(s=>`<div class="sub"><b>${esc(s.n)}<span class="m">${esc(s.c)}${s.r?' · verlängert am '+dfmt(s.r)+s.r.slice(2,4):''}</span></b>
+     <div class="kp" role="group" aria-label="Brauche ich das?">${[[1,'Behalten'],[2,'Vielleicht'],[3,'Kündigen']].map(([k,l])=>`<button type="button" class="k${k}" data-k="${k}" data-id="${s.id}" aria-pressed="${s.k===k}">${l}</button>`).join('')}</div>
+     <span class="p">${eur(mon(s))}<small>${eur(mon(s)*12)} / Jahr</small></span>
+     <span style="white-space:nowrap"><button class="btn alt sm" data-e="${s.id}">Ändern</button><button class="udel" data-x="${s.id}" aria-label="Löschen">×</button></span></div>`).join('')}
+   <h3 style="margin-top:22px">Nach Kategorie (pro Monat)</h3>
+   ${Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="cat"><span>${esc(c)}</span><div class="umeter"><i style="width:${v/cm*100}%"></i></div><span>${eur(v)}</span></div>`).join('')}
+   <div class="row" style="margin-top:16px"><button class="btn alt sm" id="cp">Liste kopieren</button><button class="btn alt sm" onclick="print()">Drucken</button></div>`
+   :'<p class="empty" style="margin-top:16px">Noch keine Abos. Tipp: Geh deine Kontoauszüge der letzten drei Monate durch, oder nutze den Reiter „Vergessene Abos finden“.</p>'}`;
+  $('#sf').onsubmit=ev=>{ev.preventDefault();const n=$('#sn').value.trim(),p=parseFloat(String($('#sp').value).replace(',','.'));if(!n||!(p>=0)){toast('Bitte Name und Preis angeben');return}
+    const o={n,p,i:$('#si').value,c:$('#sc').value,r:$('#sr').value||''};if(e)Object.assign(e,o);else S.subs.push(Object.assign({id:uid(),k:0},o));edit=null;save();draw();toast(e?'Gespeichert':'Hinzugefügt');$('#sn').focus()};
+  const se=$('#se');if(se)se.onclick=()=>{edit=null;draw()};
+  const so=$('#so');if(so)so.onchange=()=>{sort=so.value;draw()};
+  $$('[data-k]').forEach(b=>b.onclick=()=>{const s=S.subs.find(x=>x.id===b.dataset.id);s.k=s.k===+b.dataset.k?0:+b.dataset.k;save();const y=scrollY;draw();scrollTo(0,y)});
+  $$('[data-e]').forEach(b=>b.onclick=()=>{edit=b.dataset.e;draw();$('#sf').scrollIntoView({behavior:'smooth',block:'center'})});
+  $$('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Eintrag löschen?')){S.subs=S.subs.filter(s=>s.id!==b.dataset.x);save();draw()}});
+  const cp=$('#cp');if(cp)cp.onclick=()=>copyText(sorted.map(s=>s.n+': '+eur(mon(s))+' im Monat ('+eur(mon(s)*12)+' im Jahr)'+(s.k===3?' – kündigen':s.k===2?' – prüfen':'')).join('\n')+'\n\nGesamt: '+eur(M)+' im Monat, '+eur(M*12)+' im Jahr')}
+function V_check(){
+  $('#stage').innerHTML=`<p class="intro">Diese Abos vergessen viele. Hak ab, was du hast, und trag es dann unter „Meine Abos“ mit Preis ein. Am schnellsten findest du alles in deinen Kontoauszügen, den Abo-Einstellungen deines Handys und deinem E-Mail-Postfach (Suche nach „Abo“, „Verlängerung“, „subscription“).</p>
+   <div class="cl">${CHK.map(([t,c],i)=>`<label><input type="checkbox" data-c="${i}" ${S.chk[i]?'checked':''}><span>${t}</span></label>`).join('')}</div>
+   <div class="row" style="margin-top:14px"><button class="btn" id="go">Abgehakte als Entwürfe übernehmen</button></div>
+   <p class="note">Legt für jeden Haken einen Eintrag mit 0 € an, den du danach nur noch mit dem richtigen Preis ergänzen musst.</p>`;
+  $$('[data-c]').forEach(c=>c.onchange=()=>{S.chk[c.dataset.c]=c.checked;save()});
+  $('#go').onclick=()=>{let n=0;CHK.forEach(([t,c],i)=>{if(!S.chk[i])return;const nm=t.replace(/\s*\(.*\)$/,'');if(S.subs.some(s=>s.n===nm))return;S.subs.push({id:uid(),n:nm,p:0,i:'m',c,r:'',k:0});n++});save();toast(n+(n===1?' Eintrag':' Einträge')+' übernommen');show('liste')}}
+function V_tipps(){
+  $('#stage').innerHTML=`<div class="cards">
+   <div class="card"><h3>1. Online kündigen</h3><p>Such auf der Website des Anbieters nach „Verträge hier kündigen“. Seit Juli 2022 muss es diesen Knopf geben, ohne Login-Pflicht. Speichere die Bestätigung als PDF oder Screenshot.</p></div>
+   <div class="card"><h3>2. App-Abos im Handy</h3><p>Abos über den App Store oder Google Play kündigst du dort: auf dem iPhone unter Einstellungen → dein Name → Abonnements, bei Android im Play Store unter Profil → Zahlungen und Abos.</p></div>
+   <div class="card"><h3>3. Fristen prüfen</h3><p>Ältere Verträge (vor März 2022) haben oft noch längere Kündigungsfristen. Trag das Verlängerungsdatum hier ein, dann warnt dich das Werkzeug 30 Tage vorher.</p></div>
+   <div class="card"><h3>4. Pausieren statt kündigen</h3><p>Streaming nur bei Bedarf: einen Monat buchen, die Serie schauen, wieder kündigen. Viele Dienste erlauben auch eine Pause.</p></div>
+   <div class="card"><h3>5. Nachverhandeln</h3><p>Bei Handy, Internet und Versicherungen lohnt ein Anruf mit dem Satz „Ich überlege zu kündigen“. Oft gibt es dann ein günstigeres Angebot.</p></div>
+   <div class="card"><h3>6. Jährlich prüfen</h3><p>Leg dir einen festen Termin im Jahr, zum Beispiel im Januar, und geh diese Liste durch. Der <a href="/tools/wochenrueckblick/">Wochenrückblick</a> erinnert dich an Finanzen.</p></div></div>`}
+const views={liste:()=>{cur='liste';V_liste()},check:()=>{cur='check';V_check()},tipps:()=>{cur='tipps';V_tipps()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,'liste');
+}
+</script>
+</body>
+</html>

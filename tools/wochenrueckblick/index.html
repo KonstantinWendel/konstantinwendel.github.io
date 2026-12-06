@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wochenrückblick: geführte Checkliste nach Getting Things Done (GTD)</title>
+<meta name="description" content="Der Wochenrückblick in 15 bis 30 Minuten: geführte Checkliste nach Getting Things Done (GTD) mit Kopf-leeren-Liste, Reflexionsfragen, Top 3 für nächste Woche und Archiv. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/wochenrueckblick/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE a calm Sunday-afternoon guide
+   IDEA a clipboard with three sections, checked off one by one; then three questions and a top 3
+   PICTURE progress bar on top, big checkboxes, a yellow box for the top 3
+   COLOUR blue progress, yellow for the result
+   LAYOUT single column, max 760px */
+.wr{max-width:780px}
+.ph{margin:22px 0 6px;display:flex;gap:10px;align-items:baseline}
+.ph .n{font:700 14px var(--sans);background:var(--btn);color:var(--btnink);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;flex:none}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--btn)}
+.ck b{display:block;font-weight:600}
+.ck small{display:block;color:var(--mute);font-size:14px}
+.ck.on b{text-decoration:line-through;color:var(--mute)}
+details.trig{margin:8px 0 0 34px;font-size:14.5px}
+details.trig summary{cursor:pointer;color:var(--mute);min-height:32px}
+.top3{background:var(--mark);border-radius:10px;padding:14px 16px;margin-top:10px}
+.top3 input{background:var(--paper)}
+.arch{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.arch h3{font-size:17px}
+.arch p{margin:4px 0;font-size:15px;white-space:pre-wrap}
+.ed{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ed input{flex:1}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Wochenrückblick</h1>
+  <p class="lead">Einmal pro Woche aufräumen, zurückschauen und die nächste Woche ausrichten. Das Werkzeug führt dich in drei Schritten durch: Klarheit schaffen, auf den Stand bringen, nach vorne denken.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="rueckblick">Rückblick</button>
+      <button type="button" role="tab" data-t="archiv">Archiv</button>
+      <button type="button" role="tab" data-t="liste">Checkliste anpassen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Warum jede Woche?</h3><p>Ohne regelmäßige Durchsicht verlieren Listen schnell ihren Wert: Man vertraut ihnen nicht mehr, und alles wandert zurück in den Kopf. Der Wochenrückblick gilt in „Getting Things Done“ als wichtigster Baustein.</p><small>David Allen, „Getting Things Done“</small></div>
+    <div><h3>Zurückschauen lohnt sich</h3><p>Wer am Ende eines Abschnitts kurz aufschreibt, was er gelernt hat, schneidet danach besser ab als jemand, der die Zeit einfach weiterarbeitet.</p><small>Di Stefano u. a. 2014, Studie zu Reflexion</small></div>
+    <div><h3>Pläne mit Wann und Wo</h3><p>Ziele, die mit einem konkreten „Wann, wo, wie“ verknüpft sind, werden deutlich häufiger umgesetzt. Darum endet der Rückblick mit festen Terminen für deine Top 3.</p><small>Gollwitzer &amp; Sheeran 2006, Meta-Analyse</small></div>
+    <div><h3>Fester Termin</h3><p>Leg dir einen festen Wochentag und eine Uhrzeit fest, zum Beispiel Freitagnachmittag oder Sonntagabend. So wird der Rückblick zur Gewohnheit statt zur Pflicht.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Rückblicke bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='wochenrueckblick';
+const DEF=[
+ ['klar','Eingänge leeren','Briefkasten, E-Mail-Postfach, Notizzettel, Downloads, Fotos: Alles sichten und an seinen Platz bringen.'],
+ ['klar','Kopf leeren','Alles aufschreiben, was dir noch im Kopf herumgeht: Aufgaben, Ideen, Sorgen, Versprechen.'],
+ ['klar','Lose Zettel sammeln','Quittungen, Visitenkarten, Notizen aus Meetings: in die Liste übertragen oder wegwerfen.'],
+ ['stand','Letzte Woche im Kalender','Was ist passiert? Ergeben sich daraus noch Aufgaben?'],
+ ['stand','Kommende zwei Wochen im Kalender','Was steht an? Was muss vorbereitet werden?'],
+ ['stand','Aufgabenliste durchgehen','Erledigtes abhaken, Veraltetes streichen, Nächste Schritte klar formulieren.'],
+ ['stand','„Warten auf“ prüfen','Worauf wartest du von anderen? Muss jemand erinnert werden?'],
+ ['stand','Projekte prüfen','Hat jedes laufende Projekt mindestens einen konkreten nächsten Schritt?'],
+ ['vorn','Irgendwann-vielleicht-Liste ansehen','Ist etwas davon jetzt dran? Kann etwas weg?'],
+ ['vorn','Neue Ideen festhalten','Was wäre mutig, kreativ oder einfach schön für die nächste Zeit?']];
+const PH={klar:['Klarheit schaffen','Alles einsammeln, damit nichts mehr lose herumliegt.'],stand:['Auf den Stand bringen','Listen und Kalender durchgehen, damit du ihnen wieder vertrauen kannst.'],vorn:['Nach vorne denken','Kurz den Blick heben, bevor die neue Woche beginnt.']};
+const TRIG=['Arbeit: Projekte, die gestartet oder beendet werden müssen','Zusagen an Kolleginnen, Kunden, Chef','Anrufe, E-Mails, Nachrichten, die noch fehlen','Zuhause: Reparaturen, Einkäufe, Haushalt','Finanzen: Rechnungen, Steuer, Versicherungen, Abos','Gesundheit: Arzttermine, Sport, Ernährung','Familie und Freunde: Geburtstage, Besuche, Gefallen','Lernen: Bücher, Kurse, Fähigkeiten','Freizeit: Reisen, Hobbys, Veranstaltungen','Warten auf: Lieferungen, Antworten, Rückzahlungen'];
+const QS=[['gut','Was lief diese Woche gut, und warum?'],['lern','Was habe ich gelernt oder was würde ich anders machen?'],['dank','Wofür bin ich dankbar?']];
+const wk=(d=new Date())=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return y+'-KW'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
+const S=Object.assign({list:DEF.map(x=>({p:x[0],t:x[1],d:x[2]})),cur:null,arch:[],slot:''},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+let cur='rueckblick';
+function C(){if(!S.cur||S.cur.w!==wk()){if(S.cur&&S.cur.w!==wk()&&Object.keys(S.cur.ck||{}).length&&!S.cur.saved)S.arch.unshift(Object.assign({auto:true},S.cur));S.cur={w:wk(),ck:{},a:{},top:['','',''],when:['','','']};save()}return S.cur}
+function V_rueckblick(){const c=C(),L=S.list,n=L.filter((x,i)=>c.ck[i]).length,pct=L.length?Math.round(n/L.length*100):0;
+  $('#stage').innerHTML=`<div class="wr">
+   <div class="row" style="justify-content:space-between"><b>${c.w.replace('-KW',' · Kalenderwoche ')}</b><span class="note" style="margin:0">${n} von ${L.length} Punkten</span></div>
+   <div class="umeter" style="margin-top:6px" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+   ${Object.keys(PH).map((p,pi)=>`<div class="ph"><span class="n">${pi+1}</span><div><h3 style="margin:0">${PH[p][0]}</h3><span class="note" style="margin:0">${PH[p][1]}</span></div></div>
+     ${L.map((x,i)=>x.p!==p?'':`<label class="ck ${c.ck[i]?'on':''}"><input type="checkbox" data-c="${i}" ${c.ck[i]?'checked':''}><span><b>${esc(x.t)}</b>${x.d?`<small>${esc(x.d)}</small>`:''}</span></label>${x.t==='Kopf leeren'?`<details class="trig"><summary>Gedächtnisstützen: woran du denken könntest</summary><ul>${TRIG.map(t=>`<li>${t}</li>`).join('')}</ul><p class="note">Schreib die Aufgaben direkt in den <a href="/tools/prioritaeten/">Prioritäten-Sortierer</a>.</p></details>`:''}`).join('')}`).join('')}
+   <div class="ph"><span class="n">4</span><div><h3 style="margin:0">Drei Fragen</h3><span class="note" style="margin:0">Ein, zwei Sätze reichen.</span></div></div>
+   ${QS.map(([k,q])=>`<label class="f" for="q_${k}">${q}</label><textarea id="q_${k}" data-a="${k}" maxlength="1500" style="min-height:64px">${esc(c.a[k]||'')}</textarea>`).join('')}
+   <div class="ph"><span class="n">5</span><div><h3 style="margin:0">Top 3 für nächste Woche</h3><span class="note" style="margin:0">Was soll nächste Woche auf jeden Fall passieren? Gib jedem Punkt einen Termin.</span></div></div>
+   <div class="top3">${[0,1,2].map(i=>`<div class="row" style="margin:6px 0"><input type="text" data-top="${i}" maxlength="120" placeholder="${i+1}. Wichtig" value="${esc(c.top[i])}" style="flex:2 1 220px"><input type="text" data-when="${i}" maxlength="40" placeholder="Wann? z. B. Di 9 Uhr" value="${esc(c.when[i])}" style="flex:1 1 140px"></div>`).join('')}</div>
+   <div class="row" style="margin-top:18px"><button class="btn" id="fin">Rückblick abschließen</button><button class="btn alt" id="cp">Als Text kopieren</button></div>
+   <p class="note">Abschließen speichert den Rückblick im Archiv. Nächste Woche beginnt automatisch eine neue Liste.</p>
+   <div class="box" style="margin-top:18px"><label class="f" for="slot" style="margin-top:0">Mein fester Termin für den Rückblick</label><input type="text" id="slot" maxlength="60" placeholder="z. B. Freitag 15 Uhr" value="${esc(S.slot)}"></div></div>`;
+  $$('[data-c]').forEach(e=>e.onchange=()=>{c.ck[e.dataset.c]=e.checked;save();const y=scrollY;draw();scrollTo(0,y)});
+  $$('[data-a]').forEach(e=>e.oninput=()=>{c.a[e.dataset.a]=e.value;save()});
+  $$('[data-top]').forEach(e=>e.oninput=()=>{c.top[e.dataset.top]=e.value;save()});
+  $$('[data-when]').forEach(e=>e.oninput=()=>{c.when[e.dataset.when]=e.value;save()});
+  $('#slot').oninput=e=>{S.slot=e.target.value;save()};
+  $('#cp').onclick=()=>copyText(txt(c));
+  $('#fin').onclick=()=>{c.saved=true;c.date=dkey();S.arch=S.arch.filter(a=>a.w!==c.w);S.arch.unshift(JSON.parse(JSON.stringify(c)));save();toast('Im Archiv gespeichert');show('archiv')}}
+function txt(c){return 'Wochenrückblick '+c.w+'\n\n'+QS.map(([k,q])=>q+'\n'+(c.a[k]||'–')).join('\n\n')+'\n\nTop 3 für nächste Woche:\n'+c.top.map((t,i)=>t?(i+1)+'. '+t+(c.when[i]?' ('+c.when[i]+')':''):'').filter(Boolean).join('\n')}
+function V_archiv(){
+  $('#stage').innerHTML=`<div class="wr">${S.arch.length?`<div class="ustats" style="margin-bottom:16px"><div><b>${S.arch.length}</b><span>Rückblicke gespeichert</span></div><div><b>${streak()}</b><span>Wochen in Folge</span></div></div>`:''}
+   ${S.arch.map((a,i)=>`<div class="arch"><div class="row" style="justify-content:space-between"><h3>${a.w.replace('-KW',' · KW ')}${a.auto?' <span class="note">(nicht abgeschlossen)</span>':''}</h3><span><button class="btn alt sm" data-cp="${i}">Kopieren</button><button class="udel" data-x="${i}" aria-label="Löschen">×</button></span></div>
+     ${QS.map(([k,q])=>a.a&&a.a[k]?`<p><b>${q}</b><br>${esc(a.a[k])}</p>`:'').join('')}
+     ${a.top&&a.top.some(Boolean)?`<p><b>Top 3:</b> ${a.top.map((t,j)=>t?esc(t)+(a.when[j]?' ('+esc(a.when[j])+')':''):'').filter(Boolean).join(' · ')}</p>`:''}</div>`).join('')||'<p class="empty">Noch keine Rückblicke im Archiv.</p>'}</div>`;
+  $$('[data-cp]').forEach(b=>b.onclick=()=>copyText(txt(S.arch[b.dataset.cp])));
+  $$('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Diesen Rückblick löschen?')){S.arch.splice(b.dataset.x,1);save();draw()}})}
+function streak(){const ws=new Set(S.arch.map(a=>a.w));let n=0;const d=new Date();if(!ws.has(wk(d)))d.setDate(d.getDate()-7);while(ws.has(wk(d))&&n<520){n++;d.setDate(d.getDate()-7)}return n}
+function V_liste(){
+  $('#stage').innerHTML=`<div class="wr"><p class="intro">Passe die Checkliste an dein Leben an. Streiche, was du nicht brauchst, und füge Eigenes hinzu, zum Beispiel „Trainingsplan für die Woche festlegen“.</p>
+   ${Object.keys(PH).map(p=>`<h3 style="margin-top:18px">${PH[p][0]}</h3>${S.list.map((x,i)=>x.p!==p?'':`<div class="ed"><input type="text" data-et="${i}" value="${esc(x.t)}" maxlength="80"><button class="udel" data-ex="${i}" aria-label="Entfernen">×</button></div>`).join('')}
+     <form class="row" data-add="${p}" style="margin-top:6px"><input type="text" maxlength="80" placeholder="Neuer Punkt" style="flex:1 1 200px"><button class="btn alt sm">Hinzufügen</button></form>`).join('')}
+   <div class="row" style="margin-top:20px"><button class="btn alt sm" id="rs">Standardliste wiederherstellen</button></div></div>`;
+  $$('[data-et]').forEach(e=>e.onchange=()=>{const v=e.value.trim();if(v){S.list[e.dataset.et].t=v;save()}});
+  $$('[data-ex]').forEach(b=>b.onclick=()=>{S.list.splice(b.dataset.ex,1);if(S.cur)S.cur.ck={};save();draw()});
+  $$('[data-add]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const last=S.list.map(x=>x.p).lastIndexOf(f.dataset.add);S.list.splice(last+1,0,{p:f.dataset.add,t:v,d:''});if(S.cur)S.cur.ck={};save();draw()});
+  $('#rs').onclick=()=>{if(confirm('Eigene Änderungen an der Checkliste verwerfen?')){S.list=DEF.map(x=>({p:x[0],t:x[1],d:x[2]}));if(S.cur)S.cur.ck={};save();draw()}}}
+const views={rueckblick:()=>{cur='rueckblick';V_rueckblick()},archiv:()=>{cur='archiv';V_archiv()},liste:()=>{cur='liste';V_liste()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,'rueckblick');
+}
+</script>
+</body>
+</html>

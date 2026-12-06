@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prioritäten setzen: Eisenhower-Matrix und „die eine Sache“ für heute</title>
+<meta name="description" content="Prioritäten setzen mit der Eisenhower-Matrix: Aufgaben sammeln, nach wichtig und dringend sortieren und „die eine Sache“ für heute bestimmen. Mit Leitfragen und Erledigt-Liste. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/prioritaeten/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE clear and calm, two questions at a time
+   IDEA four boxes on the desk; everything lands in one of them; one task wears the yellow crown
+   PICTURE inbox on top, 2x2 matrix below, quadrant colours subtle; today view with one big card
+   COLOUR Q1 red edge, Q2 blue edge (the important one), Q3 grey, Q4 dashed
+   LAYOUT stacked on phones */
+.mx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.q{border:1.5px solid var(--line);border-top-width:6px;border-radius:10px;padding:12px 14px;min-height:150px}
+.q h3{font-size:17px;margin:0}
+.q .sub{font-size:13px;color:var(--mute);margin:0 0 8px}
+.q1{border-top-color:#d0453c}.q2{border-top-color:var(--btn)}.q3{border-top-color:#9a9cb0}.q4{border-top-style:dashed;border-top-color:#9a9cb0}
+.tk{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.tk:last-child{border-bottom:0}
+.tk span{flex:1;overflow-wrap:anywhere}
+.tk .one{color:#14110f;background:var(--markS);border-radius:4px;font-size:11.5px;font-weight:700;padding:0 6px}
+.tk select{min-height:34px;font-size:13.5px;padding:0 4px;max-width:120px}
+.inb .tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+.ask{display:flex;flex-wrap:wrap;gap:6px}
+.crown{background:var(--markS);color:#14110f;border-radius:12px;padding:clamp(18px,4vw,30px);text-align:center}
+.crown .k{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.crown b{display:block;font:700 clamp(24px,4vw,34px)/1.2 var(--serif);margin:8px 0}
+@media(max-width:640px){.mx{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Prioritäten-Sortierer</h1>
+  <p class="lead">Schreib alles auf, was dir im Kopf herumgeht. Sortier es dann mit zwei Fragen: Ist es wichtig? Ist es dringend? Am Ende steht eine einzige Sache, die heute zuerst drankommt.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="sortieren">Sortieren</button>
+      <button type="button" role="tab" data-t="heute">Heute</button>
+      <button type="button" role="tab" data-t="erledigt">Erledigt</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Dringend ist nicht wichtig</h3><p>Dringende Dinge drängen sich vor, wichtige warten leise. Die Matrix geht auf eine Bemerkung von Dwight D. Eisenhower zurück und wurde durch Stephen Covey bekannt: Das Feld „wichtig, aber nicht dringend“ entscheidet über die Zukunft.</p><small>Covey, „Die 7 Wege zur Effektivität“</small></div>
+    <div><h3>Der Dringlichkeits-Effekt</h3><p>In Experimenten wählten Menschen lieber Aufgaben mit kurzer Frist, selbst wenn eine andere Aufgabe mehr Belohnung brachte und gleich viel Aufwand war.</p><small>Zhu, Yang &amp; Hsee 2018</small></div>
+    <div><h3>Die eine Sache</h3><p>„Was ist die eine Sache, durch die alles andere leichter oder unnötig wird?“ Wer diese Frage morgens beantwortet und die Antwort zuerst erledigt, macht Fortschritt, egal wie der Rest des Tages läuft.</p><small>Keller &amp; Papasan, „The ONE Thing“</small></div>
+    <div><h3>Raus aus dem Kopf</h3><p>Offene Aufgaben belasten das Arbeitsgedächtnis. Alles aufzuschreiben und einzuordnen schafft Ruhe, auch bevor etwas erledigt ist.</p><small>Allen, „Getting Things Done“; Masicampo &amp; Baumeister 2011</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Aufgaben bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='prioritaeten';
+const Q={1:['Sofort tun','wichtig und dringend','q1'],2:['Einplanen','wichtig, nicht dringend','q2'],3:['Kurz halten oder abgeben','dringend, nicht wichtig','q3'],4:['Streichen','weder noch','q4']};
+const S=Object.assign({tasks:[],one:{}},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let cur='sortieren';
+const oneId=()=>S.one[dkey()];
+function V_sortieren(){const open=S.tasks.filter(t=>!t.done),inb=open.filter(t=>!t.q);
+  const opt=t=>`<select data-mv="${t.id}" aria-label="Verschieben"><option value="">Verschieben</option>${[1,2,3,4].filter(q=>q!==t.q).map(q=>`<option value="${q}">${Q[q][0]}</option>`).join('')}<option value="0">Zurück in den Eingang</option></select>`;
+  $('#stage').innerHTML=`<form id="af" class="row"><input type="text" id="at" maxlength="140" placeholder="Was steht an? Eine Aufgabe pro Eintrag" style="flex:1 1 240px"><button class="btn">Hinzufügen</button></form>
+   <p class="note">Tipp: Erst alles sammeln, dann sortieren. Mehrere Zeilen einfügen legt mehrere Aufgaben an.</p>
+   ${inb.length?`<div class="box inb" style="margin-top:14px"><h3>Eingang <span class="note">(${inb.length})</span></h3><p class="note" style="margin:0 0 6px">Zwei Fragen pro Aufgabe: Bringt sie mich meinen Zielen näher (wichtig)? Hat sie eine echte Frist in den nächsten ein, zwei Tagen (dringend)?</p>
+     ${inb.map(t=>`<div class="tk"><span>${esc(t.t)}</span><button class="udel" data-x="${t.id}" aria-label="Löschen">×</button><div class="ask" style="grid-column:1/-1">${[1,2,3,4].map(q=>`<button type="button" class="chip" data-q="${q}" data-id="${t.id}">${['','Wichtig + dringend','Wichtig','Nur dringend','Weder noch'][q]}</button>`).join('')}</div></div>`).join('')}</div>`:''}
+   <div class="mx">${[1,2,3,4].map(q=>{const L=open.filter(t=>t.q===q);return`<section class="q ${Q[q][2]}" aria-label="${Q[q][0]}"><h3>${Q[q][0]} <span class="note">${L.length||''}</span></h3><p class="sub">${Q[q][1]}</p>
+     ${L.map(t=>`<div class="tk"><input type="checkbox" data-d="${t.id}" aria-label="Erledigt">${oneId()===t.id?'<span class="one" style="flex:none">Heute</span>':''}<span>${esc(t.t)}</span>${opt(t)}${q<3?`<button class="btn alt sm" data-one="${t.id}" title="Als die eine Sache für heute festlegen" aria-label="Als die eine Sache für heute festlegen" style="padding:0 8px">★</button>`:''}<button class="udel" data-x="${t.id}" aria-label="Löschen">×</button></div>`).join('')||`<p class="empty" style="font-size:14px;margin:0">${q===2?'Hier landen die Dinge, die wirklich etwas verändern.':q===4?'Was hier landet, darfst du loslassen.':'Leer.'}</p>`}</section>`}).join('')}</div>
+   ${open.filter(t=>t.q===4).length?'<div class="row" style="margin-top:12px"><button class="btn alt sm" id="c4">Alles in „Streichen“ entfernen</button></div>':''}`;
+  $('#af').onsubmit=e=>{e.preventDefault();const v=$('#at').value;const L=v.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!L.length)return;L.forEach(t=>S.tasks.push({id:uid(),t,q:0,done:false}));save();draw();$('#at').focus()};
+  $('#at').onpaste=e=>{const tx=(e.clipboardData||window.clipboardData).getData('text');if(/\n/.test(tx)){e.preventDefault();tx.split(/\r?\n/).map(x=>x.replace(/^[-*•\d.)\s]+/,'').trim()).filter(Boolean).forEach(t=>S.tasks.push({id:uid(),t,q:0,done:false}));save();draw();toast('Aufgaben eingefügt')}};
+  $$('[data-q]').forEach(b=>b.onclick=()=>{S.tasks.find(t=>t.id===b.dataset.id).q=+b.dataset.q;save();draw()});
+  $$('[data-mv]').forEach(s=>s.onchange=()=>{if(s.value==='')return;S.tasks.find(t=>t.id===s.dataset.mv).q=+s.value;save();draw()});
+  $$('[data-d]').forEach(c=>c.onchange=()=>done(c.dataset.d));
+  $$('[data-x]').forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(t=>t.id!==b.dataset.x);save();draw()});
+  $$('[data-one]').forEach(b=>b.onclick=()=>{S.one[dkey()]=b.dataset.one;save();toast('Die eine Sache für heute festgelegt');show('heute')});
+  const c4=$('#c4');if(c4)c4.onclick=()=>{S.tasks=S.tasks.filter(t=>t.done||t.q!==4);save();draw();toast('Losgelassen')}}
+function done(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;t.done=true;t.at=dkey();save();toast('Erledigt');draw()}
+function V_heute(){const one=S.tasks.find(t=>t.id===oneId());const q1=S.tasks.filter(t=>!t.done&&t.q===1&&t.id!==oneId()),q2=S.tasks.filter(t=>!t.done&&t.q===2&&t.id!==oneId());
+  const cand=S.tasks.filter(t=>!t.done&&(t.q===1||t.q===2));
+  $('#stage').innerHTML=one?`<div class="crown"><span class="k">Die eine Sache für heute${one.done?' · erledigt':''}</span><b>${esc(one.t)}</b>${one.done?'<p style="margin:0">Stark. Der wichtigste Teil des Tages ist geschafft.</p>':'<div class="row" style="justify-content:center"><button class="btn" id="od" style="background:#14110f;border-color:#14110f;color:#fff">Erledigt</button><button class="btn alt" id="oc" style="color:#14110f;border-color:#14110f80">Andere wählen</button><a class="btn alt" href="/tools/fokus/" style="color:#14110f;border-color:#14110f80">Mit Fokus-Timer starten</a></div>'}</div>`
+   :`<div class="box"><h3>Was ist heute die eine Sache?</h3><p>Frag dich: <em>Was ist die eine Sache, die ich heute tun kann, durch die alles andere leichter oder unnötig wird?</em></p>
+     ${cand.length?`<div class="ask">${cand.map(t=>`<button type="button" class="pick" data-pk="${t.id}">${esc(t.t)} <span class="note">${Q[t.q][0]}</span></button>`).join('')}</div>`:'<p class="empty">Noch keine wichtigen Aufgaben. Sammle und sortiere sie zuerst im Reiter „Sortieren“.</p>'}</div>`;
+  $('#stage').insertAdjacentHTML('beforeend',`<div class="split" style="margin-top:22px"><div><h3>Danach: sofort tun</h3><ul class="list">${q1.map(t=>`<li class="tk"><input type="checkbox" data-d="${t.id}" aria-label="Erledigt"><span>${esc(t.t)}</span></li>`).join('')||'<li class="empty">Nichts Dringendes. Gut so.</li>'}</ul></div>
+     <div><h3>Zeit blocken für</h3><ul class="list">${q2.slice(0,5).map(t=>`<li class="tk"><input type="checkbox" data-d="${t.id}" aria-label="Erledigt"><span>${esc(t.t)}</span></li>`).join('')||'<li class="empty">Leer.</li>'}</ul><p class="note">Wichtiges, das nicht drängt, passiert nur, wenn du ihm einen festen Termin gibst.</p></div></div>`);
+  const od=$('#od');if(od)od.onclick=()=>done(one.id);
+  const oc=$('#oc');if(oc)oc.onclick=()=>{delete S.one[dkey()];save();draw()};
+  $$('[data-pk]').forEach(b=>b.onclick=()=>{S.one[dkey()]=b.dataset.pk;save();draw()});
+  $$('[data-d]').forEach(c=>c.onchange=()=>done(c.dataset.d))}
+function V_erledigt(){const D=S.tasks.filter(t=>t.done).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+  const wk=D.filter(t=>t.at>=dkey(new Date(Date.now()-6*864e5)));
+  $('#stage').innerHTML=`<div class="ustats"><div><b>${wk.length}</b><span>erledigt in 7 Tagen</span></div><div><b>${wk.filter(t=>t.q===2).length}</b><span>davon wichtig, nicht dringend</span></div><div><b>${D.length}</b><span>insgesamt erledigt</span></div></div>
+   <ul class="list" style="margin-top:16px">${D.slice(0,60).map(t=>`<li class="tk"><span>${esc(t.t)}</span><span class="note" style="margin:0;flex:none">${t.at?dfmt(t.at):''}${t.q?' · '+Q[t.q][0]:''}</span><button class="btn alt sm" data-u="${t.id}">Zurückholen</button></li>`).join('')||'<li class="empty">Noch nichts erledigt.</li>'}</ul>
+   ${D.length?'<div class="row" style="margin-top:12px"><button class="btn alt sm" id="cd">Erledigte löschen</button></div>':''}`;
+  $$('[data-u]').forEach(b=>b.onclick=()=>{const t=S.tasks.find(x=>x.id===b.dataset.u);t.done=false;save();draw()});
+  const cd=$('#cd');if(cd)cd.onclick=()=>{if(confirm('Alle erledigten Aufgaben löschen?')){S.tasks=S.tasks.filter(t=>!t.done);save();draw()}}}
+const views={sortieren:()=>{cur='sortieren';V_sortieren()},heute:()=>{cur='heute';V_heute()},erledigt:()=>{cur='erledigt';V_erledigt()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,'sortieren');
+}
+</script>
+</body>
+</html>

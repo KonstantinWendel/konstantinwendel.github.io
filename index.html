@@ -13,11 +13,12 @@
 <header class="band top"><div class="wrap">
   <nav class="nav" aria-label="Website">
     <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><text x="20" y="26" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#1d2bd8">KW</text><rect x="9" y="30" width="22" height="3" rx="1.5" fill="#ffe94d"/></svg>Konstantin Wendel</a>
-    <div class="links"><a href="#tools">Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></div>
+    <div class="links"><a href="#tools">Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></div>
   </nav>
   <div class="hero">
     <h1>Konstantin Wendel</h1>
     <p>Ich baue kleine Werkzeuge, die im Alltag helfen. Ohne Anmeldung, ohne Tracking, direkt im Browser.</p>
+    <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;max-width:none"><a href="/coach/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;background:#ffe94d;color:#14110f;font-weight:700;text-decoration:none">Wo fange ich an? Zum Coach →</a><a href="/coach/#tag" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid #ffffff70;color:#fff;font-weight:600;text-decoration:none">Mein Tagesplan</a></p>
   </div>
 </div></header>
 
@@ -25,7 +26,7 @@
   <div class="bhead"><h2 id="th">Werkzeuge</h2><p class="bcount" id="tcount" aria-live="polite"></p></div>
   <div class="filters" id="tfilters" hidden>
     <label class="fsearch"><span class="sr">Werkzeuge durchsuchen</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input type="search" id="tq" placeholder="Suchen, z. B. Schlaf, Angst, Fokus" autocomplete="off"></label>
-    <div class="frow" id="tcat" role="group" aria-label="Thema"><button type="button" data-cat="all" aria-pressed="true">Alle</button><button type="button" data-cat="lernen" aria-pressed="false">Lernen &amp; Denken</button><button type="button" data-cat="gewohnheiten" aria-pressed="false">Gewohnheiten &amp; Produktivität</button><button type="button" data-cat="koerper" aria-pressed="false">Körper &amp; Energie</button><button type="button" data-cat="gefuehle" aria-pressed="false">Gefühle &amp; Beziehungen</button><button type="button" data-cat="sinn" aria-pressed="false">Sinn &amp; Weisheit</button></div>
+    <div class="frow" id="tcat" role="group" aria-label="Thema"><button type="button" data-cat="all" aria-pressed="true">Alle</button><button type="button" data-cat="lernen" aria-pressed="false">Lernen &amp; Denken</button><button type="button" data-cat="gewohnheiten" aria-pressed="false">Gewohnheiten &amp; Produktivität</button><button type="button" data-cat="koerper" aria-pressed="false">Körper &amp; Energie</button><button type="button" data-cat="gefuehle" aria-pressed="false">Gefühle &amp; Beziehungen</button><button type="button" data-cat="geld" aria-pressed="false">Geld &amp; Entscheidungen</button><button type="button" data-cat="sinn" aria-pressed="false">Sinn &amp; Weisheit</button></div>
     <div class="frow2"><div class="frow small" id="tkind" role="group" aria-label="Was willst du tun?"><span class="flab">Ich will</span><button type="button" data-kind="test" aria-pressed="false">Mich testen</button><button type="button" data-kind="plan" aria-pressed="false">Planen &amp; dranbleiben</button><button type="button" data-kind="ueben" aria-pressed="false">Üben</button><button type="button" data-kind="lesen" aria-pressed="false">Wissen &amp; Inspiration</button></div>
     <label class="fsort">Sortieren <select id="tsort"><option value="thema">nach Thema</option><option value="az">A bis Z</option><option value="neu">Neueste zuerst</option></select></label></div>
   </div>
@@ -99,6 +100,17 @@
       <div class="chips"><span>6 Spiele</span><span>Fortschritt</span><span>Studienlage</span></div>
       <span class="go">Öffnen →</span>
     </a>
+    <a class="tag" data-cat="lernen" data-kind="ueben" data-n="27" data-k="karteikarten spaced repetition verteilte wiederholung leitner vokabeln lernen pruefung anki gedaechtnis" href="/tools/karteikarten/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <g transform="rotate(-8 70 50)"><rect x="22" y="18" width="96" height="62" rx="6" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/></g><rect x="40" y="16" width="100" height="64" rx="6" fill="#fff" stroke="#14110f" stroke-width="1.5"/><rect x="40" y="16" width="100" height="7" rx="3" fill="#1d2bd8"/><text x="90" y="56" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#14110f">perro?</text><g font-family="system-ui,sans-serif" font-size="12" font-weight="700"><rect x="160" y="22" width="80" height="20" rx="4" fill="#2e9e5b"/><text x="200" y="36" text-anchor="middle" fill="#fff">Gut · 3 Tage</text><rect x="160" y="52" width="80" height="20" rx="4" fill="none" stroke="#d0453c" stroke-width="1.5"/><text x="200" y="66" text-anchor="middle" fill="currentColor">Nochmal</text></g>
+        </svg>
+      </div>
+      <h4>Karteikarten</h4>
+      <p>Lerne mit verteilter Wiederholung: Jede Karte kommt genau dann wieder, wenn du sie sonst vergessen würdest. Mit Stapeln, Schnell-Import und Statistik.</p>
+      <div class="chips"><span>Spaced Repetition</span><span>Import</span><span>6 Fächer</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
     </div></section>
     <section class="grp" data-cat="gewohnheiten" aria-label="Gewohnheiten &amp; Produktivität"><h3 class="gh">Gewohnheiten &amp; Produktivität <span>Routinen bauen, planen, Energie behalten</span></h3>
     <div class="tags">
@@ -162,6 +174,39 @@
       <div class="chips"><span>RPM-Planer</span><span>6 Bedürfnisse</span><span>Priming</span></div>
       <span class="go">Öffnen →</span>
     </a>
+    <a class="tag" data-cat="gewohnheiten" data-kind="ueben plan" data-n="24" data-k="fokus timer pomodoro konzentration deep work ablenkung produktivitaet arbeiten lernen zeit" href="/tools/fokus/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <circle cx="56" cy="48" r="36" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="8"/><path d="M56 12 A36 36 0 1 1 22 60" fill="none" stroke="#1d2bd8" stroke-width="8" stroke-linecap="round"/><text x="56" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="17" fill="currentColor">18:42</text><rect x="120" y="26" width="128" height="44" rx="6" fill="#ffe94d" stroke="#14110f" stroke-width="1.5"/><text x="184" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#14110f">Kapitel 2</text>
+        </svg>
+      </div>
+      <h4>Fokus-Timer</h4>
+      <p>Arbeite in klaren Blöcken: 25/5, 50/10 oder 90 Minuten. Mit Tagesziel, Ablenkungs-Parkplatz und Statistik deiner Fokuszeit.</p>
+      <div class="chips"><span>Pomodoro</span><span>Tagesziel</span><span>Statistik</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    <a class="tag" data-cat="gewohnheiten" data-kind="plan" data-n="25" data-k="prioritaeten eisenhower matrix wichtig dringend aufgaben todo to-do the one thing priorisieren" href="/tools/prioritaeten/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <rect x="20" y="8" width="54" height="38" rx="4" fill="none" stroke="#d0453c" stroke-width="2"/><rect x="80" y="8" width="54" height="38" rx="4" fill="#ffe94d" stroke="#14110f" stroke-width="1.5"/><rect x="20" y="52" width="54" height="38" rx="4" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><rect x="80" y="52" width="54" height="38" rx="4" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 3"/><text x="107" y="32" text-anchor="middle" font-size="16" fill="#14110f">★</text><text x="160" y="40" font-family="Georgia,serif" font-size="15" fill="currentColor" opacity=".7">wichtig?</text><text x="160" y="66" font-family="Georgia,serif" font-size="15" fill="currentColor" opacity=".7">dringend?</text>
+        </svg>
+      </div>
+      <h4>Prioritäten-Sortierer</h4>
+      <p>Sammle alles, was ansteht, und sortiere es nach wichtig und dringend. Dann bestimmst du „die eine Sache“, die heute zuerst drankommt.</p>
+      <div class="chips"><span>Eisenhower-Matrix</span><span>Die eine Sache</span><span>Erledigt-Liste</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    <a class="tag" data-cat="gewohnheiten" data-kind="plan" data-n="26" data-k="wochenrueckblick weekly review gtd getting things done reflexion woche planen checkliste" href="/tools/wochenrueckblick/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <rect x="24" y="6" width="80" height="86" rx="6" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><path d="M36 26l5 5 9-10M36 48l5 5 9-10" fill="none" stroke="#1d2bd8" stroke-width="3" stroke-linecap="round"/><rect x="34" y="64" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M58 26h34M58 48h34M58 71h34" stroke="currentColor" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><text x="128" y="44" font-family="Georgia,serif" font-weight="700" font-size="22" fill="currentColor">KW 49</text><rect x="128" y="56" width="110" height="10" rx="5" fill="#ffe94d"/>
+        </svg>
+      </div>
+      <h4>Wochenrückblick</h4>
+      <p>Einmal pro Woche aufräumen und neu ausrichten: geführte Checkliste nach Getting Things Done, drei Reflexionsfragen und deine Top 3 für nächste Woche.</p>
+      <div class="chips"><span>GTD</span><span>Top 3</span><span>Archiv</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
     </div></section>
     <section class="grp" data-cat="koerper" aria-label="Körper &amp; Energie"><h3 class="gh">Körper &amp; Energie <span>Atmen, schlafen, trainieren, gut essen</span></h3>
     <div class="tags">
@@ -208,6 +253,28 @@
       <h4>Supplements und Makros</h4>
       <p>Makro-Rechner für Kalorien und Eiweiß, dazu die Supplements aus Hubermans „Protocols“, ehrlich nach Studienlage bewertet.</p>
       <div class="chips"><span>Makro-Rechner</span><span>Eiweiß</span><span>Studienlage</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    <a class="tag" data-cat="koerper" data-kind="test" data-n="28" data-k="koffein kaffee caffeine schlaf halbwertszeit tee energy drink espresso letzte tasse" href="/tools/koffein/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <path d="M14 84 C40 84 44 20 70 22 C96 24 92 50 120 46 C140 44 150 30 166 32 C200 36 220 74 250 80 L250 86 L14 86Z" fill="#8a5a2b" fill-opacity=".5" stroke="#8a5a2b" stroke-width="2"/><line x1="214" y1="8" x2="214" y2="88" stroke="#1d2bd8" stroke-width="2.5"/><text x="210" y="18" text-anchor="end" font-family="system-ui,sans-serif" font-weight="700" font-size="12" fill="currentColor">Schlafen</text><line x1="14" y1="74" x2="250" y2="74" stroke="#2e9e5b" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+      <h4>Koffein-Rechner</h4>
+      <p>Trag ein, was du heute trinkst, und sieh, wie viel Koffein beim Einschlafen noch im Körper ist und wann die letzte Tasse sein sollte.</p>
+      <div class="chips"><span>Tageskurve</span><span>Halbwertszeit</span><span>EFSA-Grenzwerte</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    <a class="tag" data-cat="koerper" data-kind="ueben" data-n="29" data-k="bildschirmpausen pausen 20-20-20 augen sitzen bewegung buero homeoffice erinnerung nacken" href="/tools/pausen/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <rect x="18" y="14" width="96" height="62" rx="5" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><path d="M52 86h28M66 76v10" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><ellipse cx="66" cy="45" rx="22" ry="12" fill="none" stroke="#1d2bd8" stroke-width="2.5"/><circle cx="66" cy="45" r="6" fill="#1d2bd8"/><text x="134" y="42" font-family="system-ui,sans-serif" font-weight="700" font-size="22" fill="currentColor">20 s</text><text x="134" y="66" font-family="Georgia,serif" font-size="14" fill="currentColor" opacity=".7">in die Ferne</text>
+        </svg>
+      </div>
+      <h4>Bildschirmpausen</h4>
+      <p>Lass den Tab nebenbei laufen: Er erinnert dich alle 20 Minuten an einen Blick in die Ferne und regelmäßig daran, aufzustehen. Mit kurzen Übungen.</p>
+      <div class="chips"><span>20-20-20</span><span>Bewegungspausen</span><span>Erinnerung</span></div>
       <span class="go">Öffnen →</span>
     </a>
     </div></section>
@@ -275,6 +342,53 @@
       <div class="chips"><span>Entschuldigung</span><span>DESC</span><span>Feedback</span></div>
       <span class="go">Öffnen →</span>
     </a>
+    <a class="tag" data-cat="gefuehle" data-kind="ueben" data-n="30" data-k="tagebuch journal dankbarkeit drei gute dinge journaling reflexion stimmung expressive writing schreiben" href="/tools/tagebuch/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <rect x="26" y="8" width="88" height="80" rx="5" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><path d="M38 30h64M38 44h64M38 58h50M38 72h40" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><text x="38" y="26" font-family="Georgia,serif" font-style="italic" font-size="12" fill="currentColor" opacity=".8">Drei gute Dinge</text><g font-size="22"><text x="140" y="56">🙁</text><text x="172" y="56">😐</text><circle cx="215" cy="48" r="17" fill="#ffe94d" stroke="#14110f"/><text x="204" y="56">🙂</text></g>
+        </svg>
+      </div>
+      <h4>Tagebuch mit Fragen</h4>
+      <p>Ein paar Minuten am Tag, geführt von guten Fragen: morgens eine Absicht, abends drei gute Dinge. Mit Stimmungskurve und Rückblick.</p>
+      <div class="chips"><span>Dankbarkeit</span><span>Stimmung</span><span>Privat</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    </div></section>
+    <section class="grp" data-cat="geld" aria-label="Geld &amp; Entscheidungen"><h3 class="gh">Geld &amp; Entscheidungen <span>Überblick behalten, klug entscheiden</span></h3>
+    <div class="tags">
+    <a class="tag" data-cat="geld" data-kind="plan" data-n="32" data-k="entscheidung entscheiden entscheidungshelfer pro contra matrix 10-10-10 pre-mortem abwaegen optionen" href="/tools/entscheidung/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <path d="M40 86V50l-24-30M40 50l26-32" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="20" r="8" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><circle cx="66" cy="18" r="9" fill="#ffe94d" stroke="#14110f" stroke-width="1.5"/><g font-family="system-ui,sans-serif" font-size="12" font-weight="700"><text x="98" y="30" fill="currentColor">A</text><rect x="112" y="20" width="120" height="12" rx="6" fill="#ffe94d"/><text x="98" y="58" fill="currentColor">B</text><rect x="112" y="48" width="78" height="12" rx="6" fill="#1d2bd8"/></g>
+        </svg>
+      </div>
+      <h4>Entscheidungshelfer</h4>
+      <p>Eine schwierige Entscheidung in vier Schritten: Wie umkehrbar ist sie? Optionen gewichten, 10-10-10-Frage und Pre-Mortem. Mit Zusammenfassung.</p>
+      <div class="chips"><span>Gewichten</span><span>10-10-10</span><span>Pre-Mortem</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    <a class="tag" data-cat="geld" data-kind="plan" data-n="33" data-k="abos abonnements vertraege kuendigen sparen streaming kosten fixkosten geld abo check" href="/tools/abos/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <g font-family="system-ui,sans-serif" font-size="13"><rect x="16" y="10" width="140" height="22" rx="4" fill="currentColor" fill-opacity=".06"/><text x="24" y="26" fill="currentColor">Streaming</text><text x="148" y="26" text-anchor="end" fill="currentColor">13,99 €</text><rect x="16" y="38" width="140" height="22" rx="4" fill="currentColor" fill-opacity=".06"/><text x="24" y="54" fill="currentColor" text-decoration="line-through" opacity=".6">Fitnessstudio</text><text x="148" y="54" text-anchor="end" fill="#d0453c" font-weight="700">29,90 €</text><rect x="16" y="66" width="140" height="22" rx="4" fill="currentColor" fill-opacity=".06"/><text x="24" y="82" fill="currentColor">Cloud</text><text x="148" y="82" text-anchor="end" fill="currentColor">2,99 €</text></g><rect x="170" y="26" width="76" height="46" rx="6" fill="#ffe94d" stroke="#14110f" stroke-width="1.5"/><text x="208" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="15" fill="#14110f">559 €</text><text x="208" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#14110f">pro Jahr</text>
+        </svg>
+      </div>
+      <h4>Abo-Check</h4>
+      <p>Alle Abos und Verträge auf einen Blick: Kosten pro Monat und Jahr, anstehende Verlängerungen und dein Sparpotenzial. Mit Tipps zum Kündigen.</p>
+      <div class="chips"><span>Jahreskosten</span><span>Sparpotenzial</span><span>Kündigen</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    <a class="tag" data-cat="geld" data-kind="plan" data-n="34" data-k="budget 50 30 20 sparen sparziel notgroschen geld finanzen haushaltsbuch ausgaben einkommen rechner" href="/tools/budget/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <rect x="16" y="20" width="228" height="26" rx="6" fill="currentColor" fill-opacity=".08"/><rect x="16" y="20" width="114" height="26" rx="6" fill="#1d2bd8"/><rect x="130" y="20" width="68" height="26" fill="#ffd93b"/><rect x="198" y="20" width="46" height="26" rx="6" fill="#2e9e5b"/><g font-family="system-ui,sans-serif" font-weight="700" font-size="13"><text x="73" y="38" text-anchor="middle" fill="#fff">50 %</text><text x="164" y="38" text-anchor="middle" fill="#14110f">30 %</text><text x="221" y="38" text-anchor="middle" fill="#fff">20 %</text></g><path d="M16 84 C80 82 150 74 244 58" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2.5"/><line x1="16" y1="58" x2="244" y2="58" stroke="#2e9e5b" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+      <h4>Budget & Sparziel</h4>
+      <p>Wohin geht dein Geld? Die 50/30/20-Regel, ein Sparziel-Rechner und ein Notgroschen-Rechner. Reine Rechner, keine Anlageberatung.</p>
+      <div class="chips"><span>50/30/20</span><span>Sparziel</span><span>Notgroschen</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
     </div></section>
     <section class="grp" data-cat="sinn" aria-label="Sinn &amp; Weisheit"><h3 class="gh">Sinn &amp; Weisheit <span>Werte, Sinn und Gedanken, die tragen</span></h3>
     <div class="tags">
@@ -333,6 +447,17 @@
       <h4>„If—“ von Rudyard Kipling</h4>
       <p>Das berühmte Gedicht im Original mit deutscher Übersetzung, Strophe für Strophe erklärt. Mit Selbst-Check und Modus zum Auswendiglernen.</p>
       <div class="chips"><span>Original + Deutsch</span><span>Selbst-Check</span><span>Auswendig lernen</span></div>
+      <span class="go">Öffnen →</span>
+    </a>
+    <a class="tag" data-cat="sinn" data-kind="lesen plan" data-n="31" data-k="leben in wochen life in weeks 4000 wochen memento mori zeit endlichkeit lebenszeit burkeman" href="/tools/lebenswochen/">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 260 96" width="100%" height="96">
+          <g fill="currentColor" fill-opacity=".75"><rect x="20" y="10" width="8" height="8" rx="1"/><rect x="31" y="10" width="8" height="8" rx="1"/><rect x="42" y="10" width="8" height="8" rx="1"/><rect x="53" y="10" width="8" height="8" rx="1"/><rect x="64" y="10" width="8" height="8" rx="1"/><rect x="75" y="10" width="8" height="8" rx="1"/><rect x="86" y="10" width="8" height="8" rx="1"/><rect x="97" y="10" width="8" height="8" rx="1"/><rect x="108" y="10" width="8" height="8" rx="1"/><rect x="119" y="10" width="8" height="8" rx="1"/><rect x="130" y="10" width="8" height="8" rx="1"/><rect x="141" y="10" width="8" height="8" rx="1"/><rect x="152" y="10" width="8" height="8" rx="1"/><rect x="163" y="10" width="8" height="8" rx="1"/><rect x="174" y="10" width="8" height="8" rx="1"/><rect x="185" y="10" width="8" height="8" rx="1"/><rect x="196" y="10" width="8" height="8" rx="1"/><rect x="207" y="10" width="8" height="8" rx="1"/><rect x="218" y="10" width="8" height="8" rx="1"/><rect x="229" y="10" width="8" height="8" rx="1"/><rect x="20" y="21" width="8" height="8" rx="1"/><rect x="31" y="21" width="8" height="8" rx="1"/><rect x="42" y="21" width="8" height="8" rx="1"/><rect x="53" y="21" width="8" height="8" rx="1"/><rect x="64" y="21" width="8" height="8" rx="1"/><rect x="75" y="21" width="8" height="8" rx="1"/><rect x="86" y="21" width="8" height="8" rx="1"/><rect x="97" y="21" width="8" height="8" rx="1"/><rect x="108" y="21" width="8" height="8" rx="1"/><rect x="119" y="21" width="8" height="8" rx="1"/><rect x="130" y="21" width="8" height="8" rx="1"/><rect x="141" y="21" width="8" height="8" rx="1"/><rect x="152" y="21" width="8" height="8" rx="1"/><rect x="163" y="21" width="8" height="8" rx="1"/><rect x="174" y="21" width="8" height="8" rx="1"/><rect x="185" y="21" width="8" height="8" rx="1"/><rect x="196" y="21" width="8" height="8" rx="1"/><rect x="207" y="21" width="8" height="8" rx="1"/><rect x="218" y="21" width="8" height="8" rx="1"/><rect x="229" y="21" width="8" height="8" rx="1"/><rect x="20" y="32" width="8" height="8" rx="1"/><rect x="31" y="32" width="8" height="8" rx="1"/><rect x="42" y="32" width="8" height="8" rx="1"/><rect x="53" y="32" width="8" height="8" rx="1"/><rect x="64" y="32" width="8" height="8" rx="1"/><rect x="75" y="32" width="8" height="8" rx="1"/><rect x="86" y="32" width="8" height="8" rx="1"/><rect x="97" y="32" width="8" height="8" rx="1"/><rect x="108" y="32" width="8" height="8" rx="1"/><rect x="119" y="32" width="8" height="8" rx="1"/><rect x="130" y="32" width="8" height="8" rx="1"/><rect x="141" y="32" width="8" height="8" rx="1"/><rect x="152" y="32" width="8" height="8" rx="1"/><rect x="163" y="32" width="8" height="8" rx="1"/><rect x="174" y="32" width="8" height="8" rx="1"/><rect x="185" y="32" width="8" height="8" rx="1"/><rect x="196" y="32" width="8" height="8" rx="1"/><rect x="207" y="32" width="8" height="8" rx="1"/><rect x="218" y="32" width="8" height="8" rx="1"/><rect x="229" y="32" width="8" height="8" rx="1"/><rect x="20" y="43" width="8" height="8" rx="1"/><rect x="31" y="43" width="8" height="8" rx="1"/><rect x="42" y="43" width="8" height="8" rx="1"/><rect x="53" y="43" width="8" height="8" rx="1"/><rect x="64" y="43" width="8" height="8" rx="1"/><rect x="75" y="43" width="8" height="8" rx="1"/><rect x="86" y="43" width="8" height="8" rx="1"/><rect x="97" y="43" width="8" height="8" rx="1"/><rect x="108" y="43" width="8" height="8" rx="1"/><rect x="119" y="43" width="8" height="8" rx="1"/><rect x="130" y="43" width="8" height="8" rx="1"/><rect x="141" y="43" width="8" height="8" rx="1"/><rect x="152" y="43" width="8" height="8" rx="1"/><rect x="163" y="43" width="8" height="8" rx="1"/><rect x="174" y="43" width="8" height="8" rx="1"/><rect x="185" y="43" width="8" height="8" rx="1"/><rect x="196" y="43" width="8" height="8" rx="1"/><rect x="207" y="43" width="8" height="8" rx="1"/><rect x="218" y="43" width="8" height="8" rx="1"/><rect x="229" y="43" width="8" height="8" rx="1"/></g><g fill="#7aa2ff"><rect x="20" y="54" width="8" height="8" rx="1"/><rect x="31" y="54" width="8" height="8" rx="1"/><rect x="42" y="54" width="8" height="8" rx="1"/><rect x="53" y="54" width="8" height="8" rx="1"/><rect x="64" y="54" width="8" height="8" rx="1"/><rect x="75" y="54" width="8" height="8" rx="1"/><rect x="86" y="54" width="8" height="8" rx="1"/><rect x="97" y="54" width="8" height="8" rx="1"/><rect x="108" y="54" width="8" height="8" rx="1"/></g><rect x="119" y="54" width="8" height="8" rx="1" fill="#ffe94d" stroke="#14110f"/><g fill="none" stroke="currentColor" stroke-opacity=".3"><rect x="130" y="54" width="8" height="8" rx="1"/><rect x="141" y="54" width="8" height="8" rx="1"/><rect x="152" y="54" width="8" height="8" rx="1"/><rect x="163" y="54" width="8" height="8" rx="1"/><rect x="174" y="54" width="8" height="8" rx="1"/><rect x="185" y="54" width="8" height="8" rx="1"/><rect x="196" y="54" width="8" height="8" rx="1"/><rect x="207" y="54" width="8" height="8" rx="1"/><rect x="218" y="54" width="8" height="8" rx="1"/><rect x="229" y="54" width="8" height="8" rx="1"/><rect x="20" y="65" width="8" height="8" rx="1"/><rect x="31" y="65" width="8" height="8" rx="1"/><rect x="42" y="65" width="8" height="8" rx="1"/><rect x="53" y="65" width="8" height="8" rx="1"/><rect x="64" y="65" width="8" height="8" rx="1"/><rect x="75" y="65" width="8" height="8" rx="1"/><rect x="86" y="65" width="8" height="8" rx="1"/><rect x="97" y="65" width="8" height="8" rx="1"/><rect x="108" y="65" width="8" height="8" rx="1"/><rect x="119" y="65" width="8" height="8" rx="1"/><rect x="130" y="65" width="8" height="8" rx="1"/><rect x="141" y="65" width="8" height="8" rx="1"/><rect x="152" y="65" width="8" height="8" rx="1"/><rect x="163" y="65" width="8" height="8" rx="1"/><rect x="174" y="65" width="8" height="8" rx="1"/><rect x="185" y="65" width="8" height="8" rx="1"/><rect x="196" y="65" width="8" height="8" rx="1"/><rect x="207" y="65" width="8" height="8" rx="1"/><rect x="218" y="65" width="8" height="8" rx="1"/><rect x="229" y="65" width="8" height="8" rx="1"/><rect x="20" y="76" width="8" height="8" rx="1"/><rect x="31" y="76" width="8" height="8" rx="1"/><rect x="42" y="76" width="8" height="8" rx="1"/><rect x="53" y="76" width="8" height="8" rx="1"/><rect x="64" y="76" width="8" height="8" rx="1"/><rect x="75" y="76" width="8" height="8" rx="1"/><rect x="86" y="76" width="8" height="8" rx="1"/><rect x="97" y="76" width="8" height="8" rx="1"/><rect x="108" y="76" width="8" height="8" rx="1"/><rect x="119" y="76" width="8" height="8" rx="1"/><rect x="130" y="76" width="8" height="8" rx="1"/><rect x="141" y="76" width="8" height="8" rx="1"/><rect x="152" y="76" width="8" height="8" rx="1"/><rect x="163" y="76" width="8" height="8" rx="1"/><rect x="174" y="76" width="8" height="8" rx="1"/><rect x="185" y="76" width="8" height="8" rx="1"/><rect x="196" y="76" width="8" height="8" rx="1"/><rect x="207" y="76" width="8" height="8" rx="1"/><rect x="218" y="76" width="8" height="8" rx="1"/><rect x="229" y="76" width="8" height="8" rx="1"/></g>
+        </svg>
+      </div>
+      <h4>Dein Leben in Wochen</h4>
+      <p>Jede Woche deines Lebens als Kästchen, mit Lebensphasen in Farbe. Dazu eine Frage: Wofür sind die nächsten 52 Wochen da?</p>
+      <div class="chips"><span>Raster</span><span>Lebensphasen</span><span>52 Wochen</span></div>
       <span class="go">Öffnen →</span>
     </a>
     </div></section>

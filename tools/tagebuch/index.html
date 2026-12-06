@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagebuch mit Fragen: Dankbarkeit, drei gute Dinge und Tagesrückblick</title>
+<meta name="description" content="Digitales Tagebuch mit täglichen Fragen: Dankbarkeit, drei gute Dinge, Tagesrückblick, Morgen-Intention und freies Schreiben. Mit Stimmungskurve, Rückblick und Export. Bleibt nur in deinem Browser. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/tagebuch/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE warm, private, unhurried
+   IDEA a notebook page for today with a few kind questions; a calendar strip of moods
+   PICTURE date header, mode chips, question blocks with lined textareas, mood dots
+   COLOUR paper white, yellow for the mood scale highlight
+   LAYOUT single column, max 760px */
+.tb{max-width:780px}
+.dh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.dh h2{margin:0}
+.qq{margin:18px 0 0}
+.qq label{font:700 18px/1.3 var(--serif);display:block;margin-bottom:6px}
+.qq small{display:block;font:400 14px var(--sans);color:var(--mute);margin-top:2px}
+.qq textarea{background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);line-height:31px;padding-top:6px;min-height:100px}
+.sc{display:flex;gap:6px;flex-wrap:wrap}
+.sc button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--markS);border-color:#14110f;color:#14110f}
+.mood{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;align-items:end;height:90px;margin:8px 0 4px}
+.mood i{display:block;border-radius:3px 3px 0 0;background:var(--btn);min-height:3px}
+.mood i.e{background:var(--line)}
+.ent{border-bottom:1px solid var(--line);padding:12px 0}
+.ent h3{font-size:17px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ent h3 span{font:400 13.5px var(--sans);color:var(--mute)}
+.ent p{margin:4px 0;font-size:15.5px;white-space:pre-wrap}
+.ent p b{font-weight:600}
+.saved{font-size:13.5px;color:var(--mute);min-height:20px}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Tagebuch mit Fragen</h1>
+  <p class="lead">Ein paar Minuten am Tag, geführt von guten Fragen. Morgens eine Absicht setzen, abends festhalten, was gut war. Mit der Zeit siehst du, was dir Energie gibt und was nicht.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="heute">Heute</button>
+      <button type="button" role="tab" data-t="rueckblick">Rückblick</button>
+      <button type="button" role="tab" data-t="export">Sichern</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Drei gute Dinge</h3><p>Wer eine Woche lang jeden Abend drei Dinge aufschrieb, die gut gelaufen sind, und warum, war in einer bekannten Studie noch Monate später glücklicher und weniger niedergeschlagen.</p><small>Seligman u. a. 2005; spätere Studien fanden kleinere, aber stabile Effekte</small></div>
+    <div><h3>Dankbarkeit</h3><p>Regelmäßig aufzuschreiben, wofür man dankbar ist, hebt im Schnitt leicht die Stimmung und Zufriedenheit. Ein- bis dreimal pro Woche reicht. Täglich kann es zur Routine ohne Gefühl werden.</p><small>Emmons &amp; McCullough 2003; Lyubomirsky u. a. 2005</small></div>
+    <div><h3>Sich etwas von der Seele schreiben</h3><p>An einigen Tagen 15 bis 20 Minuten über das zu schreiben, was einen wirklich bewegt, kann die seelische und körperliche Gesundheit verbessern. Direkt danach fühlt man sich oft erst schlechter, das ist normal.</p><small>Pennebaker &amp; Beall 1986; Frattaroli 2006, Meta-Analyse</small></div>
+    <div><h3>Privat bleibt privat</h3><p>Deine Einträge werden nur in diesem Browser gespeichert und nie übertragen. Wer Zugriff auf dein Gerät hat, kann sie aber lesen. Sichere wichtige Einträge ab und zu über „Sichern“.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser und werden nie übertragen.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='tagebuch';
+const MODES={abend:['Abend','Rückblick auf den Tag'],morgen:['Morgen','Mit Absicht in den Tag'],frei:['Frei schreiben','15 Minuten, was dich bewegt']};
+const FIX={abend:[['gut','Drei gute Dinge von heute','Was ist gut gelaufen, und was war dein Anteil daran?'],['dank','Wofür bin ich heute dankbar?','Etwas Kleines zählt genauso.']],morgen:[['abs','Was ist heute meine wichtigste Absicht?','Nicht eine Aufgabe, sondern wie du heute sein willst. Zum Beispiel: geduldig, mutig, fokussiert.'],['freu','Worauf freue ich mich heute?','']],frei:[['frei','Was beschäftigt mich gerade wirklich?','Schreib ohne Pause und ohne auf Rechtschreibung zu achten. Gefühle und Gedanken, auch die unbequemen.']]};
+const POOL=['Was hat mich heute überrascht?','Wann hatte ich heute am meisten Energie?','Was habe ich heute gelernt?','Wem könnte ich morgen eine Freude machen?','Was würde ich an diesem Tag anders machen?','Worüber habe ich heute gelacht?','Was hat mich heute gestresst, und was davon lag in meiner Hand?','Welches Gespräch ist mir im Kopf geblieben?','Was habe ich heute für meinen Körper getan?','Wofür bin ich heute stolz auf mich?','Was lasse ich heute los?','Welcher Moment war heute ruhig und schön?','Was hat mir heute Sinn gegeben?','Wobei habe ich die Zeit vergessen?'];
+const MPOOL=['Was wäre heute ein kleiner Sieg?','Was könnte heute schwierig werden, und wie will ich reagieren?','Wem will ich heute aufmerksam zuhören?','Was tue ich heute nur für mich?','Was ist heute die eine Sache, die zählt?','Wie will ich mich heute Abend fühlen?'];
+const S=Object.assign({e:{},mode:''},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+let cur='heute',day=dkey(),saveT=null;
+const seed=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%9973;return h};
+const defMode=()=>new Date().getHours()<12?'morgen':'abend';
+function E(d){return S.e[d]=S.e[d]||{}}
+function V_heute(){const e=S.e[day]||{},mode=e.mode||(day===dkey()?(S.mode||defMode()):'abend');
+  const qs=FIX[mode].slice();if(mode==='abend')qs.push(['zus',POOL[seed(day)%POOL.length],'Frage des Tages']);if(mode==='morgen')qs.push(['zus',MPOOL[seed(day)%MPOOL.length],'Frage des Tages']);
+  const dd=new Date(day+'T12:00');
+  $('#stage').innerHTML=`<div class="tb"><div class="dh"><h2>${dd.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</h2>
+    <span class="row"><button class="btn alt sm" id="pv" aria-label="Vortag">←</button>${day!==dkey()?'<button class="btn alt sm" id="td">Heute</button><button class="btn alt sm" id="nx" aria-label="Nächster Tag">→</button>':''}</span></div>
+   <div class="chips" style="margin-top:12px" role="group" aria-label="Art des Eintrags">${Object.entries(MODES).map(([k,m])=>`<button type="button" class="chip" data-m="${k}" aria-pressed="${mode===k}">${m[0]}</button>`).join('')}</div>
+   <p class="note" style="margin-top:6px">${MODES[mode][1]}</p>
+   ${qs.map(([k,q,h])=>`<div class="qq"><label for="q_${k}">${esc(q)}${h?`<small>${esc(h)}</small>`:''}</label><textarea id="q_${k}" data-k="${k}" data-q="${esc(q)}" maxlength="8000" style="${k==='frei'?'min-height:300px':''}">${esc((e.a||{})[k]||'')}</textarea></div>`).join('')}
+   ${mode==='frei'?'<p class="note">Tipp: An drei bis vier Tagen hintereinander je 15 Minuten. <a href="/tools/gefuehle/">Bei starken Gefühlen hilft auch dieses Werkzeug.</a></p>':''}
+   <div class="qq"><label>Wie war deine Stimmung?</label><div class="sc" role="group" aria-label="Stimmung von 1 bis 5">${[1,2,3,4,5].map(v=>`<button type="button" data-mo="${v}" aria-pressed="${e.mo===v}" aria-label="Stimmung ${v}">${['','😞','🙁','😐','🙂','😄'][v]}</button>`).join('')}</div></div>
+   <div class="qq"><label>Und deine Energie?</label><div class="sc" role="group" aria-label="Energie von 1 bis 5">${[1,2,3,4,5].map(v=>`<button type="button" data-en="${v}" aria-pressed="${e.en===v}">${v}</button>`).join('')}</div></div>
+   <p class="saved" id="sv" aria-live="polite">${e.a?'Gespeichert':''}</p></div>`;
+  $$('[data-m]').forEach(b=>b.onclick=()=>{E(day).mode=b.dataset.m;if(day===dkey())S.mode=b.dataset.m;save();draw()});
+  $$('[data-k]').forEach(t=>t.oninput=()=>{const x=E(day);x.a=x.a||{};x.q=x.q||{};x.a[t.dataset.k]=t.value;x.q[t.dataset.k]=t.dataset.q;x.mode=mode;clearTimeout(saveT);$('#sv').textContent='…';saveT=setTimeout(()=>{save();$('#sv').textContent='Gespeichert'},400)});
+  $$('[data-mo]').forEach(b=>b.onclick=()=>{E(day).mo=+b.dataset.mo;E(day).mode=mode;save();draw()});
+  $$('[data-en]').forEach(b=>b.onclick=()=>{E(day).en=+b.dataset.en;E(day).mode=mode;save();draw()});
+  const mv=n=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);day=dkey(d);draw()};
+  $('#pv').onclick=()=>mv(-1);const nx=$('#nx');if(nx)nx.onclick=()=>mv(1);const td=$('#td');if(td)td.onclick=()=>{day=dkey();draw()}}
+function filled(d){const e=S.e[d];return e&&(e.mo||e.en||Object.values(e.a||{}).some(v=>v.trim()))}
+function txt(d){const e=S.e[d];const dd=new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  return dd+(e.mo?' · Stimmung '+e.mo+'/5':'')+(e.en?' · Energie '+e.en+'/5':'')+'\n'+Object.entries(e.a||{}).filter(([k,v])=>v.trim()).map(([k,v])=>((e.q||{})[k]||'')+'\n'+v.trim()).join('\n\n')}
+let q='';
+function V_rueckblick(){const days=[];for(let i=29;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push(dkey(x))}
+  const all=Object.keys(S.e).filter(filled).sort().reverse();
+  const L=all.filter(d=>!q||txt(d).toLowerCase().includes(q));
+  const has=new Set(all);let streak=0;for(let i=has.has(dkey())?0:1;i<3660;i++){const x=new Date();x.setDate(x.getDate()-i);if(has.has(dkey(x)))streak++;else break}
+  const mos=all.filter(d=>S.e[d].mo).slice(0,30).map(d=>S.e[d].mo);const avg=mos.length?(mos.reduce((a,b)=>a+b,0)/mos.length):0;
+  $('#stage').innerHTML=`<div class="tb"><div class="ustats"><div><b>${all.length}</b><span>Einträge</span></div><div><b>${streak}</b><span>Tage in Folge</span></div><div><b>${avg?avg.toFixed(1).replace('.',','):'–'}</b><span>Stimmung im Schnitt (1–5)</span></div></div>
+   <h3 style="margin-top:20px">Stimmung der letzten 30 Tage</h3>
+   <div class="mood" role="img" aria-label="Stimmung der letzten 30 Tage">${days.map(d=>{const m=(S.e[d]||{}).mo;return`<i class="${m?'':'e'}" style="height:${m?m*18:3}px" title="${dfmt(d)}${m?': '+m:''}"></i>`}).join('')}</div>
+   <p class="note" style="margin-top:0">Jeder Balken ist ein Tag, heute ganz rechts.</p>
+   ${moodHint()}
+   <input type="text" id="qs" placeholder="Einträge durchsuchen" value="${esc(q)}" style="margin-top:16px">
+   ${L.slice(0,40).map(d=>{const e=S.e[d];return`<div class="ent"><h3>${new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}<span>${e.mo?['','😞','🙁','😐','🙂','😄'][e.mo]:''} ${e.en?'Energie '+e.en:''}</span><button class="btn alt sm" data-go="${d}">Öffnen</button></h3>${Object.entries(e.a||{}).filter(([k,v])=>v.trim()).map(([k,v])=>`<p><b>${esc((e.q||{})[k]||'')}</b><br>${esc(v.length>400?v.slice(0,400)+' …':v)}</p>`).join('')}</div>`}).join('')||'<p class="empty">Noch keine Einträge.</p>'}</div>`;
+  $('#qs').oninput=e=>{q=e.target.value.toLowerCase();const p=e.target.selectionStart;draw();const n=$('#qs');n.focus();n.setSelectionRange(p,p)};
+  $$('[data-go]').forEach(b=>b.onclick=()=>{day=b.dataset.go;show('heute')})}
+function moodHint(){const E2=Object.keys(S.e).filter(d=>S.e[d].mo&&S.e[d].en);if(E2.length<7)return '<p class="note">Ab sieben Tagen mit Stimmung und Energie zeigt das Werkzeug hier ein Muster.</p>';
+  const wd=[0,0,0,0,0,0,0],wn=[0,0,0,0,0,0,0];E2.forEach(d=>{const i=new Date(d+'T12:00').getDay();wd[i]+=S.e[d].mo;wn[i]++});
+  const avg=wd.map((s,i)=>wn[i]?s/wn[i]:null);const N=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  const ok=avg.map((v,i)=>[v,i]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0]);
+  return ok.length>2?`<p class="box" style="margin-top:10px">Deine besten Tage sind bisher <b>${N[ok[0][1]]}</b>, am schwersten ist oft der <b>${N[ok[ok.length-1][1]]}</b>. Was ist an diesen Tagen anders?</p>`:''}
+function V_export(){const all=Object.keys(S.e).filter(filled).sort();
+  $('#stage').innerHTML=`<div class="tb"><p class="intro">Deine Einträge liegen nur in diesem Browser. Wenn du den Verlauf löschst oder das Gerät wechselst, sind sie weg. Sichere sie deshalb ab und zu.</p>
+   <div class="row"><button class="btn" id="cp" ${all.length?'':'disabled'}>Alle ${all.length} Einträge als Text kopieren</button><button class="btn alt" id="pr" ${all.length?'':'disabled'}>Drucken oder als PDF speichern</button></div>
+   <h3 style="margin-top:24px">Löschen</h3><p class="note" style="margin:0 0 8px">Entfernt alle Einträge endgültig aus diesem Browser.</p><button class="btn alt sm" id="del" ${all.length?'':'disabled'}>Alle Einträge löschen</button>
+   <div id="printout" hidden></div></div>`;
+  $('#cp').onclick=()=>copyText(all.map(txt).join('\n\n———\n\n'));
+  $('#pr').onclick=()=>{const p=$('#printout');p.innerHTML=all.map(d=>`<div class="out" style="margin:0 0 16px;font-size:14px">${esc(txt(d))}</div>`).join('');p.hidden=false;print();p.hidden=true};
+  $('#del').onclick=()=>{if(confirm('Wirklich alle '+all.length+' Einträge löschen? Das lässt sich nicht rückgängig machen.')){S.e={};save();draw();toast('Gelöscht')}}}
+const views={heute:()=>{cur='heute';V_heute()},rueckblick:()=>{cur='rueckblick';V_rueckblick()},export:()=>{cur='export';V_export()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,'heute');
+window.addEventListener('beforeunload',()=>{if(saveT){clearTimeout(saveT);save()}});
+}
+</script>
+</body>
+</html>

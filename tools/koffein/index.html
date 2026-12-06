@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koffein-Rechner: Wie viel Koffein ist zur Schlafenszeit noch im Körper?</title>
+<meta name="description" content="Koffein-Rechner: Trag deine Getränke ein und sieh, wie viel Koffein zur Schlafenszeit noch im Körper ist und wann dein letzter Kaffee sein sollte. Mit Tageskurve, Halbwertszeit und Grenzwerten der EFSA. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/koffein/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE matter-of-fact, no guilt about coffee
+   IDEA a day curve: caffeine rises with each drink and slowly fades; bedtime as a line
+   PICTURE drink chips, a list of today's drinks, a large area chart, three key numbers
+   COLOUR coffee brown area on paper, yellow for "last cup" marker, blue bedtime line
+   LAYOUT inputs left, numbers + chart right; stacked on phones */
+.drinks{display:flex;flex-wrap:wrap;gap:6px}
+.drinks .chip small{font-weight:400;color:var(--mute);margin-left:4px}
+.dl li{display:flex;gap:8px;align-items:center}
+.dl li span{flex:1}
+.dl li b{font-variant-numeric:tabular-nums}
+.chart svg{width:100%;height:auto;display:block}
+.verd{border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.verd.ok{background:light-dark(#e3f5e9,#143322)}
+.verd.mid{background:var(--mark)}
+.verd.hi{background:light-dark(#fde4e1,#3b1714)}
+.verd b{font:700 19px/1.3 var(--serif);display:block}
+.addrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}
+.addrow input{width:auto}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Koffein-Rechner</h1>
+  <p class="lead">Kaffee wirkt länger, als man denkt. Trag ein, was du heute trinkst, und sieh, wie viel Koffein beim Einschlafen noch im Körper ist und bis wann die letzte Tasse sein sollte.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div id="stage"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Lange Halbwertszeit</h3><p>Im Schnitt ist nach etwa fünf Stunden noch die Hälfte des Koffeins im Körper, je nach Mensch zwischen zwei und zehn Stunden. Rauchen beschleunigt den Abbau, hormonelle Verhütung und Schwangerschaft verlangsamen ihn deutlich.</p><small>Nehlig 2018; Institute of Medicine 2001</small></div>
+    <div><h3>Schlaf leidet unbemerkt</h3><p>In einer Laborstudie verkürzte Koffein, das sechs Stunden vor dem Schlafen genommen wurde, den Schlaf um mehr als eine Stunde. Die Teilnehmer merkten davon kaum etwas.</p><small>Drake u. a. 2013</small></div>
+    <div><h3>Wie viel Abstand?</h3><p>Eine Meta-Analyse empfiehlt, eine normale Tasse Kaffee mindestens etwa neun Stunden vor dem Schlafengehen zu trinken. Bei stark dosierten Pre-Workout-Getränken sind es über 13 Stunden.</p><small>Gardiner u. a. 2023</small></div>
+    <div><h3>Grenzwerte</h3><p>Für gesunde Erwachsene gelten bis zu 400 mg am Tag und 200 mg auf einmal als unbedenklich. In Schwangerschaft und Stillzeit höchstens 200 mg am Tag. Kinder und Jugendliche: höchstens 3 mg pro kg Körpergewicht.</p><small>Europäische Behörde für Lebensmittelsicherheit (EFSA) 2015</small></div>
+    <div><h3>Nur eine Schätzung</h3><p>Der Rechner nutzt ein einfaches Modell mit Aufnahme in rund 45 Minuten und gleichmäßigem Abbau. Der Koffeingehalt schwankt je nach Bohne und Zubereitung stark. Bei Herzproblemen, Schwangerschaft oder Medikamenten frag deine Ärztin oder deinen Arzt.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Getränke und Einstellungen bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='koffein';
+const PRE=[['Espresso',65],['Tasse Kaffee (200 ml)',90],['Cappuccino',65],['Doppelter Espresso',130],['Cold Brew (300 ml)',150],['Schwarzer Tee',40],['Grüner Tee',25],['Mate (0,5 l)',100],['Cola (0,33 l)',33],['Energy Drink (0,25 l)',80],['Pre-Workout',200],['Dunkle Schokolade (50 g)',40]];
+const S=Object.assign({bed:'23:00',hl:5,days:{},tpl:null},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+const toH=t=>{const[h,m]=t.split(':').map(Number);return h+m/60};
+const fmtH=h=>{h=((h%24)+24)%24;let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0}return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
+const nowT=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const list=()=>S.days[dkey()]=S.days[dkey()]||[];
+let tSel='';
+const KA=4;/* Aufnahme pro Stunde */
+function amt(mg,dt,hl){if(dt<=0)return 0;const ke=Math.LN2/hl;return mg*KA/(KA-ke)*(Math.exp(-ke*dt)-Math.exp(-KA*dt))}
+function bedAbs(){let b=toH(S.bed);if(b<12)b+=24;return b}
+function level(T,L){return L.reduce((a,d)=>a+amt(d.mg,T-toH(d.t),S.hl),0)}
+function draw(){const L=list().slice().sort((a,b)=>a.t.localeCompare(b.t)),B=bedAbs(),tot=L.reduce((a,d)=>a+d.mg,0);
+  const atBed=level(B,L),maxSingle=Math.max(0,...L.map(d=>d.mg));
+  const last=B-S.hl*Math.log2(90/25)-0.5;/* Tasse 90 mg soll bis zum Schlafen unter ~25 mg sinken */
+  const v=atBed<25?['ok','Gut für den Schlaf','Zur Schlafenszeit ist kaum noch Koffein im Körper.']:atBed<50?['mid','Spürbar möglich','Etwa so viel wie ein halber Espresso wirkt beim Einschlafen noch nach. Empfindliche Menschen schlafen damit oberflächlicher.']:['hi','Wahrscheinlich schlechterer Schlaf','Beim Einschlafen ist noch so viel Koffein im Körper wie in '+(atBed/65).toFixed(1).replace('.',',')+' Espressi. Tiefschlaf und Schlafdauer leiden oft, auch wenn du gut einschläfst.'];
+  /* Kurve 6 Uhr bis 6 Uhr */
+  const W=600,H=260,x0=40,y0=16,pw=W-x0-10,ph=H-y0-34;const P=[];let mx=100;
+  for(let i=0;i<=288;i++){const T=6+i/12;const y=level(T,L);P.push([T,y]);if(y>mx)mx=y}
+  mx=Math.ceil(mx/50)*50;const X=T=>x0+(T-6)/24*pw,Y=y=>y0+ph-y/mx*ph;
+  const path='M'+X(6)+','+Y(0)+P.map(p=>'L'+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')+'L'+X(30)+','+Y(0)+'Z';
+  const now=new Date(),nT=now.getHours()+now.getMinutes()/60;const nTa=nT<6?nT+24:nT;
+  const grid=[];for(let g=0;g<=mx;g+=mx>200?100:50)grid.push(`<line x1="${x0}" x2="${W-10}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)"/><text x="${x0-6}" y="${Y(g)+4}" text-anchor="end" font-size="14" fill="var(--mute)">${g}</text>`);
+  const xt=[6,10,14,18,22,26,30].map(t=>`<text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="14" fill="var(--mute)">${fmtH(t).slice(0,2)} Uhr</text>`).join('');
+  $('#stage').innerHTML=`<div class="split"><div>
+    <h2 style="font-size:24px">Heute getrunken</h2>
+    <p class="note" style="margin:0 0 8px">Tippe auf ein Getränk, um es mit der gewählten Uhrzeit einzutragen.</p>
+    <label class="f" for="tt" style="margin-top:4px">Uhrzeit</label><input type="time" id="tt" value="${tSel||nowT()}" style="width:auto">
+    <div class="drinks" style="margin-top:10px">${PRE.map((p,i)=>`<button type="button" class="chip" data-p="${i}">${p[0]}<small>${p[1]} mg</small></button>`).join('')}</div>
+    <form class="addrow" id="cf"><label class="f" style="margin:0">Eigenes<input type="number" id="cm" min="1" max="1000" placeholder="mg" style="width:90px;display:block;margin-top:4px"></label><input type="text" id="cn" placeholder="Name (optional)" maxlength="40"><button class="btn sm">Eintragen</button></form>
+    <ul class="list dl" style="margin-top:16px">${L.map(d=>`<li><span>${d.t} · ${esc(d.n)}</span><b>${d.mg} mg</b><button class="udel" data-x="${d.id}" aria-label="Entfernen">×</button></li>`).join('')||'<li class="empty">Noch nichts eingetragen.</li>'}</ul>
+    <div class="row" style="margin-top:10px">${L.length?'<button class="btn alt sm" id="tpls">Als „normaler Tag“ merken</button>':''}${S.tpl&&!L.length?'<button class="btn sm" id="tpll">Normalen Tag eintragen</button>':''}${L.length?'<button class="btn alt sm" id="clr">Heute leeren</button>':''}</div>
+    <h3 style="margin-top:24px">Einstellungen</h3>
+    <div class="row"><label>Schlafenszeit <input type="time" id="bed" value="${S.bed}" style="width:auto"></label></div>
+    <label class="f" for="hl">Halbwertszeit</label>
+    <select id="hl">${[[3,'3 Stunden: schneller Abbau, z. B. Raucher'],[5,'5 Stunden: Durchschnitt'],[7,'7 Stunden: eher langsam'],[10,'10 Stunden: z. B. bei hormoneller Verhütung']].map(([h,t])=>`<option value="${h}" ${+S.hl===h?'selected':''}>${t}</option>`).join('')}</select>
+    <p class="note">Wenn dich ein Nachmittagskaffee nachts wach hält, wähl eine längere Halbwertszeit.</p>
+  </div><div>
+    <div class="verd ${v[0]}" aria-live="polite"><b>${v[1]}</b>${v[2]}</div>
+    <div class="ustats">
+      <div><b>${Math.round(atBed)} mg</b><span>noch im Körper um ${S.bed} Uhr</span></div>
+      <div><b>${tot} mg</b><span>heute gesamt (${tot>400?'über':'unter'} 400 mg)</span></div>
+      <div><b>${fmtH(last)}</b><span>letzte Tasse Kaffee spätestens</span></div></div>
+    ${tot>400?'<p class="warn" style="margin-top:12px"><b>Mehr als 400 mg.</b> Das liegt über der Menge, die für gesunde Erwachsene als unbedenklich gilt.</p>':''}
+    ${maxSingle>200?'<p class="warn" style="margin-top:12px"><b>Mehr als 200 mg auf einmal.</b> Das gilt als zu viel für eine Einzeldosis.</p>':''}
+    <figure class="chart" style="margin:16px 0 0"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Koffein im Körper über den Tag in Milligramm">
+      ${grid.join('')}${xt}
+      <line x1="${X(6)}" x2="${W-10}" y1="${Y(25)}" y2="${Y(25)}" stroke="#2e9e5b" stroke-dasharray="4 4"/>
+      <path d="${path}" fill="#8a5a2b" fill-opacity=".55" stroke="#8a5a2b" stroke-width="2"/>
+      ${last>6&&last<30?`<line x1="${X(last)}" x2="${X(last)}" y1="${y0}" y2="${y0+ph}" stroke="#e0b400" stroke-width="2" stroke-dasharray="3 3"/><text x="${X(last)+4}" y="${y0+12}" font-size="14.5" fill="var(--ink)">letzte Tasse</text>`:''}
+      <line x1="${X(B)}" x2="${X(B)}" y1="${y0}" y2="${y0+ph}" stroke="var(--btn)" stroke-width="2.5"/><text x="${X(B)-4}" y="${y0+12}" text-anchor="end" font-size="14.5" font-weight="700" fill="var(--ink)">Schlafen</text>
+      ${nTa>=6&&nTa<=30?`<circle cx="${X(nTa)}" cy="${Y(level(nTa,L))}" r="4.5" fill="var(--ink)"/>`:''}
+    </svg><figcaption class="note">Koffein im Körper in mg, von 6 Uhr bis 6 Uhr. Grün gestrichelt: 25 mg, ab hier stört es den Schlaf kaum noch. Punkt: jetzt.</figcaption></figure>
+  </div></div>`;
+  const add=(n,mg)=>{const t=$('#tt').value||nowT();tSel=t;list().push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t,n,mg});save();draw();toast(n+' eingetragen')};
+  $('#tt').onchange=e=>{tSel=e.target.value};
+  $$('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];add(p[0],p[1])});
+  $('#cf').onsubmit=e=>{e.preventDefault();const mg=Math.round(+$('#cm').value);if(!(mg>0&&mg<=1000)){$('#cm').focus();return}add($('#cn').value.trim()||'Eigenes Getränk',mg)};
+  $$('[data-x]').forEach(b=>b.onclick=()=>{S.days[dkey()]=list().filter(d=>d.id!==b.dataset.x);save();draw()});
+  $('#bed').onchange=e=>{if(e.target.value){S.bed=e.target.value;save();draw()}};
+  $('#hl').onchange=e=>{S.hl=+e.target.value;save();draw()};
+  const ts=$('#tpls');if(ts)ts.onclick=()=>{S.tpl=list().map(d=>({t:d.t,n:d.n,mg:d.mg}));save();toast('Als normaler Tag gemerkt')};
+  const tl=$('#tpll');if(tl)tl.onclick=()=>{S.tpl.forEach(d=>list().push(Object.assign({id:Math.random().toString(36).slice(2,8)},d)));save();draw()};
+  const c=$('#clr');if(c)c.onclick=()=>{S.days[dkey()]=[];save();draw()};
+  /* alte Tage aufräumen */
+  Object.keys(S.days).sort().slice(0,-30).forEach(k=>delete S.days[k]);
+}
+draw();
+}
+</script>
+</body>
+</html>

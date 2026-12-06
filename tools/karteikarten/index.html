@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karteikarten mit verteilter Wiederholung: online lernen ohne Anmeldung</title>
+<meta name="description" content="Karteikarten mit verteilter Wiederholung (Spaced Repetition): Das Werkzeug fragt jede Karte genau dann ab, wenn du sie sonst vergessen würdest. Mit Stapeln, Schnell-Import und Statistik. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/karteikarten/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE friendly quiz master, short and clear
+   IDEA a paper index card on the desk; flip to see the answer, rate how well you knew it
+   PICTURE one large card, question in serif, answer below a dashed fold, four rating buttons
+   COLOUR white card with blue top edge, rating buttons from red to green
+   LAYOUT deck picker, card, rating row; card list as table-like rows */
+.deckbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.fc{border:1.5px solid var(--line);border-top:6px solid var(--btn);border-radius:10px;padding:clamp(18px,4vw,34px);min-height:240px;display:grid;align-content:center;gap:14px;text-align:center;background:var(--paper);box-shadow:0 6px 0 var(--soft)}
+.fc .q{font:700 clamp(22px,3.4vw,30px)/1.3 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.fc .a{border-top:2px dashed var(--line);padding-top:14px;font:clamp(18px,2.6vw,22px)/1.45 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.fc .meta{font-size:13px;color:var(--mute)}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.rate button{border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 6px;cursor:pointer;font:600 15px var(--sans);min-height:58px}
+.rate button small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:2px}
+.rate button:hover{border-color:var(--btn)}
+.rate .r1{border-color:#d0453c}.rate .r4{border-color:#2e9e5b}
+.boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:110px;margin:8px 0}
+.boxes div{display:grid;justify-items:center;gap:3px;align-self:stretch;align-content:end;font-size:12.5px;color:var(--mute)}
+.boxes i{display:block;width:100%;max-width:50px;background:var(--btn);border-radius:4px 4px 0 0;min-height:2px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.crow .s{font-size:12.5px;color:var(--mute);white-space:nowrap}
+@media(max-width:560px){.crow{grid-template-columns:minmax(0,1fr) auto}.crow .b{grid-column:1/-1;order:3;color:var(--mute)}.crow .s{display:none}}
+.dk{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.dk b{flex:1}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Karteikarten</h1>
+  <p class="lead">Lerne mit der Methode, die in der Lernforschung am besten belegt ist: Antwort selbst abrufen, und zwar in wachsenden Abständen. Karten, die du sicher kannst, siehst du seltener, schwierige öfter.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="lernen">Lernen</button>
+      <button type="button" role="tab" data-t="karten">Karten</button>
+      <button type="button" role="tab" data-t="stapel">Stapel &amp; Import</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Abrufen schlägt Wiederlesen</h3><p>Wer versucht, sich an die Antwort zu erinnern, behält sie deutlich länger als jemand, der den Stoff noch einmal liest. Der Effekt ist in Hunderten Studien belegt.</p><small>Roediger &amp; Karpicke 2006; Dunlosky u. a. 2013</small></div>
+    <div><h3>Verteilen schlägt Pauken</h3><p>Dieselbe Lernzeit über mehrere Tage verteilt bringt viel mehr als ein Block am Stück. Am besten wachsen die Abstände mit jeder erfolgreichen Wiederholung.</p><small>Cepeda u. a. 2006, Meta-Analyse</small></div>
+    <div><h3>So rechnet das Werkzeug</h3><p>Jede Karte liegt in einem von sechs Fächern. Gewusste Karten wandern ein Fach weiter und kommen nach 1, 3, 7, 16 und 35 Tagen wieder. „Nochmal“ schickt sie zurück an den Anfang (Leitner-System).</p></div>
+    <div><h3>Gute Karten schreiben</h3><p>Eine Frage, eine Antwort. Lieber viele kleine Karten als wenige große. Formuliere in eigenen Worten und frag nach dem Warum, nicht nur nach Fakten.</p><small>Wozniak, „20 Regeln für Lernstoff“</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Karten bleiben nur in diesem Browser. Sichere sie ab und zu über „Exportieren“.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='karteikarten',IV=[0,1,3,7,16,35];
+const S=Object.assign({decks:['Allgemein'],deck:'*',cards:[]},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dkey(d)};
+const inDeck=c=>S.deck==='*'||c.d===S.deck;
+const due=()=>S.cards.filter(c=>inDeck(c)&&c.due<=dkey());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let sess=null,cur='lernen';
+const deckSel=(id,all)=>`<select id="${id}">${all?`<option value="*" ${S.deck==='*'?'selected':''}>Alle Stapel</option>`:''}${S.decks.map(d=>`<option ${(all?S.deck:(S.deck==='*'?S.decks[0]:S.deck))===d?'selected':''}>${esc(d)}</option>`).join('')}</select>`;
+const EX=[['Was ist der Testungseffekt?','Abrufen aus dem Gedächtnis festigt Wissen stärker als erneutes Lesen.'],['Warum Lernzeit verteilen?','Verteilte Wiederholung führt zu längerem Behalten als Pauken am Stück (Spacing-Effekt).'],['Was bedeutet „Interleaving“?','Verschiedene Aufgabentypen gemischt üben statt nacheinander in Blöcken.'],['Wofür steht das Leitner-System?','Karteikasten mit Fächern: Gewusste Karten wandern weiter und kommen seltener.'],['Was ist die Vergessenskurve?','Ohne Wiederholung sinkt das Behaltene schnell, zuerst steil, dann flacher (Ebbinghaus 1885).']];
+function V_lernen(){
+  if(!S.cards.length){$('#stage').innerHTML=`<div class="box"><h3>Noch keine Karten</h3><p>Leg im Reiter „Karten“ deine ersten an, füge im Reiter „Stapel &amp; Import“ eine ganze Liste ein oder probier es mit fünf Beispielkarten zum Lernen selbst.</p><div class="row"><button class="btn" id="ex">Beispielkarten laden</button><button class="btn alt" id="nk">Eigene Karte anlegen</button></div></div>`;
+    $('#ex').onclick=()=>{if(!S.decks.includes('Lernen lernen'))S.decks.push('Lernen lernen');EX.forEach(([f,b])=>S.cards.push({id:uid(),d:'Lernen lernen',f,b,box:0,due:dkey(),n:0,ok:0}));S.deck='Lernen lernen';save();draw()};
+    $('#nk').onclick=()=>show('karten');return}
+  if(!sess){const D=due(),tot=S.cards.filter(inDeck);
+    const nxt=tot.filter(c=>c.due>dkey()).map(c=>c.due).sort()[0];
+    $('#stage').innerHTML=`<div class="deckbar"><label>Stapel ${deckSel('dk',true)}</label></div>
+      <div class="ustats"><div><b>${D.length}</b><span>heute fällig</span></div><div><b>${tot.length}</b><span>Karten im Stapel</span></div><div><b>${tot.filter(c=>c.box>=4).length}</b><span>sicher gelernt (Fach 5+)</span></div></div>
+      <div class="row" style="margin-top:18px">${D.length?`<button class="btn" id="go">Lernen starten (${D.length})</button>`:`<p style="margin:0">Für heute ist alles wiederholt. ${nxt?'Nächste Karten fällig am '+dfmt(nxt)+'.':''}</p>`}
+      ${tot.length&&!D.length?'<button class="btn alt" id="all">Trotzdem alle üben</button>':''}</div>
+      <h3 style="margin-top:24px">Verteilung auf die Fächer</h3>
+      <div class="boxes" role="img" aria-label="Karten pro Fach">${IV.map((iv,i)=>{const n=tot.filter(c=>c.box===i).length;const mx=Math.max(1,...IV.map((_,j)=>tot.filter(c=>c.box===j).length));return`<div><span>${n}</span><i style="height:${Math.round(n/mx*70)}px"></i><span>Fach ${i+1}</span></div>`}).join('')}</div>
+      <p class="note">Fach 1: täglich · Fach 2: nach 1 Tag · Fach 3: 3 Tage · Fach 4: 7 Tage · Fach 5: 16 Tage · Fach 6: 35 Tage</p>`;
+    $('#dk').onchange=e=>{S.deck=e.target.value;save();draw()};
+    const g=$('#go');if(g)g.onclick=()=>{sess={q:shuffle(D.map(c=>c.id)),done:0,good:0,again:new Set(),open:false};draw()};
+    const a=$('#all');if(a)a.onclick=()=>{sess={q:shuffle(tot.map(c=>c.id)),done:0,good:0,again:new Set(),open:false,free:true};draw()};
+    return}
+  if(!sess.q.length){$('#stage').innerHTML=`<div class="box" style="text-align:center"><h3>Geschafft</h3><p>${sess.done} Wiederholungen, ${sess.good} davon auf Anhieb gewusst.</p><button class="btn" id="bk">Zurück zur Übersicht</button></div>`;$('#bk').onclick=()=>{sess=null;draw()};return}
+  const c=S.cards.find(x=>x.id===sess.q[0]);if(!c){sess.q.shift();return draw()}
+  $('#stage').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px;font-size:14.5px;color:var(--mute)"><span>Noch ${sess.q.length} Karte${sess.q.length===1?'':'n'}</span><button class="btn alt sm" id="ex2">Beenden</button></div>
+    <div class="fc"><div class="meta">${esc(c.d)} · Fach ${c.box+1}</div><div class="q">${esc(c.f)}</div>${sess.open?`<div class="a">${esc(c.b)}</div>`:''}</div>
+    ${sess.open?`<div class="rate" role="group" aria-label="Wie gut wusstest du es?">
+      <button class="r1" data-r="1">Nochmal<small>Taste 1 · gleich wieder</small></button>
+      <button data-r="2">Schwer<small>Taste 2 · ${lab(c,2)}</small></button>
+      <button data-r="3">Gut<small>Taste 3 · ${lab(c,3)}</small></button>
+      <button class="r4" data-r="4">Leicht<small>Taste 4 · ${lab(c,4)}</small></button></div>`
+    :`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="op" style="min-width:220px">Antwort zeigen</button></div><p class="note" style="text-align:center">Erst selbst überlegen, dann aufdecken. Leertaste deckt auf.</p>`}`;
+  $('#ex2').onclick=()=>{sess=null;draw()};
+  const op=$('#op');if(op){op.onclick=()=>{sess.open=true;draw();const b=$('[data-r="3"]');b&&b.focus()};op.focus()}
+  $$('[data-r]').forEach(b=>b.onclick=()=>rate(c,+b.dataset.r))}
+function nb(c,r){return r===1?0:r===2?Math.max(1,c.box):r===3?Math.min(5,c.box+1):Math.min(5,c.box+2)}
+function lab(c,r){const b=nb(c,r),d=r===2?Math.max(1,Math.round(IV[b]/2)):IV[b];return d<=1?'morgen':'in '+d+' Tagen'}
+function rate(c,r){sess.done++;if(r>1&&!sess.again.has(c.id))sess.good++;
+  {c.n=(c.n||0)+1;if(r>1)c.ok=(c.ok||0)+1;
+    if(r===1){c.box=0;c.due=dkey();sess.again.add(c.id);sess.q.push(sess.q.shift())}
+    else{c.box=nb(c,r);c.due=addDays(r===2?Math.max(1,Math.round(IV[c.box]/2)):Math.max(1,IV[c.box]));sess.q.shift()}}
+  sess.open=false;save();draw()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let edit=null,filt='';
+function V_karten(){const L=S.cards.filter(inDeck).filter(c=>!filt||(c.f+' '+c.b).toLowerCase().includes(filt));const e=edit&&S.cards.find(c=>c.id===edit);
+  $('#stage').innerHTML=`<form id="cf" class="box">
+     <h3>${e?'Karte bearbeiten':'Neue Karte'}</h3>
+     <label class="f" for="cfr">Vorderseite <small>(Frage)</small></label><textarea id="cfr" maxlength="600" style="min-height:64px">${esc(e?e.f:'')}</textarea>
+     <label class="f" for="cba">Rückseite <small>(Antwort)</small></label><textarea id="cba" maxlength="1200" style="min-height:64px">${esc(e?e.b:'')}</textarea>
+     <div class="row" style="margin-top:10px"><label>Stapel ${deckSel('cdk')}</label><button class="btn">${e?'Speichern':'Karte anlegen'}</button>${e?'<button type="button" class="btn alt" id="ce">Abbrechen</button>':''}</div>
+     ${e?'':'<p class="note">Tipp: Mit Strg/Cmd + Enter speichern, das Feld leert sich für die nächste Karte.</p>'}</form>
+   <div class="deckbar" style="margin-top:22px"><label>Zeigen ${deckSel('dk',true)}</label><input type="text" id="fs" placeholder="Karten durchsuchen" value="${esc(filt)}" style="flex:1 1 200px"></div>
+   <div>${L.map(c=>`<div class="crow"><span>${esc(c.f)}</span><span class="b">${esc(c.b)}</span><span class="s">Fach ${c.box+1} · ${c.due<=dkey()?'fällig':dfmt(c.due)}</span><span style="white-space:nowrap"><button class="btn alt sm" data-e="${c.id}">Ändern</button><button class="udel" data-x="${c.id}" aria-label="Karte löschen">×</button></span></div>`).join('')||'<p class="empty">Keine Karten in dieser Auswahl.</p>'}</div>`;
+  const fr=$('#cfr'),ba=$('#cba');
+  $('#cf').onsubmit=ev=>{ev.preventDefault();const f=fr.value.trim(),b=ba.value.trim();if(!f||!b){(f?ba:fr).focus();toast('Bitte beide Seiten ausfüllen');return}const d=$('#cdk').value;
+    if(e){e.f=f;e.b=b;e.d=d;edit=null;toast('Gespeichert')}else{S.cards.push({id:uid(),d,f,b,box:0,due:dkey(),n:0,ok:0});toast('Karte angelegt')}save();draw();$('#cfr').focus()};
+  [fr,ba].forEach(t=>t.onkeydown=ev=>{if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey))$('#cf').requestSubmit()});
+  const ce=$('#ce');if(ce)ce.onclick=()=>{edit=null;draw()};
+  $('#dk').onchange=ev=>{S.deck=ev.target.value;save();draw()};
+  $('#fs').oninput=ev=>{filt=ev.target.value.toLowerCase();const p=ev.target.selectionStart;draw();const n=$('#fs');n.focus();n.setSelectionRange(p,p)};
+  $$('[data-e]').forEach(b=>b.onclick=()=>{edit=b.dataset.e;draw();window.scrollTo({top:$('#cf').getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
+  $$('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Karte löschen?')){S.cards=S.cards.filter(c=>c.id!==b.dataset.x);save();draw()}})}
+function V_stapel(){
+  $('#stage').innerHTML=`<div class="split"><div>
+   <h3>Stapel</h3>
+   ${S.decks.map((d,i)=>`<div class="dk"><b>${esc(d)}</b><span class="note" style="margin:0">${S.cards.filter(c=>c.d===d).length} Karten</span><button class="btn alt sm" data-rn="${i}">Umbenennen</button>${S.decks.length>1?`<button class="udel" data-dx="${i}" aria-label="Stapel löschen">×</button>`:''}</div>`).join('')}
+   <form id="nd" class="row" style="margin-top:10px"><input type="text" id="ndn" maxlength="40" placeholder="Neuer Stapel, z. B. Spanisch" style="flex:1 1 180px"><button class="btn sm">Anlegen</button></form>
+   <h3 style="margin-top:24px">Exportieren</h3>
+   <p class="note" style="margin:0 0 8px">Kopiert alle Karten als Text, eine pro Zeile im Format „Frage ; Antwort“. So kannst du sie sichern oder auf ein anderes Gerät übertragen.</p>
+   <button class="btn alt sm" id="exp">Alle Karten kopieren</button>
+  </div><div>
+   <h3>Liste einfügen</h3>
+   <p class="note" style="margin:0 0 8px">Eine Karte pro Zeile. Frage und Antwort trennst du mit Semikolon, Tabulator oder „ - “. Funktioniert auch mit Spalten aus Excel.</p>
+   <textarea id="imp" style="min-height:170px" placeholder="Hund ; perro&#10;Katze ; gato&#10;Haus ; casa"></textarea>
+   <div class="row" style="margin-top:8px"><label>in Stapel ${deckSel('idk')}</label><button class="btn sm" id="ib">Importieren</button></div>
+   <p class="note" id="io"></p>
+  </div></div>`;
+  $('#nd').onsubmit=e=>{e.preventDefault();const v=$('#ndn').value.trim();if(!v)return;if(S.decks.includes(v)){toast('Gibt es schon');return}S.decks.push(v);save();draw()};
+  $$('[data-rn]').forEach(b=>b.onclick=()=>{const o=S.decks[b.dataset.rn],v=(prompt('Neuer Name für „'+o+'“',o)||'').trim();if(!v||v===o||S.decks.includes(v))return;S.decks[b.dataset.rn]=v;S.cards.forEach(c=>{if(c.d===o)c.d=v});if(S.deck===o)S.deck=v;save();draw()});
+  $$('[data-dx]').forEach(b=>b.onclick=()=>{const o=S.decks[b.dataset.dx],n=S.cards.filter(c=>c.d===o).length;if(!confirm('Stapel „'+o+'“ mit '+n+' Karten löschen?'))return;S.decks.splice(b.dataset.dx,1);S.cards=S.cards.filter(c=>c.d!==o);if(S.deck===o)S.deck='*';save();draw()});
+  $('#exp').onclick=()=>copyText(S.cards.map(c=>c.d+' | '+c.f.replace(/\n/g,' ')+' ; '+c.b.replace(/\n/g,' ')).join('\n')||'(keine Karten)');
+  $('#ib').onclick=()=>{const d=$('#idk').value;let n=0,bad=0;$('#imp').value.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;let m=l.split('\t');if(m.length<2)m=l.split(/\s*;\s*/);if(m.length<2)m=l.split(' - ');if(m.length<2){bad++;return}const f=m[0].trim(),b=m.slice(1).join(' ; ').trim();if(!f||!b){bad++;return}S.cards.push({id:uid(),d,f,b,box:0,due:dkey(),n:0,ok:0});n++});save();$('#imp').value='';$('#io').textContent=n+' Karten importiert'+(bad?', '+bad+(bad===1?' Zeile':' Zeilen')+' ohne Trennzeichen übersprungen':'')+'.';toast(n+' Karten importiert')}}
+const views={lernen:()=>{cur='lernen';V_lernen()},karten:()=>{cur='karten';V_karten()},stapel:()=>{cur='stapel';V_stapel()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,'lernen');
+document.addEventListener('keydown',e=>{if(cur!=='lernen'||!sess||!sess.q.length||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(!sess.open&&(e.key===' '||e.key==='Enter')){e.preventDefault();sess.open=true;draw();return}
+  if(sess.open&&/^[1-4]$/.test(e.key)){e.preventDefault();const c=S.cards.find(x=>x.id===sess.q[0]);c&&rate(c,+e.key)}});
+}
+</script>
+</body>
+</html>

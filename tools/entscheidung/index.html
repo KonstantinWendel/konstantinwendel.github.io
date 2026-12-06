@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entscheidungshelfer: Optionen gewichten, 10-10-10 und Pre-Mortem</title>
+<meta name="description" content="Entscheidungshelfer für schwierige Entscheidungen: Ist sie umkehrbar? Optionen nach gewichteten Kriterien bewerten, die 10-10-10-Frage stellen und mit einem Pre-Mortem Risiken finden. Mit Zusammenfassung zum Kopieren. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/entscheidung/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE a thoughtful friend with a notepad, never decides for you
+   IDEA a decision on one sheet: options as columns, criteria as rows, a bar for each option's score
+   PICTURE input table, horizontal result bars, a short summary card
+   COLOUR blue bars, the leading option in yellow
+   LAYOUT tabs as steps; table scrolls sideways on phones */
+.dsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin-top:12px}
+.tbl table{border-collapse:collapse;min-width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle;font-size:15px}
+.tbl th{font-weight:700;white-space:nowrap}
+.tbl select{min-height:38px;padding:0 6px}
+.tbl input[type=text]{min-width:130px}
+.res{display:grid;gap:10px;margin-top:10px}
+.res .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 56px;gap:10px;align-items:center}
+.res .r b{overflow-wrap:anywhere}
+.res .r .umeter{height:18px;border-radius:9px}
+.res .r.top .umeter>i{background:var(--markS)}
+.res .r span{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.door{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:8px}
+.ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.ten .card h3{font-size:18px}
+.risk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:start;margin:8px 0}
+@media(max-width:600px){.risk{grid-template-columns:minmax(0,1fr) auto}.risk textarea:nth-child(2){grid-column:1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Entscheidungshelfer</h1>
+  <p class="lead">Eine schwierige Entscheidung in vier Schritten: Erst prüfen, wie viel auf dem Spiel steht. Dann Optionen nach dem bewerten, was dir wichtig ist, in die Zukunft schauen und vom möglichen Scheitern her denken.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="start">1. Einordnen</button>
+      <button type="button" role="tab" data-t="matrix">2. Gewichten</button>
+      <button type="button" role="tab" data-t="zehn">3. 10-10-10</button>
+      <button type="button" role="tab" data-t="pre">4. Pre-Mortem</button>
+      <button type="button" role="tab" data-t="fazit">Fazit</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Zwei Arten von Türen</h3><p>Manche Entscheidungen lassen sich leicht rückgängig machen, andere kaum. Für die ersten lohnt sich langes Abwägen selten: lieber schnell entscheiden und lernen. Gründlichkeit gehört zu den schwer umkehrbaren.</p><small>Jeff Bezos, Brief an die Aktionäre 2015</small></div>
+    <div><h3>Kriterien vorher festlegen</h3><p>Wer erst Kriterien und Gewichte bestimmt und dann die Optionen bewertet, entscheidet weniger nach dem ersten Eindruck. Das Bauchgefühl ist danach eine gute zusätzliche Stimme, aber nicht die einzige.</p><small>Kahneman, Sibony &amp; Sunstein, „Noise“ (2021)</small></div>
+    <div><h3>Vom Scheitern her denken</h3><p>Beim Pre-Mortem stellst du dir vor, die Entscheidung sei schiefgegangen, und suchst die Gründe. So finden Menschen deutlich mehr mögliche Probleme als bei der Frage „Was könnte schiefgehen?“.</p><small>Klein 2007; Mitchell, Russo &amp; Pennington 1989</small></div>
+    <div><h3>Zeitlicher Abstand</h3><p>Die 10-10-10-Frage (Suzy Welch) hilft, kurzfristige Gefühle wie Angst oder Scham nicht zu überschätzen. Aus der Ferne betrachtet entscheiden Menschen oft weiser.</p><small>Grossmann &amp; Kross 2014, Salomons Paradox</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Entscheidungen bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='entscheidung';
+const S=Object.assign({cur:null,list:{}},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let cur='start';
+const D=()=>S.list[S.cur];
+function newD(name){const id=uid();S.list[id]={name,created:dkey(),door:'',stake:'',opts:['',''],crit:[{n:'',w:3},{n:'',w:3}],sc:{},t10:{},pm:[{r:'',g:''}],gut:'',final:''};S.cur=id;save()}
+function head(){const ids=Object.keys(S.list);return `<div class="dsel"><label>Entscheidung <select id="ds">${ids.map(i=>`<option value="${i}" ${i===S.cur?'selected':''}>${esc(S.list[i].name)}</option>`).join('')}</select></label><button class="btn alt sm" id="dn">Neue Entscheidung</button><button class="udel" id="dx" aria-label="Entscheidung löschen" title="Löschen">×</button></div>`}
+function wireHead(){$('#ds').onchange=e=>{S.cur=e.target.value;save();draw()};$('#dn').onclick=()=>{S.cur=null;save();show('start')};$('#dx').onclick=()=>{if(!confirm('„'+D().name+'“ löschen?'))return;delete S.list[S.cur];S.cur=Object.keys(S.list)[0]||null;save();draw()}}
+function need(){if(D())return false;$('#stage').innerHTML=`<p class="empty">Leg zuerst im Schritt „1. Einordnen“ eine Entscheidung an.</p>`;return true}
+const opts=d=>d.opts.map((o,i)=>[i,o.trim()]).filter(x=>x[1]);
+function V_start(){const d=D();
+  if(!d){$('#stage').innerHTML=`<div class="box" style="max-width:640px"><h3>Worum geht es?</h3><p class="note" style="margin:0 0 8px">Formuliere die Entscheidung als Frage.</p><form id="nf" class="row"><input type="text" id="nn" maxlength="100" placeholder="z. B. Soll ich den Job in Hamburg annehmen?" style="flex:1 1 260px"><button class="btn">Anlegen</button></form>
+    ${Object.keys(S.list).length?`<p class="note">Oder <a href="#" id="back">zurück zu deinen gespeicherten Entscheidungen</a>.</p>`:''}</div>`;
+    $('#nf').onsubmit=e=>{e.preventDefault();const v=$('#nn').value.trim();if(!v){$('#nn').focus();return}newD(v);draw()};
+    const b=$('#back');if(b)b.onclick=e=>{e.preventDefault();S.cur=Object.keys(S.list)[0];save();draw()};return}
+  $('#stage').innerHTML=head()+`<h2 style="font-size:24px">${esc(d.name)}</h2>
+   <h3 style="margin-top:14px">Lässt sich die Entscheidung rückgängig machen?</h3>
+   <div class="door">${[['2','Ja, leicht','Ausprobieren und bei Bedarf umsteuern ist möglich.'],['1','Nur schwer oder gar nicht','Ein Rückweg wäre teuer, langwierig oder unmöglich.']].map(([k,t,s])=>`<button type="button" class="pick" data-door="${k}" aria-pressed="${d.door===k}"><b>${t}</b><br><span class="note">${s}</span></button>`).join('')}</div>
+   ${d.door==='2'?'<div class="box" style="margin-top:12px"><b>Dann nicht zu lange grübeln.</b> Leg eine Frist fest, entscheide mit etwa 70 Prozent der Informationen, die du gern hättest, und beobachte, was passiert. Die Schritte 2 bis 4 helfen trotzdem, wenn du unsicher bist.</div>':d.door==='1'?'<div class="box" style="margin-top:12px"><b>Dann lohnt sich Gründlichkeit.</b> Geh alle Schritte durch, schlaf mindestens eine Nacht darüber und sprich mit jemandem, der die Sache nüchtern sieht.</div>':''}
+   <h3 style="margin-top:20px">Welche Optionen gibt es?</h3>
+   <p class="note" style="margin:0 0 6px">Gibt es mehr als „ja oder nein“? Oft ist eine dritte Option die beste: später, teilweise, anders.</p>
+   ${d.opts.map((o,i)=>`<div class="row" style="margin:6px 0"><input type="text" data-o="${i}" maxlength="60" value="${esc(o)}" placeholder="Option ${String.fromCharCode(65+i)}" style="flex:1 1 220px">${d.opts.length>2?`<button class="udel" data-ox="${i}" aria-label="Option entfernen">×</button>`:''}</div>`).join('')}
+   ${d.opts.length<6?'<button class="btn alt sm" id="oa">Option hinzufügen</button>':''}
+   <div class="row" style="margin-top:20px"><button class="btn" id="nx">Weiter zu „Gewichten“</button></div>`;
+  wireHead();
+  $$('[data-door]').forEach(b=>b.onclick=()=>{d.door=b.dataset.door;save();draw()});
+  $$('[data-o]').forEach(e=>e.oninput=()=>{d.opts[e.dataset.o]=e.value;save()});
+  $$('[data-ox]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ox;d.opts.splice(i,1);const sc={};Object.entries(d.sc).forEach(([k,v])=>{const[o,c]=k.split('_').map(Number);if(o!==i)sc[(o>i?o-1:o)+'_'+c]=v});d.sc=sc;const t={};Object.entries(d.t10).forEach(([k,v])=>{const o=+k.split('_')[0];if(o!==i)t[(o>i?o-1:o)+'_'+k.split('_')[1]]=v});d.t10=t;save();draw()});
+  const oa=$('#oa');if(oa)oa.onclick=()=>{d.opts.push('');save();draw();$$('[data-o]').pop().focus()};
+  $('#nx').onclick=()=>show('matrix')}
+function score(d){const O=opts(d),C=d.crit.filter(c=>c.n.trim());const W=C.reduce((a,c)=>a+ +c.w,0)||1;
+  return O.map(([i,o])=>{let s=0,n=0;d.crit.forEach((c,j)=>{if(!c.n.trim())return;const v=d.sc[i+'_'+j];if(v){s+=v*c.w;n++}});return{i,o,v:s/W/5*100,full:n===C.length}}).sort((a,b)=>b.v-a.v)}
+function V_matrix(){if(need())return;const d=D(),O=opts(d);
+  if(O.length<2){$('#stage').innerHTML=head()+'<p>Trag in Schritt 1 mindestens zwei Optionen ein.</p>';wireHead();return}
+  const R=score(d),C=d.crit.filter(c=>c.n.trim());
+  $('#stage').innerHTML=head()+`<p class="intro">Was ist dir bei dieser Entscheidung wichtig? Trag Kriterien ein und gib jedem ein Gewicht. Bewerte dann jede Option von 1 (schlecht) bis 5 (sehr gut).</p>
+   <div class="tbl"><table><thead><tr><th>Kriterium</th><th>Gewicht</th>${O.map(([i,o])=>`<th>${esc(o)}</th>`).join('')}<th></th></tr></thead><tbody>
+   ${d.crit.map((c,j)=>`<tr><td><input type="text" data-cn="${j}" maxlength="50" value="${esc(c.n)}" placeholder="${['z. B. Geld','z. B. Freiheit','z. B. Nähe zu Freunden','z. B. Lernen','z. B. Sicherheit'][j%5]}"></td>
+     <td><select data-cw="${j}" aria-label="Gewicht">${[1,2,3,4,5].map(w=>`<option value="${w}" ${+c.w===w?'selected':''}>${['','unwichtig','eher unwichtig','mittel','wichtig','sehr wichtig'][w]}</option>`).join('')}</select></td>
+     ${O.map(([i])=>`<td><select data-sc="${i}_${j}" aria-label="Bewertung"><option value="">–</option>${[1,2,3,4,5].map(v=>`<option ${d.sc[i+'_'+j]==v?'selected':''}>${v}</option>`).join('')}</select></td>`).join('')}
+     <td>${d.crit.length>1?`<button class="udel" data-cx="${j}" aria-label="Kriterium entfernen">×</button>`:''}</td></tr>`).join('')}
+   </tbody></table></div>
+   <button class="btn alt sm" id="ca" style="margin-top:8px">Kriterium hinzufügen</button>
+   <h3 style="margin-top:22px">Ergebnis</h3>
+   ${C.length?`<div class="res">${R.map((r,k)=>`<div class="r ${k===0&&r.v>0?'top':''}"><b>${esc(r.o)}</b><div class="umeter"><i style="width:${r.v.toFixed(0)}%"></i></div><span>${r.v.toFixed(0)}</span></div>`).join('')}</div>
+    <p class="note">Punkte von 0 bis 100, gewichtet. ${R.some(r=>!r.full)?'Noch nicht alle Felder bewertet.':''}</p>
+    <div class="box" style="margin-top:14px"><b>Bauch-Check:</b> Wie fühlt sich das Ergebnis an? Wenn du enttäuscht bist, dass „${esc(R[0].o)}“ vorne liegt, fehlt vermutlich ein Kriterium, das dir in Wahrheit viel bedeutet. Trag es ein.
+    <label class="f" for="gut">Mein Bauchgefühl dazu</label><textarea id="gut" maxlength="600" style="min-height:60px">${esc(d.gut)}</textarea></div>`:'<p class="empty">Trag mindestens ein Kriterium ein.</p>'}`;
+  wireHead();
+  const keep=f=>{const y=scrollY;f();save();draw();scrollTo(0,y)};
+  $$('[data-cn]').forEach(e=>{e.oninput=()=>{d.crit[e.dataset.cn].n=e.value;save()};e.onchange=()=>keep(()=>{})});
+  $$('[data-cw]').forEach(e=>e.onchange=()=>keep(()=>{d.crit[e.dataset.cw].w=+e.value}));
+  $$('[data-sc]').forEach(e=>e.onchange=()=>keep(()=>{if(e.value)d.sc[e.dataset.sc]=+e.value;else delete d.sc[e.dataset.sc]}));
+  $$('[data-cx]').forEach(b=>b.onclick=()=>keep(()=>{const j=+b.dataset.cx;d.crit.splice(j,1);const sc={};Object.entries(d.sc).forEach(([k,v])=>{const[o,c]=k.split('_').map(Number);if(c!==j)sc[o+'_'+(c>j?c-1:c)]=v});d.sc=sc}));
+  $('#ca').onclick=()=>{d.crit.push({n:'',w:3});save();draw();$$('[data-cn]').pop().focus()};
+  const g=$('#gut');if(g)g.oninput=()=>{d.gut=g.value;save()}}
+function V_zehn(){if(need())return;const d=D(),O=opts(d);
+  $('#stage').innerHTML=head()+`<p class="intro">Stell dir für jede Option vor, du hättest dich dafür entschieden. Wie wirst du dich damit fühlen: in 10 Minuten, in 10 Monaten, in 10 Jahren?</p>
+   ${O.length?`<div class="ten">${O.map(([i,o])=>`<div class="card"><h3>${esc(o)}</h3>${[['m','In 10 Minuten'],['mo','In 10 Monaten'],['j','In 10 Jahren']].map(([k,l])=>`<label class="f" for="t_${i}_${k}">${l}</label><textarea id="t_${i}_${k}" data-t="${i}_${k}" maxlength="400" style="min-height:56px">${esc(d.t10[i+'_'+k]||'')}</textarea>`).join('')}</div>`).join('')}</div>
+   <p class="note">Achte auf den Unterschied: Was in 10 Minuten unangenehm ist (ein schwieriges Gespräch, eine Absage), ist in 10 Jahren oft bedeutungslos. Und umgekehrt.</p>`:'<p>Trag in Schritt 1 zuerst Optionen ein.</p>'}`;
+  wireHead();$$('[data-t]').forEach(e=>e.oninput=()=>{d.t10[e.dataset.t]=e.value;save()})}
+function V_pre(){if(need())return;const d=D(),R=score(d),fav=R[0]&&R[0].v>0?R[0].o:(opts(d)[0]||[0,'deine bevorzugte Option'])[1];
+  $('#stage').innerHTML=head()+`<div class="box"><p style="margin:0">Stell dir vor: Es ist ein Jahr später. Du hast dich für <b>„${esc(fav)}“</b> entschieden, und es ist <b>richtig schiefgegangen</b>. Schreib die Geschichte, wie es dazu kam. Was waren die Gründe?</p></div>
+   <div class="risk" style="font-weight:600;font-size:14.5px;margin-top:16px"><span>Was ist schiefgegangen?</span><span>Was kann ich vorher dagegen tun?</span><span></span></div>
+   ${d.pm.map((p,i)=>`<div class="risk"><textarea data-pr="${i}" maxlength="300" style="min-height:56px" placeholder="z. B. Ich habe mich in der neuen Stadt einsam gefühlt">${esc(p.r)}</textarea><textarea data-pg="${i}" maxlength="300" style="min-height:56px" placeholder="z. B. Vorher zwei Wochenenden hinfahren, Sportverein suchen">${esc(p.g)}</textarea><button class="udel" data-px="${i}" aria-label="Entfernen">×</button></div>`).join('')}
+   <button class="btn alt sm" id="pa">Weiteren Grund hinzufügen</button>
+   <p class="note">Ziel sind fünf bis zehn Gründe. Wenn ein Grund dich nachdenklich macht und sich nicht abfangen lässt, ist das ein wichtiges Signal.</p>`;
+  wireHead();
+  $$('[data-pr]').forEach(e=>e.oninput=()=>{d.pm[e.dataset.pr].r=e.value;save()});
+  $$('[data-pg]').forEach(e=>e.oninput=()=>{d.pm[e.dataset.pg].g=e.value;save()});
+  $$('[data-px]').forEach(b=>b.onclick=()=>{d.pm.splice(b.dataset.px,1);if(!d.pm.length)d.pm.push({r:'',g:''});save();draw()});
+  $('#pa').onclick=()=>{d.pm.push({r:'',g:''});save();draw();$$('[data-pr]').pop().focus()}}
+function summary(d){const R=score(d);let t='Entscheidung: '+d.name+'\n';
+  if(d.door)t+=(d.door==='2'?'Leicht umkehrbar.':'Schwer umkehrbar.')+'\n';
+  if(R.length&&d.crit.some(c=>c.n.trim()))t+='\nGewichtete Bewertung:\n'+R.map(r=>'- '+r.o+': '+r.v.toFixed(0)+' Punkte').join('\n')+'\nKriterien: '+d.crit.filter(c=>c.n.trim()).map(c=>c.n+' ('+c.w+')').join(', ')+'\n';
+  if(d.gut)t+='\nBauchgefühl: '+d.gut+'\n';
+  const tt=opts(d).map(([i,o])=>{const x=[['m','10 Minuten'],['mo','10 Monate'],['j','10 Jahre']].map(([k,l])=>d.t10[i+'_'+k]?'  '+l+': '+d.t10[i+'_'+k]:'').filter(Boolean);return x.length?o+':\n'+x.join('\n'):''}).filter(Boolean);
+  if(tt.length)t+='\n10-10-10:\n'+tt.join('\n')+'\n';
+  const pm=d.pm.filter(p=>p.r.trim());if(pm.length)t+='\nPre-Mortem:\n'+pm.map(p=>'- '+p.r+(p.g?' → '+p.g:'')).join('\n')+'\n';
+  if(d.final)t+='\nMeine Entscheidung: '+d.final+'\n';return t}
+function V_fazit(){if(need())return;const d=D(),R=score(d);
+  $('#stage').innerHTML=head()+`<div class="split"><div>
+   <h3>Was die Schritte sagen</h3>
+   ${R.length&&d.crit.some(c=>c.n.trim())?`<p>Nach deiner Gewichtung liegt <b>„${esc(R[0].o)}“</b> vorn${R[1]?` (${R[0].v.toFixed(0)} zu ${R[1].v.toFixed(0)} Punkten)`:''}.${R[1]&&R[0].v-R[1].v<8?' Der Abstand ist klein: Beide Optionen sind vertretbar, und du kannst kaum völlig falsch liegen.':''}</p>`:'<p class="note">Noch keine Bewertung in Schritt 2.</p>'}
+   ${d.pm.filter(p=>p.r.trim()).length?`<p>Du hast ${d.pm.filter(p=>p.r.trim()).length} mögliche Probleme gefunden, für ${d.pm.filter(p=>p.r.trim()&&p.g.trim()).length} davon gibt es schon eine Gegenmaßnahme.</p>`:''}
+   <label class="f" for="fin">Meine Entscheidung und der erste Schritt</label><textarea id="fin" maxlength="600" placeholder="z. B. Ich nehme den Job an. Erster Schritt: morgen zusagen und Wohnungssuche starten.">${esc(d.final)}</textarea>
+   <div class="row" style="margin-top:12px"><button class="btn" id="cp">Zusammenfassung kopieren</button><button class="btn alt" onclick="print()">Drucken</button></div>
+  </div><div><h3>Vorschau</h3><div class="out" id="sum" style="font-size:15px">${esc(summary(d))}</div></div></div>`;
+  wireHead();
+  $('#fin').oninput=e=>{d.final=e.target.value;save();$('#sum').textContent=summary(d)};
+  $('#cp').onclick=()=>copyText(summary(d))}
+const views={start:()=>{cur='start';V_start()},matrix:()=>{cur='matrix';V_matrix()},zehn:()=>{cur='zehn';V_zehn()},pre:()=>{cur='pre';V_pre()},fazit:()=>{cur='fazit';V_fazit()}};
+function draw(){views[cur]()}
+if(S.cur&&!S.list[S.cur])S.cur=Object.keys(S.list)[0]||null;
+const show=makeTabs(views,'start');
+}
+</script>
+</body>
+</html>
