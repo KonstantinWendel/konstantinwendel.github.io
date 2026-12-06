@@ -2,7 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkzeuge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
+<script src="/assets/app.js?v=1" defer></script>
 <title>Logiktest</title>
 <meta name="description" content="Kostenloser Logiktest mit Matrizen, Zahlenreihen und Analogien. Unbegrenzt üben mit Erklärungen oder einen Test mit 15 Aufgaben machen. Ohne Anmeldung.">
 <link rel="canonical" href="https://konstantinwendel.de/tools/logiktest/">
@@ -115,6 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media(max-width:800px){.task,.res,.start,.info{grid-template-columns:minmax(0,1fr)}.mx{max-width:380px;margin:0 auto}}
 @media(max-width:600px){.series span{min-width:52px;height:54px}.ri{grid-template-columns:2em minmax(0,1fr)}.ri svg{display:none}}
 </style>
+<link rel="stylesheet" href="/assets/app.css?v=1">
 </head>
 <body>
 <svg class="defs" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="f0" width="7" height="7"/><line class="hl" x1="1.5" y1="0" x2="1.5" y2="7"/></pattern></defs></svg>

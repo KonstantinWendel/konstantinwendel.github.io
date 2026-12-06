@@ -2,7 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkzeuge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
+<script src="/assets/app.js?v=1" defer></script>
 <title>Reaktionstraining: 6 Spiele aus der Forschung (Stroop, Flanker, Go/No-Go)</title>
 <meta name="description" content="Trainiere und miss deine Reaktionszeit mit sechs Spielen aus der kognitiven Forschung: einfache Reaktion, Wahlreaktion, Go/No-Go, Flanker, Stroop und Blickfeld-Tempo. Mit Verlauf und ehrlicher Einordnung, was Training bringt. Ohne Anmeldung.">
 <link rel="canonical" href="https://konstantinwendel.de/tools/reaktion/">
@@ -54,6 +65,7 @@
 .kv{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:4px}
 .kv b{color:var(--ink);font-variant-numeric:tabular-nums}
 </style>
+<link rel="stylesheet" href="/assets/app.css?v=1">
 </head>
 <body>
 <header class="band desk" style="padding-bottom:8px"><div class="wrap">

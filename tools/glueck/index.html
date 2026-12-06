@@ -2,7 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkzeuge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
+<script src="/assets/app.js?v=1" defer></script>
 <title>Glücklicher werden: wissenschaftlich belegte Strategien mit kleinen Übungen</title>
 <meta name="description" content="Was laut Forschung wirklich glücklicher macht: Dankbarkeit, Freundlichkeit, Genießen, Beziehungen, Natur und mehr. Jede Strategie mit kleiner Übung, dazu Stimmungs-Tagebuch und Lebenszufriedenheits-Test. Ohne Anmeldung.">
 <link rel="canonical" href="https://konstantinwendel.de/tools/glueck/">
@@ -49,6 +60,7 @@
 .big{font:700 54px/1 var(--serif)}
 @media(max-width:560px){.gd{grid-template-columns:22px minmax(0,1fr)}.gd input:last-child{grid-column:2}.dot{width:40px;height:40px}}
 </style>
+<link rel="stylesheet" href="/assets/app.css?v=1">
 </head>
 <body>
 <header class="band desk" style="padding-bottom:8px"><div class="wrap">
@@ -246,7 +258,7 @@ function vHist(){
   const fc={};Object.values(S.day).forEach(d=>d.f.forEach(f=>fc[f]=(fc[f]||0)+1));
   /* best mood days vs. focus */
   stage.innerHTML='<h2>Dein Verlauf</h2><div class="cards" style="margin:14px 0 24px">'
-   +'<div class="card"><span class="big">'+avg+'</span><p>Ø Stimmung, letzte 30 Tage ('+got.length+(got.length===1?' Eintrag)':' Einträge)')</p></div>'
+   +'<div class="card"><span class="big">'+avg+'</span><p>Ø Stimmung, letzte 30 Tage ('+got.length+(got.length===1?' Eintrag)':' Einträge)')+'</p></div>'
    +'<div class="card"><span class="big">'+streak+'</span><p>Tage in Folge mit guten Dingen</p></div>'
    +'<div class="card"><span class="big">'+goodN+'</span><p>gute Dinge insgesamt aufgeschrieben</p></div></div>'
    +'<h3>Stimmung der letzten 30 Tage</h3><div class="chart" role="img" aria-label="Stimmung pro Tag, Durchschnitt '+avg+'">'+ms.map((m,i)=>'<span class="'+(m?'':'x')+'" style="height:'+(m?m*10:2)+'%" title="'+dfmt(days[i])+': '+(m||'kein Eintrag')+'"></span>').join('')+'</div><div class="chartx"><span>'+dfmt(days[0])+'</span><span>heute</span></div>'

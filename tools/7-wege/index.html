@@ -2,7 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkzeuge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
+<script src="/assets/app.js?v=1" defer></script>
 <title>Die 7 Wege zur Effektivität: interaktiv nach Stephen Covey</title>
 <meta name="description" content="Die sieben Gewohnheiten von Stephen Covey zum Mitmachen: Einflusskreis, persönliches Leitbild, Eisenhower-Matrix, Win-Win-Vorbereitung, Zuhören und Säge schärfen. Ohne Anmeldung.">
 <link rel="canonical" href="https://konstantinwendel.de/tools/7-wege/">
@@ -57,6 +68,7 @@
 .wk button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
 @media(max-width:700px){.stairs{grid-template-columns:repeat(4,minmax(0,1fr))}.stairs button{border-radius:8px;height:auto!important}.zones{display:none}.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx .vh,.mx .corner{display:none}.role{grid-template-columns:minmax(0,1fr)}.lang{grid-template-columns:minmax(0,1fr)}.lang div:nth-child(even){margin-bottom:8px}}
 </style>
+<link rel="stylesheet" href="/assets/app.css?v=1">
 </head>
 <body>
 <header class="band desk" style="padding-bottom:8px"><div class="wrap">
