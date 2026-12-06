@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glücklicher werden: wissenschaftlich belegte Strategien mit kleinen Übungen</title>
+<meta name="description" content="Was laut Forschung wirklich glücklicher macht: Dankbarkeit, Freundlichkeit, Genießen, Beziehungen, Natur und mehr. Jede Strategie mit kleiner Übung, dazu Stimmungs-Tagebuch und Lebenszufriedenheits-Test. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/glueck/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE warm, encouraging, honest about small effects
+   IDEA a happiness workbench: every strategy a small tool you can use right now
+   PICTURE white sheet on the blue desk; today's page like a diary; strategies as cards with a yellow "try it" action
+   COLOUR ultramarine desk, white paper, highlighter yellow for what you did today
+   TYPE system serif for headings and the gratitude entries, system sans for UI
+   LAYOUT tabs Heute / Strategien / Zufriedenheit / Verlauf; cards grid; mini tool opens under the cards */
+.mood{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+.dot[aria-pressed=true]{background:var(--markS);border-color:#14110f;color:#14110f}
+.gd{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.gd b{font:700 20px var(--serif);color:var(--mute);text-align:center}
+.foc{display:grid;gap:8px}
+.foc button{display:flex;gap:10px;align-items:center;text-align:left}
+.foc .ck{width:24px;height:24px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:700}
+.foc [aria-pressed=true] .ck{background:#14110f;border-color:#14110f;color:#ffe94d}
+.grp h3.gt{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.card h3{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#mini{margin-top:22px}
+#mini:empty{display:none}
+.mini{border:2px solid var(--ink);border-radius:12px;padding:18px 20px;background:var(--paper)}
+.mini h3{font-size:22px}
+.timer{font:700 48px/1 var(--sans);font-variant-numeric:tabular-nums;margin:10px 0}
+.bar{height:14px;background:var(--soft);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--markS)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1.5px solid var(--ink);padding-top:6px}
+.chart span{flex:1;background:var(--btn);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart span.x{background:var(--line)}
+.chartx{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:4px}
+.memory{font:700 clamp(20px,2.6vw,26px)/1.35 var(--serif);border-left:6px solid var(--markS);padding-left:16px;margin:8px 0}
+.sw{display:grid;gap:14px}
+.sw .q{font-weight:600}
+.sw .sc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.sw .sc button{min-width:44px;height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.sw .sc button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.swl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);max-width:380px}
+.big{font:700 54px/1 var(--serif)}
+@media(max-width:560px){.gd{grid-template-columns:22px minmax(0,1fr)}.gd input:last-child{grid-column:2}.dot{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Glücklicher werden</h1>
+  <p class="lead">Was die Glücksforschung wirklich empfiehlt, jeweils mit einer kleinen Übung, die du sofort machen kannst. Wähl zwei oder drei Strategien, die zu dir passen, und bleib ein paar Wochen dabei.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="heute">Heute</button>
+      <button type="button" role="tab" data-t="strat">Strategien</button>
+      <button type="button" role="tab" data-t="swls">Zufriedenheits-Test</button>
+      <button type="button" role="tab" data-t="hist">Verlauf</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Ehrlich gesagt</h2>
+  <div class="sci">
+    <div><h3>Kleine Effekte, die sich summieren</h3><p>Positive Übungen heben das Wohlbefinden im Schnitt leicht bis mäßig. Das klingt wenig, aber über Monate macht es einen spürbaren Unterschied.</p><small>Sin &amp; Lyubomirsky (2009); Bolier u. a. (2013), Meta-Analysen</small></div>
+    <div><h3>Passung schlägt Pflicht</h3><p>Übungen wirken besser, wenn sie dir liegen und du sie freiwillig machst. Abwechslung hilft gegen Gewöhnung.</p><small>Lyubomirsky &amp; Layous (2013), Person-Aktivität-Passung</small></div>
+    <div><h3>Die „40-Prozent-Regel“ stimmt so nicht</h3><p>Die oft zitierte Zahl, dass 40 Prozent deines Glücks in deiner Hand liegen, gilt heute als zu einfach. Trotzdem: Ein Teil ist beeinflussbar.</p><small>Brown &amp; Rohrer (2019)</small></div>
+    <div><h3>Glück erzwingen geht nach hinten los</h3><p>Wer Glück zu sehr zum Ziel macht, ist oft enttäuschter. Besser: gute Dinge tun und schwierige Gefühle zulassen.</p><small>Mauss u. a. (2011)</small></div>
+  </div>
+  <p class="note" style="margin-top:22px">Wenn du seit mehr als zwei Wochen fast jeden Tag niedergeschlagen bist oder an nichts mehr Freude hast, sprich mit deiner Hausärztin oder deinem Hausarzt. Sofort und anonym erreichbar: TelefonSeelsorge 0800 111 0 111. In akuter Gefahr: 112.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+/* [id, Bereich, Titel, Beleg g/s/p, Text, Quelle, Übung] */
+const ST=[
+ ['gut','dank','Drei gute Dinge','s','Schreib abends drei Dinge auf, die gut liefen, und warum. Das lenkt den Blick auf das, was funktioniert. In der Studie hielt der Effekt bis zu sechs Monate.','Seligman u. a. (2005)','Unter „Heute“ eintragen'],
+ ['brief','dank','Dankbarkeitsbrief','s','Schreib einem Menschen, der viel für dich getan hat, einen Brief und lies ihn ihm vor. Der stärkste kurzfristige Glücksschub aller getesteten Übungen, der nach etwa einem Monat nachlässt.','Seligman u. a. (2005)','Brief schreiben'],
+ ['savor','dank','Bewusst genießen','s','Halte bei etwas Schönem kurz inne und nimm es mit allen Sinnen wahr: den Kaffee, die Sonne, ein Lied. Wer genießt, holt mehr Freude aus denselben Momenten.','Bryant &amp; Veroff (2007); Quoidbach u. a. (2010)','60 Sekunden genießen'],
+ ['kind','menschen','Fünf gute Taten an einem Tag','s','Tu an einem Tag pro Woche fünf kleine Freundlichkeiten. Gebündelt wirkte es in der Studie stärker als verteilt über die Woche.','Lyubomirsky, Sheldon &amp; Schkade (2005)','Freundlichkeits-Tag'],
+ ['kontakt','menschen','Beziehungen pflegen','g','Gute Beziehungen sind der stärkste bekannte Glücksfaktor. Auch kurze Gespräche mit Fremden heben die Stimmung mehr, als wir erwarten.','Harvard Study of Adult Development (Waldinger); Epley &amp; Schroeder (2014)','Meine Menschen'],
+ ['geben','geld','Geld für andere ausgeben','s','Schon kleine Beträge, für andere ausgegeben, machen glücklicher als dieselbe Summe für dich selbst.','Dunn, Aknin &amp; Norton (2008)','Diese Woche geben'],
+ ['zeit','geld','Zeit kaufen, Erlebnisse statt Dinge','s','Gib Geld lieber für Erlebnisse aus und dafür, lästige Aufgaben abzugeben. Wer sich Zeit kauft, ist zufriedener und weniger gestresst.','Whillans u. a. (2017); Van Boven &amp; Gilovich (2003)','Zeitfresser abgeben'],
+ ['bewegung','koerper','Bewegung','g','Regelmäßige Bewegung hebt die Stimmung und wirkt bei leichten Depressionen ähnlich gut wie andere Behandlungen. Schon Spaziergänge zählen.','Noetel u. a. (2024), BMJ, Meta-Analyse','Zum Training-Planer'],
+ ['natur','koerper','Zeit in der Natur','s','Wer mindestens 120 Minuten pro Woche in der Natur verbringt, berichtet deutlich öfter von gutem Wohlbefinden. Wie du die Zeit aufteilst, ist egal.','White u. a. (2019), Scientific Reports','Naturminuten zählen'],
+ ['schlaf','koerper','Gut schlafen','g','Schlechter Schlaf drückt die Stimmung stärker als fast alles andere. Besser schlafen ist einer der wirksamsten Hebel für dein Wohlbefinden.','Scott u. a. (2021), Meta-Analyse','Zum Schlaf-Planer'],
+ ['bps','sinn','Dein bestes mögliches Selbst','s','Stell dir vor, in zehn Jahren ist alles gut gelaufen. Schreib 15 Minuten darüber. Das hebt Optimismus und Stimmung.','King (2001); Sheldon &amp; Lyubomirsky (2006)','15 Minuten schreiben'],
+ ['staerken','sinn','Stärken neu einsetzen','s','Finde deine größten Stärken und setze eine davon jeden Tag auf eine neue Weise ein. Der Effekt hielt in der Studie bis zu sechs Monate.','Seligman u. a. (2005)','Stärken wählen'],
+ ['handy','aufm','Weniger Social Media','s','Wer Social Media auf etwa 30 Minuten am Tag begrenzte, fühlte sich nach drei Wochen weniger einsam und niedergeschlagen. Vergleiche mit anderen drücken die Stimmung.','Hunt u. a. (2018)','Experiment starten'],
+ ['acht','aufm','Achtsamkeit und Atmung','s','Achtsamkeitsübungen verringern Angst und Grübeln leicht bis mäßig. Schon wenige Minuten Atemübung am Tag helfen.','Goyal u. a. (2014); Balban u. a. (2023)','Zu den Atemübungen']
+];
+const AREA={dank:'Dankbarkeit &amp; Genießen',menschen:'Menschen &amp; Freundlichkeit',geld:'Geld &amp; Zeit',koerper:'Körper &amp; Natur',sinn:'Zukunft &amp; Stärken',aufm:'Aufmerksamkeit'};
+const EVL={g:'gut belegt',s:'Studien',p:'Praxis'};
+const VIA=['Kreativität','Neugier','Urteilsvermögen','Liebe zum Lernen','Weisheit','Mut','Ausdauer','Ehrlichkeit','Tatkraft','Liebe','Freundlichkeit','Soziale Intelligenz','Teamgeist','Fairness','Führung','Vergebung','Bescheidenheit','Umsicht','Selbstdisziplin','Sinn für das Schöne','Dankbarkeit','Hoffnung','Humor','Spiritualität'];
+const KIND=['Jemandem ein ehrliches Kompliment machen','Kaffee für jemanden mitbringen','Eine liebe Nachricht schicken','Jemandem den Vortritt lassen','Bei etwas Schwerem helfen','Gut über jemanden sprechen, der nicht da ist','Einen Fremden anlächeln und grüßen','Eine gute Bewertung schreiben','Etwas Gutes spenden','Zuhören, ohne aufs Handy zu schauen'];
+let S=Object.assign({day:{},focus:[],people:[],nature:{},bps:[],swls:[],str:[],strUse:'',give:'',time:'',handy:null},LS.get('glueck',{}));
+const save=()=>LS.set('glueck',S);
+const stage=$('#stage');
+const today=()=>{const k=dkey();S.day[k]=S.day[k]||{m:0,n:'',g:[['',''],['',''],['','']],f:[],k:[]};return S.day[k]};
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d)};
+const byId=id=>ST.find(s=>s[0]===id);
+let swAns=[0,0,0,0,0];
+
+/* ---------- Heute ---------- */
+function vHeute(){
+  const t=today();
+  const foc=S.focus.map(byId).filter(Boolean);
+  stage.innerHTML='<div class="split"><div>'
+   +'<h2>Wie geht es dir heute?</h2><div class="mood" role="group" aria-label="Stimmung von 1 bis 10">'+[1,2,3,4,5,6,7,8,9,10].map(v=>'<button type="button" class="dot" data-m="'+v+'" aria-pressed="'+(t.m===v)+'">'+v+'</button>').join('')+'</div>'
+   +'<p class="note" style="margin-top:4px">1 = sehr schlecht, 10 = großartig</p>'
+   +'<label class="f" for="mn">Was beeinflusst deine Stimmung gerade? <small>(optional)</small></label><input type="text" id="mn" value="'+esc(t.n)+'" maxlength="140">'
+   +'<h2 style="margin-top:28px">Drei gute Dinge</h2><p class="intro" style="margin-bottom:10px">Was lief heute gut, und warum? Auch Kleinigkeiten zählen.</p>'
+   +t.g.map((g,i)=>'<div class="gd"><b>'+(i+1)+'</b><input type="text" data-g="'+i+'" data-p="0" value="'+esc(g[0])+'" placeholder="Was war gut?" aria-label="Gutes Ding '+(i+1)+'"><input type="text" data-g="'+i+'" data-p="1" value="'+esc(g[1])+'" placeholder="Warum ist es passiert?" aria-label="Warum '+(i+1)+'"></div>').join('')
+   +'</div><div>'
+   +'<h2>Deine Fokus-Strategien</h2>'
+   +(foc.length?'<p class="intro" style="margin-bottom:10px">Hake ab, was du heute gemacht hast.</p><div class="foc">'+foc.map(s=>'<button type="button" class="pick" data-f="'+s[0]+'" aria-pressed="'+t.f.includes(s[0])+'"><span class="ck">'+(t.f.includes(s[0])?'✓':'')+'</span><span><b>'+s[2]+'</b></span></button>').join('')+'</div>'
+     :'<p class="empty">Noch keine gewählt. Such dir unter „Strategien“ zwei oder drei aus, die dich ansprechen.</p><button type="button" class="btn" id="toStrat">Strategien ansehen</button>')
+   +'<div class="box" style="margin-top:24px"><h3>Eine schöne Erinnerung</h3><div id="mem"></div></div>'
+   +'</div></div>';
+  stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{t.m=+b.dataset.m;save();stage.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast('Stimmung gespeichert')});
+  $('#mn').oninput=e=>{t.n=e.target.value;save()};
+  stage.querySelectorAll('[data-g]').forEach(i=>i.oninput=()=>{t.g[+i.dataset.g][+i.dataset.p]=i.value;save()});
+  stage.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const id=b.dataset.f;t.f=t.f.includes(id)?t.f.filter(x=>x!==id):[...t.f,id];save();vHeute()});
+  if($('#toStrat'))$('#toStrat').onclick=()=>show('strat');
+  memory();
+}
+function memory(){
+  const all=[];Object.entries(S.day).forEach(([k,d])=>{if(k!==dkey())d.g.forEach(g=>{if(g[0].trim())all.push([k,g])})});
+  const m=$('#mem');if(!m)return;
+  if(!all.length){m.innerHTML='<p class="note" style="margin:6px 0 0">Hier erscheint später zufällig etwas Gutes aus deinen früheren Einträgen. Erinnern ist auch eine Form von Genießen.</p>';return}
+  const [k,g]=all[Math.floor(Math.random()*all.length)];
+  m.innerHTML='<p class="memory">'+esc(g[0])+'</p>'+(g[1]?'<p class="note" style="margin:0">Warum: '+esc(g[1])+'</p>':'')+'<p class="note">Am '+dfmt(k)+' · <button type="button" class="btn alt sm" id="mem2">Andere Erinnerung</button></p>';
+  $('#mem2').onclick=memory;
+}
+
+/* ---------- Strategien ---------- */
+function vStrat(){
+  let h='<h2>14 Strategien, die gut untersucht sind</h2><p class="intro">Markiere bis zu drei als Fokus. Sie erscheinen dann unter „Heute“ zum Abhaken. Jede Strategie hat eine kleine Übung.</p>';
+  Object.entries(AREA).forEach(([a,n])=>{
+    h+='<div class="grp"><h3 class="gt">'+n+'</h3><div class="cards">'+ST.filter(s=>s[1]===a).map(s=>{const on=S.focus.includes(s[0]);return '<article class="card'+(on?' on':'')+'"><h3>'+s[2]+' <span class="ev '+(s[3]==='p'?'':s[3])+'">'+EVL[s[3]]+'</span></h3><p>'+s[4]+'</p><p class="src">'+s[5]+'</p><div class="acts"><button type="button" class="btn sm" data-try="'+s[0]+'">'+s[6]+'</button><button type="button" class="btn alt sm" data-fo="'+s[0]+'" aria-pressed="'+on+'">'+(on?'✓ Im Fokus':'Als Fokus')+'</button></div></article>'}).join('')+'</div></div>';
+  });
+  h+='<div id="mini"></div>';
+  stage.innerHTML=h;
+  stage.querySelectorAll('[data-fo]').forEach(b=>b.onclick=()=>{const id=b.dataset.fo;if(S.focus.includes(id))S.focus=S.focus.filter(x=>x!==id);else{if(S.focus.length>=3){toast('Höchstens drei. Weniger ist hier mehr.');return}S.focus.push(id)}save();const y=scrollY;vStrat();scrollTo(0,y)});
+  stage.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>mini(b.dataset.try));
+}
+function mini(id){
+  const m=$('#mini'),s=byId(id);clearInterval(mini.iv);
+  const links={gut:['Zu „Heute“',()=>show('heute')],bewegung:['/tools/training/'],schlaf:['/tools/schlaf/'],acht:['/tools/atmung/']};
+  if(links[id]){const L=links[id];if(L[1])L[1]();else location.href=L[0];return}
+  let h='<div class="mini"><h3>'+s[2]+'</h3>';
+  if(id==='brief'){
+    h+='<p>Beantworte die Fragen. Daraus entsteht dein Brief. Am stärksten wirkt er, wenn du ihn der Person persönlich vorliest.</p>'
+     +'<label class="f" for="b1">An wen?</label><input type="text" id="b1" placeholder="z. B. Oma, meine alte Lehrerin">'
+     +'<label class="f" for="b2">Was hat diese Person für dich getan?</label><textarea id="b2"></textarea>'
+     +'<label class="f" for="b3">Wie hat das dein Leben beeinflusst?</label><textarea id="b3"></textarea>'
+     +'<label class="f" for="b4">Woran denkst du heute noch oft?</label><textarea id="b4"></textarea>'
+     +'<div class="out" id="bo" style="margin-top:14px"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="bc">Brief kopieren</button></div>';
+  }else if(id==='savor'){
+    h+='<p>Such dir etwas, das gerade schön ist: ein Getränk, Licht, Musik, ein Gesicht. Dann folge den Hinweisen.</p><div class="timer" id="sv">1:00</div><p class="memory" id="svp" style="font-size:20px">Bereit?</p><button type="button" class="btn" id="svgo">Start</button>';
+  }else if(id==='kind'){
+    const t=today();
+    h+='<p>Heute ist dein Freundlichkeits-Tag. Schaffst du fünf? Tippe auf eine Idee oder schreib deine eigene.</p><div class="chips" style="margin:10px 0">'+KIND.map(k=>'<button type="button" class="chip" data-ki="'+esc(k)+'">'+esc(k)+'</button>').join('')+'</div>'
+     +'<div class="row"><input type="text" id="kin" placeholder="Eigene gute Tat" style="flex:1"><button type="button" class="btn" id="kadd">Hinzufügen</button></div>'
+     +'<div class="bar" style="margin:14px 0 6px"><i style="width:'+Math.min(100,t.k.length*20)+'%"></i></div><p class="note" style="margin:0">'+t.k.length+' von 5 heute</p><ul class="list" style="margin-top:8px">'+t.k.map((k,i)=>'<li>✓ '+esc(k)+' <button type="button" class="btn alt sm" data-kr="'+i+'" aria-label="Entfernen">×</button></li>').join('')+'</ul>';
+  }else if(id==='kontakt'){
+    const P=S.people.slice().sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+    h+='<p>Schreib die Menschen auf, die dir wichtig sind. Oben steht, wer am längsten nichts von dir gehört hat.</p><div class="row"><input type="text" id="pn" placeholder="Name" style="flex:1"><button type="button" class="btn" id="padd">Hinzufügen</button></div>'
+     +'<ul class="list" style="margin-top:10px">'+(P.length?P.map(p=>{const i=S.people.indexOf(p);const days=p.d?Math.round((new Date(dkey())-new Date(p.d))/864e5):null;return '<li class="row" style="justify-content:space-between"><span><b>'+esc(p.n)+'</b> <span class="note">'+(days===null?'noch nie eingetragen':days===0?'heute':'vor '+days+(days===1?' Tag':' Tagen'))+'</span></span><span class="row"><button type="button" class="btn sm" data-pc="'+i+'">Heute gemeldet</button><button type="button" class="btn alt sm" data-pr="'+i+'" aria-label="'+esc(p.n)+' entfernen">×</button></span></li>'}).join(''):'<li class="empty">Noch niemand eingetragen.</li>')+'</ul>'
+     +'<p class="note">Kleiner Tipp: Sprich diese Woche auch einen Fremden an, etwa an der Kasse. Die meisten Menschen unterschätzen, wie gut sich das anfühlt.</p>';
+  }else if(id==='natur'){
+    const w=S.nature[weekKey()]||0;
+    h+='<p>Ziel: 120 Minuten pro Woche draußen im Grünen oder am Wasser. Park und Stadtwald zählen.</p><div class="bar" style="margin:12px 0 6px"><i style="width:'+Math.min(100,w/1.2)+'%"></i></div><p><b>'+w+'</b> von 120 Minuten diese Woche'+(w>=120?' · Geschafft!':'')+'</p><div class="row">'+[10,20,30,60].map(v=>'<button type="button" class="btn alt sm" data-na="'+v+'">+ '+v+' Min.</button>').join('')+'<button type="button" class="btn alt sm" data-na="-10">− 10</button></div>';
+  }else if(id==='bps'){
+    const last=S.bps[S.bps.length-1];
+    h+='<p>Stell dir dein Leben in zehn Jahren vor. Alles ist so gut gelaufen, wie es realistisch möglich war. Wie sieht ein normaler Tag aus? Mit wem lebst du, was arbeitest du, worauf bist du stolz? Schreib 15 Minuten, ohne zu korrigieren.</p><div class="row"><div class="timer" id="bt">15:00</div><button type="button" class="btn alt sm" id="bgo">Timer starten</button></div><textarea id="bx" style="min-height:220px;font:17px/1.55 var(--serif)" placeholder="In zehn Jahren …"></textarea><div class="row" style="margin-top:10px"><button type="button" class="btn" id="bsv">Speichern</button></div>'+(last?'<p class="note">Zuletzt geschrieben am '+dfmt(last.d)+'.</p>':'');
+  }else if(id==='staerken'){
+    h+='<p>Welche fünf Eigenschaften beschreiben dich am besten? (Nach der Stärken-Liste von Peterson und Seligman.)</p><div class="chips" style="margin:10px 0">'+VIA.map(v=>'<button type="button" class="chip" data-v="'+v+'" aria-pressed="'+S.str.includes(v)+'">'+v+'</button>').join('')+'</div><label class="f" for="su">Wie setzt du eine davon diese Woche auf eine neue Weise ein?</label><input type="text" id="su" value="'+esc(S.strUse)+'" placeholder="z. B. Neugier: jeden Tag eine Frage stellen, die ich sonst nicht stellen würde">';
+  }else if(id==='geben'){
+    h+='<p>Plane einen kleinen Betrag, etwa 5 bis 20 Euro, für jemand anderen: ein Geschenk, eine Einladung, eine Spende.</p><label class="f" for="gv">Wofür gibst du diese Woche Geld für jemand anderen aus?</label><input type="text" id="gv" value="'+esc(S.give)+'" placeholder="z. B. Kollegin auf einen Kaffee einladen">';
+  }else if(id==='zeit'){
+    h+='<p>Welche Aufgabe raubt dir Zeit und Nerven? Kannst du sie abgeben, automatisieren oder bezahlen?</p><label class="f" for="zv">Mein Zeitfresser und wie ich ihn loswerde</label><input type="text" id="zv" value="'+esc(S.time)+'" placeholder="z. B. Fenster putzen lassen, Einkauf liefern lassen"><p class="note">Und das nächste Mal, wenn du zwischen einem Ding und einem Erlebnis schwankst: Nimm eher das Erlebnis.</p>';
+  }else if(id==='handy'){
+    const H=S.handy;const d=H?Math.round((new Date(dkey())-new Date(H))/864e5)+1:0;
+    h+='<p>Das Experiment: 3 Wochen lang höchstens 30 Minuten Social Media am Tag, also etwa 10 Minuten pro App. Stell das Limit in der Bildschirmzeit deines Handys ein.</p><ul><li>Apps vom Startbildschirm in einen Ordner verschieben</li><li>Benachrichtigungen ausschalten</li><li>Kein Handy im Schlafzimmer</li><li>Accounts entfolgen, nach denen du dich schlechter fühlst</li></ul>'
+     +(H?'<p><b>Tag '+Math.min(d,21)+' von 21</b>'+(d>21?' · Geschafft! Wie fühlst du dich?':'')+'</p><button type="button" class="btn alt sm" id="hstop">Experiment beenden</button>':'<button type="button" class="btn" id="hgo">Experiment heute starten</button>');
+  }
+  h+='<p class="src" style="margin-top:14px">'+s[5]+'</p></div>';
+  m.innerHTML=h;m.scrollIntoView({behavior:'smooth',block:'nearest'});
+  bindMini(id);
+}
+function bindMini(id){
+  if(id==='brief'){const f=()=>{const n=$('#b1').value.trim()||'…';const t='Hallo '+n+',\n\nich wollte dir schon lange etwas sagen. '+($('#b2').value.trim()?'Du hast '+$('#b2').value.trim().replace(/[.!]$/,'')+'.':'')+'\n\n'+($('#b3').value.trim()?'Das hat mein Leben verändert: '+$('#b3').value.trim()+'\n\n':'')+($('#b4').value.trim()?'Bis heute denke ich oft daran, '+$('#b4').value.trim()+'\n\n':'')+'Danke. Von Herzen.';$('#bo').textContent=t};['#b1','#b2','#b3','#b4'].forEach(s=>$(s).oninput=f);f();$('#bc').onclick=()=>copyText($('#bo').textContent)}
+  if(id==='savor'){const P=['Schau genau hin. Farben, Licht, Formen.','Was hörst du?','Was riechst oder schmeckst du?','Was spürst du auf der Haut?','Sag dir innerlich: Das ist schön.','Merke dir den Moment wie ein Foto.'];$('#svgo').onclick=()=>{let s=60;$('#svgo').hidden=true;const tick=()=>{$('#sv').textContent='0:'+String(s).padStart(2,'0');$('#svp').textContent=P[Math.min(5,Math.floor((60-s)/10))];if(s--<=0){clearInterval(mini.iv);$('#svp').textContent='Schön. Genau das ist Genießen.';$('#svgo').hidden=false;$('#svgo').textContent='Nochmal'}};tick();mini.iv=setInterval(tick,1000)}}
+  if(id==='kind'){const t=today();const add=v=>{v=v.trim();if(!v)return;t.k.push(v);save();mini('kind');if(t.k.length===5)toast('Fünf gute Taten. Stark!')};stage.querySelectorAll('[data-ki]').forEach(b=>b.onclick=()=>add(b.dataset.ki));$('#kadd').onclick=()=>add($('#kin').value);$('#kin').onkeydown=e=>{if(e.key==='Enter')add($('#kin').value)};stage.querySelectorAll('[data-kr]').forEach(b=>b.onclick=()=>{t.k.splice(+b.dataset.kr,1);save();mini('kind')})}
+  if(id==='kontakt'){const add=()=>{const v=$('#pn').value.trim();if(!v)return;S.people.push({n:v,d:''});save();mini('kontakt')};$('#padd').onclick=add;$('#pn').onkeydown=e=>{if(e.key==='Enter')add()};stage.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{S.people[+b.dataset.pc].d=dkey();save();mini('kontakt');toast('Schön!')});stage.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{S.people.splice(+b.dataset.pr,1);save();mini('kontakt')})}
+  if(id==='natur')stage.querySelectorAll('[data-na]').forEach(b=>b.onclick=()=>{const k=weekKey();S.nature[k]=Math.max(0,(S.nature[k]||0)+ +b.dataset.na);save();mini('natur')});
+  if(id==='bps'){$('#bgo').onclick=()=>{let s=900;clearInterval(mini.iv);mini.iv=setInterval(()=>{s--;$('#bt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(mini.iv);toast('15 Minuten um')}},1000);$('#bx').focus()};$('#bsv').onclick=()=>{const v=$('#bx').value.trim();if(!v)return;S.bps.push({d:dkey(),t:v});save();toast('Gespeichert');mini('bps')}}
+  if(id==='staerken'){stage.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(S.str.includes(v))S.str=S.str.filter(x=>x!==v);else{if(S.str.length>=5){toast('Höchstens fünf');return}S.str.push(v)}save();b.setAttribute('aria-pressed',S.str.includes(v))});$('#su').oninput=e=>{S.strUse=e.target.value;save()}}
+  if(id==='geben')$('#gv').oninput=e=>{S.give=e.target.value;save()};
+  if(id==='zeit')$('#zv').oninput=e=>{S.time=e.target.value;save()};
+  if(id==='handy'){if($('#hgo'))$('#hgo').onclick=()=>{S.handy=dkey();save();mini('handy')};if($('#hstop'))$('#hstop').onclick=()=>{S.handy=null;save();mini('handy')}}
+}
+
+/* ---------- Zufriedenheit (SWLS, Diener 1985) ---------- */
+const SWQ=['In den meisten Dingen ist mein Leben nah an meinem Ideal.','Meine Lebensbedingungen sind hervorragend.','Ich bin mit meinem Leben zufrieden.','Bisher habe ich die wichtigen Dinge bekommen, die ich mir im Leben wünsche.','Wenn ich mein Leben noch einmal leben könnte, würde ich fast nichts ändern.'];
+function vSwls(){
+  stage.innerHTML='<h2>Wie zufrieden bist du mit deinem Leben?</h2><p class="intro">Die „Satisfaction with Life Scale“ von Ed Diener ist einer der meistgenutzten Glücks-Fragebögen der Welt. Fünf Aussagen, eine Minute. Mach den Test alle paar Monate und vergleiche.</p>'
+   +'<div class="sw">'+SWQ.map((q,i)=>'<div><div class="q">'+(i+1)+'. '+q+'</div><div class="sc" role="group" aria-label="Aussage '+(i+1)+'">'+[1,2,3,4,5,6,7].map(v=>'<button type="button" data-q="'+i+'" data-v="'+v+'" aria-pressed="'+(swAns[i]===v)+'">'+v+'</button>').join('')+'</div><div class="swl"><span>stimme gar nicht zu</span><span>stimme völlig zu</span></div></div>').join('')+'</div>'
+   +'<div id="swr" style="margin-top:22px"></div>';
+  stage.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{swAns[+b.dataset.q]=+b.dataset.v;stage.querySelectorAll('[data-q="'+b.dataset.q+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));res()});
+  res();
+}
+function band(s){return s>=31?['Äußerst zufrieden','Du liebst dein Leben. Das heißt nicht, dass alles perfekt ist, aber es läuft sehr gut.']:s>=26?['Sehr zufrieden','Die wichtigen Bereiche laufen gut. Halte fest, was dazu beiträgt.']:s>=21?['Eher zufrieden','Ein typischer Wert. Meist gibt es ein, zwei Bereiche, die besser laufen könnten.']:s>=20?['Neutral','Gleich viel Licht und Schatten. Welcher Bereich zieht dich am meisten runter?']:s>=15?['Eher unzufrieden','In mehreren Bereichen hakt es. Nimm dir einen davon vor, nicht alle auf einmal.']:s>=10?['Unzufrieden','Vieles fühlt sich gerade nicht gut an. Sprich mit jemandem, dem du vertraust.']:['Sehr unzufrieden','Das klingt schwer. Hol dir bitte Unterstützung, etwa bei deiner Hausärztin, deinem Hausarzt oder der TelefonSeelsorge (0800 111 0 111).']}
+function res(){
+  const r=$('#swr');if(!r)return;
+  if(swAns.includes(0)){r.innerHTML='<p class="note">Noch '+swAns.filter(v=>!v).length+' Aussagen offen.</p>';return}
+  const s=swAns.reduce((a,b)=>a+b,0),[t,x]=band(s);
+  r.innerHTML='<div class="box"><div class="row" style="gap:18px"><span class="big">'+s+'</span><div><b style="font-size:20px">'+t+'</b><br><span class="note" style="margin:0">von 5 bis 35 Punkten</span></div></div><p>'+x+'</p><button type="button" class="btn" id="swsv">Ergebnis speichern</button></div><p class="note">Diener u. a. (1985). Einordnung nach Pavot &amp; Diener (2008). Kein Diagnose-Instrument.</p>';
+  $('#swsv').onclick=()=>{S.swls.push({d:dkey(),s});save();toast('Gespeichert');swAns=[0,0,0,0,0];show('hist')};
+}
+
+/* ---------- Verlauf ---------- */
+function vHist(){
+  const days=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dkey(d))}
+  const ms=days.map(k=>(S.day[k]||{}).m||0),got=ms.filter(Boolean);
+  const avg=got.length?(got.reduce((a,b)=>a+b,0)/got.length).toFixed(1).replace('.',','):'–';
+  let streak=0;for(let i=days.length-1;i>=0;i--){const d=S.day[days[i]];const ok=d&&d.g.some(g=>g[0].trim());if(ok)streak++;else if(i<days.length-1)break}
+  const goodN=Object.values(S.day).reduce((a,d)=>a+d.g.filter(g=>g[0].trim()).length,0);
+  const fc={};Object.values(S.day).forEach(d=>d.f.forEach(f=>fc[f]=(fc[f]||0)+1));
+  /* best mood days vs. focus */
+  stage.innerHTML='<h2>Dein Verlauf</h2><div class="cards" style="margin:14px 0 24px">'
+   +'<div class="card"><span class="big">'+avg+'</span><p>Ø Stimmung, letzte 30 Tage ('+got.length+(got.length===1?' Eintrag)':' Einträge)')</p></div>'
+   +'<div class="card"><span class="big">'+streak+'</span><p>Tage in Folge mit guten Dingen</p></div>'
+   +'<div class="card"><span class="big">'+goodN+'</span><p>gute Dinge insgesamt aufgeschrieben</p></div></div>'
+   +'<h3>Stimmung der letzten 30 Tage</h3><div class="chart" role="img" aria-label="Stimmung pro Tag, Durchschnitt '+avg+'">'+ms.map((m,i)=>'<span class="'+(m?'':'x')+'" style="height:'+(m?m*10:2)+'%" title="'+dfmt(days[i])+': '+(m||'kein Eintrag')+'"></span>').join('')+'</div><div class="chartx"><span>'+dfmt(days[0])+'</span><span>heute</span></div>'
+   +(Object.keys(fc).length?'<h3 style="margin-top:24px">Wie oft du deine Strategien gemacht hast</h3><ul class="list">'+Object.entries(fc).sort((a,b)=>b[1]-a[1]).map(([f,n])=>'<li>'+(byId(f)||[0,0,f])[2]+': <b>'+n+'×</b></li>').join('')+'</ul>':'')
+   +(S.swls.length?'<h3 style="margin-top:24px">Lebenszufriedenheit</h3><ul class="list">'+S.swls.slice().reverse().map(x=>'<li>'+dfmt(x.d)+': <b>'+x.s+'</b> · '+band(x.s)[0]+'</li>').join('')+'</ul>':'')
+   +'<h3 style="margin-top:24px">Gute Dinge</h3><ul class="list">'+(Object.entries(S.day).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14).map(([k,d])=>{const g=d.g.filter(x=>x[0].trim());return g.length?'<li><b>'+dfmt(k)+'</b> '+g.map(x=>esc(x[0])).join(' · ')+'</li>':''}).join('')||'<li class="empty">Noch keine Einträge.</li>')+'</ul>'
+   +'<div class="row" style="margin-top:22px"><button type="button" class="btn alt" id="dl">Als Textdatei sichern</button><button type="button" class="btn alt" id="clr">Alles löschen</button></div>';
+  $('#dl').onclick=()=>{const L=['Glücks-Tagebuch','',...Object.entries(S.day).sort().map(([k,d])=>k+'  Stimmung '+(d.m||'-')+(d.n?' ('+d.n+')':'')+'\n'+d.g.filter(g=>g[0].trim()).map(g=>'  + '+g[0]+(g[1]?' – weil '+g[1]:'')).join('\n')),'',...S.bps.map(b=>'Bestes mögliches Selbst ('+b.d+'):\n'+b.t)];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\n')],{type:'text/plain'}));a.download='gluecks-tagebuch.txt';a.click()};
+  $('#clr').onclick=()=>{if(confirm('Wirklich alle Einträge dieses Werkzeugs löschen? Das lässt sich nicht rückgängig machen.')){LS.del('glueck');S={day:{},focus:[],people:[],nature:{},bps:[],swls:[],str:[],strUse:'',give:'',time:'',handy:null};vHist()}};
+}
+const show=makeTabs({heute:vHeute,strat:vStrat,swls:vSwls,hist:vHist},'heute');
+}
+</script>
+</body>
+</html>

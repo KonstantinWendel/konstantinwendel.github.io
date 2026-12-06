@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gute Gespräche: richtig entschuldigen, Probleme ansprechen (DESC), Feedback geben</title>
+<meta name="description" content="Drei Baukästen für schwierige Gespräche: eine echte Entschuldigung in sechs Teilen, Probleme fair ansprechen mit der DESC-Methode und wirksames Feedback nach dem SBI-Modell. Mit Prüfung auf typische Fehler. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/gespraeche/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE clear, respectful, practical; good words for hard moments
+   IDEA a sentence workbench: fill the parts, see the full message grow, get warned about traps
+   PICTURE left the building blocks, right the finished message on a yellow-edged card with live hints
+   COLOUR ultramarine desk, white paper, highlighter yellow for the message, red for traps
+   TYPE system serif for the message, system sans for the form
+   LAYOUT tabs Entschuldigen / Ansprechen (DESC) / Feedback / Zuhören; two columns, one on phones */
+.parts{display:grid;gap:4px}
+.part{border-left:4px solid var(--line);padding:2px 0 10px 14px}
+.part:focus-within{border-left-color:var(--btn)}
+.part .k{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--btn);color:var(--btnink);font:700 14px var(--sans);margin-right:8px}
+.part h3{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.part h3 .w{font:600 12px var(--sans);color:var(--mute);margin-left:6px}
+.part p.h{margin:2px 0 6px;font-size:14.5px;color:var(--mute)}
+.part textarea{min-height:64px}
+.sticky{position:sticky;top:16px}
+.traps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.traps li{font-size:14.5px;padding:8px 12px;border-radius:6px;border:1.5px solid var(--warn)}
+.traps li b{color:var(--warn)}
+.traps li.ok{border-color:var(--line);color:var(--mute)}
+.meter{display:flex;gap:4px;margin:6px 0 2px}
+.meter i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.meter i.on{background:var(--btn)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.seg button{font:600 15px var(--sans);border:0;background:var(--paper);color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.ex{font-size:14.5px}
+.ex b{display:block;margin-top:8px}
+@media(max-width:760px){.sticky{position:static}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Gute Gespräche</h1>
+  <p class="lead">Die schwierigsten Sätze sind oft die wichtigsten: Es tut mir leid. Das stört mich. Das kannst du besser. Hier baust du sie Stück für Stück, und das Werkzeug warnt dich vor typischen Fehlern.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="sorry">Entschuldigen</button>
+      <button type="button" role="tab" data-t="desc">Problem ansprechen (DESC)</button>
+      <button type="button" role="tab" data-t="fb">Feedback geben</button>
+      <button type="button" role="tab" data-t="hoeren">Zuhören</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Was die Forschung sagt</h2>
+  <div class="sci">
+    <div><h3>Verantwortung zählt am meisten <span class="ev s">Studien</span></h3><p>Von sechs Teilen einer Entschuldigung wirkten „Ich war schuld“ und ein Angebot zur Wiedergutmachung am stärksten. Um Vergebung zu bitten, brachte am wenigsten.</p><small>Lewicki, Polin &amp; Lount (2016)</small></div>
+    <div><h3>Ich-Botschaften entschärfen <span class="ev s">Studien</span></h3><p>Wer von sich spricht („Ich fühle mich übergangen“) statt anzuklagen („Du ignorierst mich“), löst weniger Abwehr aus.</p><small>Kubany u. a. (1992); Rogers u. a. (2018)</small></div>
+    <div><h3>Ein Satz macht Feedback wirksamer <span class="ev s">Studien</span></h3><p>Schüler, deren Kritik mit „Ich sage dir das, weil ich hohe Ansprüche habe und weiß, dass du sie erreichen kannst“ begann, überarbeiteten ihre Texte viel häufiger.</p><small>Yeager u. a. (2014), „wise feedback“</small></div>
+    <div><h3>Harte Starts enden hart <span class="ev s">Studien</span></h3><p>Wie ein Konfliktgespräch beginnt, sagt den Ausgang gut voraus. Ein sanfter Einstieg ohne Vorwurf erhöht die Chance auf eine Lösung.</p><small>Gottman &amp; Levenson (1999)</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Texte bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+let S=Object.assign({sorry:{},desc:{},fb:{},fbm:'krit',wise:true},LS.get('gespraeche',{}));
+const save=()=>LS.set('gespraeche',S);
+const stage=$('#stage');let show;
+/* Bausteine: [key, Kürzel, Titel, Gewicht-Hinweis, Hilfe, Platzhalter] */
+const SORRY=[
+ ['b','1','Bedauern','','Sag klar, dass es dir leidtut. Ohne „aber“, ohne „falls“.','Es tut mir leid, dass ich dich vor allen anderen kritisiert habe.'],
+ ['e','2','Erklären, was schiefging','kurz halten','Was ist passiert? Kurz und ohne dich zu rechtfertigen.','Ich war gestresst und habe nicht nachgedacht, bevor ich geredet habe.'],
+ ['v','3','Verantwortung übernehmen','wirkt am stärksten','Sag: Das war mein Fehler. Nicht: Es ist halt passiert.','Das war falsch von mir. Ich hätte das unter vier Augen ansprechen müssen.'],
+ ['r','4','Reue und Besserung','','Was machst du in Zukunft anders?','Ich werde Kritik künftig nur noch persönlich und ruhig ansprechen.'],
+ ['w','5','Wiedergutmachung anbieten','wirkt stark','Was kannst du tun, um es wiedergutzumachen? Oder frag, was der andere braucht.','Ich würde gern im nächsten Teammeeting klarstellen, dass deine Arbeit gut war. Ist das für dich okay?'],
+ ['f','6','Um Vergebung bitten','optional','Kann man weglassen. Wenn, dann als offene Bitte, nicht als Forderung.','Ich hoffe, du kannst mir das verzeihen.']
+];
+const DESC=[
+ ['d','D','Beschreiben','Describe','Was genau ist passiert? Nur beobachtbare Fakten, wie eine Kamera. Kein „immer“, kein „nie“.','In den letzten drei Meetings hast du mich unterbrochen, bevor ich meinen Punkt fertig hatte.'],
+ ['e','E','Ausdrücken','Express','Wie geht es dir damit? Sprich von dir: „Ich fühle mich …“, „Mir ist wichtig …“.','Ich fühle mich dadurch übergangen und habe das Gefühl, meine Ideen zählen nicht.'],
+ ['s','S','Konkret bitten','Specify','Was genau wünschst du dir? Eine machbare, konkrete Bitte, kein allgemeines „mehr Respekt“.','Ich wünsche mir, dass du mich ausreden lässt. Wenn du etwas ergänzen willst, notier es dir kurz.'],
+ ['c','C','Folgen nennen','Consequences','Was wird dadurch besser, für euch beide? Positiv formulieren, keine Drohung.','Dann kann ich mich besser einbringen, und wir kommen in den Meetings schneller zu guten Ergebnissen.']
+];
+const FB=[
+ ['s','S','Situation','','Wann und wo genau? Damit der andere weiß, worum es geht.','In der Präsentation beim Kunden gestern'],
+ ['b','B','Verhalten','','Was hat die Person konkret getan oder gesagt? Beobachtbar, ohne Bewertung des Charakters.','hast du die Zahlen auf Folie 5 nicht erklärt und bist bei Rückfragen schnell weitergegangen.'],
+ ['i','I','Wirkung','','Was hat das bei dir, beim Team oder beim Kunden ausgelöst?','Der Kunde wirkte verunsichert und hat nach dem Termin nochmal per Mail nachgefragt.'],
+ ['n','N','Nächster Schritt','','Was wünschst du dir beim nächsten Mal? Oder frag: Wie siehst du das?','Wie siehst du das? Für die nächste Präsentation würde ich gern vorher kurz mit dir die Zahlen durchgehen.']
+];
+const FBL=[
+ ['s','S','Situation','','Wann und wo genau?','Im Workshop am Dienstag'],
+ ['b','B','Verhalten','','Was genau war gut? Je konkreter, desto glaubwürdiger.','hast du die stillen Teilnehmer gezielt nach ihrer Meinung gefragt.'],
+ ['i','I','Wirkung','','Was hat es bewirkt?','Dadurch kamen zwei Ideen auf den Tisch, die wir jetzt umsetzen.'],
+ ['n','N','Ermutigen','','Was soll die Person beibehalten?','Mach das unbedingt weiter so.']
+];
+function traps(t,kind){
+  const out=[],low=' '+t.toLowerCase()+' ';
+  const has=re=>re.test(low);
+  if(kind==='sorry'){
+    if(has(/\baber\b/))out.push(['„aber“','Alles vor dem „aber“ wird entwertet. Streich es oder setz einen Punkt.']);
+    if(has(/\b(falls|wenn) (du|sie|ich dich)\b.*(verletzt|gekränkt|gefühlt|beleidigt)|\bfalls\b/))out.push(['„falls“ oder „wenn du dich … fühlst“','Klingt, als wäre das Gefühl des anderen das Problem. Benenne, was du getan hast.']);
+    if(has(/tut mir leid, dass du/))out.push(['„Es tut mir leid, dass du …“','Das ist keine Entschuldigung, sondern Mitleid. Besser: „Es tut mir leid, dass ich …“']);
+    if(has(/\b(du hast auch|du hättest|deine schuld)\b/))out.push(['Gegenvorwurf','Eine Entschuldigung ist nicht der Moment, um über den Anteil des anderen zu reden.']);
+    if(has(/\b(nicht so gemeint|nur spaß|überempfindlich|übertreibst)\b/))out.push(['Kleinreden','„War nicht so gemeint“ oder „Du übertreibst“ wischt die Verletzung weg.']);
+    if(has(/\bmüssen? (du|dich)\b.*verzeih|verzeih mir jetzt/))out.push(['Vergebung fordern','Vergebung kann man erbitten, nicht verlangen.']);
+  }
+  if(kind==='desc'||kind==='fb'){
+    if(has(/\b(immer|nie|niemals|ständig|dauernd|jedes mal)\b/))out.push(['„immer“ oder „nie“','Verallgemeinerungen lösen Widerspruch aus. Nenn konkrete Situationen.']);
+    if(!(kind==='fb'&&S.fbm==='lob')&&has(/\bdu bist\s+[a-zäöüß]/))out.push(['„Du bist …“','Ein Urteil über den Charakter macht defensiv. Beschreib das Verhalten.']);
+    if(has(/\b(sollte|solltest|musst du|man sollte)\b/))out.push(['„solltest“, „musst“','Klingt nach Befehl. Formulier es als Wunsch oder Bitte.']);
+    if(has(/\bwarum (machst|tust|hast) du\b/))out.push(['„Warum hast du …?“','Warum-Fragen klingen nach Verhör. Frag lieber: „Was ist da passiert?“']);
+    if(has(/\b(wenn du nicht|sonst)\b/))out.push(['Drohung','Nenn lieber, was durch die Änderung besser wird.']);
+  }
+  if(kind==='fb'){if(has(/\b(gut gemacht|super|toll)\b/)&&t.length<60)out.push(['Zu allgemein','„Super gemacht“ freut kurz. Konkretes Lob zeigt, was genau gut war.'])}
+  return out;
+}
+function builder(kind,P,title,intro,opts){
+  opts=opts||{};const D=S[kind];
+  stage.innerHTML='<div class="split"><div><h2>'+title+'</h2><p class="intro">'+intro+'</p>'+(opts.top||'')
+   +'<div class="parts">'+P.map(p=>'<div class="part"><h3><span class="k">'+p[1]+'</span>'+p[2]+(p[3]?'<span class="w">'+p[3]+'</span>':'')+'</h3><p class="h">'+p[4]+'</p><textarea data-p="'+p[0]+'" aria-label="'+p[2]+'" placeholder="'+esc(p[5])+'">'+esc(D[p[0]]||'')+'</textarea></div>').join('')+'</div>'
+   +'<div class="row" style="margin-top:12px"><button type="button" class="btn alt" id="ex">Beispiel einsetzen</button><button type="button" class="btn alt" id="clr">Leeren</button></div></div>'
+   +'<div class="sticky"><h3>Deine Nachricht</h3>'+(opts.meter?'<div class="meter" id="mt">'+P.map(()=>'<i></i>').join('')+'</div><p class="note" id="mtt" style="margin:0 0 8px"></p>':'')+'<div class="out" id="out"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="cp">Kopieren</button></div><ul class="traps" id="tr"></ul>'+(opts.after||'')+'</div></div>';
+  const upd=()=>{
+    let parts=P.map(p=>(D[p[0]]||'').trim()).filter(Boolean);
+    let t=opts.join?opts.join(D):parts.join(' ');
+    $('#out').textContent=t||'Füll links die Bausteine aus. Hier entsteht deine Nachricht.';
+    const tr=traps(t,kind);
+    $('#tr').innerHTML=t?(tr.length?tr.map(x=>'<li><b>Vorsicht: '+x[0]+'</b><br>'+x[1]+'</li>').join(''):'<li class="ok">Keine typischen Fallen gefunden.</li>'):'';
+    if(opts.meter){const f=P.map(p=>!!(D[p[0]]||'').trim());$$('#mt i').forEach((i,j)=>i.classList.toggle('on',f[j]));$('#mtt').textContent=opts.meter(f)}
+  };
+  stage.querySelectorAll('[data-p]').forEach(t=>t.oninput=()=>{D[t.dataset.p]=t.value;save();upd()});
+  $('#ex').onclick=()=>{P.forEach(p=>D[p[0]]=p[5]);save();builder(kind,P,title,intro,opts)};
+  $('#clr').onclick=()=>{P.forEach(p=>D[p[0]]='');save();builder(kind,P,title,intro,opts)};
+  $('#cp').onclick=()=>copyText($('#out').textContent);
+  if(opts.bind)opts.bind();
+  upd();
+}
+function vSorry(){
+  builder('sorry',SORRY,'Richtig entschuldigen','Eine gute Entschuldigung hat bis zu sechs Teile. Je mehr davon drin sind, desto glaubwürdiger. Am wichtigsten: Verantwortung übernehmen und etwas wiedergutmachen.',
+   {meter:f=>{const n=f.filter(Boolean).length;return n+' von 6 Teilen'+(!f[2]?' · Verantwortung fehlt noch':!f[4]?' · Wiedergutmachung fehlt noch':n>=5?' · Stark':'')},
+    after:'<div class="box ex" style="margin-top:18px"><h3>Drei Regeln</h3><b>Bald, aber nicht im Affekt.</b>Warte, bis du es ernst meinen kannst, aber lass es nicht wochenlang liegen.<b>Kein „aber“.</b>Erklärungen ja, Ausreden nein.<b>Kein Anspruch auf Vergebung.</b>Der andere darf Zeit brauchen. Deine Entschuldigung gilt trotzdem.</div>'});
+}
+function vDesc(){
+  builder('desc',DESC,'Ein Problem fair ansprechen','Die DESC-Methode von Sharon und Gordon Bower hilft dir, klar zu sagen, was dich stört, ohne anzugreifen. Vier Schritte: Beschreiben, Ausdrücken, Konkret bitten, Folgen nennen.',
+   {top:'<div class="box ex" style="margin-bottom:14px"><b style="margin:0">Vorher:</b>Ruhig sein, unter vier Augen, ein Thema pro Gespräch. Frag: „Hast du kurz Zeit? Mir liegt etwas auf dem Herzen.“</div>',
+    after:'<div class="box ex" style="margin-top:18px"><h3>Danach</h3>Hör zu, was der andere sagt. Vielleicht hat er eine Sicht, die du nicht kanntest. Ziel ist eine Lösung, nicht Recht zu haben.</div>'});
+}
+function vFb(){
+  const P=S.fbm==='lob'?FBL:FB;
+  builder('fb',P,'Feedback, das ankommt','Nach dem SBI-Modell des Center for Creative Leadership: Situation, Verhalten, Wirkung. Dazu ein nächster Schritt. Funktioniert für Kritik und für Lob.',
+   {top:'<div class="seg" role="group" aria-label="Art des Feedbacks"><button type="button" data-m="krit" aria-pressed="'+(S.fbm!=='lob')+'">Verbesserung</button><button type="button" data-m="lob" aria-pressed="'+(S.fbm==='lob')+'">Lob</button></div>'+(S.fbm!=='lob'?'<label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;margin-bottom:10px"><input type="checkbox" id="wise" '+(S.wise?'checked':'')+' style="width:20px;height:20px;margin-top:2px;accent-color:var(--btn)"> <span>Mit „Wise Feedback“-Einleitung <span class="note" style="margin:0;display:block">Zeigt, dass du der Person etwas zutraust (Yeager u. a. 2014)</span></span></label>':''),
+    join:D=>{const p=P.map(x=>(D[x[0]]||'').trim());if(!p.some(Boolean))return '';let t=(S.fbm!=='lob'&&S.wise?'Ich sage dir das, weil mir deine Arbeit wichtig ist und ich weiß, dass du das richtig gut kannst. ':'')+[p[0]&&p[1]?p[0]+' '+p[1]:(p[0]||p[1])].filter(Boolean).join('')+(p[2]?' '+p[2]:'')+(p[3]?' '+p[3]:'');return t.trim()},
+    after:'<div class="box ex" style="margin-top:18px"><h3>Tipps</h3><b>Zeitnah.</b>Am besten innerhalb weniger Tage.<b>Ein Punkt.</b>Nicht fünf Dinge auf einmal.<b>Unter vier Augen.</b>Lob darf öffentlich sein, Kritik nicht.<b>Frag nach.</b>„Wie siehst du das?“ macht aus Kritik ein Gespräch.</div>',
+    bind:()=>{stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(S.fbm!==b.dataset.m){S.fbm=b.dataset.m;S.fb={};save();vFb()}});if($('#wise'))$('#wise').onchange=e=>{S.wise=e.target.checked;save();vFb()}}});
+}
+function vHoeren(){
+  stage.innerHTML='<h2>Gut zuhören</h2><p class="intro">Jedes schwierige Gespräch hat zwei Seiten. Wer sich gehört fühlt, kann auch zuhören. Fünf Werkzeuge aus der Gesprächsforschung.</p><div class="cards">'
+   +[['Ausreden lassen','s','Nicht unterbrechen, nicht schon die Antwort im Kopf formulieren. Eine kurze Pause, bevor du antwortest, zeigt: Ich habe zugehört.','Itzchakov u. a. (2017)'],
+     ['Zusammenfassen','s','„Wenn ich dich richtig verstehe, ärgert dich vor allem …“ So prüfst du, ob du richtig liegst, und der andere fühlt sich verstanden.','Rogers (1951); Weger u. a. (2014)'],
+     ['Gefühle spiegeln','p','„Das klingt, als wärst du richtig enttäuscht.“ Gefühle benennen beruhigt, auch beim anderen.','Praxis aus der Gesprächsführung'],
+     ['Offene Fragen','p','Fragen mit Was, Wie, Wann statt Ja-Nein-Fragen: „Was war für dich das Schlimmste daran?“','Motivational Interviewing, Miller &amp; Rollnick (2013)'],
+     ['Nachfragen','s','Menschen, die mehr Nachfragen stellen, werden als sympathischer wahrgenommen. Folgefragen zeigen echtes Interesse.','Huang u. a. (2017)'],
+     ['Nicht sofort lösen','p','Oft will der andere erst einmal verstanden werden, nicht beraten. Frag: „Willst du einen Rat oder soll ich einfach zuhören?“','Praxis']].map(c=>'<article class="card"><h3>'+c[0]+' <span class="ev '+(c[1]==='p'?'':c[1])+'">'+(c[1]==='s'?'Studien':'Praxis')+'</span></h3><p>'+c[2]+'</p><p class="src">'+c[3]+'</p></article>').join('')+'</div>';
+}
+show=makeTabs({sorry:vSorry,desc:vDesc,fb:vFb,hoeren:vHoeren},'sorry');
+}
+</script>
+</body>
+</html>

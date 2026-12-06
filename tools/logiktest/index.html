@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logiktest</title>
+<meta name="description" content="Kostenloser Logiktest mit Matrizen, Zahlenreihen und Analogien. Unbegrenzt üben mit Erklärungen oder einen Test mit 15 Aufgaben machen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/logiktest/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE everyday learning: a clear, fair test booklet; no IQ promises
+   IDEA a printed test booklet on the blue desk: the task large on the left, answer boxes on the right
+   PICTURE the 3x3 matrix drawn large with the empty cell, or the number row, or the analogy line
+   COLOUR ultramarine desk, white paper, ink figures, highlighter yellow for selection and the missing cell; green/red only for right/wrong
+   TYPE system serif for headings and the analogy line, system sans tabular numbers for series and scores
+   LAYOUT laptop: task left (~55%), options and explanation right; phone: task, options, explanation stacked */
+:root{color-scheme:light dark;
+--serif:Charter,'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+--desk:light-dark(#1d2bd8,#141a6e);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);
+--paper:light-dark(#ffffff,#181a2e);--soft:light-dark(#f3f4fb,#11132a);--mute:light-dark(#555970,#a3a6bf);
+--line:light-dark(#d9dcef,#2d304d);--mark:light-dark(#ffe94d,rgba(255,233,77,.32));
+--btn:light-dark(#1d2bd8,#ffe94d);--btnink:light-dark(#ffffff,#14110f);
+--ok:light-dark(#0b7a3b,#62d394);--bad:light-dark(#c4153a,#ff8aa0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.desk{background:var(--desk);color:#fff}
+.site{display:flex;justify-content:space-between;gap:12px;margin:-8px 0 18px;font-size:15px}
+.site a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{text-decoration:underline}
+h1{font:700 clamp(36px,5.5vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 24px;max-width:60ch;color:#e3e6ff}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.22);padding:clamp(18px,3.5vw,36px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{font:600 15px var(--sans);border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stat{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b{color:var(--ink)}
+.task{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 6px}
+.qh{font:700 clamp(22px,2.6vw,27px)/1.2 var(--serif);margin:0 0 16px}
+.mx{width:100%;max-width:440px;display:block}
+.cb{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.miss{fill:var(--mark);stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
+.qm{fill:var(--ink);font:700 44px var(--sans)}
+.sh{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.f0{fill:var(--paper)}.f1{fill:url(#hatch)}.f2{fill:var(--ink)}
+.hl{stroke:var(--ink);stroke-width:2.6}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{position:relative;border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px;cursor:pointer;color:var(--ink);font:inherit}
+.opt svg{display:block;width:100%;height:auto}
+.opt .k{position:absolute;top:4px;left:8px;font:700 13px var(--sans);color:var(--mute)}
+.opt:hover{border-color:var(--btn)}
+.opt.sel{border-color:var(--btn);background:var(--mark)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.wopts{display:grid;gap:8px}
+.wopt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:10px 14px;min-height:48px;cursor:pointer;color:var(--ink);font:18px var(--serif)}
+.wopt .k{font:700 13px var(--sans);color:var(--mute);width:1.2em}
+.wopt:hover{border-color:var(--btn)}
+.wopt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.wopt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.series{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.series span{min-width:62px;padding:0 10px;height:62px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:8px;font:700 clamp(20px,2.6vw,26px) var(--sans);font-variant-numeric:tabular-nums;background:var(--soft)}
+.series span.q{background:var(--mark);border:2px dashed var(--ink)}
+.ana{font:clamp(24px,3.4vw,34px)/1.35 var(--serif);margin:6px 0 10px}
+.ana b{font-weight:700}
+.ana .q{background:var(--mark);padding:0 10px;border-radius:4px}
+.ana-sub{color:var(--mute);margin:0}
+.inrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{font:600 22px var(--sans);width:9em;min-height:52px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.btn{font:600 16px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.link{border:0;background:none;color:var(--mute);padding:0 4px;text-decoration:underline}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,.opt:focus-visible,.wopt:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible,.site a:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+select{font:15px var(--sans);min-height:40px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.fb{margin-top:18px;border-left:4px solid var(--line);padding:6px 0 6px 14px}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.fb ul{margin:4px 0 0;padding-left:1.2em}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;background:var(--btn)}
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px)}
+.big{font:700 clamp(56px,9vw,88px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:14px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--btn)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rev{display:grid;gap:10px;margin-top:10px}
+.ri{display:grid;grid-template-columns:2.2em minmax(0,1fr) 64px;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.ri .n{font-weight:700;color:var(--mute)}
+.ri .y{font-weight:700}
+.ri .y.ok{color:var(--ok)}.ri .y.bad{color:var(--bad)}
+.ri svg{width:64px;height:64px;border:1px solid var(--line);border-radius:6px}
+.hist{font-size:15px;color:var(--mute);margin-top:14px}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,44px);align-items:center}
+.start ul{padding-left:1.2em;margin:8px 0 18px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.info h2{font:700 20px/1.25 var(--serif);margin:0 0 6px}
+.info p{margin:0 0 8px;font-size:15.5px}
+.honest{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;max-width:75ch;font-size:15.5px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:800px){.task,.res,.start,.info{grid-template-columns:minmax(0,1fr)}.mx{max-width:380px;margin:0 auto}}
+@media(max-width:600px){.series span{min-width:52px;height:54px}.ri{grid-template-columns:2em minmax(0,1fr)}.ri svg{display:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="f0" width="7" height="7"/><line class="hl" x1="1.5" y1="0" x2="1.5" y2="7"/></pattern></defs></svg>
+
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Logiktest</h1>
+  <p class="lead">Matrizen, Zahlenreihen und Analogien: unbegrenzt üben mit Erklärung nach jeder Aufgabe oder einen Test mit 15 Aufgaben machen. Matrizen und Zahlenreihen werden jedes Mal neu erzeugt.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet" aria-live="polite">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Modus"><button type="button" id="mP" aria-pressed="true">Üben</button><button type="button" id="mT" aria-pressed="false">Test (15 Aufgaben)</button></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div id="stage"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <div class="info">
+    <div><h2>Matrizen</h2><p>Neun Felder, eines fehlt. Form, Anzahl und Füllung folgen Regeln: gleich in der Zeile, gleich in der Spalte oder jeder Wert genau einmal pro Zeile und Spalte.</p><p><b>Tipp:</b> Prüfe jede Eigenschaft einzeln, erst die Form, dann die Anzahl, dann die Füllung.</p></div>
+    <div><h2>Zahlenreihen</h2><p>Gesucht ist die nächste Zahl. Dahinter stecken feste Abstände, Faktoren, wachsende Abstände, Quadratzahlen oder zwei ineinander verschränkte Reihen.</p><p><b>Tipp:</b> Schreib dir die Abstände zwischen den Zahlen auf. Oft steckt das Muster dort.</p></div>
+    <div><h2>Analogien</h2><p>A verhält sich zu B wie C zu D. Gesucht ist das Wort, das zu C in derselben Beziehung steht wie B zu A.</p><p><b>Tipp:</b> Formuliere die Beziehung als Satz, etwa „Ein Vogel wohnt im Nest“, und setze dann C ein.</p></div>
+  </div>
+  <p class="honest"><b>Kein IQ-Test.</b> Die Aufgaben sind nicht an einer Vergleichsgruppe geeicht. Du siehst deshalb, wie viele Aufgaben du gelöst hast, aber keinen IQ-Wert. Zum Üben für Einstellungstests und Assessment-Center eignen sie sich trotzdem gut, denn solche Aufgabentypen kommen dort häufig vor.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Alle Aufgaben werden automatisch erzeugt oder sind eigene Aufgaben. Ergebnisse bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEYS='ABCDEF';
+const CATN={m:'Matrizen',s:'Zahlenreihen',a:'Analogien'};
+const LVLN=['leicht','mittel','schwer'];
+
+/* ---------- Matrizen ---------- */
+const SHAPES={kreis:'Kreis',quadrat:'Quadrat',dreieck:'Dreieck',raute:'Raute',sechseck:'Sechseck'};
+const FILLN=['leer','gestreift','gefüllt'];
+function shape(s,x,y,R,f){
+  const c='sh f'+f;
+  if(s==='kreis')return '<circle class="'+c+'" cx="'+x+'" cy="'+y+'" r="'+R+'"/>';
+  if(s==='quadrat'){const a=R*.86;return '<rect class="'+c+'" x="'+(x-a)+'" y="'+(y-a)+'" width="'+2*a+'" height="'+2*a+'"/>'}
+  let p;
+  if(s==='dreieck')p=[[x,y-R],[x+R*.98,y+R*.78],[x-R*.98,y+R*.78]];
+  else if(s==='raute')p=[[x,y-R*1.08],[x+R*.86,y],[x,y+R*1.08],[x-R*.86,y]];
+  else p=[0,1,2,3,4,5].map(i=>[x+R*Math.cos(Math.PI/3*i),y+R*Math.sin(Math.PI/3*i)]);
+  return '<polygon class="'+c+'" points="'+p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>';
+}
+function cellSVG(a,ox,oy){
+  const P={1:[[50,50]],2:[[29,50],[71,50]],3:[[50,29],[28,70],[72,70]]}[a.n];
+  const R={1:27,2:17,3:15}[a.n];
+  return P.map(q=>shape(a.s,ox+q[0],oy+q[1],R,a.f)).join('');
+}
+const key=a=>a.s+'|'+a.n+'|'+a.f;
+function genMatrix(lvl){
+  const attrs=shuf(['s','n','f']),nv=lvl+1;
+  const vals={s:shuf(Object.keys(SHAPES)).slice(0,3),n:Math.random()<.5?[1,2,3]:[3,2,1],f:shuf([0,1,2])};
+  const rule={},k={},ci={};
+  attrs.forEach((at,i)=>{
+    if(i<nv){
+      if(lvl===0)rule[at]=pick(['row','col']);
+      else if(lvl===2&&i===0)rule[at]='latin';
+      else rule[at]=pick(['row','col','latin']);
+      k[at]=pick([1,2]);
+    }else{rule[at]='const';ci[at]=at==='n'?ri(0,1):ri(0,2)}
+  });
+  const idx=(at,r,c)=>rule[at]==='row'?r:rule[at]==='col'?c:rule[at]==='latin'?(c+k[at]*r)%3:ci[at];
+  const cell=(r,c)=>({s:vals.s[idx('s',r,c)],n:vals.n[idx('n',r,c)],f:vals.f[idx('f',r,c)]});
+  const grid=[0,1,2].map(r=>[0,1,2].map(c=>cell(r,c)));
+  const ans=grid[2][2];
+  const seen=new Set([key(ans)]),dis=[];
+  const add=d=>{if(!seen.has(key(d))){seen.add(key(d));dis.push(d)}};
+  shuf([grid[2][1],grid[1][2]]).forEach(add);
+  const variants=[];
+  ['s','n','f'].forEach(at=>{const pool=at==='s'?vals.s:at==='n'?[1,2,3]:[0,1,2];pool.forEach(v=>{if(v!==ans[at])variants.push({...ans,[at]:v})})});
+  shuf(variants).forEach(add);
+  const opts=shuf([ans,...dis.slice(0,5)]);
+  const ex=['s','n','f'].map(at=>{
+    const nm={s:'Form',n:'Anzahl',f:'Füllung'}[at],r=rule[at];
+    if(r==='const')return nm+': ist überall gleich.';
+    if(r==='row')return nm+': ist innerhalb jeder Zeile gleich.';
+    if(r==='col')return at==='n'?nm+': '+(vals.n[0]<vals.n[2]?'steigt':'sinkt')+' von links nach rechts um 1.':nm+': ist innerhalb jeder Spalte gleich.';
+    return nm+': jeder der drei Werte kommt in jeder Zeile und jeder Spalte genau einmal vor.';
+  });
+  const desc=a=>a.n+' × '+SHAPES[a.s]+', '+FILLN[a.f];
+  return {t:'m',lvl,grid,opts,c:opts.indexOf(ans),ex,ansText:desc(ans),desc};
+}
+function matrixSVG(g){
+  let o='<svg class="mx" viewBox="0 0 312 312" role="img" aria-label="3 mal 3 Matrix, das Feld unten rechts fehlt">';
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=c*106,y=r*106;
+    if(r===2&&c===2)o+='<rect class="miss" x="'+(x+1)+'" y="'+(y+1)+'" width="98" height="98" rx="6"/><text class="qm" x="'+(x+50)+'" y="'+(y+66)+'" text-anchor="middle">?</text>';
+    else o+='<rect class="cb" x="'+x+'" y="'+y+'" width="100" height="100" rx="6"/>'+cellSVG(g[r][c],x,y)}
+  return o+'</svg>';
+}
+const optSVG=a=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+cellSVG(a,0,0)+'</svg>';
+
+/* ---------- Zahlenreihen ---------- */
+const SER=[
+ [0,()=>{const s=ri(1,30),d=pick([2,3,4,5,6,7,8,9,11,-3,-4,-6]);const t=[0,1,2,3,4,5,6].map(i=>s+(d<0?60:0)+d*i);return [t,'Jede Zahl ist um '+Math.abs(d)+(d>0?' größer':' kleiner')+' als die vorherige.']}],
+ [0,()=>{const s=ri(1,4),r=pick([2,3]);const t=[0,1,2,3,4,5,6].map(i=>s*r**i);return [t,'Jede Zahl ist das '+r+'-Fache der vorherigen.']}],
+ [0,()=>{const a=ri(4,9),b=ri(1,a-1);let x=ri(2,20);const t=[x];for(let i=1;i<7;i++){x+=i%2?a:-b;t.push(x)}return [t,'Abwechselnd +'+a+' und −'+b+'.']}],
+ [1,()=>{const d0=ri(1,4),st=pick([1,2,3]);let x=ri(1,15);const t=[x];for(let i=0;i<6;i++){x+=d0+st*i;t.push(x)}return [t,'Die Abstände wachsen jedes Mal um '+st+': +'+[0,1,2,3,4,5].map(i=>d0+st*i).join(', +')+'.']}],
+ [1,()=>{const k=ri(1,6),c=pick([0,0,1,-1,2]);const t=[0,1,2,3,4,5,6].map(i=>(k+i)**2+c);return [t,'Quadratzahlen ('+k+'², '+(k+1)+'², …)'+(c?(c>0?' plus ':' minus ')+Math.abs(c):'')+'.']}],
+ [1,()=>{const a=ri(1,3);let x=ri(1,4);const t=[x];for(let i=0;i<6;i++){x=x*2+a;t.push(x)}return [t,'Jede Zahl wird verdoppelt, dann kommt '+a+' dazu (×2 +'+a+').']}],
+ [1,()=>{let a=ri(1,4),b=ri(a,a+4);const t=[a,b];while(t.length<7)t.push(t[t.length-1]+t[t.length-2]);return [t,'Jede Zahl ist die Summe der beiden vorherigen.']}],
+ [1,()=>{const s1=ri(1,9),d1=ri(2,5),s2=ri(20,40),d2=-ri(2,5);const t=[];for(let i=0;i<7;i++)t.push(i%2?s2+d2*((i-1)/2):s1+d1*(i/2));return [t,'Zwei verschränkte Reihen: An den Plätzen 1, 3, 5, 7 steigt die Zahl um '+d1+', an den Plätzen 2, 4, 6 sinkt sie um '+(-d2)+'.']}],
+ [2,()=>{let x=ri(1,9);const t=[x];for(let i=0;i<6;i++){x+=2**i;t.push(x)}return [t,'Die Abstände verdoppeln sich: +1, +2, +4, +8, +16, +32.']}],
+ [2,()=>{const k=ri(1,4);let x=ri(3,7);const t=[x];for(let i=1;i<7;i++){x=i%2?x*2:x-k;t.push(x)}return [t,'Abwechselnd ×2 und −'+k+'.']}],
+ [2,()=>{const k=ri(1,2);const t=[0,1,2,3,4,5,6].map(i=>(k+i)**3);return [t,'Kubikzahlen ('+k+'³, '+(k+1)+'³, …).']}],
+ [2,()=>{const s1=ri(1,3),s2=ri(2,6),d=ri(3,6);const t=[];for(let i=0;i<7;i++)t.push(i%2?s2+d*((i-1)/2):s1*2**(i/2));return [t,'Zwei verschränkte Reihen: An den Plätzen 1, 3, 5, 7 wird verdoppelt, an den Plätzen 2, 4, 6 kommt jeweils '+d+' dazu.']}]
+];
+function genSeries(lvl){
+  const pool=SER.filter(g=>g[0]===lvl);let r=null;
+  while(!r){r=pick(pool)[1]();if(r&&Math.max(...r[0].map(Math.abs))>5000)r=null}
+  const [t,ex]=r;return {t:'s',lvl,shown:t.slice(0,6),c:t[6],ex:[ex+' Die nächste Zahl ist '+t[6]+'.'],ansText:String(t[6])};
+}
+
+/* ---------- Analogien (eigene Sammlung) ---------- */
+const AN=[
+ [0,'Fisch','Wasser','Vogel',['Luft','Nest','Feder','Baum','Ei'],'Lebensraum: Ein Fisch bewegt sich im Wasser, ein Vogel in der Luft.'],
+ [0,'heiß','kalt','hell',['dunkel','warm','Licht','Sonne','grell'],'Gegenteil.'],
+ [0,'Hund','Welpe','Katze',['Kätzchen','Kater','Maus','Fell','Pfote'],'Erwachsenes Tier und Jungtier.'],
+ [0,'Auge','sehen','Ohr',['hören','Musik','Schall','sprechen','laut'],'Sinnesorgan und seine Tätigkeit.'],
+ [0,'Arzt','Krankenhaus','Lehrer',['Schule','Schüler','Unterricht','Tafel','Ferien'],'Beruf und typischer Arbeitsort.'],
+ [0,'Kopf','Mütze','Hand',['Handschuh','Finger','Arm','Daumen','Nagel'],'Körperteil und das Kleidungsstück, das ihn wärmt.'],
+ [0,'Chirurg','Skalpell','Fotograf',['Kamera','Foto','Licht','Modell','Album'],'Beruf und sein wichtigstes Werkzeug.'],
+ [0,'Ruder','Boot','Lenkrad',['Auto','Rad','Straße','Fahrer','Gas'],'Damit lenkt man das Fahrzeug.'],
+ [0,'Wolle','Schaf','Milch',['Kuh','Käse','Weide','Butter','Eimer'],'Produkt und das Tier, von dem es stammt.'],
+ [0,'Maler','Pinsel','Schreiner',['Hobel','Holz','Tisch','Farbe','Werkstatt'],'Beruf und Werkzeug (nicht Material oder Produkt).'],
+ [1,'Raupe','Schmetterling','Kaulquappe',['Frosch','Teich','Laich','Fisch','Libelle'],'Jugendstadium und erwachsenes Tier. Laich ist das Stadium davor.'],
+ [1,'Gramm','Kilogramm','Meter',['Kilometer','Zentimeter','Länge','Liter','Tonne'],'Einheit und das Tausendfache davon.'],
+ [1,'Thermometer','Temperatur','Waage',['Gewicht','Kilogramm','Länge','Zeit','Druck'],'Messgerät und die Größe, die es misst. Kilogramm ist die Einheit, nicht die Größe.'],
+ [1,'Kilometer','Strecke','Liter',['Volumen','Wasser','Flasche','Gewicht','Fläche'],'Einheit und die Größe, die sie misst.'],
+ [1,'Dirigent','Orchester','Trainer',['Mannschaft','Stadion','Ball','Spiel','Pfeife'],'Wer die Gruppe anleitet, und die Gruppe.'],
+ [1,'Saat','Ernte','Ursache',['Wirkung','Grund','Anlass','Fehler','Frage'],'Was vorher kommt, und was daraus folgt. Grund und Anlass bedeuten dasselbe wie Ursache.'],
+ [1,'Kapitel','Buch','Strophe',['Gedicht','Reim','Dichter','Vers','Zeile'],'Teil und Ganzes. Vers und Zeile sind kleinere Teile.'],
+ [1,'Mehl','Brot','Trauben',['Wein','Rebe','Weinberg','Kern','Lese'],'Rohstoff und Erzeugnis daraus.'],
+ [1,'Ei','Huhn','Samen',['Pflanze','Erde','Blüte','Gärtner','Wasser'],'Daraus entsteht das Lebewesen.'],
+ [1,'vorgestern','gestern','gestern',['heute','morgen','übermorgen','vorgestern','Woche'],'Der nächste Tag in der Reihe.'],
+ [1,'Mosaik','Steinchen','Puzzle',['Teile','Bild','Karton','Spiel','Rätsel'],'Das Ganze und die Einzelteile, aus denen es zusammengesetzt wird.'],
+ [1,'Schriftsteller','Roman','Komponist',['Sinfonie','Orchester','Klavier','Note','Dirigent'],'Urheber und sein Werk.'],
+ [1,'Baum','Wald','Stern',['Galaxie','Himmel','Nacht','Licht','Komet'],'Einzelnes und die große Ansammlung davon.'],
+ [2,'Anfang','Ende','Prolog',['Epilog','Kapitel','Vorwort','Roman','Dialog'],'Gegenstücke: Der Prolog steht am Anfang, der Epilog am Ende.'],
+ [2,'selten','häufig','knapp',['reichlich','kaum','eng','wenig','rar'],'Gegenteil. Rar und wenig bedeuten fast dasselbe wie knapp.'],
+ [2,'Pinguin','Vogel','Wal',['Säugetier','Fisch','Meer','Delfin','Plankton'],'Tier und seine Klasse. Der Wal lebt im Wasser, ist aber kein Fisch.'],
+ [2,'Mond','Erde','Erde',['Sonne','Mars','Weltall','Galaxie','Planet'],'Der Himmelskörper, um den er kreist.'],
+ [2,'Quelle','Fluss','Knospe',['Blüte','Stängel','Wurzel','Garten','Biene'],'Anfangsstadium und das, was daraus wird.'],
+ [2,'Wort','Satz','Ton',['Melodie','Klang','Note','Lautsprecher','laut'],'Baustein und das, was aus mehreren davon entsteht. Die Note ist nur das Zeichen für den Ton.'],
+ [2,'ehrlich','Lüge','mutig',['Feigheit','Held','Tapferkeit','Kraft','Abenteuer'],'Eigenschaft und das Verhalten, das ihr widerspricht.'],
+ [2,'Bibliothek','Bücher','Archiv',['Akten','Regale','Museum','Geschichte','Keller'],'Einrichtung und das, was dort gesammelt wird.'],
+ [2,'Zentimeter','Lineal','Sekunde',['Stoppuhr','Zeit','Minute','Kalender','Takt'],'Einheit und das Messgerät dafür.']
+];
+const used={0:new Set(),1:new Set(),2:new Set()};
+function genAnalogy(lvl){
+  let pool=AN.map((a,i)=>[a,i]).filter(x=>x[0][0]===lvl&&!used[lvl].has(x[1]));
+  if(!pool.length){used[lvl].clear();pool=AN.map((a,i)=>[a,i]).filter(x=>x[0][0]===lvl)}
+  const [a,i]=pick(pool);used[lvl].add(i);
+  const opts=shuf(a[4]);
+  return {t:'a',lvl,A:a[1],B:a[2],C:a[3],opts,c:opts.indexOf(a[4][0]),ex:['Beziehung: '+a[5]],ansText:a[4][0]};
+}
+const GEN={m:genMatrix,s:genSeries,a:genAnalogy};
+
+/* ---------- Darstellung einer Aufgabe ---------- */
+const stage=$('#stage'),ctl=$('#ctl');
+function taskHTML(it,head){
+  let L='',R='';
+  if(it.t==='m'){
+    L='<p class="kicker">'+head+'</p><h2 class="qh">Welches Feld fehlt unten rechts?</h2>'+matrixSVG(it.grid);
+    R='<p class="kicker">Wähle eine Antwort (Taste A–F)</p><div class="opts">'+it.opts.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'" aria-label="Antwort '+KEYS[i]+': '+esc(it.desc(o))+'"><span class="k">'+KEYS[i]+'</span>'+optSVG(o)+'</button>').join('')+'</div>';
+  }else if(it.t==='s'){
+    L='<p class="kicker">'+head+'</p><h2 class="qh">Welche Zahl kommt als Nächstes?</h2><div class="series">'+it.shown.map(n=>'<span>'+n+'</span>').join('')+'<span class="q">?</span></div>';
+    R='<p class="kicker">Deine Antwort</p><form class="inrow" id="sf" autocomplete="off"><input type="text" id="sin" inputmode="numeric" aria-label="Nächste Zahl" placeholder="?"><button class="btn" type="submit">Antworten</button></form>';
+  }else{
+    L='<p class="kicker">'+head+'</p><h2 class="qh">Welches Wort passt?</h2><p class="ana"><b>'+esc(it.A)+'</b> : '+esc(it.B)+' = <b>'+esc(it.C)+'</b> : <span class="q">?</span></p><p class="ana-sub">'+esc(it.A)+' verhält sich zu '+esc(it.B)+' wie '+esc(it.C)+' zu …</p>';
+    R='<p class="kicker">Wähle eine Antwort (Taste A–E)</p><div class="wopts">'+it.opts.map((o,i)=>'<button type="button" class="wopt" data-i="'+i+'"><span class="k">'+KEYS[i]+'</span>'+esc(o)+'</button>').join('')+'</div>';
+  }
+  return '<div class="task"><div>'+L+'</div><div>'+R+'<div id="fb"></div></div></div>';
+}
+function bindTask(it,onAns){
+  stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>onAns(+b.dataset.i));
+  const f=$('#sf');
+  if(f){f.addEventListener('submit',e=>{e.preventDefault();const v=$('#sin').value.trim().replace(/\s/g,'').replace('−','-');if(!/^-?\d+$/.test(v)){$('#sin').focus();return}onAns(+v)});setTimeout(()=>$('#sin')&&$('#sin').focus({preventScroll:true}),30)}
+}
+const correct=(it,a)=>it.t==='s'?a===it.c:a===it.c;
+const ansLabel=(it,a)=>a==null?'übersprungen':it.t==='s'?String(a):it.t==='a'?it.opts[a]:KEYS[a];
+
+/* ---------- Üben ---------- */
+const P={cat:'m',lvl:1,it:null,done:false,r:0,n:0,streak:0};
+function pCtl(){
+  ctl.innerHTML='<select id="pc" aria-label="Aufgabentyp">'+Object.keys(CATN).map(k=>'<option value="'+k+'"'+(k===P.cat?' selected':'')+'>'+CATN[k]+'</option>').join('')+'<option value="x"'+(P.cat==='x'?' selected':'')+'>Gemischt</option></select>'
+   +'<select id="pl" aria-label="Schwierigkeit">'+LVLN.map((l,i)=>'<option value="'+i+'"'+(i===P.lvl?' selected':'')+'>'+l+'</option>').join('')+'</select>'
+   +'<span class="stat" id="pst"></span>';
+  $('#pc').onchange=e=>{P.cat=e.target.value;pNext()};
+  $('#pl').onchange=e=>{P.lvl=+e.target.value;pNext()};
+  pStat();
+}
+function pStat(){const s=$('#pst');if(s)s.innerHTML='Richtig <b>'+P.r+'</b> von '+P.n+(P.streak>1?' · Serie <b>'+P.streak+'</b>':'')}
+function pNext(){
+  const c=P.cat==='x'?pick(['m','s','a']):P.cat;
+  P.it=GEN[c](P.lvl);P.done=false;
+  stage.innerHTML=taskHTML(P.it,CATN[c]+' · '+LVLN[P.lvl]);
+  bindTask(P.it,pAns);
+}
+function pAns(a){
+  if(P.done)return;P.done=true;const it=P.it,ok=correct(it,a);
+  P.n++;if(ok){P.r++;P.streak++}else P.streak=0;pStat();
+  mark(it,a);
+  $('#fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'Richtig.':'Leider falsch. Richtig ist: '+esc(it.t==='m'?KEYS[it.c]+' ('+it.ansText+')':it.ansText))+'</b><ul>'+it.ex.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div><div class="inrow" style="margin-top:14px"><button class="btn" id="nx" type="button">Nächste Aufgabe</button><span class="stat">oder Enter</span></div>';
+  $('#nx').onclick=pNext;$('#nx').focus({preventScroll:true});
+}
+function mark(it,a){
+  if(it.t==='s'){const i=$('#sin');i.disabled=true;i.style.borderColor=a===it.c?'var(--ok)':'var(--bad)';stage.querySelector('#sf button').disabled=true;return}
+  stage.querySelectorAll('[data-i]').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===it.c)b.classList.add('ok');else if(i===a)b.classList.add('bad')});
+}
+
+/* ---------- Test ---------- */
+const T={items:[],i:0,a:[],t0:0,iv:0};
+let hist=LS.get('logik-hist',[]);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function tStart(){
+  ctl.innerHTML='<span class="stat">Mittlere Bearbeitungszeit: etwa 15 Minuten</span>';
+  const last=hist.slice(-3).reverse();
+  stage.innerHTML='<div class="start"><div><h2 class="qh" style="font-size:clamp(26px,3vw,32px)">15 Aufgaben, drei Teile</h2><ul><li><b>Matrizen:</b> 5 Aufgaben, von leicht bis schwer</li><li><b>Zahlenreihen:</b> 5 Aufgaben, von leicht bis schwer</li><li><b>Analogien:</b> 5 Aufgaben, von leicht bis schwer</li></ul><p>Es gibt kein Zeitlimit, die Zeit wird aber gemessen. Überspringen ist erlaubt und zählt als falsch. Am Ende siehst du alle Lösungen mit Erklärung.</p><button class="btn" id="go" type="button">Test starten</button>'
+   +(last.length?'<p class="hist">Deine letzten Tests: '+last.map(h=>esc(h.d)+': '+h.r+'/15 in '+fmt(h.s)).join(' · ')+'</p>':'')+'</div><div aria-hidden="true">'+matrixSVG(genMatrix(1).grid)+'</div></div>';
+  $('#go').onclick=()=>{
+    T.items=[...[0,0,1,1,2].map(l=>genMatrix(l)),...[0,0,1,1,2].map(l=>genSeries(l)),...[0,1,1,2,2].map(l=>genAnalogy(l))];
+    T.i=0;T.a=[];T.t0=performance.now();clearInterval(T.iv);
+    T.iv=setInterval(()=>{const s=$('#tst');if(s)s.innerHTML='Aufgabe <b>'+(T.i+1)+'</b> von 15 · <b>'+fmt((performance.now()-T.t0)/1000)+'</b>'},500);
+    ctl.innerHTML='<span class="stat" id="tst"></span><button class="btn link" id="ab" type="button">Abbrechen</button>';
+    $('#ab').onclick=()=>{clearInterval(T.iv);tStart()};
+    tShow();
+  };
+}
+function tShow(){
+  const it=T.items[T.i];
+  const part=it.t==='m'?'Teil 1: Matrizen':it.t==='s'?'Teil 2: Zahlenreihen':'Teil 3: Analogien';
+  stage.innerHTML='<div class="prog" aria-hidden="true"><i style="width:'+(T.i/15*100)+'%"></i></div>'+taskHTML(it,part+' · Aufgabe '+(T.i+1)+' von 15');
+  $('#fb').innerHTML='<div class="inrow" style="margin-top:14px"><button class="btn link" id="skip" type="button">Überspringen</button></div>';
+  $('#skip').onclick=()=>tAns(null);
+  bindTask(it,tAns);
+  const s=$('#tst');if(s)s.innerHTML='Aufgabe <b>'+(T.i+1)+'</b> von 15 · <b>'+fmt((performance.now()-T.t0)/1000)+'</b>';
+}
+let lock=false;
+function tAns(a){
+  if(lock)return;lock=true;
+  T.a[T.i]=a;
+  const b=a!=null&&stage.querySelector('[data-i="'+a+'"]');if(b)b.classList.add('sel');
+  setTimeout(()=>{lock=false;T.i++;if(T.i<15)tShow();else tEnd()},a!=null&&T.items[T.i].t!=='s'?220:0);
+}
+function tEnd(){
+  clearInterval(T.iv);
+  const s=(performance.now()-T.t0)/1000;
+  const ok=T.items.map((it,i)=>T.a[i]!=null&&correct(it,T.a[i]));
+  const r=ok.filter(Boolean).length;
+  const by=k=>{const ix=T.items.map((it,i)=>it.t===k?i:-1).filter(i=>i>=0);return [ix.filter(i=>ok[i]).length,ix.length]};
+  hist.push({d:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}),r,s:Math.round(s)});hist=hist.slice(-20);LS.set('logik-hist',hist);
+  ctl.innerHTML='<span class="stat">Test beendet</span>';
+  const msg=r>=13?'Sehr stark. Probier im Üben-Modus die Stufe „schwer“.':r>=9?'Solide. Schau dir unten an, wo die Fehler lagen, und übe gezielt diesen Aufgabentyp.':'Guter Anfang. Im Üben-Modus siehst du nach jeder Aufgabe die Regel. So lernst du die Muster am schnellsten.';
+  stage.innerHTML='<div class="res"><div><p class="kicker">Dein Ergebnis</p><div class="big">'+r+'<span style="font-size:.4em;color:var(--mute)"> / 15</span></div><p class="stat" style="margin:6px 0 16px">Zeit: <b>'+fmt(s)+'</b></p>'
+   +'<div class="bars">'+['m','s','a'].map(k=>{const [x,n]=by(k);return '<div class="bar"><span>'+CATN[k]+'</span><span class="t"><i style="width:'+(x/n*100)+'%"></i></span><span>'+x+'/'+n+'</span></div>'}).join('')+'</div>'
+   +'<p style="margin-top:16px">'+esc(msg)+'</p><div class="inrow" style="margin-top:14px"><button class="btn" id="again" type="button">Neuer Test</button><button class="btn alt" id="toP" type="button">Zum Üben</button></div>'
+   +'<p class="note">Kein IQ-Wert: Die Aufgaben sind nicht an einer Vergleichsgruppe geeicht.</p></div>'
+   +'<div><p class="kicker">Alle Lösungen</p><div class="rev">'+T.items.map((it,i)=>{
+      const q=it.t==='m'?'Matrix ('+LVLN[it.lvl]+')':it.t==='s'?esc(it.shown.join(', '))+', ?':esc(it.A+' : '+it.B+' = '+it.C+' : ?');
+      return '<div class="ri"><span class="n">'+(i+1)+'</span><div><div>'+q+'</div><div><span class="y '+(ok[i]?'ok':'bad')+'">'+(ok[i]?'Richtig':'Falsch')+'</span> · deine Antwort: '+esc(ansLabel(it,T.a[i]))+(ok[i]?'':' · richtig: '+esc(it.t==='m'?KEYS[it.c]:it.ansText))+'</div><div style="color:var(--mute)">'+esc(it.ex.join(' '))+'</div></div>'+(it.t==='m'?optSVG(it.opts[it.c]).replace('<svg ','<svg role="img" aria-label="Richtige Lösung" '):'<span></span>')+'</div>'}).join('')+'</div></div></div>';
+  $('#again').onclick=tStart;$('#toP').onclick=()=>setMode('p');
+}
+
+/* ---------- Modus ---------- */
+let mode='p';
+function setMode(m){
+  mode=m;clearInterval(T.iv);
+  $('#mP').setAttribute('aria-pressed',m==='p');$('#mT').setAttribute('aria-pressed',m==='t');
+  if(m==='p'){pCtl();pNext()}else tStart();
+}
+$('#mP').onclick=()=>setMode('p');$('#mT').onclick=()=>setMode('t');
+document.addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='select'||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toUpperCase(),i=KEYS.indexOf(k);
+  if(i>=0&&k.length===1){const b=stage.querySelector('[data-i="'+i+'"]');if(b&&!b.disabled){e.preventDefault();b.click()}}
+  if(e.key==='Enter'&&mode==='p'&&P.done&&tag!=='button'){e.preventDefault();pNext()}
+});
+setMode('p');
+}
+</script>
+</body>
+</html>

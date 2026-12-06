@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>„If—“ von Rudyard Kipling: Gedicht, Übersetzung, Auswendiglernen</title>
+<meta name="description" content="Rudyard Kiplings Gedicht „If—“ im englischen Original mit deutscher Übersetzung, Strophe für Strophe erklärt. Dazu ein Selbst-Check und ein Modus zum Auswendiglernen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/if/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE quiet and respectful; let the poem speak, explain only what helps
+   IDEA a reading desk: the poem on a sheet, the translation beside it, one stanza at a time if you like
+   PICTURE wide margins, the poem set large in serif; each "If" a line you can test yourself against
+   COLOUR ultramarine desk, white paper, highlighter yellow under the line in focus
+   TYPE system serif for the poem, system sans for UI
+   LAYOUT tabs Gedicht / Strophe für Strophe / Selbst-Check / Auswendig lernen */
+.poem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(20px,4vw,48px)}
+.poem.one{grid-template-columns:minmax(0,1fr);max-width:640px}
+.poem h3{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.stz{margin:0 0 22px;font:clamp(17px,1.9vw,20px)/1.6 var(--serif)}
+.stz span{display:block}
+.stz span.in{padding-left:1.6em}
+.de .stz{color:var(--mute);font-size:clamp(16px,1.7vw,18px)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px;flex-wrap:wrap}
+.seg button{font:600 15px var(--sans);border:0;background:var(--paper);color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.sbs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.virt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.virt span{background:var(--mark);border-radius:4px;padding:2px 8px;font-size:14px;font-weight:600}
+.q{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:1px solid var(--line);padding:12px 0}
+.q .en{font:italic 16px/1.45 var(--serif);color:var(--mute)}
+.q .t{font-weight:600}
+.sc{display:flex;flex-wrap:wrap;gap:4px}
+.sc button{min-width:44px;height:40px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.mem .stz span{cursor:default}
+.mem .w{display:inline-block;min-width:1.2em;border-bottom:2px solid var(--line);color:transparent;cursor:pointer;border-radius:2px;margin-right:.25em;user-select:none}
+.mem .w.show{color:var(--ink);border-bottom-color:transparent;background:var(--mark)}
+.mem .v{margin-right:.25em}
+@media(max-width:760px){.poem,.sbs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>„If—“ von Rudyard Kipling</h1>
+  <p class="lead">1910 veröffentlicht, in Umfragen immer wieder zum Lieblingsgedicht der Briten gewählt: ein Vater beschreibt seinem Sohn, was einen reifen Menschen ausmacht. Gelassenheit, Selbstvertrauen, Durchhalten, Bescheidenheit. Hier im Original, mit Übersetzung und zum Üben.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="gedicht">Gedicht</button>
+      <button type="button" role="tab" data-t="strophen">Strophe für Strophe</button>
+      <button type="button" role="tab" data-t="check">Selbst-Check</button>
+      <button type="button" role="tab" data-t="lernen">Auswendig lernen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Hintergrund</h2>
+  <div class="sci">
+    <div><h3>Gemeinfrei</h3><p>Kipling starb 1936. Das Gedicht ist seit Langem gemeinfrei und darf frei abgedruckt werden. Die deutsche Übersetzung hier ist eine eigene, wörtliche Fassung ohne Reim.</p></div>
+    <div><h3>Für wen geschrieben?</h3><p>Kipling soll an seinen Freund Leander Starr Jameson gedacht haben. Gerichtet ist das Gedicht an Kiplings Sohn John, der 1915 im Ersten Weltkrieg fiel.</p></div>
+    <div><h3>Kritisch gelesen</h3><p>Kipling war auch ein Dichter des britischen Empire, mit Ansichten, die heute zu Recht kritisiert werden. Das Gedicht selbst wird bis heute als zeitlose Lebensregel gelesen, über Geschlechter und Kulturen hinweg.</p></div>
+    <div><h3>Wimbledon</h3><p>Zwei Zeilen über Triumph und Desaster als „Hochstapler“ stehen über dem Spielereingang des Centre Court in Wimbledon.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const EN=[
+['If you can keep your head when all about you','Are losing theirs and blaming it on you,','If you can trust yourself when all men doubt you,','But make allowance for their doubting too;','If you can wait and not be tired by waiting,','Or being lied about, don’t deal in lies,','Or being hated, don’t give way to hating,','And yet don’t look too good, nor talk too wise:'],
+['If you can dream—and not make dreams your master;','If you can think—and not make thoughts your aim;','If you can meet with Triumph and Disaster','And treat those two impostors just the same;','If you can bear to hear the truth you’ve spoken','Twisted by knaves to make a trap for fools,','Or watch the things you gave your life to, broken,','And stoop and build ’em up with worn-out tools:'],
+['If you can make one heap of all your winnings','And risk it on one turn of pitch-and-toss,','And lose, and start again at your beginnings','And never breathe a word about your loss;','If you can force your heart and nerve and sinew','To serve your turn long after they are gone,','And so hold on when there is nothing in you','Except the Will which says to them: ‘Hold on!’'],
+['If you can talk with crowds and keep your virtue,','Or walk with Kings—nor lose the common touch,','If neither foes nor loving friends can hurt you,','If all men count with you, but none too much;','If you can fill the unforgiving minute','With sixty seconds’ worth of distance run,','Yours is the Earth and everything that’s in it,','And—which is more—you’ll be a Man, my son!']];
+const DE=[
+['Wenn du den Kopf behältst, wenn alle um dich her','den ihren verlieren und dir die Schuld dafür geben,','wenn du dir selbst vertraust, wenn alle an dir zweifeln,','und doch ihren Zweifel gelten lässt;','wenn du warten kannst, ohne des Wartens müde zu werden,','oder, wenn man über dich lügt, nicht mit Lügen handelst,','oder, wenn man dich hasst, dem Hass nicht nachgibst,','und dabei weder zu gut aussiehst noch zu weise redest:'],
+['Wenn du träumen kannst und deine Träume nicht zum Herrn machst;','wenn du denken kannst und das Denken nicht zum Ziel machst;','wenn du Triumph und Desaster begegnen kannst','und beide Hochstapler gleich behandelst;','wenn du ertragen kannst, die Wahrheit, die du sprachst,','von Schurken verdreht zu hören, als Falle für Narren,','oder zusehen kannst, wie zerbricht, wofür du dein Leben gabst,','und dich bückst und es mit abgenutztem Werkzeug neu baust:'],
+['Wenn du all deine Gewinne auf einen Haufen legen','und sie bei einem einzigen Münzwurf wagen kannst,','und verlieren, und wieder ganz von vorn beginnen','und nie ein Wort über deinen Verlust verlierst;','wenn du Herz und Nerven und Sehnen zwingen kannst,','dir zu dienen, lange nachdem sie erschöpft sind,','und so durchhältst, wenn nichts mehr in dir ist','als der Wille, der zu ihnen sagt: „Haltet durch!“'],
+['Wenn du mit der Menge reden und deine Haltung bewahren kannst,','oder mit Königen gehen, ohne die Nähe zu einfachen Menschen zu verlieren,','wenn weder Feinde noch liebende Freunde dich verletzen können,','wenn alle Menschen dir etwas gelten, aber keiner zu viel;','wenn du die unerbittliche Minute füllen kannst','mit sechzig Sekunden zurückgelegter Strecke,','dann gehört dir die Erde und alles, was darauf ist,','und, was mehr ist, dann wirst du ein Mann sein, mein Sohn!']];
+const EXP=[
+ ['Gelassenheit und Selbstvertrauen',['Ruhe bewahren','Selbstvertrauen','Geduld','Ehrlichkeit','Bescheidenheit'],'Die erste Strophe handelt vom Umgang mit anderen, wenn es schwierig wird: ruhig bleiben, wenn alle in Panik sind; sich selbst trauen und trotzdem offen für Kritik bleiben; nicht mit gleicher Münze zurückzahlen. Und zum Schluss die Warnung: Sei dabei nicht selbstgerecht.','Wann hast du zuletzt den Kopf behalten, als andere ihn verloren? Was hat dir geholfen?'],
+ ['Träume, Erfolg und Scheitern',['Realismus','Gleichmut','Wiederaufbauen'],'Träumen und Denken sind gut, solange sie dir dienen und nicht dich beherrschen. Die berühmte Mitte: Triumph und Desaster sind beide „Hochstapler“. Sie sind nie so endgültig, wie sie sich anfühlen. Und wenn etwas zerbricht, baust du es wieder auf, auch mit alten Werkzeugen.','Welchen Erfolg oder Misserfolg hast du zu ernst genommen?'],
+ ['Risiko und Durchhalten',['Mut','Neuanfang','Willenskraft'],'Alles riskieren können, verlieren, ohne zu jammern, und von vorn beginnen. Dann der Kern der Strophe: Durchhalten, wenn nichts mehr da ist außer dem Willen. Das ist kein Aufruf, sich kaputtzumachen, sondern ein Bild für innere Stärke.','Wann hast du durchgehalten, obwohl alles in dir aufgeben wollte?'],
+ ['Haltung unter Menschen',['Integrität','Bodenhaftung','Unabhängigkeit','Zeit nutzen'],'Bei allen Menschen derselbe bleiben, ob vor vielen oder vor Mächtigen. Unverletzbar durch Feind und Freund, weil du deinen Wert nicht von anderen abhängig machst. Und jede Minute ganz nutzen. Das Versprechen am Ende: Wer so lebt, dem gehört die Welt, und mehr noch, er ist reif.','Bei welchen Menschen verhältst du dich anders, als du eigentlich bist?']
+];
+/* Selbst-Check: [Deutsch, englische Zeile, Tugend] */
+const CK=[['Ich bleibe ruhig, wenn andere in Panik geraten.',EN[0][0],'Ruhe'],['Ich vertraue mir, auch wenn andere zweifeln, und höre mir ihre Zweifel trotzdem an.',EN[0][2],'Selbstvertrauen'],['Ich kann warten, ohne ungeduldig zu werden.',EN[0][4],'Geduld'],['Wenn man mich schlecht behandelt, zahle ich nicht mit gleicher Münze heim.',EN[0][6],'Großmut'],['Ich habe Träume, lasse mich aber nicht von ihnen beherrschen.',EN[1][0],'Realismus'],['Erfolg und Misserfolg werfen mich nicht aus der Bahn.',EN[1][2],'Gleichmut'],['Wenn etwas zerbricht, baue ich es wieder auf.',EN[1][6],'Wiederaufbau'],['Ich kann verlieren und neu anfangen, ohne zu klagen.',EN[2][2],'Neuanfang'],['Ich halte durch, auch wenn ich erschöpft bin.',EN[2][6],'Willenskraft'],['Ich bin derselbe Mensch, egal ob vor vielen, vor Mächtigen oder vor einfachen Leuten.',EN[3][1],'Integrität'],['Mein Wert hängt nicht davon ab, was andere über mich denken.',EN[3][2],'Unabhängigkeit'],['Ich nutze meine Zeit bewusst.',EN[3][4],'Zeit nutzen']];
+let S=Object.assign({view:'both',st:0,ck:{},lv:1,stz:0,note:{}},LS.get('if',{}));
+const save=()=>LS.set('if',S);
+const stage=$('#stage');let show;
+const stz=(L,cls)=>'<div class="stz">'+L.map((l,i)=>'<span class="'+(i%2?'in':'')+'">'+l+'</span>').join('')+'</div>';
+
+function vGedicht(){
+  const one=S.view!=='both';
+  stage.innerHTML='<div class="seg" role="group" aria-label="Ansicht">'+[['both','Original und Deutsch'],['en','Nur Original'],['de','Nur Deutsch']].map(v=>'<button type="button" data-v="'+v[0]+'" aria-pressed="'+(S.view===v[0])+'">'+v[1]+'</button>').join('')+'</div>'
+   +'<div class="poem'+(one?' one':'')+'">'+(S.view!=='de'?'<div lang="en"><h3>If— · Rudyard Kipling, 1910</h3>'+EN.map(s=>stz(s)).join('')+'</div>':'')+(S.view!=='en'?'<div class="de"><h3>Wenn · eigene Übersetzung</h3>'+DE.map(s=>stz(s)).join('')+'</div>':'')+'</div>'
+   +'<div class="row noprint"><button type="button" class="btn alt" id="pr">Drucken</button><button type="button" class="btn alt" id="cp">Original kopieren</button></div>';
+  stage.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;save();vGedicht()});
+  if(S.view==='de')$$('.de .stz').forEach(e=>e.style.color='var(--ink)');
+  $('#pr').onclick=()=>print();$('#cp').onclick=()=>copyText('If—\nRudyard Kipling\n\n'+EN.map(s=>s.join('\n')).join('\n\n'));
+}
+function vStrophen(){
+  const i=S.st,e=EXP[i];
+  stage.innerHTML='<div class="seg" role="group" aria-label="Strophe">'+EXP.map((x,j)=>'<button type="button" data-s="'+j+'" aria-pressed="'+(i===j)+'">'+(j+1)+'. '+x[0]+'</button>').join('')+'</div>'
+   +'<div class="sbs"><div><div lang="en">'+stz(EN[i])+'</div><div class="de">'+stz(DE[i])+'</div></div><div><h2>'+e[0]+'</h2><div class="virt">'+e[1].map(v=>'<span>'+v+'</span>').join('')+'</div><p>'+e[2]+'</p><label class="f" for="sn">'+e[3]+'</label><textarea id="sn">'+esc(S.note[i]||'')+'</textarea><div class="row" style="margin-top:12px">'+(i?'<button type="button" class="btn alt" id="pv">← Strophe '+i+'</button>':'')+(i<3?'<button type="button" class="btn" id="nx">Strophe '+(i+2)+' →</button>':'<button type="button" class="btn" id="tc">Zum Selbst-Check →</button>')+'</div></div></div>';
+  stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.st=+b.dataset.s;save();vStrophen()});
+  $('#sn').oninput=ev=>{S.note[i]=ev.target.value;save()};
+  if($('#pv'))$('#pv').onclick=()=>{S.st=i-1;save();vStrophen()};
+  if($('#nx'))$('#nx').onclick=()=>{S.st=i+1;save();vStrophen()};
+  if($('#tc'))$('#tc').onclick=()=>show('check');
+}
+function vCheck(){
+  stage.innerHTML='<div class="split"><div><h2>Wie viel „If“ steckt in dir?</h2><p class="intro">Zwölf Haltungen aus dem Gedicht. Wie sehr treffen sie auf dich zu? 1 = kaum, 5 = sehr.</p>'
+   +CK.map((c,i)=>'<div class="q"><span class="t">'+c[0]+'</span><span class="en" lang="en">„'+c[1].replace(/[,;:]$/,'')+'“</span><div class="sc" role="group" aria-label="'+c[2]+'">'+[1,2,3,4,5].map(v=>'<button type="button" data-c="'+i+'" data-v="'+v+'" aria-pressed="'+(S.ck[i]===v)+'">'+v+'</button>').join('')+'</div></div>').join('')
+   +'</div><div id="cr"></div></div>';
+  stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.ck[b.dataset.c]=+b.dataset.v;save();stage.querySelectorAll('[data-c="'+b.dataset.c+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));res()});
+  res();
+}
+function res(){
+  const done=CK.filter((c,i)=>S.ck[i]).length,r=$('#cr');
+  if(done<CK.length){r.innerHTML='<div class="box" style="position:sticky;top:16px"><p class="note" style="margin:0">Noch '+(CK.length-done)+' Aussagen offen.</p></div>';return}
+  const s=CK.map((c,i)=>[S.ck[i],c]).sort((a,b)=>b[0]-a[0]);
+  r.innerHTML='<div class="box" style="position:sticky;top:16px"><h3>Deine Stärken</h3><div class="virt">'+s.slice(0,3).map(x=>'<span>'+x[1][2]+'</span>').join('')+'</div><h3 style="margin-top:14px">Dein Übungsfeld</h3><p style="margin:4px 0"><b>'+s[s.length-1][1][2]+'</b>: '+s[s.length-1][1][0]+'</p><p class="note" style="margin:6px 0 0;font-family:var(--serif);font-style:italic" lang="en">„'+s[s.length-1][1][1].replace(/[,;:]$/,'')+'“</p><p class="note">Nimm dir diese Zeile als Motto für die nächste Woche. Schreib sie auf einen Zettel an deinen Spiegel.</p></div>';
+}
+function vLernen(){
+  const i=S.stz;
+  stage.innerHTML='<h2>Auswendig lernen</h2><p class="intro">Wähl eine Strophe und eine Stufe. Je höher die Stufe, desto mehr Wörter verschwinden. Sprich die Strophe laut und tippe auf eine Lücke, um ein Wort aufzudecken. Wer ein Gedicht auswendig kann, hat es immer dabei.</p>'
+   +'<div class="row" style="margin-bottom:14px"><div class="seg" role="group" aria-label="Strophe" style="margin:0">'+[0,1,2,3].map(j=>'<button type="button" data-z="'+j+'" aria-pressed="'+(i===j)+'">Strophe '+(j+1)+'</button>').join('')+'</div><div class="seg" role="group" aria-label="Stufe" style="margin:0">'+[[0,'Lesen'],[1,'Jedes 4. Wort'],[2,'Jedes 2.'],[3,'Nur Anfänge'],[4,'Alles weg']].map(l=>'<button type="button" data-l="'+l[0]+'" aria-pressed="'+(S.lv===l[0])+'">'+l[1]+'</button>').join('')+'</div></div>'
+   +'<div class="mem" lang="en"><div class="stz">'+EN[i].map((line,li)=>{const ws=line.split(' ');return '<span class="'+(li%2?'in':'')+'">'+ws.map((w,wi)=>{const hide=S.lv===4?true:S.lv===3?wi>0:S.lv===2?(wi+li)%2===1:S.lv===1?(wi+li)%4===3:false;return hide?'<span class="w" role="button" tabindex="0" aria-label="Wort aufdecken">'+esc(w)+'</span>':'<span class="v">'+esc(w)+'</span>'}).join('')+'</span>'}).join('')+'</div></div>'
+   +'<div class="row"><button type="button" class="btn alt" id="all">Alles aufdecken</button><button type="button" class="btn alt" id="hide">Wieder verdecken</button></div><p class="note">Tipp aus dem <a href="/tools/gedaechtnis/">Gedächtnistraining</a>: Mach dir zu jeder Zeile ein Bild und lege die Bilder in deinen Gedächtnispalast.</p>';
+  stage.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{S.stz=+b.dataset.z;save();vLernen()});
+  stage.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lv=+b.dataset.l;save();vLernen()});
+  stage.querySelectorAll('.w').forEach(w=>{const t=()=>w.classList.toggle('show');w.onclick=t;w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+  $('#all').onclick=()=>$$('.mem .w').forEach(w=>w.classList.add('show'));$('#hide').onclick=()=>$$('.mem .w').forEach(w=>w.classList.remove('show'));
+}
+show=makeTabs({gedicht:vGedicht,strophen:vStrophen,check:vCheck,lernen:vLernen},'gedicht');
+}
+</script>
+</body>
+</html>

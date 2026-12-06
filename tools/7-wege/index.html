@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die 7 Wege zur Effektivität: interaktiv nach Stephen Covey</title>
+<meta name="description" content="Die sieben Gewohnheiten von Stephen Covey zum Mitmachen: Einflusskreis, persönliches Leitbild, Eisenhower-Matrix, Win-Win-Vorbereitung, Zuhören und Säge schärfen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/7-wege/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE grounded, principle-based, practical; Covey in my own words
+   IDEA a staircase from dependence to independence to interdependence, with a tool on every step
+   PICTURE seven numbered steps; each opens a small workbench: circles, a 2x2 matrix, a mission card
+   COLOUR ultramarine desk, white paper, highlighter yellow for the circle of influence and quadrant II
+   TYPE system serif for headings and your mission statement, system sans for UI
+   LAYOUT tabs Überblick / 1 / 2 / 3 / 4-6 / 7 */
+.stairs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;margin:10px 0 6px}
+.stairs button{border:1.5px solid var(--line);border-radius:8px 8px 0 0;background:var(--paper);color:var(--ink);cursor:pointer;padding:8px 6px;text-align:left;font:inherit;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.stairs button b{font:700 22px var(--serif)}
+.stairs button span{font-size:13px;line-height:1.25}
+.stairs button:hover{border-color:var(--btn)}
+.stairs .p{background:var(--soft)}
+.stairs .o{background:var(--mark)}
+.zones{display:grid;grid-template-columns:3fr 3fr 1fr;gap:6px;font:700 12.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-align:center}
+.zones span{border-top:3px solid var(--line);padding-top:6px}
+.circ{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.circ .c{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;padding:8%;gap:4px;overflow:hidden}
+.circ .c1{inset:0;border:2px dashed var(--line);background:var(--soft)}
+.circ .c2{inset:22%;background:#ffe94d;color:#14110f;justify-content:center;padding:10%}
+.circ .c b{font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.circ .c1>b{margin-top:2%}
+.circ .items{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%}
+.circ .items button{font:600 13px var(--sans);border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;padding:2px 9px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.circ .c1>.items{position:absolute;bottom:6%;left:12%;right:12%}
+.mx{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:6px}
+.mx .hd{font:700 13px var(--sans);text-align:center;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.mx .vh{writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center}
+.q{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:150px}
+.q h3{font-size:16px;margin:0}
+.q .s{font-size:13px;color:var(--mute);margin:0 0 6px}
+.q.q2{background:var(--mark);border-color:var(--ink)}
+.q ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.q li{display:flex;gap:6px;align-items:center;font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.q li span{flex:1}
+.q li button{border:0;background:none;color:var(--mute);cursor:pointer;font:600 14px var(--sans);min-width:26px;min-height:26px}
+.lang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;font-size:15.5px}
+.lang div:nth-child(odd){color:var(--mute);text-decoration:line-through}
+.lang div:nth-child(even){font-weight:600}
+.roles{display:grid;gap:10px}
+.role{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:8px;align-items:center}
+.mission{font:700 clamp(19px,2.4vw,24px)/1.45 var(--serif);border-left:6px solid var(--markS);padding:4px 0 4px 18px;white-space:pre-wrap}
+.saw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.saw .card h3{font-size:20px}
+.wk{display:flex;gap:4px;margin-top:8px}
+.wk button{flex:1;height:36px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 13px var(--sans);cursor:pointer}
+.wk button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+@media(max-width:700px){.stairs{grid-template-columns:repeat(4,minmax(0,1fr))}.stairs button{border-radius:8px;height:auto!important}.zones{display:none}.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx .vh,.mx .corner{display:none}.role{grid-template-columns:minmax(0,1fr)}.lang{grid-template-columns:minmax(0,1fr)}.lang div:nth-child(even){margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Die 7 Wege zur Effektivität</h1>
+  <p class="lead">Stephen Coveys Klassiker von 1989 in eigenen Worten, und zu jedem Weg ein kleines Werkzeug. Die ersten drei machen dich unabhängig, die nächsten drei stark im Miteinander, der siebte hält alles in Schuss.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="ueber">Überblick</button>
+      <button type="button" role="tab" data-t="w1">1 Proaktiv</button>
+      <button type="button" role="tab" data-t="w2">2 Ziel vor Augen</button>
+      <button type="button" role="tab" data-t="w3">3 Das Wichtigste zuerst</button>
+      <button type="button" role="tab" data-t="w46">4–6 Miteinander</button>
+      <button type="button" role="tab" data-t="w7">7 Säge schärfen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Einordnung</h2>
+  <div class="sci">
+    <div><h3>Ein Praxisbuch <span class="ev">Praxis</span></h3><p>Coveys Buch beruht auf Erfahrung und Lebensklugheit, nicht auf Experimenten. Viele Ideen passen aber gut zu dem, was die Forschung heute weiß.</p><small>Covey, The 7 Habits of Highly Effective People (1989)</small></div>
+    <div><h3>Proaktiv und selbstwirksam <span class="ev s">Studien</span></h3><p>Wer sich auf das konzentriert, was er beeinflussen kann, bewältigt Stress besser. Das deckt sich mit Forschung zu Selbstwirksamkeit und aktivem Bewältigen.</p><small>Bandura (1997); Greenglass (2002)</small></div>
+    <div><h3>Wichtig vor dringend <span class="ev s">Studien</span></h3><p>Menschen bevorzugen dringende Aufgaben, selbst wenn wichtige mehr bringen. Bewusstes Priorisieren wirkt dem entgegen.</p><small>Zhu, Yang &amp; Hsee (2018), „Mere urgency effect“</small></div>
+    <div><h3>Verstehen vor Verstandenwerden <span class="ev s">Studien</span></h3><p>Gutes Zuhören senkt Abwehr und macht Gesprächspartner offener für andere Sichtweisen.</p><small>Itzchakov u. a. (2017)</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const H=[
+ ['w1','Proaktiv sein','Du entscheidest, wie du reagierst. Konzentrier dich auf das, was du beeinflussen kannst.','p'],
+ ['w2','Schon am Anfang das Ende im Sinn haben','Wisse, wofür du stehst und wo du hinwillst, bevor du losläufst.','p'],
+ ['w3','Das Wichtigste zuerst','Plane deine Woche um das Wichtige herum, nicht um das Dringende.','p'],
+ ['w46','Win-Win denken','Such Lösungen, bei denen beide gewinnen, oder macht keinen Deal.','o'],
+ ['w46','Erst verstehen, dann verstanden werden','Hör zu, um zu verstehen, nicht um zu antworten.','o'],
+ ['w46','Synergien schaffen','Aus zwei Sichtweisen eine dritte, bessere Lösung bauen.','o'],
+ ['w7','Die Säge schärfen','Pflege Körper, Geist, Beziehungen und Sinn, damit alles andere funktioniert.','']
+];
+const LANG=[['Da kann ich nichts machen.','Lass uns schauen, welche Möglichkeiten es gibt.'],['So bin ich eben.','Ich kann einen anderen Weg wählen.'],['Der macht mich so wütend.','Ich lasse mich von ihm nicht steuern.'],['Ich muss das machen.','Ich entscheide mich dafür.'],['Wenn nur …','Ich werde …'],['Die lassen mich nicht.','Ich finde einen Weg, mit ihnen zu reden.']];
+const QD=[['q1','Dringend und wichtig','Krisen, Abgabetermine, Notfälle'],['q2','Wichtig, nicht dringend','Planung, Beziehungen, Gesundheit, Lernen'],['q3','Dringend, nicht wichtig','Viele Mails, Anrufe, manche Meetings'],['q4','Weder noch','Endloses Scrollen, Zeitfüller']];
+const SAW=[['k','Körper','Bewegung, Schlaf, Ernährung','/tools/training/'],['g','Geist','Lesen, Lernen, Planen, Schreiben','/tools/lesetempo/'],['s','Beziehungen','Zuhören, Zeit mit Menschen, Helfen','/tools/gespraeche/'],['i','Sinn','Werte, Stille, Natur, Reflexion','/tools/sinn/']];
+const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
+let S=Object.assign({inf:[],con:[],m80:'',roles:[['Mensch',''],['Partner',''],['Freund',''],['Kollege','']],mission:'',mx:{q1:[],q2:[],q3:[],q4:[]},rocks:'',ww:{a:'',b:'',c:'',d:''},saw:{},sawWeek:''},LS.get('7wege',{}));
+const save=()=>LS.set('7wege',S);
+const stage=$('#stage');let show;
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d)};
+
+function vUeber(){
+  const hts=[34,48,62,78,92,106,124];
+  stage.innerHTML='<h2>Vom Ich zum Wir</h2><p class="intro">Covey beschreibt einen Weg in drei Stufen: von der Abhängigkeit („Die anderen sind schuld“) über die Unabhängigkeit („Ich bin verantwortlich“) zur Interdependenz („Gemeinsam schaffen wir mehr“). Tippe auf einen Weg.</p>'
+   +'<div class="stairs">'+H.map((h,i)=>'<button type="button" class="'+h[3]+'" data-g="'+h[0]+'" style="height:'+(hts[i]*1.6+40)+'px"><b>'+(i+1)+'</b><span>'+h[1]+'</span></button>').join('')+'</div>'
+   +'<div class="zones"><span>Privater Sieg: Unabhängigkeit</span><span>Öffentlicher Sieg: Miteinander</span><span>Erneuerung</span></div>'
+   +'<div class="cards" style="margin-top:24px">'+H.map((h,i)=>'<article class="card"><h3>'+(i+1)+'. '+h[1]+'</h3><p>'+h[2]+'</p></article>').join('')+'</div>';
+  stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>show(b.dataset.g));
+}
+
+/* ---------- 1 Proaktiv: Einflusskreis ---------- */
+function vW1(){
+  stage.innerHTML='<div class="split"><div><h2>Dein Einflusskreis</h2><p class="intro">Schreib auf, was dich gerade beschäftigt. Dann entscheide: Kann ich das beeinflussen? Proaktive Menschen stecken ihre Energie in den inneren Kreis. Dadurch wächst er.</p>'
+   +'<label class="f" for="ci">Was beschäftigt dich?</label><input type="text" id="ci" placeholder="z. B. Die Wirtschaftslage, meine Fitness, die Laune meines Chefs">'
+   +'<div class="row" style="margin-top:10px"><button type="button" class="btn" data-add="inf">Kann ich beeinflussen</button><button type="button" class="btn alt" data-add="con">Kann ich nicht beeinflussen</button></div>'
+   +'<p class="note">Tippe im Kreis auf einen Punkt, um ihn zu verschieben. Tipp: Bei vielen Sorgen steckt ein beeinflussbarer Teil drin. „Die Wirtschaftslage“ kannst du nicht ändern, „meine Rücklagen“ schon.</p>'
+   +'<h3 style="margin-top:22px">Reaktiv oder proaktiv sprechen</h3><div class="lang">'+LANG.map(l=>'<div>'+l[0]+'</div><div>'+l[1]+'</div>').join('')+'</div></div>'
+   +'<div><div class="circ"><div class="c c1"><b>Kreis der Sorge</b><div class="items" id="ccon"></div></div><div class="c c2"><b>Einflusskreis</b><div class="items" id="cinf"></div></div></div>'
+   +'<div class="box" id="ratio" style="margin-top:16px"></div></div></div>';
+  const render=()=>{
+    $('#cinf').innerHTML=S.inf.map((t,i)=>'<button type="button" data-m="inf" data-i="'+i+'" title="In den äußeren Kreis verschieben">'+esc(t)+'</button>').join('');
+    $('#ccon').innerHTML=S.con.map((t,i)=>'<button type="button" data-m="con" data-i="'+i+'" title="In den Einflusskreis verschieben">'+esc(t)+'</button>').join('');
+    stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const f=b.dataset.m,o=f==='inf'?'con':'inf';const t=S[f].splice(+b.dataset.i,1)[0];if(confirm('„'+t+'“ verschieben? Abbrechen = löschen.'))S[o].push(t);save();render()});
+    const n=S.inf.length+S.con.length;
+    $('#ratio').innerHTML=n?'<b>'+S.inf.length+' von '+n+'</b> Punkten liegen in deinem Einflusskreis.'+(S.inf.length?' Wähl einen davon und mach heute den ersten Schritt.':' Such bei jedem äußeren Punkt nach dem Teil, den du doch beeinflussen kannst.'):'<span class="note" style="margin:0">Noch leer.</span>';
+  };
+  stage.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const v=$('#ci').value.trim();if(!v)return;S[b.dataset.add].push(v);save();$('#ci').value='';$('#ci').focus();render()});
+  render();
+}
+
+/* ---------- 2 Ende im Sinn: 80. Geburtstag + Leitbild ---------- */
+function vW2(){
+  stage.innerHTML='<h2>Was willst du am Ende gewesen sein?</h2><p class="intro">Covey schlägt eine unbequeme Übung vor: Stell dir deine eigene Trauerfeier vor. Wir machen es freundlicher: Es ist dein 80. Geburtstag. Vier Menschen halten eine Rede auf dich, aus Familie, Freundeskreis, Arbeit und Nachbarschaft.</p>'
+   +'<label class="f" for="m80">Was sollen sie über dich sagen? Welcher Mensch warst du, was hast du beigetragen?</label><textarea id="m80" style="min-height:120px">'+esc(S.m80)+'</textarea>'
+   +'<h2 style="margin-top:28px">Deine Rollen</h2><p class="intro">Covey empfiehlt, das Leitbild entlang deiner Rollen zu denken. Wer willst du in jeder Rolle sein?</p><div class="roles" id="roles"></div><div class="row" style="margin-top:10px"><button type="button" class="btn alt sm" id="addr">+ Rolle</button></div>'
+   +'<h2 style="margin-top:28px">Dein persönliches Leitbild</h2><p class="intro">Fass zusammen, wofür du stehst. Ein paar Sätze reichen. Darunter siehst du einen Entwurf aus deinen Rollen.</p><div class="split"><div><textarea id="mis" style="min-height:180px;font:17px/1.55 var(--serif)" placeholder="Ich will …">'+esc(S.mission)+'</textarea><div class="row" style="margin-top:10px"><button type="button" class="btn" id="cp">Kopieren</button><button type="button" class="btn alt" id="pr">Drucken</button></div></div><div><h3>Entwurf aus deinen Rollen</h3><p class="mission" id="draft"></p><button type="button" class="btn alt sm" id="use">Entwurf übernehmen</button></div></div>'
+   +'<p class="note">Passend dazu: Im <a href="/tools/werte-test/">Werte-Test</a> findest du deine Kernwerte, im <a href="/tools/sinn/">Sinn-Kompass</a> deinen Sinn-Satz.</p>';
+  $('#m80').oninput=e=>{S.m80=e.target.value;save()};
+  const draft=()=>{const r=S.roles.filter(x=>x[1].trim());$('#draft').textContent=r.length?r.map(x=>'Als '+x[0]+' will ich '+x[1].trim().replace(/[.]$/,'')+'.').join('\n'):'Füll oben deine Rollen aus.'};
+  const roles=()=>{$('#roles').innerHTML=S.roles.map((r,i)=>'<div class="role"><input type="text" data-r="'+i+'" data-k="0" value="'+esc(r[0])+'" aria-label="Rolle"><input type="text" data-r="'+i+'" data-k="1" value="'+esc(r[1])+'" placeholder="Als '+esc(r[0])+' will ich …" aria-label="Wer willst du als '+esc(r[0])+' sein?"><button type="button" class="btn alt sm" data-x="'+i+'" aria-label="Rolle entfernen">×</button></div>').join('');
+    $('#roles').querySelectorAll('[data-r]').forEach(i=>i.oninput=()=>{S.roles[+i.dataset.r][+i.dataset.k]=i.value;save();draft()});
+    $('#roles').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.roles.splice(+b.dataset.x,1);save();roles();draft()})};
+  $('#addr').onclick=()=>{S.roles.push(['Neue Rolle','']);save();roles()};
+  $('#mis').oninput=e=>{S.mission=e.target.value;save()};
+  $('#use').onclick=()=>{const t=$('#draft').textContent;if(!S.roles.some(x=>x[1].trim()))return;S.mission=(S.mission.trim()?S.mission.trim()+'\n\n':'')+t;save();$('#mis').value=S.mission};
+  $('#cp').onclick=()=>copyText(S.mission||$('#draft').textContent);$('#pr').onclick=()=>print();
+  roles();draft();
+}
+
+/* ---------- 3 Eisenhower ---------- */
+function vW3(){
+  stage.innerHTML='<h2>Das Wichtigste zuerst</h2><p class="intro">Sortier deine Aufgaben in die vier Felder. Covey sagt: Effektive Menschen verbringen viel Zeit im Feld 2, wichtig, aber nicht dringend. Wer dort investiert, hat später weniger Krisen in Feld 1.</p>'
+   +'<div class="row"><input type="text" id="ti" placeholder="Neue Aufgabe" style="flex:1;min-width:200px"><select id="tq" aria-label="Feld">'+QD.map((q,i)=>'<option value="'+q[0]+'"'+(i===1?' selected':'')+'>'+(i+1)+': '+q[1]+'</option>').join('')+'</select><button type="button" class="btn" id="ta">Hinzufügen</button></div>'
+   +'<div class="mx" style="margin-top:16px"><span class="corner"></span><span class="hd">Dringend</span><span class="hd">Nicht dringend</span><span class="hd vh">Wichtig</span>'+qbox(0)+qbox(1)+'<span class="hd vh">Nicht wichtig</span>'+qbox(2)+qbox(3)+'</div>'
+   +'<p class="note">Pfeile verschieben eine Aufgabe ins nächste Feld, ✓ erledigt sie.</p>'
+   +'<h2 style="margin-top:26px">Die großen Steine dieser Woche</h2><p class="intro">Covey plant wöchentlich: Für jede Rolle ein, zwei wichtige Dinge, die zuerst in den Kalender kommen. Der Rest füllt sich drumherum, wie Sand um große Steine.</p><textarea id="rocks" placeholder="z. B. Mi 7 Uhr: Joggen · Sa: Ausflug mit Lea · Do 14 Uhr: Projektplan schreiben">'+esc(S.rocks)+'</textarea>';
+  const add=()=>{const v=$('#ti').value.trim();if(!v)return;S.mx[$('#tq').value].push(v);save();vW3();$('#ti').focus()};
+  $('#ta').onclick=add;$('#ti').onkeydown=e=>{if(e.key==='Enter')add()};
+  $('#rocks').oninput=e=>{S.rocks=e.target.value;save()};
+  stage.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const [q,i]=b.dataset.mv.split(':');const t=S.mx[q].splice(+i,1)[0];const n=QD[(QD.findIndex(x=>x[0]===q)+1)%4][0];S.mx[n].push(t);save();vW3()});
+  stage.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const [q,i]=b.dataset.dn.split(':');S.mx[q].splice(+i,1);save();vW3();toast('Erledigt')});
+}
+function qbox(i){const q=QD[i];return '<div class="q '+q[0]+'"><h3>'+(i+1)+'. '+q[1]+'</h3><p class="s">'+q[2]+(i===2?' · möglichst delegieren':i===3?' · weglassen':i===0?' · sofort erledigen':' · fest einplanen')+'</p><ul>'+S.mx[q[0]].map((t,j)=>'<li><span>'+esc(t)+'</span><button type="button" data-mv="'+q[0]+':'+j+'" aria-label="Verschieben">→</button><button type="button" data-dn="'+q[0]+':'+j+'" aria-label="Erledigt">✓</button></li>').join('')+'</ul></div>'}
+
+/* ---------- 4-6 Miteinander ---------- */
+function vW46(){
+  const W=S.ww;
+  stage.innerHTML='<h2>4. Win-Win denken</h2><p class="intro">Bereite ein Gespräch vor, in dem ihr unterschiedliche Interessen habt: Gehalt, Urlaubsplanung, Aufgabenverteilung. Ziel ist eine Lösung, die für beide gut ist. Geht das nicht, ist „kein Deal“ besser als ein fauler Kompromiss.</p><div class="split"><div>'
+   +'<label class="f" for="wa">Was will ich wirklich? Und warum?</label><textarea id="wa" data-w="a">'+esc(W.a)+'</textarea>'
+   +'<label class="f" for="wb">Was will die andere Seite wirklich? Und warum? <small>Rate nicht, frag nach.</small></label><textarea id="wb" data-w="b">'+esc(W.b)+'</textarea></div><div>'
+   +'<label class="f" for="wc">Welche Lösung wäre für beide gut? <small>Sammle mindestens drei Ideen.</small></label><textarea id="wc" data-w="c" style="min-height:120px">'+esc(W.c)+'</textarea>'
+   +'<label class="f" for="wd">Meine Alternative, falls wir uns nicht einigen</label><textarea id="wd" data-w="d">'+esc(W.d)+'</textarea></div></div>'
+   +'<p class="note">Die Alternative heißt in der Verhandlungsforschung BATNA. Wer sie kennt, verhandelt gelassener. (Fisher &amp; Ury, „Das Harvard-Konzept“, 1981)</p>'
+   +'<h2 style="margin-top:28px">5. Erst verstehen, dann verstanden werden</h2><p class="intro">Die meisten hören zu, um zu antworten. Covey nennt das Gegenteil „empathisches Zuhören“: zuhören, bis du die Sicht des anderen so gut wiedergeben kannst, dass er sagt: Genau so ist es.</p><div class="box"><b>Die Probe:</b> Fass zusammen, was du gehört hast, bevor du deine Sicht sagst. „Du meinst also …, richtig?“ Erst wenn der andere Ja sagt, bist du dran.<div class="row" style="margin-top:10px"><a class="btn sm" href="/tools/gespraeche/#hoeren">Zuhör-Werkzeuge</a><a class="btn alt sm" href="/tools/gespraeche/#desc">Problem ansprechen</a></div></div>'
+   +'<h2 style="margin-top:28px">6. Synergien schaffen</h2><p class="intro">Wenn zwei Menschen unterschiedlicher Meinung sind, hat oft keiner ganz recht. Synergie heißt: nicht deine Lösung, nicht meine, sondern eine dritte, bessere. So geht ihr vor:</p><ol><li>Fragt: Wärt ihr bereit, nach einer Lösung zu suchen, die besser ist als jede eurer bisherigen?</li><li>Legt fest, woran ihr eine gute Lösung erkennt.</li><li>Sammelt Ideen, ohne zu bewerten. Auch verrückte.</li><li>Baut aus den besten Teilen etwas Neues.</li></ol><p class="note">Coveys spätere Schrift „The 3rd Alternative“ (2011) beschreibt das ausführlich.</p>';
+  stage.querySelectorAll('[data-w]').forEach(t=>t.oninput=()=>{S.ww[t.dataset.w]=t.value;save()});
+}
+
+/* ---------- 7 Säge schärfen ---------- */
+function vW7(){
+  const wk=weekKey();if(S.sawWeek!==wk){S.sawWeek=wk;S.saw={};save()}
+  const dow=(new Date().getDay()+6)%7;
+  stage.innerHTML='<h2>Die Säge schärfen</h2><p class="intro">Ein Holzfäller, der nie die Säge schärft, wird immer langsamer. Covey nennt vier Bereiche, die du regelmäßig pflegen solltest. Hake ab, an welchen Tagen du diese Woche etwas für jeden Bereich getan hast.</p><div class="saw">'
+   +SAW.map(s=>{const d=S.saw[s[0]]||[];return '<article class="card"><h3>'+s[1]+'</h3><p class="note" style="margin:0">'+s[2]+'</p><div class="wk" role="group" aria-label="'+s[1]+' diese Woche">'+WD.map((w,i)=>'<button type="button" data-s="'+s[0]+'" data-d="'+i+'" aria-pressed="'+d.includes(i)+'"'+(i===dow?' style="outline:2px solid var(--ink);outline-offset:1px"':'')+'>'+w+'</button>').join('')+'</div><p class="note">'+d.length+' von 7 Tagen · <a href="'+s[3]+'">Ideen</a></p></article>'}).join('')
+   +'</div><div class="box" id="sawr" style="margin-top:16px"></div>';
+  const r=()=>{const c=SAW.map(s=>[(S.saw[s[0]]||[]).length,s[1]]);const lo=c.slice().sort((a,b)=>a[0]-b[0])[0];$('#sawr').innerHTML=c.every(x=>x[0]>=2)?'Stark: Alle vier Bereiche hatten diese Woche mindestens zwei Tage. So bleibt die Säge scharf.':'Am meisten Pflege braucht gerade <span class="hl">'+lo[1]+'</span>. Was wäre heute ein kleiner Schritt dafür?'};
+  stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s,d=+b.dataset.d;S.saw[k]=S.saw[k]||[];S.saw[k]=S.saw[k].includes(d)?S.saw[k].filter(x=>x!==d):[...S.saw[k],d];save();vW7()});
+  r();
+}
+show=makeTabs({ueber:vUeber,w1:vW1,w2:vW2,w3:vW3,w46:vW46,w7:vW7},'ueber');
+}
+</script>
+</body>
+</html>

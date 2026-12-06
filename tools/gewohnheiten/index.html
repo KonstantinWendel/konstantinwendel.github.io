@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gewohnheiten-Planer: Gute Vorsätze, die wirklich halten</title>
+<meta name="description" content="Kostenloser Gewohnheiten-Planer mit den wirksamsten Strategien aus der Forschung: Wenn-dann-Pläne, Mini-Version, Hindernis-Plan, Umgebung und Tracking. Damit deine Vorsätze fürs neue Jahr halten. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/gewohnheiten/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE a sober, encouraging coach: research first, no hype, small steps
+   IDEA a plan card that fills itself while you answer the questions; a score shows how solid the plan is
+   PICTURE the plan card with the sentence "Nach ... mache ich ..." and a 7-part strength meter beside the form
+   COLOUR ultramarine desk, white paper, highlighter yellow for done days and the plan sentence
+   TYPE system serif for habit names and the plan sentence, system sans for UI and numbers
+   LAYOUT planning: form left, sticky plan card right; today: habit cards with three buttons; progress: per-habit grids */
+:root{color-scheme:light dark;
+--serif:Charter,'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+--desk:light-dark(#1d2bd8,#141a6e);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);
+--paper:light-dark(#ffffff,#181a2e);--soft:light-dark(#f3f4fb,#11132a);--mute:light-dark(#555970,#a3a6bf);
+--line:light-dark(#d9dcef,#2d304d);--mark:light-dark(#ffe94d,rgba(255,233,77,.32));
+--btn:light-dark(#1d2bd8,#ffe94d);--btnink:light-dark(#ffffff,#14110f);--warn:light-dark(#b4231b,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.desk{background:var(--desk);color:#fff}
+.site{display:flex;justify-content:space-between;gap:12px;margin:-8px 0 18px;font-size:15px}
+.site a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{text-decoration:underline}
+h1{font:700 clamp(36px,5.5vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 24px;max-width:64ch;color:#e3e6ff}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.22);padding:clamp(18px,3.5vw,36px)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 16px var(--sans);border:0;background:none;color:var(--mute);padding:0 14px;min-height:46px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--btn)}
+h2{font:700 clamp(24px,3vw,30px)/1.2 var(--serif);margin:0 0 8px}
+h3{font:700 20px/1.25 var(--serif);margin:0 0 6px}
+.intro{margin:0 0 18px;max-width:68ch}
+.btn{font:600 16px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.link{border:0;background:none;color:var(--mute);padding:0 4px;text-decoration:underline}
+.btn.on{background:var(--mark);color:#14110f;border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.chips button:focus-visible,.tabs button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.days label:focus-within,.site a:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+input[type=text],input[type=date],input[type=time],textarea,select{font:16px var(--sans);min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
+textarea{resize:vertical;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:14.5px var(--sans);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:0 12px;min-height:38px;cursor:pointer}
+.chips button:hover{border-color:var(--btn)}
+.chips button[aria-pressed=true]{background:var(--mark);border-color:var(--ink);font-weight:600}
+.ev{display:inline-block;font:700 11.5px/1.6 var(--sans);padding:0 7px;border-radius:9px;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap;vertical-align:2px}
+.ev.g{background:var(--mark);color:#14110f;border-color:transparent}
+.ev.s{background:transparent;color:var(--ink);border-color:var(--ink)}
+/* editor */
+.ed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,44px);align-items:start}
+.q{border-top:1px solid var(--line);padding:18px 0 4px;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q>.n{font:700 26px/1 var(--serif);color:var(--btn);grid-row:span 3}
+.q h3{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.q .why{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+.f{display:grid;gap:6px;margin:0 0 12px}
+.f label{font-weight:600;font-size:15px}
+.f small{color:var(--mute);font-size:13.5px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;font-weight:600;font-size:14.5px}
+.days input{position:absolute;opacity:0;pointer-events:none}
+.days label.on{background:var(--mark);border-color:var(--ink);color:#14110f}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:12px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--btn);height:32px}
+.rng output{font:700 22px var(--sans);text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:14.5px;background:var(--soft);border-radius:8px;padding:10px 12px;margin:4px 0 0}
+.hint.warn{border-left:4px solid var(--warn)}
+.side{position:sticky;top:16px;display:grid;gap:14px}
+.card{border:2px solid var(--ink);border-radius:10px;padding:18px;background:var(--paper)}
+.card .k{font-size:13px;color:var(--mute);margin:0}
+.card .nm{font:700 24px/1.2 var(--serif);margin:2px 0 6px;overflow-wrap:anywhere}
+.card .id{font:italic 15.5px var(--serif);margin:0 0 10px;color:var(--mute)}
+.sent{font:18px/1.45 var(--serif);margin:0 0 10px}
+.sent mark{background:var(--mark);color:inherit;padding:0 3px}
+.card dl{margin:0;display:grid;gap:6px;font-size:14.5px}
+.card dt{font-weight:700;font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.card dd{margin:0 0 4px}
+.score{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px}
+.score .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.score .h b{font:700 28px var(--sans);font-variant-numeric:tabular-nums}
+.segs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.segs i{height:10px;border-radius:3px;background:var(--line)}
+.segs i.f{background:var(--btn)}
+.score ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.score li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:6px}
+.score li.ok{color:var(--ink)}.score li:not(.ok){color:var(--mute)}
+/* today */
+.hs{display:grid;gap:12px}
+.hc{border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+.hc.done{background:color-mix(in srgb,var(--mark) 55%,var(--paper));border-color:var(--ink)}
+.hc .nm{font:700 21px/1.2 var(--serif)}
+.hc .s{font:16px/1.4 var(--serif);color:var(--mute);margin:3px 0 0}
+.hc.done .s{color:var(--ink)}
+.hc .meta{font-size:13.5px;color:var(--mute);margin-top:6px}
+.hc .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.hc .fail{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:10px;font-size:15px}
+.alert{border-left:4px solid var(--btn);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15.5px;margin:0 0 14px}
+.empty{border:1.5px dashed var(--line);border-radius:10px;padding:24px;text-align:center}
+.wait{color:var(--mute);font-size:15px}
+/* progress */
+.pg{display:grid;gap:18px}
+.pc{border:1.5px solid var(--line);border-radius:10px;padding:16px 18px}
+.pc .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;margin-bottom:10px}
+.kp{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px;color:var(--mute);margin:0 0 12px}
+.kp b{display:block;font:700 26px/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.auto{margin:0 0 12px}
+.auto .t{height:10px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.auto .t i{display:block;height:100%;background:var(--btn)}
+.auto span{font-size:13.5px;color:var(--mute)}
+.heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{border-radius:2px;background:var(--soft);border:1px solid var(--line)}
+.heat i.n{background:transparent;border-color:transparent}
+.heat i.d{background:var(--btn);border-color:var(--btn)}
+.heat i.m{background:color-mix(in srgb,var(--btn) 45%,var(--paper));border-color:transparent}
+.heat i.x{background:var(--soft);border-color:var(--warn)}
+.heat i.t{outline:2px solid var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.ins{font-size:14.5px;background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:12px}
+/* info */
+.strat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px 28px}
+.strat div{border-top:2px solid var(--ink);padding-top:10px}
+.strat h3{font-size:18px;margin:0 0 4px}
+.strat p{margin:0 0 4px;font-size:15.5px}
+.strat small{color:var(--mute);font-size:13.5px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}.side{position:static}.hc{grid-template-columns:minmax(0,1fr)}.hc .acts{justify-content:flex-start}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.hc{grid-template-columns:minmax(0,1fr)}.hc .acts{justify-content:flex-start}.q{grid-template-columns:minmax(0,1fr)}.q>.n{grid-row:auto}.tabs button{padding:0 10px;font-size:15px}}
+@media print{header,footer,.band:not(main),.tabs,.noprint,.ed>div:first-child{display:none!important}.desk{background:none}.sheet{box-shadow:none}.ed{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Gewohnheiten-Planer</h1>
+  <p class="lead">Die meisten Vorsätze scheitern nicht am Willen, sondern am Plan. Hier planst du jede Gewohnheit mit den Strategien, die in Studien am besten wirken, hakst sie täglich ab und siehst, wie sie Schritt für Schritt automatisch wird.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet" id="sheet">
+    <div class="tabs" role="tablist" aria-label="Bereiche">
+      <button type="button" role="tab" id="t-today" aria-controls="stage" aria-selected="true">Heute</button>
+      <button type="button" role="tab" id="t-plan" aria-controls="stage" aria-selected="false">Planen</button>
+      <button type="button" role="tab" id="t-prog" aria-controls="stage" aria-selected="false">Fortschritt</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:6px">Was wirklich hilft, Gewohnheiten durchzuziehen</h2>
+  <p class="intro">Jede dieser Strategien steckt im Planer. <span class="ev g">gut belegt</span> heißt: viele Studien, oft Meta-Analysen. <span class="ev s">Studien</span>: einige gute Belege. <span class="ev">Praxis</span>: bewährt, aber kaum erforscht.</p>
+  <div class="strat">
+    <div><h3>Wenn-dann-Plan <span class="ev g">gut belegt</span></h3><p>„Wenn ich den ersten Kaffee getrunken habe, lese ich 10 Seiten.“ Wer festlegt, wann und wo, setzt Vorsätze deutlich häufiger um als mit gutem Willen allein. Ein bestehender Ablauf ist der beste Auslöser.</p><small>Gollwitzer &amp; Sheeran (2006), Meta-Analyse aus 94 Studien</small></div>
+    <div><h3>Hindernis vorher durchdenken <span class="ev g">gut belegt</span></h3><p>Wunsch, Ergebnis, Hindernis, Plan (WOOP): Wer das wahrscheinlichste Hindernis kennt und einen Plan dafür hat, gibt seltener auf als jemand, der nur positiv denkt.</p><small>Gabriele Oettingen, Forschung zum mentalen Kontrastieren</small></div>
+    <div><h3>Fortschritt festhalten <span class="ev g">gut belegt</span></h3><p>Regelmäßig festhalten, ob man es getan hat, erhöht die Chance, ein Ziel zu erreichen. Besonders wenn man es aufschreibt oder jemandem davon erzählt.</p><small>Harkin u. a. (2016), Meta-Analyse aus 138 Studien</small></div>
+    <div><h3>Klein anfangen <span class="ev s">Studien</span></h3><p>Eine Gewohnheit entsteht durch Wiederholung, nicht durch Intensität. Die Mini-Version, die selbst am schlechtesten Tag klappt, hält die Kette am Leben.</p><small>B. J. Fogg (Tiny Habits), James Clear (Atomic Habits), Wood &amp; Neal</small></div>
+    <div><h3>Umgebung gestalten <span class="ev s">Studien</span></h3><p>Mach das Gute leicht und das Schlechte umständlich. Laufschuhe an die Tür, Handy in die Schublade. Weniger Reibung schlägt mehr Disziplin.</p><small>Wendy Wood (Good Habits, Bad Habits)</small></div>
+    <div><h3>Nie zweimal auslassen <span class="ev s">Studien</span></h3><p>Ein verpasster Tag bremst die Gewohnheitsbildung kaum. Im Mittel dauerte es 66 Tage, bis ein Verhalten automatisch lief, bei manchen 18, bei anderen über 200.</p><small>Lally u. a. (2010)</small></div>
+    <div><h3>Spaß einbauen <span class="ev s">Studien</span></h3><p>Wer Freude an der Sache hat, bleibt länger dabei als wer nur an den Nutzen denkt. Kopple zum Beispiel einen Lieblingspodcast an das Training.</p><small>Woolley &amp; Fishbach (2017), Milkman u. a. (2014) zur Versuchungs-Kopplung</small></div>
+    <div><h3>Verbindlichkeit <span class="ev s">Studien</span></h3><p>Erzähl einer Person von deinem Plan und berichte ihr regelmäßig. Das wirkt stärker als ein Plan, den nur du kennst.</p><small>Harkin u. a. (2016)</small></div>
+    <div><h3>Ein frischer Start <span class="ev s">Studien</span></h3><p>Jahresanfang, Monatsbeginn, Geburtstag: An solchen Tagen fällt es leichter, neu anzufangen. Nutze den 1. Januar, aber plane schon vorher.</p><small>Dai, Milkman &amp; Riis (2014), „Fresh-Start-Effekt“</small></div>
+    <div><h3>Wenige gleichzeitig <span class="ev">Praxis</span></h3><p>Jede neue Gewohnheit kostet am Anfang Aufmerksamkeit. Starte mit höchstens drei. Wenn eine läuft, kommt die nächste dazu.</p><small>Empfehlung in fast allen Ratgebern</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Pläne und dein Verlauf bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1900)};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return dkey(d)};
+const today=()=>dkey(new Date());
+const wd=k=>(parse(k).getDay()+6)%7;
+const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const fmtD=k=>parse(k).toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+function defStart(){const n=new Date();return n.getMonth()===11?(n.getFullYear()+1)+'-01-01':today()}
+
+let S=Object.assign({habits:[],log:{},why:{}},LS.get('gewohnheiten',{}));
+const save=()=>LS.set('gewohnheiten',S);
+const active=()=>S.habits.filter(h=>!h.arch);
+
+/* Vorlagen */
+const TPL={
+ sport:{name:'Sport',full:'30 Minuten trainieren',mini:'Sportsachen anziehen und 2 Minuten bewegen',after:'ich von der Arbeit nach Hause komme',where:'im Wohnzimmer',days:[0,2,4],prep:'Sportsachen abends sichtbar hinlegen',bundle:'Lieblingspodcast nur beim Training',id:'Ich bin jemand, der sich gern bewegt.'},
+ lesen:{name:'Lesen',full:'20 Seiten lesen',mini:'Eine Seite lesen',after:'ich mich abends ins Bett lege',where:'im Bett',days:[0,1,2,3,4,5,6],prep:'Buch aufs Kopfkissen legen, Handy außerhalb des Schlafzimmers laden',bundle:'Mit einer Tasse Tee',id:'Ich bin ein Leser.'},
+ meditation:{name:'Meditation',full:'10 Minuten meditieren',mini:'3 tiefe Atemzüge',after:'ich morgens den ersten Kaffee aufgesetzt habe',where:'am Küchentisch',days:[0,1,2,3,4,5,6],prep:'Kissen und Timer-App bereit, Handy im Flugmodus',bundle:'',id:'Ich bin jemand, der in Ruhe in den Tag startet.'},
+ handy:{name:'Weniger Handy',full:'Bis 9 Uhr kein Social Media',mini:'Erst nach dem Frühstück aufs Handy schauen',after:'ich aufgestanden bin',where:'zu Hause',days:[0,1,2,3,4,5,6],prep:'Apps vom Startbildschirm entfernen, Handy außerhalb des Schlafzimmers laden',bundle:'',id:'Ich entscheide, wann ich erreichbar bin.'},
+ wasser:{name:'Mehr Wasser trinken',full:'2 Liter Wasser am Tag',mini:'Ein Glas Wasser',after:'ich mich an den Schreibtisch setze',where:'am Schreibtisch',days:[0,1,2,3,4,5,6],prep:'Volle Flasche auf den Schreibtisch stellen',bundle:'',id:'Ich achte auf meinen Körper.'},
+ schreiben:{name:'Tagebuch',full:'Eine Seite schreiben',mini:'Einen Satz schreiben',after:'ich abends die Zähne geputzt habe',where:'am Schreibtisch',days:[0,1,2,3,4,5,6],prep:'Notizbuch und Stift auf den Schreibtisch legen',bundle:'',id:'Ich bin jemand, der über sein Leben nachdenkt.'}
+};
+const OBST={
+ zeit:['Keine Zeit','Wenn ich keine Zeit habe, dann mache ich nur die Mini-Version.'],
+ muede:['Zu müde','Wenn ich zu müde bin, dann mache ich die Mini-Version und darf danach aufhören.'],
+ vergessen:['Vergessen','Wenn ich merke, dass ich es vergessen habe, dann mache ich sofort die Mini-Version.'],
+ lust:['Keine Lust','Wenn ich keine Lust habe, dann fange ich nur für 2 Minuten an.'],
+ unterwegs:['Unterwegs, Urlaub','Wenn ich unterwegs bin, dann mache ich die Mini-Version direkt nach dem Aufstehen.'],
+ krank:['Krank','Wenn ich krank bin, dann pausiere ich bewusst und starte am ersten gesunden Tag mit der Mini-Version.'],
+ leute:['Andere Pläne, Besuch','Wenn ich verabredet bin, dann erledige ich es vorher.']
+};
+const blank=()=>({id:'h'+Date.now().toString(36),name:'',full:'',mini:'',after:'',where:'',time:'',days:[0,1,2,3,4,5,6],obst:'',ifthen:'',prep:'',bundle:'',partner:'',start:defStart(),conf:7,ident:''});
+
+/* Plan-Score */
+const CHECKS=[
+ ['Konkretes Verhalten',h=>h.name.trim().length>1&&h.full.trim().length>2],
+ ['Mini-Version für schlechte Tage',h=>h.mini.trim().length>2],
+ ['Fester Auslöser (Wenn-dann)',h=>h.after.trim().length>2],
+ ['Plan für das größte Hindernis',h=>h.ifthen.trim().length>5],
+ ['Umgebung vorbereitet',h=>h.prep.trim().length>2],
+ ['Jemand weiß davon',h=>h.partner.trim().length>1],
+ ['Realistisch (Zuversicht ab 7)',h=>h.conf>=7]
+];
+const score=h=>CHECKS.filter(c=>c[1](h)).length;
+const trig=a=>a.trim().replace(/^(wenn|nachdem|nach)\s+/i,'').replace(/[,.]\s*$/,'');
+const sentence=h=>'Wenn <mark>'+esc(trig(h.after)||'…')+'</mark>, dann: <mark>'+esc(h.full||'…')+'</mark>'+(h.where?' ('+esc(h.where)+')':'')+'.';
+const daysTxt=d=>d.length===7?'täglich':d.length?d.map(i=>WD[i]).join(', '):'an keinem Tag';
+
+/* Tabs */
+const stage=$('#stage');let tab='today',edit=null;
+function show(t){tab=t;['today','plan','prog'].forEach(k=>$('#t-'+k).setAttribute('aria-selected',k===t));({today:viewToday,plan:viewPlan,prog:viewProg})[t]()}
+['today','plan','prog'].forEach(k=>$('#t-'+k).onclick=()=>{edit=null;show(k)});
+
+/* Logik */
+const due=(h,k)=>k>=h.start&&h.days.includes(wd(k));
+const st=(h,k)=>(S.log[h.id]||{})[k];
+function streak(h){
+  let k=today(),n=0,guard=0;
+  if(due(h,k)&&!['d','m'].includes(st(h,k)))k=addD(k,-1);
+  while(k>=h.start&&guard++<2000){if(due(h,k)){if(['d','m'].includes(st(h,k)))n++;else break}k=addD(k,-1)}
+  return n;
+}
+function lastDueMissed(h){
+  let k=addD(today(),-1),g=0;
+  while(k>=h.start&&g++<14){if(due(h,k))return !['d','m'].includes(st(h,k));k=addD(k,-1)}
+  return false;
+}
+const doneCount=h=>Object.entries(S.log[h.id]||{}).filter(([k,v])=>k>=h.start&&(v==='d'||v==='m')).length;
+
+/* ---------- Heute ---------- */
+function viewToday(){
+  const A=active(),t=today();
+  if(!A.length){stage.innerHTML='<div class="empty"><h2>Noch keine Gewohnheit geplant</h2><p class="intro" style="margin:0 auto 16px">Fang mit einer an. Der Planer führt dich in sieben kurzen Fragen zu einem Plan, der hält.</p><button type="button" class="btn" id="nw">Erste Gewohnheit planen →</button></div>';$('#nw').onclick=()=>{edit=blank();show('plan')};return}
+  const miss=A.filter(h=>due(h,t)&&lastDueMissed(h)&&!['d','m'].includes(st(h,t)));
+  stage.innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="margin:0">Heute, '+fmtD(t)+'</h2><button type="button" class="btn alt" id="nw">+ Neue Gewohnheit</button></div>'
+   +(miss.length?'<p class="alert"><b>Nie zweimal hintereinander.</b> '+miss.map(h=>esc(h.name)).join(' und ')+' '+(miss.length>1?'sind':'ist')+' beim letzten Mal ausgefallen. Heute reicht die Mini-Version.</p>':'')
+   +(A.length>3?'<p class="alert">Du hast '+A.length+' Gewohnheiten gleichzeitig aktiv. Drei sind für den Anfang meist genug.</p>':'')
+   +'<div class="hs">'+A.map(h=>{
+      const s=st(h,t),isDue=due(h,t);
+      if(t<h.start)return '<div class="hc"><div><div class="nm">'+esc(h.name)+'</div><p class="s">'+sentence(h).replace(/<\/?mark>/g,'')+'</p><p class="meta wait">Startet am '+fmtD(h.start)+', in '+Math.round((parse(h.start)-parse(t))/864e5)+' Tagen. Bis dahin: Umgebung vorbereiten und jemandem davon erzählen.</p></div><div class="acts"><button type="button" class="btn alt" data-now="'+h.id+'">Jetzt schon starten</button></div></div>';
+      if(!isDue)return '<div class="hc"><div><div class="nm">'+esc(h.name)+'</div><p class="meta">Heute frei. Nächstes Mal: '+nextDue(h)+'.</p></div></div>';
+      return '<div class="hc'+(s==='d'||s==='m'?' done':'')+'"><div><div class="nm">'+esc(h.name)+'</div><p class="s">'+sentence(h).replace(/<\/?mark>/g,'')+'</p><p class="meta">Mini-Version: '+esc(h.mini||'–')+' · Serie: '+streak(h)+'</p></div>'
+       +'<div class="acts"><button type="button" class="btn'+(s==='d'?' on':'')+'" data-h="'+h.id+'" data-v="d">Gemacht</button><button type="button" class="btn alt'+(s==='m'?' on':'')+'" data-h="'+h.id+'" data-v="m">Mini-Version</button><button type="button" class="btn link" data-h="'+h.id+'" data-v="x">Heute nicht</button></div>'
+       +(s==='x'?'<div class="fail"><b>Kein Drama.</b> Dein Plan für solche Tage: <i>'+esc(h.ifthen||'Morgen mit der Mini-Version weitermachen.')+'</i><div class="chips" style="margin-top:8px" role="group" aria-label="Was war heute der Grund?">'+Object.keys(OBST).map(k=>'<button type="button" data-r="'+k+'" data-h="'+h.id+'" aria-pressed="'+(((S.why[h.id]||{})[t])===k)+'">'+OBST[k][0]+'</button>').join('')+'</div></div>':'')
+       +'</div>'}).join('')+'</div>';
+  $('#nw').onclick=()=>{edit=blank();show('plan')};
+  stage.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const h=b.dataset.h,v=b.dataset.v;S.log[h]=S.log[h]||{};
+    if(S.log[h][t]===v)delete S.log[h][t];else S.log[h][t]=v;save();viewToday();
+    if(S.log[h][t]==='d')toast('Stark. Serie: '+streak(S.habits.find(x=>x.id===h)));else if(S.log[h][t]==='m')toast('Mini zählt. Die Kette hält.')});
+  stage.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const h=b.dataset.h;S.why[h]=S.why[h]||{};S.why[h][t]=b.dataset.r;save();viewToday()});
+  stage.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const h=S.habits.find(x=>x.id===b.dataset.now);h.start=t;save();viewToday();toast('Los geht’s')});
+}
+function nextDue(h){let k=addD(today(),1);for(let i=0;i<8;i++){if(due(h,k))return WD[wd(k)]+', '+fmtD(k);k=addD(k,1)}return '–'}
+
+/* ---------- Planen ---------- */
+function viewPlan(){
+  if(!edit){
+    const A=S.habits;
+    stage.innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Deine Gewohnheiten</h2><button type="button" class="btn" id="nw">+ Neue Gewohnheit</button></div>'
+     +'<p class="intro">Plane jede Gewohnheit einzeln. Je mehr der sieben Bausteine dein Plan enthält, desto wahrscheinlicher hältst du durch.</p>'
+     +(A.length?'<div class="hs">'+A.map(h=>'<div class="hc"><div><div class="nm">'+esc(h.name)+(h.arch?' <span class="ev">pausiert</span>':'')+'</div><p class="s">'+sentence(h).replace(/<\/?mark>/g,'')+'</p><p class="meta">'+daysTxt(h.days)+' · ab '+fmtD(h.start)+' · Plan-Stärke '+score(h)+' von 7</p></div><div class="acts"><button type="button" class="btn alt" data-e="'+h.id+'">Bearbeiten</button><button type="button" class="btn link" data-a="'+h.id+'">'+(h.arch?'Fortsetzen':'Pausieren')+'</button><button type="button" class="btn link" data-x="'+h.id+'">Löschen</button></div></div>').join('')+'</div>'
+       +'<div class="row noprint" style="margin-top:16px"><button type="button" class="btn alt" id="ics">Erinnerungen für den Kalender (.ics)</button><button type="button" class="btn alt" id="pr">Pläne drucken</button></div><p class="note">Die Kalenderdatei legt für jede Gewohnheit mit Uhrzeit einen wiederkehrenden Termin mit Erinnerung an. Du importierst sie in Apple, Google oder Outlook Kalender.</p>'
+       :'<div class="empty"><p style="margin:0 0 12px">Noch nichts geplant.</p></div>');
+    $('#nw').onclick=()=>{edit=blank();viewPlan()};
+    stage.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{edit=JSON.parse(JSON.stringify(S.habits.find(h=>h.id===b.dataset.e)));viewPlan()});
+    stage.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const h=S.habits.find(h=>h.id===b.dataset.a);h.arch=!h.arch;save();viewPlan()});
+    stage.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const h=S.habits.find(h=>h.id===b.dataset.x);if(confirm('„'+h.name+'“ samt Verlauf löschen?')){S.habits=S.habits.filter(x=>x!==h);delete S.log[h.id];delete S.why[h.id];save();viewPlan()}});
+    if($('#ics'))$('#ics').onclick=ics;if($('#pr'))$('#pr').onclick=printPlans;
+    return;
+  }
+  const h=edit,isNew=!S.habits.some(x=>x.id===h.id);
+  const Q=(n,title,ev,why,body)=>'<div class="q"><span class="n">'+n+'</span><h3>'+title+' '+ev+'</h3><p class="why">'+why+'</p><div>'+body+'</div></div>';
+  const inp=(k,label,ph,small)=>'<div class="f"><label for="f-'+k+'">'+label+'</label><input type="text" id="f-'+k+'" data-k="'+k+'" value="'+esc(h[k])+'" placeholder="'+esc(ph)+'" maxlength="140">'+(small?'<small>'+small+'</small>':'')+'</div>';
+  stage.innerHTML='<div class="ed"><div>'
+   +'<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">'+(isNew?'Neue Gewohnheit':'Plan bearbeiten')+'</h2><button type="button" class="btn link" id="cn">Abbrechen</button></div>'
+   +(isNew?'<div class="f" style="margin-bottom:6px"><span style="font-weight:600;font-size:15px">Mit einer Vorlage starten (optional)</span><div class="chips" id="tpl">'+Object.keys(TPL).map(k=>'<button type="button" data-t="'+k+'">'+TPL[k].name+'</button>').join('')+'</div></div>':'')
+   +Q(1,'Was genau willst du tun?','<span class="ev g">gut belegt</span>','Ein konkretes Verhalten statt eines vagen Ziels. Nicht „fitter werden“, sondern „30 Minuten trainieren“.',
+      '<div class="two">'+inp('name','Kurzer Name','z. B. Lesen')+inp('full','Was genau, wie viel?','z. B. 20 Seiten lesen')+'</div>'+inp('ident','Wer willst du dadurch sein? (optional)','Ich bin jemand, der …','Gewohnheiten halten besser, wenn sie zu deinem Selbstbild passen.'))
+   +Q(2,'Wie sieht die Mini-Version aus?','<span class="ev s">Studien</span>','Die kleinste Version, die du selbst an deinem schlechtesten Tag schaffst. Sie zählt als erledigt und hält die Kette am Leben.',inp('mini','Mini-Version (unter 2 Minuten)','z. B. Eine Seite lesen'))
+   +Q(3,'Wann und wo?','<span class="ev g">gut belegt</span>','Häng die Gewohnheit an etwas, das du sowieso jeden Tag tust. Das ist der stärkste Auslöser.',
+      '<div class="f"><label for="f-after">Wenn … <small style="display:inline">(etwas, das du schon jeden Tag tust)</small></label><input type="text" id="f-after" data-k="after" value="'+esc(h.after)+'" placeholder="z. B. ich den ersten Kaffee getrunken habe" maxlength="140"></div>'
+      +'<div class="two">'+inp('where','Ort','z. B. am Küchentisch')+'<div class="f"><label for="f-time">Ungefähre Uhrzeit (optional)</label><input type="time" id="f-time" data-k="time" value="'+esc(h.time)+'"><small>Für die Kalender-Erinnerung</small></div></div>'
+      +'<div class="f"><span style="font-weight:600;font-size:15px">An welchen Tagen?</span><div class="days" id="days">'+WD.map((d,i)=>'<label class="'+(h.days.includes(i)?'on':'')+'"><input type="checkbox" value="'+i+'"'+(h.days.includes(i)?' checked':'')+'>'+d+'</label>').join('')+'</div></div>')
+   +Q(4,'Was wird dir am ehesten dazwischenkommen?','<span class="ev g">gut belegt</span>','Sei ehrlich: Was hat dich bisher gestoppt? Dann leg fest, was du in genau dieser Situation tust.',
+      '<div class="chips" id="obst" style="margin-bottom:10px">'+Object.keys(OBST).map(k=>'<button type="button" data-o="'+k+'" aria-pressed="'+(h.obst===k)+'">'+OBST[k][0]+'</button>').join('')+'</div>'
+      +'<div class="f"><label for="f-ifthen">Dein Plan dafür: Wenn …, dann …</label><textarea id="f-ifthen" data-k="ifthen" rows="2" maxlength="240" placeholder="Wenn ich …, dann …">'+esc(h.ifthen)+'</textarea></div>')
+   +Q(5,'Wie machst du es dir leicht?','<span class="ev s">Studien</span>','Was kannst du vorbereiten, damit der Start keine Überwindung kostet? Und womit machst du es angenehmer?',
+      inp('prep','Vorbereitung und Umgebung','z. B. Laufschuhe an die Tür stellen')+inp('bundle','Was macht es angenehmer? (optional)','z. B. Lieblingspodcast nur beim Laufen'))
+   +Q(6,'Wem erzählst du davon?','<span class="ev s">Studien</span>','Eine Person, die weiß, was du vorhast, und der du einmal pro Woche berichtest.',
+      '<div class="two">'+inp('partner','Name','z. B. Anna')+'<div class="f"><label for="f-start">Startdatum</label><input type="date" id="f-start" data-k="start" value="'+esc(h.start)+'"><small>Ein frischer Start wie der 1. Januar hilft.</small></div></div>')
+   +Q(7,'Wie sicher bist du, dass du das schaffst?','<span class="ev">Praxis</span>','Auf einer Skala von 0 bis 10. Unter 7? Dann mach die Gewohnheit kleiner oder seltener, bis du sicher bist.',
+      '<div class="rng"><input type="range" id="f-conf" min="0" max="10" value="'+h.conf+'" aria-label="Zuversicht von 0 bis 10"><output id="o-conf">'+h.conf+'</output></div><div id="confh"></div>')
+   +'<div class="row" style="margin-top:20px"><button type="button" class="btn" id="sv">Plan speichern</button><button type="button" class="btn link" id="cn2">Abbrechen</button></div>'
+   +'</div><aside class="side" aria-label="Dein Plan"><div class="card" id="card"></div><div class="score" id="score"></div></aside></div>';
+  const upd=()=>{
+    $('#card').innerHTML='<p class="k">Dein Plan</p><div class="nm">'+esc(h.name||'Neue Gewohnheit')+'</div>'+(h.ident?'<p class="id">„'+esc(h.ident)+'“</p>':'')
+     +'<p class="sent">'+sentence(h)+'</p><dl>'
+     +'<dt>Wann</dt><dd>'+daysTxt(h.days)+(h.time?', gegen '+esc(h.time)+' Uhr':'')+', ab '+fmtD(h.start)+'</dd>'
+     +(h.mini?'<dt>An schlechten Tagen</dt><dd>'+esc(h.mini)+'</dd>':'')
+     +(h.ifthen?'<dt>Wenn es schwierig wird</dt><dd>'+esc(h.ifthen)+'</dd>':'')
+     +(h.prep?'<dt>Vorbereitung</dt><dd>'+esc(h.prep)+(h.bundle?' · '+esc(h.bundle):'')+'</dd>':'')
+     +(h.partner?'<dt>Weiß davon</dt><dd>'+esc(h.partner)+'</dd>':'')+'</dl>';
+    const sc=score(h);
+    $('#score').innerHTML='<div class="h"><span style="font-weight:600">Plan-Stärke</span><b>'+sc+'<span style="font-size:.55em;color:var(--mute)"> / 7</span></b></div><div class="segs" aria-hidden="true">'+CHECKS.map((c,i)=>'<i class="'+(i<sc?'f':'')+'"></i>').join('')+'</div><ul>'+CHECKS.map(c=>{const ok=c[1](h);return '<li class="'+(ok?'ok':'')+'"><span aria-hidden="true">'+(ok?'✓':'○')+'</span><span>'+c[0]+(ok?'':'<span class="sr" style="position:absolute;left:-9999px"> (fehlt)</span>')+'</span></li>'}).join('')+'</ul>';
+    $('#confh').innerHTML=h.conf<7?'<p class="hint warn">Unter 7 ist das Risiko hoch, dass es nach ein paar Wochen kippt. Mach es kleiner: weniger Minuten, weniger Tage oder starte mit der Mini-Version als Ziel.</p>':'';
+  };
+  stage.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{h[el.dataset.k]=el.value;upd()}));
+  $('#f-conf').oninput=e=>{h.conf=+e.target.value;$('#o-conf').textContent=h.conf;upd()};
+  $('#days').onchange=e=>{const v=+e.target.value;h.days=e.target.checked?[...new Set([...h.days,v])].sort():h.days.filter(x=>x!==v);e.target.parentElement.classList.toggle('on',e.target.checked);upd()};
+  $('#obst').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;h.obst=b.dataset.o;stage.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const ta=$('#f-ifthen');if(!ta.value.trim()||Object.values(OBST).some(o=>o[1]===ta.value.trim())){ta.value=OBST[h.obst][1];h.ifthen=ta.value}upd()};
+  if($('#tpl'))$('#tpl').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const T=TPL[b.dataset.t];
+    Object.assign(h,{name:T.name,full:T.full,mini:T.mini,after:T.after,where:T.where,days:T.days.slice(),prep:T.prep,bundle:T.bundle,ident:T.id});viewPlanKeep()};
+  const cancel=()=>{edit=null;viewPlan()};$('#cn').onclick=cancel;$('#cn2').onclick=cancel;
+  $('#sv').onclick=()=>{
+    if(h.name.trim().length<2||h.full.trim().length<3){toast('Bitte Name und genaues Verhalten eintragen');$('#f-name').focus();return}
+    if(!h.days.length){toast('Bitte mindestens einen Tag wählen');return}
+    if(!h.start)h.start=defStart();
+    const i=S.habits.findIndex(x=>x.id===h.id);if(i>=0)S.habits[i]=h;else S.habits.push(h);save();
+    edit=null;show('today');toast('Plan gespeichert');
+  };
+  upd();
+}
+function viewPlanKeep(){const y=scrollY;viewPlan();scrollTo(0,y)}
+
+/* Kalender-Export */
+function ics(){
+  const W=['MO','TU','WE','TH','FR','SA','SU'],L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//konstantinwendel.de//Gewohnheiten//DE','CALSCALE:GREGORIAN'];
+  const clean=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  let n=0;
+  active().forEach(h=>{if(!h.time)return;n++;
+    let d=h.start;for(let i=0;i<7&&!h.days.includes(wd(d));i++)d=addD(d,1);
+    const [hh,mm]=h.time.split(':');const ds=d.replace(/-/g,'')+'T'+hh+mm+'00';
+    L.push('BEGIN:VEVENT','UID:'+h.id+'@konstantinwendel.de','DTSTAMP:'+stamp,'DTSTART:'+ds,'DURATION:PT15M','RRULE:FREQ=WEEKLY;BYDAY='+h.days.map(i=>W[i]).join(','),
+      'SUMMARY:'+clean(h.name+': '+h.full),'DESCRIPTION:'+clean('Wenn '+trig(h.after)+', dann: '+h.full+'. Mini-Version: '+h.mini+(h.ifthen?'. '+h.ifthen:'')),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(h.name),'TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+  if(!n){toast('Trag bei mindestens einer Gewohnheit eine Uhrzeit ein');return}
+  L.push('END:VCALENDAR');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='gewohnheiten.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast(n+' Erinnerung'+(n>1?'en':'')+' exportiert');
+}
+function printPlans(){
+  const w=stage.innerHTML;
+  stage.innerHTML='<div class="hs">'+active().map(h=>'<div class="card"><p class="k">Mein Plan</p><div class="nm">'+esc(h.name)+'</div>'+(h.ident?'<p class="id">„'+esc(h.ident)+'“</p>':'')+'<p class="sent">'+sentence(h)+'</p><dl><dt>Wann</dt><dd>'+daysTxt(h.days)+', ab '+fmtD(h.start)+'</dd><dt>An schlechten Tagen</dt><dd>'+esc(h.mini)+'</dd>'+(h.ifthen?'<dt>Wenn es schwierig wird</dt><dd>'+esc(h.ifthen)+'</dd>':'')+(h.prep?'<dt>Vorbereitung</dt><dd>'+esc(h.prep)+'</dd>':'')+(h.partner?'<dt>Weiß davon</dt><dd>'+esc(h.partner)+'</dd>':'')+'</dl></div>').join('')+'</div>';
+  print();viewPlan();
+}
+
+/* ---------- Fortschritt ---------- */
+function viewProg(){
+  const A=S.habits;const t=today();
+  if(!A.length){stage.innerHTML='<div class="empty"><p>Sobald du eine Gewohnheit planst und abhakst, siehst du hier deinen Fortschritt.</p></div>';return}
+  stage.innerHTML='<h2>Fortschritt</h2><p class="intro">Im Mittel dauert es etwa 66 Tage, bis eine Gewohnheit automatisch läuft. Mini-Versionen zählen mit.</p><div class="pg">'+A.map(h=>{
+    const L=S.log[h.id]||{};let dueN=0,ok=0;
+    for(let i=0;i<30;i++){const k=addD(t,-i);if(k<h.start)break;if(due(h,k)&&(k<t||L[k])){dueN++;if(L[k]==='d'||L[k]==='m')ok++}}
+    const dc=doneCount(h),pct=Math.min(100,dc/66*100);
+    const mon=addD(t,-wd(t)-7*11);const cells=[];for(let i=0;i<84;i++){const k=addD(mon,i);let c='';if(k>t||k<h.start)c='n';else if(L[k]==='d')c='d';else if(L[k]==='m')c='m';else if(due(h,k)&&k<t)c='x';cells.push('<i class="'+c+(k===t?' t':'')+'" title="'+fmtD(k)+'"></i>')}
+    const R=Object.values(S.why[h.id]||{}),cnt={};R.forEach(r=>cnt[r]=(cnt[r]||0)+1);const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    return '<div class="pc"><div class="top"><h3 style="margin:0">'+esc(h.name)+'</h3><span class="note" style="margin:0">'+daysTxt(h.days)+' · seit '+fmtD(h.start)+'</span></div>'
+     +'<div class="kp"><span><b>'+streak(h)+'</b>Serie</span><span><b>'+(dueN?Math.round(ok/dueN*100)+' %':'–')+'</b>der letzten 30 Tage</span><span><b>'+dc+'</b>mal erledigt</span></div>'
+     +'<div class="auto"><span>Auf dem Weg zur Automatik: '+dc+' von etwa 66 Wiederholungen</span><div class="t"><i style="width:'+pct+'%"></i></div></div>'
+     +'<div class="heat" role="img" aria-label="Die letzten 12 Wochen">'+cells.join('')+'</div>'
+     +'<div class="leg"><span><i style="background:var(--btn)"></i>gemacht</span><span><i style="background:color-mix(in srgb,var(--btn) 45%,var(--paper))"></i>Mini</span><span><i style="border-color:var(--warn)"></i>ausgefallen</span></div>'
+     +(top&&cnt[top]>=2?'<p class="ins"><b>Häufigster Grund für Aussetzer: '+OBST[top][0]+'.</b> Passt dein Wenn-dann-Plan dazu? Vorschlag: '+esc(OBST[top][1])+'</p>':'')
+     +'</div>'}).join('')+'</div>'
+   +'<div class="pc" style="margin-top:18px"><h3>Wochen-Check, 5 Minuten am Sonntag</h3><ul style="margin:0;padding-left:1.2em;font-size:15.5px"><li>Was hat diese Woche geholfen?</li><li>Wo hat es gehakt, und was ändere ich am Plan? Kleiner machen ist erlaubt.</li><li>Kurze Nachricht an die Person, die von deinem Plan weiß.</li></ul></div>';
+}
+
+if(!S.habits.length)edit=blank();
+show(active().length?'today':'plan');
+}
+</script>
+</body>
+</html>

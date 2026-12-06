@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feel-Good-Produktivität: Alle Strategien auf einen Blick</title>
+<meta name="description" content="Die Strategien aus Feel-Good Productivity von Ali Abdaal visualisiert: 9 Hebel für mehr Energie, weniger Blockaden und ohne Burnout. Mit Selbst-Check, Energie-Rad und 7-Tage-Experimenten. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/feel-good/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE warm, light, curious: productivity through feeling good, not through pressure
+   IDEA an energy wheel with nine levers in three rings: energise, unblock, sustain
+   PICTURE a big segmented wheel that fills from the centre as you rate yourself; the weakest levers glow yellow
+   COLOUR ultramarine desk, white paper; three blue tints for the three groups, highlighter yellow for focus levers
+   TYPE system serif for lever names and headings, system sans for UI
+   LAYOUT map: wheel left, detail panel right; check: nine sliders; experiments: cards with 7-day dots */
+:root{color-scheme:light dark;
+--serif:Charter,'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+--desk:light-dark(#1d2bd8,#141a6e);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);
+--paper:light-dark(#ffffff,#181a2e);--soft:light-dark(#f3f4fb,#11132a);--mute:light-dark(#555970,#a3a6bf);
+--line:light-dark(#d9dcef,#2d304d);--mark:light-dark(#ffe94d,rgba(255,233,77,.32));--markS:#ffe94d;
+--btn:light-dark(#1d2bd8,#ffe94d);--btnink:light-dark(#ffffff,#14110f);
+--g0:light-dark(#1d2bd8,#6f7bff);--g1:light-dark(#4f5ce6,#9aa3ff);--g2:light-dark(#8b94f0,#c4c9ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.desk{background:var(--desk);color:#fff}
+.site{display:flex;justify-content:space-between;gap:12px;margin:-8px 0 18px;font-size:15px}
+.site a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{text-decoration:underline}
+h1{font:700 clamp(36px,5.5vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 24px;max-width:66ch;color:#e3e6ff}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.22);padding:clamp(18px,3.5vw,36px)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 16px var(--sans);border:0;background:none;color:var(--mute);padding:0 14px;min-height:46px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--btn)}
+h2{font:700 clamp(24px,3vw,30px)/1.2 var(--serif);margin:0 0 8px}
+h3{font:700 20px/1.25 var(--serif);margin:0 0 6px}
+.intro{margin:0 0 18px;max-width:70ch}
+.btn{font:600 16px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.link{border:0;background:none;color:var(--mute);padding:0 4px;text-decoration:underline}
+.btn.sm{min-height:36px;font-size:14px;padding:0 12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.tabs button:focus-visible,.wedge:focus-visible,.sc button:focus-visible,.dots button:focus-visible,textarea:focus-visible,.site a:focus-visible,.lv:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.ev{display:inline-block;font:700 11.5px/1.6 var(--sans);padding:0 7px;border-radius:9px;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap;vertical-align:2px}
+.ev.g{background:var(--mark);color:#14110f;border-color:transparent}
+.ev.s{background:transparent;color:var(--ink);border-color:var(--ink)}
+/* map */
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.wheel{width:100%;max-width:600px;display:block;margin:0 auto}
+.wedge{cursor:pointer;outline:none}
+.wedge .bg{fill:var(--soft);stroke:var(--paper);stroke-width:3}
+.wedge .fl{stroke:var(--paper);stroke-width:3;transition:d .3s}
+.wedge.g0 .fl{fill:var(--g0)}.wedge.g1 .fl{fill:var(--g1)}.wedge.g2 .fl{fill:var(--g2)}
+.wedge .lb{font:600 13px var(--sans);fill:var(--ink);pointer-events:none}
+.wedge.weak .bg{fill:color-mix(in srgb,var(--markS) 45%,var(--paper))}
+.wedge.sel .ring{stroke:var(--ink);stroke-width:3;fill:none}
+.wedge:hover .bg{fill:color-mix(in srgb,var(--markS) 30%,var(--paper))}
+.wedge:focus-visible .ring{stroke:#ffe94d;stroke-width:5;fill:none}
+.grp{font:700 13px var(--sans);fill:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.hub{fill:var(--paper);stroke:var(--line)}
+.hubt{font:700 15px var(--serif);fill:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;font-size:14px;margin-top:8px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.det{border:1.5px solid var(--line);border-radius:10px;padding:18px 20px}
+.det .k{font:700 12.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0}
+.det h3{font-size:26px;margin:2px 0 4px}
+.det .sum{margin:0 0 12px}
+.st{border-top:1px solid var(--line);padding:12px 0 4px}
+.st b{font:700 17px var(--serif)}
+.st p{margin:4px 0 8px;font-size:15.5px}
+.st .src{font-size:13px;color:var(--mute)}
+.xl{font-size:14.5px;margin-top:10px;background:var(--soft);border-radius:8px;padding:10px 12px}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.lv{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px;text-align:left;font:inherit;cursor:pointer}
+.lv b{display:block;font:700 15.5px/1.2 var(--serif)}
+.lv span{font-size:12.5px;color:var(--mute)}
+.lv[aria-pressed=true]{border-color:var(--ink);background:var(--mark)}
+.lv[aria-pressed=true] span{color:var(--ink)}
+/* check */
+.qs{display:grid;gap:4px}
+.qg{font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 4px}
+.qi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qi p{margin:0;font-size:16px}
+.qi p b{font:700 16px var(--serif);display:block}
+.sc{display:flex;gap:4px}
+.sc button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.scl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:2px}
+.out{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ob{border:1.5px solid var(--line);border-radius:10px;padding:16px 18px}
+.ob.hi{border-color:var(--ink);background:color-mix(in srgb,var(--markS) 25%,var(--paper))}
+.ob ul{margin:6px 0 0;padding-left:1.2em}
+/* experiments */
+.exs{display:grid;gap:14px}
+.ex{border:1.5px solid var(--line);border-radius:10px;padding:16px 18px}
+.ex .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.ex .t{font:700 19px/1.3 var(--serif)}
+.ex .m{font-size:13.5px;color:var(--mute)}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dots button{width:46px;height:52px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:600 13px/1.2 var(--sans);cursor:pointer;display:grid;place-items:center}
+.dots button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.dots button.fut{opacity:.4}
+.dots button.td{outline:2px solid var(--ink);outline-offset:1px}
+.verd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.verd button{font:14.5px var(--sans);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:0 12px;min-height:38px;cursor:pointer}
+.verd button[aria-pressed=true]{background:var(--mark);border-color:var(--ink);font-weight:600;color:#14110f}
+textarea{font:15.5px var(--sans);width:100%;min-height:60px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);resize:vertical;margin-top:8px}
+.empty{border:1.5px dashed var(--line);border-radius:10px;padding:24px;text-align:center}
+/* overview */
+.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ov>div{border-top:4px solid var(--g0);padding-top:10px}
+.ov>div:nth-child(2){border-color:var(--g1)}.ov>div:nth-child(3){border-color:var(--g2)}
+.ov h3{margin:0 0 2px}
+.ov .sub{font-size:14px;color:var(--mute);margin:0 0 10px}
+.ov dl{margin:0;font-size:15px}
+.ov dt{font:700 16px var(--serif);margin-top:10px}
+.ov dd{margin:2px 0 0;color:var(--mute)}
+.honest{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;max-width:80ch;font-size:15.5px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.map,.out{grid-template-columns:minmax(0,1fr)}.ov{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.qi{grid-template-columns:minmax(0,1fr)}.sc button{width:40px;height:42px}.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{padding:0 10px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Feel-Good-Produktivität</h1>
+  <p class="lead">Nicht mehr Disziplin, sondern mehr Energie: Wer sich bei der Arbeit gut fühlt, schafft mehr. Hier siehst du alle Strategien aus Ali Abdaals Buch „Feel-Good Productivity“ als Energie-Rad, prüfst, wo du gerade stehst, und probierst die passenden Ideen eine Woche lang aus.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet" id="sheet">
+    <div class="tabs" role="tablist" aria-label="Bereiche">
+      <button type="button" role="tab" id="t-map" aria-controls="stage" aria-selected="true">Energie-Rad</button>
+      <button type="button" role="tab" id="t-chk" aria-controls="stage" aria-selected="false">Selbst-Check</button>
+      <button type="button" role="tab" id="t-exp" aria-controls="stage" aria-selected="false">Meine Experimente</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:6px">Das ganze Modell auf einen Blick</h2>
+  <p class="intro">Drei Teile mit je drei Hebeln. Teil 1 gibt dir Energie, Teil 2 räumt aus dem Weg, was dich bremst, Teil 3 sorgt dafür, dass du nicht ausbrennst.</p>
+  <div class="ov" id="ov"></div>
+  <div class="honest">
+    <p><b>Zur Einordnung:</b> Die Zusammenfassung ist in eigenen Worten geschrieben und ersetzt nicht das Buch von Ali Abdaal (2023). Die Grundidee ist gut gestützt: Positive Gefühle erweitern Denken und Handlungsspielraum (Barbara Fredrickson), und Autonomie, Kompetenz und Verbundenheit sind zentrale Quellen von Motivation (Selbstbestimmungstheorie nach Deci und Ryan). Einzelne Tipps sind dagegen eher Praxiserfahrung. Das zeigen die Kennzeichnungen: <span class="ev g">gut belegt</span> <span class="ev s">Studien</span> <span class="ev">Praxis</span>.</p>
+    <p>Der Selbst-Check ist eine Reflexionshilfe, keine Diagnose. Wenn du dich über Wochen erschöpft, leer oder hoffnungslos fühlst, sprich mit deiner Hausärztin oder deinem Hausarzt. Rund um die Uhr erreichbar ist die TelefonSeelsorge unter 0800 111 0 111.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einschätzungen und Experimente bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1900)};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+const addD=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n))};
+const diff=(a,b)=>{const p=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+
+const GROUPS=[['Energie geben','Was dich auflädt'],['Blockaden lösen','Was dich bremst'],['Dranbleiben','Was dich vor dem Ausbrennen schützt']];
+const EVN={g:'gut belegt',s:'Studien',p:'Praxis'};
+const ev=k=>'<span class="ev '+(k==='p'?'':k)+'">'+EVN[k]+'</span>';
+/* Hebel: key, Gruppe, Name, Kurzform, Frage für den Check, Zusammenfassung, Strategien [Titel, Text, Beleg, Quelle, Experiment], Querverweis */
+const LEV=[
+['spiel',0,'Spiel','Neugier, Spaß, wenig Druck','Meine Arbeit fühlt sich oft leicht oder sogar spielerisch an.','Wir sind am produktivsten, wenn sich etwas wie ein Spiel anfühlt. Drei Zutaten machen das möglich: Abenteuer und Neugier, Spaß und ein niedriger Einsatz.',[
+ ['Werde zur Spielfigur','Frag dich, wie eine Figur an die Aufgabe ginge, die du magst: die neugierige Forscherin, der gelassene Profi. Eine Rolle nimmt Druck raus und macht Lust aufs Ausprobieren.','p','Feel-Good Productivity','Eine Woche lang vor einer zähen Aufgabe kurz überlegen: Welche Figur bin ich gerade, und wie würde sie es angehen?'],
+ ['Mach eine Nebenquest daraus','Suche in der Aufgabe etwas, auf das du neugierig bist: eine Frage, ein neues Werkzeug, einen anderen Weg. Neugier ist ein eingebauter Motor.','s','Forschung zu Neugier und Lernen','Bei einer Aufgabe pro Tag vorher eine „Was wäre, wenn …?“-Frage aufschreiben und ihr nachgehen.'],
+ ['Bau Spaß ein','Musik, ein schöner Ort, ein Zeitspiel gegen die Uhr, Belohnung zwischendurch. Frag dich: Wie würde das aussehen, wenn es Spaß machen dürfte?','s','Isen u. a.: Gute Laune fördert kreatives Problemlösen','Jeden Tag eine Pflichtaufgabe mit einer Spaß-Zutat koppeln: Playlist, Café, Wettlauf gegen den Timer.'],
+ ['Senk den Einsatz','Nenn es Entwurf, Versuch oder Prototyp. Wenn es nicht perfekt sein muss, fällt der Anfang leichter und die Ergebnisse werden oft sogar besser.','p','Feel-Good Productivity','Jede neue Aufgabe diese Woche als „Version 0.1“ starten und nach 25 Minuten bewusst etwas Unfertiges zeigen.']],''],
+['kraft',0,'Kraft','Können, Zutrauen, eigene Wahl','Ich fühle mich bei meinen Aufgaben kompetent und entscheide mit, wie ich sie erledige.','Wir fühlen uns stark, wenn wir merken, dass wir etwas können und selbst bestimmen. Kompetenz, Selbstvertrauen und Eigenverantwortung sind die Quellen dieser Kraft.',[
+ ['Bring es jemandem bei','Wer anderen etwas erklärt, lernt es selbst tiefer und fühlt sich kompetenter. Das nennt man Protégé-Effekt.','s','Forschung zum Lernen durch Lehren','Jeden Tag einer Person (oder einer Notiz) erklären, was du heute gelernt hast.'],
+ ['Sammle kleine Siege','Selbstvertrauen wächst durch Erfahrungen, in denen du etwas geschafft hast. Halte sie fest, gerade die kleinen.','g','Bandura, Forschung zur Selbstwirksamkeit','Jeden Abend drei Dinge notieren, die heute geklappt haben.'],
+ ['Aus „muss“ wird „will“','Wer selbst wählt, wie, wann und warum er etwas tut, hat mehr Energie dafür. Such in jeder Pflicht den Teil, den du gestalten kannst.','g','Deci &amp; Ryan, Selbstbestimmungstheorie','Bei drei Pflichtaufgaben diese Woche festlegen: Was entscheide ich hier selbst?'],
+ ['Übe im Anfänger-Modus','Zerleg eine Fähigkeit in kleine Teile und übe gezielt den schwierigsten. Fortschritt, den du spürst, gibt Kraft.','s','Forschung zum gezielten Üben','Täglich 15 Minuten gezielt an einer Teilfähigkeit üben und den Fortschritt notieren.']],''],
+['menschen',0,'Menschen','Gemeinschaft, Helfen, Austausch','Ich arbeite regelmäßig mit Menschen, die mir Energie geben.','Gute Beziehungen sind eine der stärksten Energiequellen überhaupt. Gemeinsam arbeiten, anderen helfen und offen kommunizieren lädt auf.',[
+ ['Arbeite nicht allein','Schon die Anwesenheit anderer, die auch arbeiten, macht vieles leichter: im Café, in der Bibliothek, per Video.','p','Feel-Good Productivity','Zwei Arbeitsblöcke diese Woche mit jemandem zusammen machen, im Raum oder per Video.'],
+ ['Hilf jemandem','Anderen zu helfen hebt die eigene Stimmung oft mehr als etwas für sich selbst zu tun.','s','Dunn u. a. (2008), prosoziales Verhalten','Jeden Tag eine kleine Hilfe anbieten, ohne etwas zurückzuerwarten.'],
+ ['Sag lieber zu viel als zu wenig','Missverständnisse kosten Energie. Sag klar, was du brauchst, woran du arbeitest und was du denkst.','p','Feel-Good Productivity','Jeden Tag eine kurze, klare Statusnachricht oder Bitte senden, die du sonst aufgeschoben hättest.'],
+ ['Pflege deine Leute','Beziehungen brauchen Zeit. Plane sie ein wie wichtige Termine.','g','Langzeitstudien zu Beziehungen und Wohlbefinden','Diese Woche mit drei Menschen Kontakt aufnehmen, die dir guttun.']],''],
+['klarheit',1,'Klarheit','Warum, was, wann','Ich weiß meist genau, warum ich etwas tue und was als Nächstes kommt.','Unsicherheit ist eine der größten Bremsen. Wer nicht weiß, warum, was und wann, schiebt auf. Klarheit löst diese Bremse.',[
+ ['Kläre das Warum','Frag dich, worum es im Kern geht: Was soll am Ende besser sein? Mit diesem Ziel vor Augen entscheidest du unterwegs leichter.','p','„Commander’s Intent“, Feel-Good Productivity','Für die wichtigste Aufgabe jeden Tag in einem Satz notieren, wozu sie dient.'],
+ ['Setz NICE-Ziele','Nah (diese Woche statt dieses Jahr), Input statt Ergebnis (2 Stunden schreiben statt Buch fertig), Kontrollierbar, Energiegebend.','p','Feel-Good Productivity','Ein großes Ziel in ein Wochenziel übersetzen, das nah, input-basiert, kontrollierbar und angenehm ist.'],
+ ['Leg fest, wann','Ein fester Zeitpunkt im Kalender macht aus „irgendwann“ ein Vorhaben. Wenn-dann-Pläne wirken nachweislich.','g','Gollwitzer &amp; Sheeran (2006)','Jeden Morgen die wichtigste Aufgabe mit Uhrzeit in den Kalender eintragen.']],'<a href="/tools/gewohnheiten/">Gewohnheiten-Planer</a> für Wenn-dann-Pläne'],
+['mut',1,'Mut','Angst erkennen und trotzdem handeln','Angst vor Fehlern oder dem Urteil anderer hält mich selten ab.','Angst vor dem Scheitern oder dem Urteil anderer hält uns oft vom Anfangen ab. Mut heißt nicht, keine Angst zu haben, sondern trotzdem einen Schritt zu machen.',[
+ ['Benenne die Angst','Was genau befürchtest du? Ausgesprochen wirkt die Angst oft kleiner. Schreib den schlimmsten Fall und deinen Umgang damit auf.','s','Forschung zum Benennen von Gefühlen','Einmal diese Woche Fear-Setting machen: schlimmster Fall, Vorbeugen, Reparieren.'],
+ ['Der Spotlight-Effekt','Wir überschätzen stark, wie sehr andere auf uns und unsere Fehler achten. Die meisten sind mit sich selbst beschäftigt.','s','Gilovich u. a. (2000)','Jeden Tag eine kleine Sache tun, vor der du dich sonst gedrückt hättest.'],
+ ['Mach ein Experiment daraus','Ein Experiment kann nicht scheitern, es liefert nur Ergebnisse. Das senkt den Druck und macht dich neugierig auf den Ausgang.','p','Feel-Good Productivity','Ein Vorhaben, vor dem du Respekt hast, als 7-Tage-Experiment mit offenem Ausgang formulieren.']],'<a href="/tools/klarschreiben/">Klarschreiben</a> mit Fear-Setting'],
+['loslegen',1,'Loslegen','Reibung senken, kleiner Anfang','Ich komme leicht ins Tun, ohne lange aufzuschieben.','Trägheit ist die Kraft, die uns auf dem Sofa hält. Der Trick: den Start so leicht machen, dass er fast von selbst passiert.',[
+ ['Die 5-Minuten-Regel','Nimm dir vor, nur 5 Minuten anzufangen. Danach darfst du aufhören. Meistens machst du weiter, weil der Anfang das Schwerste war.','p','Feel-Good Productivity','Jede aufgeschobene Aufgabe mit „nur 5 Minuten“ starten und notieren, wie oft du weitergemacht hast.'],
+ ['Senk die Reibung','Alles, was du brauchst, liegt bereit, alles Ablenkende ist weg. Ein paar Sekunden weniger Aufwand verändern viel.','s','Wendy Wood, Forschung zu Gewohnheiten','Am Abend den Arbeitsplatz für die erste Aufgabe des nächsten Tages vorbereiten.'],
+ ['Nur der nächste Schritt','Nicht „Steuererklärung machen“, sondern „Ordner öffnen“. Ein konkreter, winziger nächster Schritt ist leichter als ein Berg.','p','David Allen, Getting Things Done','Für jedes Projekt auf der Liste den nächsten sichtbaren Schritt aufschreiben.'],
+ ['Mach Fortschritt sichtbar','Nichts motiviert so sehr wie das Gefühl, voranzukommen. Hake ab, streiche durch, führe eine Liste.','s','Amabile &amp; Kramer, „The Progress Principle“','Jeden Abend aufschreiben, wo du heute vorangekommen bist.']],''],
+['schonen',2,'Schonen','Gegen Überlastung','Ich habe mir nicht mehr aufgeladen, als ich gut schaffen kann.','Ausbrennen durch Überlastung: zu viele Zusagen, zu wenig Puffer. Die Lösung ist weniger, nicht mehr Effizienz.',[
+ ['Sag öfter Nein','Jedes Ja ist ein Nein zu etwas anderem. Antworte nicht sofort, sondern frag dich: Würde ich zusagen, wenn es morgen wäre?','p','Feel-Good Productivity','Eine Woche lang jede neue Anfrage einen Tag liegen lassen, bevor du zusagst.'],
+ ['Höchstens drei Prioritäten','Wer alles gleichzeitig will, schafft wenig richtig. Wähle die drei wichtigsten Dinge pro Woche.','p','Feel-Good Productivity, Deep Work','Am Montag drei Wochenprioritäten festlegen und alles andere bewusst nachrangig behandeln.'],
+ ['Plane Pausen ein','Nach 60 bis 90 Minuten konzentrierter Arbeit lässt die Leistung nach. Kurze Pausen halten dich länger frisch.','s','Forschung zu Pausen und Erholung','Nach jedem Arbeitsblock 5 bis 10 Minuten aufstehen, ohne Bildschirm.']],''],
+['aufladen',2,'Aufladen','Gegen Erschöpfung','Ich erhole mich regelmäßig richtig.','Ausbrennen durch Erschöpfung: Du gibst ständig Energie ab, ohne sie wieder aufzufüllen. Erholung ist keine Belohnung, sondern Voraussetzung.',[
+ ['Raus in die Natur','Schon ein Spaziergang im Grünen senkt Stress und verbessert die Stimmung.','g','Forschung zu Natur und Wohlbefinden','Jeden Tag 20 Minuten draußen, möglichst im Grünen.'],
+ ['Kreative Erholung','Musik machen, malen, kochen, basteln: Tätigkeiten, die ganz anders sind als deine Arbeit, laden besonders auf.','s','Forschung zu Erholungserfahrungen (Sonnentag)','Dreimal diese Woche 30 Minuten etwas Kreatives ohne Ziel.'],
+ ['Wirklich nichts tun','Kein Handy, kein Podcast, einfach aus dem Fenster schauen. Der Kopf braucht Leerlauf, um sich zu sortieren.','p','Feel-Good Productivity','Jeden Tag 10 Minuten ohne jeden Input.'],
+ ['Schlaf schützen','Kein Trick ersetzt ausreichend Schlaf. Er ist die Grundlage für Stimmung, Konzentration und Gesundheit.','g','Schlafforschung','Eine Woche lang zur gleichen Zeit ins Bett gehen und aufstehen.']],'<a href="/tools/morgenroutine/">Morgenroutine-Planer</a> mit Schlafenszeit-Rechner'],
+['ausrichten',2,'Ausrichten','Gegen Sinnverlust','Was ich tue, passt zu dem, was mir wichtig ist.','Ausbrennen durch Sinnverlust: Du funktionierst, aber es fühlt sich falsch an. Wenn das, was du tust, zu deinen Werten passt, kostet es weniger Kraft.',[
+ ['Kläre deine Werte','Was ist dir wirklich wichtig? Wenn du es weißt, kannst du Entscheidungen daran ausrichten.','s','Forschung zu Werten und Wohlbefinden','Deine fünf Kernwerte finden und bei einer Entscheidung diese Woche bewusst danach gehen.'],
+ ['Drei Lebensentwürfe','Skizziere drei mögliche Versionen deiner nächsten fünf Jahre. Das öffnet den Blick dafür, was du wirklich willst.','p','Burnett &amp; Evans, „Odyssee-Plan“','Drei Fünf-Jahres-Entwürfe aufschreiben und bewerten, welcher dich am meisten reizt.'],
+ ['Kleine Kurskorrekturen','Du musst nicht dein Leben umkrempeln. Probier eine kleine Veränderung aus, die näher an deine Werte führt.','p','Feel-Good Productivity','Eine Sache diese Woche ändern, die besser zu einem deiner Werte passt.']],'<a href="/tools/werte-test/">Werte-Test</a> und <a href="/tools/klarschreiben/">Klarschreiben</a> mit Odyssee-Plan']
+].map(l=>({k:l[0],g:l[1],n:l[2],short:l[3],q:l[4],sum:l[5],st:l[6],x:l[7]}));
+const LM=Object.fromEntries(LEV.map(l=>[l.k,l]));
+const BURN={schonen:'Überlastung',aufladen:'Erschöpfung',ausrichten:'Sinnverlust'};
+
+let S=Object.assign({r:{},exp:[],sel:'spiel'},LS.get('feelgood',{}));
+const save=()=>LS.set('feelgood',S);
+const rated=()=>LEV.filter(l=>S.r[l.k]).length;
+const weak=()=>rated()<9?[]:LEV.slice().sort((a,b)=>S.r[a.k]-S.r[b.k]).filter((l,i,arr)=>S.r[l.k]<=3&&i<2).map(l=>l.k);
+
+/* Tabs */
+const stage=$('#stage');let tab='map';
+function show(t){tab=t;['map','chk','exp'].forEach(k=>$('#t-'+k).setAttribute('aria-selected',k===t));({map:vMap,chk:vChk,exp:vExp})[t]()}
+['map','chk','exp'].forEach(k=>$('#t-'+k).onclick=()=>show(k));
+
+/* Rad */
+const CX=240,CY=240,R0=62,R1=200;
+const pol=(r,a)=>[CX+r*Math.cos(a),CY+r*Math.sin(a)];
+function arc(r0,r1,a0,a1){const [x0,y0]=pol(r1,a0),[x1,y1]=pol(r1,a1),[x2,y2]=pol(r0,a1),[x3,y3]=pol(r0,a0);const lg=a1-a0>Math.PI?1:0;
+  return 'M'+x0.toFixed(1)+' '+y0.toFixed(1)+'A'+r1+' '+r1+' 0 '+lg+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'A'+r0+' '+r0+' 0 '+lg+' 0 '+x3.toFixed(1)+' '+y3.toFixed(1)+'Z'}
+function wheel(){
+  const W=weak(),step=2*Math.PI/9,start=-Math.PI/2-step*1.5;let o='<svg class="wheel" viewBox="-75 0 630 480" role="group" aria-label="Energie-Rad mit neun Hebeln">';
+  LEV.forEach((l,i)=>{const a0=start+i*step+.012,a1=start+(i+1)*step-.012,r=S.r[l.k]||0,rf=R0+(R1-R0)*(r/5);
+    const [lx,ly]=pol((R0+R1)/2+18,(a0+a1)/2);
+    o+='<g class="wedge g'+l.g+(W.includes(l.k)?' weak':'')+(S.sel===l.k?' sel':'')+'" tabindex="0" role="button" data-k="'+l.k+'" aria-label="'+l.n+(r?', Einschätzung '+r+' von 5':'')+'" aria-pressed="'+(S.sel===l.k)+'">'
+      +'<path class="bg" d="'+arc(R0,R1,a0,a1)+'"/>'+(r?'<path class="fl" d="'+arc(R0,rf,a0,a1)+'"/>':'')
+      +'<path class="ring" d="'+arc(R0,R1,a0,a1)+'" fill="none" stroke="none"/>'
+      +'<text class="lb" x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle"'+(r>=4&&l.g<2?' style="fill:#fff"':'')+'>'+l.n+'</text></g>'});
+  GROUPS.forEach((g,gi)=>{const a=start+(gi*3+1.5)*step,[x,y]=pol(R1+22,a);o+='<text class="grp" x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="middle">'+g[0]+'</text>'});
+  o+='<circle class="hub" cx="'+CX+'" cy="'+CY+'" r="'+(R0-6)+'"/><text class="hubt" x="'+CX+'" y="'+(CY-4)+'" text-anchor="middle">Energie</text><text class="hubt" x="'+CX+'" y="'+(CY+16)+'" text-anchor="middle" style="font:13px var(--sans);fill:var(--mute)">'+(rated()?rated()+' von 9 bewertet':'Hebel antippen')+'</text></svg>';
+  return o;
+}
+function vMap(){
+  const l=LM[S.sel],r=S.r[l.k],inExp=S.exp.filter(e=>e.l===l.k).map(e=>e.s);
+  stage.innerHTML='<div class="map"><div>'+wheel()
+   +'<div class="leg">'+GROUPS.map((g,i)=>'<span><i style="background:var(--g'+i+')"></i>'+g[0]+'</span>').join('')+(weak().length?'<span><i style="background:color-mix(in srgb,var(--markS) 45%,var(--paper));border:1px solid var(--line)"></i>dein Ansatzpunkt</span>':'')+'</div>'
+   +(rated()<9?'<p class="note" style="text-align:center">Mach den <button type="button" class="btn link" id="tochk" style="min-height:auto;font-size:14px">Selbst-Check</button>, dann füllt sich das Rad mit deinen Werten.</p>':'')
+   +'<div class="lvls" role="group" aria-label="Hebel auswählen">'+LEV.map(x=>'<button type="button" class="lv" data-k="'+x.k+'" aria-pressed="'+(x.k===S.sel)+'"><b>'+x.n+'</b><span>'+x.short+'</span></button>').join('')+'</div></div>'
+   +'<div class="det" id="det"><p class="k">'+GROUPS[l.g][0]+(l.g===2?' · gegen '+BURN[l.k]:'')+'</p><h3>'+l.n+'</h3><p class="sum">'+l.sum+'</p>'
+   +(r?'<p class="note" style="margin:0 0 10px">Deine Einschätzung: <b>'+r+' von 5</b></p>':'')
+   +l.st.map((s,i)=>'<div class="st"><b>'+s[0]+'</b> '+ev(s[2])+'<p>'+s[1]+'</p><p class="src">'+s[3]+'</p>'
+      +(inExp.includes(i)?'<span class="note">Läuft schon als Experiment.</span>':'<button type="button" class="btn alt sm" data-add="'+i+'">7 Tage ausprobieren</button>')+'</div>').join('')
+   +(l.x?'<p class="xl">Passt dazu auf dieser Website: '+l.x+'</p>':'')+'</div></div>';
+  const pickL=k=>{S.sel=k;save();vMap();const d=$('#det');if(d&&d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({behavior:'smooth',block:'start'})};
+  stage.querySelectorAll('.wedge').forEach(w=>{w.onclick=()=>pickL(w.dataset.k);w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(w.dataset.k)}}});
+  stage.querySelectorAll('.lv').forEach(b=>b.onclick=()=>pickL(b.dataset.k));
+  stage.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addExp(l.k,+b.dataset.add));
+  if($('#tochk'))$('#tochk').onclick=()=>show('chk');
+}
+function addExp(k,i){
+  const run=S.exp.filter(e=>!e.v);
+  if(run.length>=3){toast('Höchstens drei Experimente gleichzeitig. Schließ erst eins ab.');return}
+  S.exp.push({id:'e'+Date.now().toString(36),l:k,s:i,start:today(),d:[],v:'',note:''});save();
+  toast('Experiment gestartet');show('exp');
+}
+
+/* Check */
+function vChk(){
+  stage.innerHTML='<h2>Wo stehst du gerade?</h2><p class="intro">Neun Aussagen, eine pro Hebel. Wie sehr trifft sie auf die letzten zwei Wochen zu? 1 = gar nicht, 5 = voll und ganz. Danach siehst du, wo du am meisten Energie gewinnen kannst.</p><div class="qs">'
+   +LEV.map((l,i)=>(i%3===0?'<p class="qg">'+GROUPS[l.g][0]+'</p>':'')+'<div class="qi"><p><b>'+l.n+'</b>'+l.q+'</p><div><div class="sc" role="group" aria-label="'+l.n+': Zustimmung von 1 bis 5">'+[1,2,3,4,5].map(v=>'<button type="button" data-k="'+l.k+'" data-v="'+v+'" aria-pressed="'+(S.r[l.k]===v)+'">'+v+'</button>').join('')+'</div><div class="scl"><span>gar nicht</span><span>voll</span></div></div></div>').join('')+'</div><div id="out"></div>';
+  stage.querySelectorAll('.sc button').forEach(b=>b.onclick=()=>{S.r[b.dataset.k]=+b.dataset.v;save();
+    b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));out()});
+  out();
+}
+function out(){
+  const o=$('#out');if(!o)return;const n=rated();
+  if(n<9){o.innerHTML='<p class="note">Noch '+(9-n)+' von 9 offen.</p>';return}
+  const sorted=LEV.slice().sort((a,b)=>S.r[a.k]-S.r[b.k]),W=weak(),strong=LEV.slice().sort((a,b)=>S.r[b.k]-S.r[a.k]).slice(0,2);
+  const gs=GROUPS.map((g,i)=>{const L=LEV.filter(l=>l.g===i);return L.reduce((a,l)=>a+S.r[l.k],0)/L.length});
+  const bl=['schonen','aufladen','ausrichten'].filter(k=>S.r[k]<=2);
+  o.innerHTML='<div class="out"><div class="ob hi"><h3>Hier lohnt es sich anzusetzen</h3>'+(W.length?'<ul>'+W.map(k=>'<li><b>'+LM[k].n+'</b> ('+S.r[k]+' von 5): '+LM[k].short+'</li>').join('')+'</ul>':'<p>Alle Hebel stehen bei 4 oder höher. Stark! Such dir trotzdem den niedrigsten aus: '+sorted[0].n+'.</p>')+'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="tomap">Strategien im Energie-Rad ansehen →</button></div></div>'
+   +'<div class="ob"><h3>Deine Stärken</h3><p style="margin:0 0 8px">'+strong.map(l=>'<b>'+l.n+'</b>').join(' und ')+'. Nutze sie bewusst, um die schwächeren Bereiche zu stützen.</p><p class="note" style="margin:0">Durchschnitt: Energie geben '+gs[0].toFixed(1).replace('.',',')+' · Blockaden lösen '+gs[1].toFixed(1).replace('.',',')+' · Dranbleiben '+gs[2].toFixed(1).replace('.',',')+'</p></div></div>'
+   +(bl.length?'<p class="xl" style="margin-top:16px"><b>Achtung, Burnout-Signal:</b> Niedrige Werte bei '+bl.map(k=>LM[k].n+' ('+BURN[k]+')').join(' und ')+'. Bevor du an mehr Produktivität arbeitest, kümmere dich um diesen Bereich. Hält die Erschöpfung über Wochen an, sprich mit einer Ärztin oder einem Arzt.</p>':'');
+  S.sel=W[0]||sorted[0].k;save();
+  $('#tomap').onclick=()=>show('map');
+}
+
+/* Experimente */
+function vExp(){
+  const t=today();
+  if(!S.exp.length){stage.innerHTML='<div class="empty"><h2>Noch kein Experiment</h2><p class="intro" style="margin:0 auto 16px;max-width:56ch">Wähle im Energie-Rad einen Hebel und starte eine Strategie als 7-Tage-Experiment. Kleine Versuche statt großer Vorsätze: Danach entscheidest du, ob du sie behältst.</p><button type="button" class="btn" id="tm">Zum Energie-Rad</button></div>';$('#tm').onclick=()=>show('map');return}
+  const run=S.exp.filter(e=>!e.v),done=S.exp.filter(e=>e.v);
+  const card=e=>{const l=LM[e.l],s=l.st[e.s],day=diff(e.start,t),over=day>=7;
+    return '<div class="ex"><div class="top"><span class="t">'+s[0]+'</span><span class="m">'+l.n+' · gestartet '+e.start.split('-').reverse().slice(0,2).join('.')+'.</span></div><p style="margin:6px 0 0;font-size:15.5px">'+s[4]+'</p>'
+     +'<div class="dots" role="group" aria-label="Tage abhaken">'+[0,1,2,3,4,5,6].map(i=>{const k=addD(e.start,i);return '<button type="button" data-e="'+e.id+'" data-d="'+k+'" aria-pressed="'+e.d.includes(k)+'"'+(k>t?' class="fut" disabled':k===t?' class="td"':'')+' aria-label="Tag '+(i+1)+(e.d.includes(k)?', erledigt':'')+'">Tag<br>'+(i+1)+'</button>'}).join('')+'</div>'
+     +(e.v?'<p style="margin:0"><b>Fazit:</b> '+({keep:'Behalten',adapt:'Anpassen',drop:'Verwerfen'})[e.v]+(e.note?' · '+esc(e.note):'')+'</p><button type="button" class="btn link" data-reopen="'+e.id+'">Fazit ändern</button>'
+       :(over||e.d.length>=7?'<p style="margin:0 0 4px;font-weight:600">Die Woche ist um. Wie war es?</p>':'<p class="note" style="margin:0 0 4px">Tag '+Math.min(day+1,7)+' von 7 · '+e.d.length+' erledigt</p>')
+       +'<div class="verd" role="group" aria-label="Fazit">'+[['keep','Behalten'],['adapt','Anpassen'],['drop','Verwerfen']].map(v=>'<button type="button" data-v="'+v[0]+'" data-e="'+e.id+'">'+v[1]+'</button>').join('')+'</div><textarea data-note="'+e.id+'" placeholder="Was hast du bemerkt? Wie hat es sich angefühlt?">'+esc(e.note)+'</textarea>'
+       +'<button type="button" class="btn link" data-del="'+e.id+'">Experiment entfernen</button>')+'</div>'};
+  stage.innerHTML='<h2>Meine Experimente</h2><p class="intro">Hake jeden Tag ab, an dem du die Strategie ausprobiert hast. Nach sieben Tagen ziehst du Bilanz. Wichtig ist nicht Perfektion, sondern was du dabei über dich lernst.</p>'
+   +(run.length?'<div class="exs">'+run.map(card).join('')+'</div>':'<p>Gerade läuft kein Experiment.</p>')
+   +'<div class="row" style="margin-top:14px"><button type="button" class="btn alt" id="tm">Neues Experiment im Energie-Rad wählen</button></div>'
+   +(done.length?'<h3 style="margin-top:26px">Abgeschlossen</h3><div class="exs">'+done.map(card).join('')+'</div>':'');
+  $('#tm').onclick=()=>show('map');
+  stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const e=S.exp.find(x=>x.id===b.dataset.e),k=b.dataset.d;e.d=e.d.includes(k)?e.d.filter(x=>x!==k):[...e.d,k];save();b.setAttribute('aria-pressed',e.d.includes(k));if(e.d.includes(k))toast('Tag abgehakt')});
+  stage.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const e=S.exp.find(x=>x.id===b.dataset.e);e.v=b.dataset.v;save();vExp();toast('Fazit gespeichert')});
+  stage.querySelectorAll('[data-note]').forEach(a=>a.oninput=()=>{const e=S.exp.find(x=>x.id===a.dataset.note);e.note=a.value;save()});
+  stage.querySelectorAll('[data-reopen]').forEach(b=>b.onclick=()=>{const e=S.exp.find(x=>x.id===b.dataset.reopen);e.v='';save();vExp()});
+  stage.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Experiment entfernen?')){S.exp=S.exp.filter(x=>x.id!==b.dataset.del);save();vExp()}});
+}
+
+$('#ov').innerHTML=GROUPS.map((g,i)=>'<div><h3>'+g[0]+'</h3><p class="sub">'+g[1]+'</p><dl>'+LEV.filter(l=>l.g===i).map(l=>'<dt>'+l.n+'</dt><dd>'+l.st.map(s=>s[0]).join(' · ')+'</dd>').join('')+'</dl></div>').join('');
+show(rated()===9||S.exp.length?(S.exp.some(e=>!e.v)?'exp':'map'):'map');
+}
+</script>
+</body>
+</html>

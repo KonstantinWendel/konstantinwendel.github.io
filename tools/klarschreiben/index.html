@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klarschreiben</title>
+<meta name="description" content="Bewährte Schreibübungen gegen Angst, Grübeln und Entscheidungsstress: Anliegen wählen, eine von drei passenden Übungen aussuchen, Schritt für Schritt ausfüllen. Ohne Anmeldung, alles bleibt im Browser.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/klarschreiben/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE everyday and calm: a quiet writing desk, warm but not soft; honest about evidence
+   IDEA a notebook on the blue desk: you open it at the page for your concern and fill guided pages
+   PICTURE the notebook sheet itself: concern cards first, then three exercise cards, then lined writing pages
+   COLOUR ultramarine desk, white paper, highlighter yellow for the recommendation and progress; night: ink desk, dark paper
+   TYPE system serif (Charter/Georgia) for headings and writing, system sans for labels and buttons
+   LAYOUT one centred sheet up to 980px on the desk; cards in 2–4 columns; notes archive below; stacks to one column on phones */
+:root{color-scheme:light dark;
+--serif:Charter,'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+--desk:light-dark(#1d2bd8,#141a6e);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);
+--paper:light-dark(#ffffff,#181a2e);--soft:light-dark(#f3f4fb,#11132a);--mute:light-dark(#555970,#a3a6bf);
+--line:light-dark(#d9dcef,#2d304d);--rule:light-dark(#e6e8f5,#252842);--mark:light-dark(#ffe94d,rgba(255,233,77,.32));
+--btn:light-dark(#1d2bd8,#ffe94d);--btnink:light-dark(#ffffff,#14110f);--bad:light-dark(#c4153a,#ff8aa0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+.desk{background:var(--desk);color:#fff}
+.site{display:flex;justify-content:space-between;gap:12px;margin:-8px 0 18px;font-size:15px}
+.site a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{text-decoration:underline}
+h1{font:700 clamp(36px,5.5vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 26px;max-width:58ch;color:#e3e6ff}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.22);padding:clamp(20px,4vw,40px);min-height:420px}
+.sheet h2{font:700 clamp(24px,3vw,30px)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.goal{font:inherit;text-align:left;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:16px 16px 14px;cursor:pointer;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.goal b{font:700 18px/1.25 var(--serif)}
+.goal span{font-size:14px;color:var(--mute)}
+.goal:hover{border-color:var(--btn);background:color-mix(in srgb,var(--mark) 35%,var(--soft))}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pick{border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.pick.rec{border:2px solid var(--btn)}
+.pick h3{font:700 21px/1.2 var(--serif);margin:0}
+.pick p{margin:0;font-size:15.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.chip{font-weight:600;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.cg{background:var(--mark);color:var(--ink)}
+.cs{border:1px solid var(--line);color:var(--ink)}
+.cp{border:1px dashed var(--line);color:var(--mute)}
+.ct{background:var(--soft);color:var(--mute)}
+.rec-l{font-size:13px;font-weight:700;color:var(--btn)}
+.pick .btn{margin-top:auto}
+.btn{font:600 16px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.link{border:0;background:none;color:var(--mute);padding:0 4px;text-decoration:underline}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,.goal:focus-visible,textarea:focus-visible,summary:focus-visible,.site a:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.steps{display:flex;gap:6px;margin:0 0 18px}
+.steps i{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--btn)}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 4px}
+.q{font:19px/1.55 var(--serif);margin:0 0 18px;max-width:62ch}
+.fields{display:grid;gap:14px;margin-bottom:22px}
+.fields.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+textarea{font:18px/32px var(--serif);color:var(--ink);width:100%;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:6px 14px;background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 6px;background-attachment:local}
+textarea::placeholder{color:var(--mute);opacity:.8}
+.note{border-left:4px solid var(--btn);padding:6px 0 6px 14px;font-size:15px;margin:0 0 18px;max-width:62ch}
+.intro p{max-width:62ch}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin:14px 0 22px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:-6px 0 18px}
+.timer b{font:700 22px var(--sans);font-variant-numeric:tabular-nums}
+.saved{font-size:13px;color:var(--mute)}
+.doc h3{font:700 19px/1.3 var(--serif);margin:22px 0 6px}
+.doc .lab{font-size:14px;font-weight:600;color:var(--mute);margin:10px 0 2px}
+.doc .val{white-space:pre-wrap;font:18px/1.6 var(--serif);margin:0}
+.doc .empty{color:var(--mute);font-style:italic}
+.toast{font-size:14px;color:var(--mute)}
+details.all{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+details.all summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.alllist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:10px}
+.alllist button{font:inherit;font-size:15px;text-align:left;background:none;border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:inherit;cursor:pointer;min-height:44px}
+.alllist button:hover{border-color:var(--btn)}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--mark);color:#14110f;border-radius:6px;padding:10px 14px;margin:0 0 20px;font-size:15px}
+.resume .btn{background:#14110f;color:#fff;border-color:#14110f;min-height:40px}
+.notes{margin-top:34px}
+.notes h2{font:700 22px/1.2 var(--serif);margin:0 0 4px;color:#fff}
+.notes p{margin:0 0 12px;color:#e3e6ff;font-size:15px}
+.nlist{display:grid;gap:8px}
+.nitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);color:var(--ink);border-radius:6px;padding:10px 14px}
+.nitem small{display:block;color:var(--mute);font-size:13px}
+.nitem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.info h2{font:700 20px/1.25 var(--serif);margin:0 0 6px}
+.info p{margin:0;font-size:15.5px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.picks,.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.q{font-size:18px}textarea{font-size:17px}}
+@media print{.desk{background:none;color:#000}.site,.lead,.notes,.info,footer,.noprint{display:none}.sheet{box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Klarschreiben</h1>
+  <p class="lead">Bewährte Schreibübungen für Angst, Grübeln, Entscheidungen und Ziele. Wähle dein Anliegen, such dir eine von drei passenden Übungen aus und schreib dich Schritt für Schritt hindurch.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet" id="stage" aria-live="polite"></section>
+  <section class="notes noprint" aria-labelledby="nh">
+    <h2 id="nh">Deine Notizen</h2>
+    <p>Abgeschlossene Übungen werden nur in diesem Browser gespeichert. Niemand sonst sieht sie, auch ich nicht.</p>
+    <div class="nlist" id="notes"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap info">
+  <div><h2>Warum aufschreiben?</h2><p>Wer Gedanken aufschreibt, muss sie ordnen. Aus einem diffusen Gefühl werden konkrete Punkte, die man prüfen, planen oder loslassen kann.</p></div>
+  <div><h2>Wie gut ist das belegt?</h2><p><span class="chip cg">gut belegt</span> viele Studien oder Metaanalysen. <span class="chip cs">Studien</span> einige Studien, gemischte Effekte. <span class="chip cp">Praxis</span> bewährt, aber kaum erforscht.</p></div>
+  <div><h2>Wenn es zu viel wird</h2><p>Die Übungen ersetzen keine Therapie. Bei starker Belastung hilft die TelefonSeelsorge rund um die Uhr und kostenlos: 0800 111 0 111 oder 0800 111 0 222. Im Notfall: 112.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Die Übungen gehen auf die jeweils genannten Fachleute zurück, die Texte hier sind eigene Formulierungen.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script>
+{
+const EV={g:['cg','gut belegt'],s:['cs','Studien'],p:['cp','Praxis']};
+const F=(k,l,ph,r)=>[k,l,ph||'',r||4];
+const EX={
+fear:{n:'Fear-Setting',o:'Tim Ferriss, nach Senecas Idee, das Schlimmste vorab durchzudenken',t:'20–30 Min.',e:'p',p:'Diffuse Angst vor einem Schritt in konkrete, lösbare Punkte verwandeln.',i:'Du schreibst auf, was schiefgehen könnte, wie du vorbeugst und wie du es reparieren würdest. Dann stellst du dem den möglichen Nutzen und die Kosten des Nichtstuns gegenüber.',s:[
+ {h:'Der Schritt',q:'Was wäre, wenn ich …? Beschreib den Schritt, vor dem du dich drückst.',f:[F('schritt','Was wäre, wenn ich …','z. B. meinen Job kündige und mich selbstständig mache',3)]},
+ {h:'Definieren, vorbeugen, reparieren',q:'Sammle 10–20 Dinge, die schiefgehen könnten. Notiere in den anderen Spalten zu jedem Punkt, wie du vorbeugen und wie du den Schaden reparieren könntest. Eine Zeile pro Punkt.',c:1,f:[F('def','Was könnte schiefgehen?','',12),F('prev','Wie kann ich vorbeugen?','',12),F('rep','Wie repariere ich es, wer hilft mir?','',12)]},
+ {h:'Nutzen',q:'Was brächte dir ein Versuch oder auch nur ein Teilerfolg? Auch Indirektes zählt: Selbstvertrauen, neue Fähigkeiten, Kontakte.',f:[F('nutzen','Möglicher Nutzen','',6)]},
+ {h:'Kosten des Nichtstuns',q:'Wenn du es nicht tust: Wie sieht dein Leben dann aus, emotional, körperlich, finanziell?',c:1,f:[F('m6','In 6 Monaten','',6),F('j1','In 1 Jahr','',6),F('j3','In 3 Jahren','',6)]},
+ {h:'Fazit',q:'Wie fühlt sich der Schritt jetzt an? Was ist der kleinste nächste Schritt, den du diese Woche gehen kannst?',f:[F('fazit','Fazit und nächster Schritt','',4)]}]},
+regret:{n:'Mit 80 zurückblicken',o:'nach Jeff Bezos’ Idee, späteres Bedauern zu minimieren',t:'10 Min.',e:'p',p:'Große Entscheidungen aus der Sicht deines späteren Ichs betrachten.',i:'Du spielst beide Varianten aus der Perspektive deines 80-jährigen Ichs durch: Was würdest du eher bereuen?',s:[
+ {h:'Die Entscheidung',q:'Worum geht es? Welche Optionen hast du?',f:[F('ent','Entscheidung und Optionen','',4)]},
+ {h:'Du hast es nicht versucht',q:'Du bist 80 und blickst zurück. Du hast es nicht versucht. Wie fühlt sich das an? Was denkst du darüber?',f:[F('nicht','Mit 80, ohne Versuch','',5)]},
+ {h:'Du hast es versucht',q:'Du hast es versucht, und es ist schiefgegangen. Was denkst du mit 80 darüber?',f:[F('versucht','Mit 80, nach dem Versuch','',5)]},
+ {h:'Fazit',q:'Was würdest du eher bereuen? Was folgt daraus für deine Entscheidung?',f:[F('fazit','Fazit','',4)]}]},
+woop:{n:'WOOP',o:'Gabriele Oettingen (Wish, Outcome, Obstacle, Plan)',t:'5–10 Min.',e:'g',p:'Aus einem Wunsch einen Plan machen, der genau an deinem inneren Hindernis ansetzt.',i:'Positives Träumen allein macht eher bequem. WOOP verbindet das Ziel mit dem, was dich im Weg steht, und mit einem Wenn-dann-Plan dagegen.',s:[
+ {h:'Wunsch',q:'Was ist dein wichtigster Wunsch für die nächsten Wochen? Herausfordernd, aber machbar. Ein paar Worte genügen.',f:[F('w','Mein Wunsch','',2)]},
+ {h:'Bestes Ergebnis',q:'Was wäre das Schönste daran, wenn es klappt? Stell es dir lebhaft vor und schreib es auf.',f:[F('o','Bestes Ergebnis','',4)]},
+ {h:'Inneres Hindernis',q:'Was in dir selbst hält dich am meisten ab? Eine Gewohnheit, ein Gefühl, ein Gedanke. Stell dir vor, wie es auftaucht.',f:[F('h','Mein Hindernis','',3)]},
+ {h:'Plan',q:'Formuliere einen Plan nach dem Muster: Wenn das Hindernis auftritt, dann tue ich …',f:[F('plan','Mein Plan','Wenn …, dann …',3)]}]},
+thought:{n:'Gedankenprotokoll',o:'Kognitive Verhaltenstherapie (Aaron Beck, Albert Ellis)',t:'10–15 Min.',e:'g',p:'Belastende Gedanken prüfen, statt ihnen einfach zu glauben.',i:'Typische Denkfallen sind Katastrophisieren, Gedankenlesen und Alles-oder-nichts-Denken. Hier prüfst du einen Gedanken wie ein Richter.',s:[
+ {h:'Situation',q:'Was ist passiert? Wo, wann, mit wem? Nur die Fakten.',f:[F('sit','Situation','',3)]},
+ {h:'Gedanke und Gefühl',q:'Welcher Gedanke schoss dir durch den Kopf? Welches Gefühl kam auf, und wie stark war es von 0 bis 100?',c:1,f:[F('ged','Automatischer Gedanke','',4),F('gef','Gefühl und Stärke (0–100)','',4)]},
+ {h:'Prüfen',q:'Was spricht für den Gedanken, was dagegen? Welche Denkfalle könnte im Spiel sein?',c:1,f:[F('pro','Was spricht dafür?','',6),F('con','Was spricht dagegen?','',6)]},
+ {h:'Ausgewogener Gedanke',q:'Wie lautet ein realistischerer Gedanke? Wie stark ist das Gefühl jetzt, von 0 bis 100?',f:[F('neu','Neuer Gedanke und Stärke','',4)]}]},
+worry:{n:'Sorgenzeit',o:'Thomas Borkovec',t:'15–20 Min. täglich',e:'s',p:'Grübeln in ein festes Zeitfenster verschieben, damit es nicht den ganzen Tag bestimmt.',i:'Tagsüber notierst du Sorgen nur kurz und verschiebst sie. In der festen Sorgenzeit gehst du sie bewusst durch.',s:[
+ {h:'Termin festlegen',q:'Wann ist deine tägliche Sorgenzeit? Am besten fest, z. B. 17:30 Uhr für 15 Minuten, nicht kurz vor dem Schlafen.',f:[F('termin','Meine Sorgenzeit','z. B. täglich 17:30–17:45 am Schreibtisch',2)]},
+ {h:'Sorgen sammeln',q:'Was beschäftigt dich gerade? Eine Sorge pro Zeile.',f:[F('sorgen','Meine Sorgen','',8)]},
+ {h:'Sortieren',q:'Was davon kannst du beeinflussen, und was ist der nächste Schritt? Was kannst du nicht beeinflussen und bewusst loslassen?',c:1,f:[F('ja','Beeinflussbar: nächster Schritt','',7),F('nein','Nicht beeinflussbar: loslassen','',7)]}]},
+dump:{n:'Gedanken-Leerung',o:'nach David Allen („Getting Things Done“)',t:'10 Min.',e:'s',p:'Offene Schleifen aus dem Kopf holen und Ruhe schaffen.',i:'Unerledigtes drängt sich immer wieder auf. Schon das Aufschreiben mit einem nächsten Schritt nimmt viel Druck heraus.',s:[
+ {h:'Alles raus',q:'Schreib 5 Minuten lang alles auf, was dir im Kopf herumschwirrt: Aufgaben, Ideen, Sorgen, Termine. Eine Zeile pro Punkt, nicht sortieren.',tm:5,f:[F('alles','Alles, was im Kopf ist','',12)]},
+ {h:'Nächste Schritte',q:'Notiere für die wichtigsten Punkte den nächsten konkreten Schritt, etwa „Anna wegen des Termins anrufen“.',f:[F('next','Nächste Schritte','',8)]},
+ {h:'Loslassen',q:'Was davon kannst du streichen, abgeben oder bewusst auf später verschieben?',f:[F('weg','Streichen, abgeben, verschieben','',5)]}]},
+ten:{n:'10/10/10',o:'Suzy Welch',t:'10 Min.',e:'p',p:'Kurzfristige Gefühle von dem trennen, was langfristig zählt.',i:'Du betrachtest eine Option aus drei Zeitabständen. Oft verliert das, was jetzt so groß wirkt, mit Abstand an Gewicht.',s:[
+ {h:'Die Entscheidung',q:'Welche Entscheidung steht an? Welche Option bevorzugst du gerade?',f:[F('ent','Entscheidung und bevorzugte Option','',4)]},
+ {h:'Drei Zeitpunkte',q:'Wie wirst du dich mit dieser Option fühlen …',c:1,f:[F('m10','… in 10 Minuten?','',5),F('mo10','… in 10 Monaten?','',5),F('j10','… in 10 Jahren?','',5)]},
+ {h:'Fazit',q:'Was zählt, wenn du alle drei Zeitpunkte zusammennimmst?',f:[F('fazit','Fazit','',4)]}]},
+premortem:{n:'Pre-Mortem',o:'Gary Klein',t:'15 Min.',e:'s',p:'Die Risiken eines Vorhabens erkennen, bevor es scheitert.',i:'Statt zu fragen „Was könnte schiefgehen?“ tust du so, als wäre es schon schiefgegangen. Das macht es leichter, unbequeme Gründe auszusprechen.',s:[
+ {h:'Das Vorhaben',q:'Was hast du vor? Was soll am Ende herauskommen?',f:[F('vor','Vorhaben','',3)]},
+ {h:'Es ist gescheitert',q:'Es ist ein Jahr später, und das Vorhaben ist krachend gescheitert. Schreib auf, warum. Sammle alle Gründe, auch die unangenehmen.',f:[F('gruende','Warum es gescheitert ist','',10)]},
+ {h:'Gegenmaßnahmen',q:'Welche drei Gründe sind am wahrscheinlichsten oder am schlimmsten? Was tust du jetzt dagegen?',f:[F('gegen','Top 3 und Gegenmaßnahmen','',7)]}]},
+inversion:{n:'Inversion',o:'nach Charlie Munger',t:'10 Min.',e:'p',p:'Blinde Flecken finden, indem du vom Scheitern her denkst.',i:'Statt zu überlegen, wie du dein Ziel erreichst, fragst du, wie du es garantiert verfehlst. Dann vermeidest du genau das.',s:[
+ {h:'Ziel',q:'Was willst du erreichen?',f:[F('ziel','Mein Ziel','',2)]},
+ {h:'Garantiert scheitern',q:'Was müsstest du tun, um dieses Ziel sicher zu verfehlen? Sei ehrlich und konkret.',f:[F('fail','So scheitere ich garantiert','',8)]},
+ {h:'Ertappt',q:'Welche dieser Dinge tust du schon, zumindest ein bisschen?',f:[F('schon','Was ich davon schon tue','',5)]},
+ {h:'Regeln',q:'Formuliere 2–3 Regeln: Was vermeidest du ab jetzt?',f:[F('regeln','Meine Regeln','',4)]}]},
+ifthen:{n:'Wenn-dann-Pläne',o:'Peter Gollwitzer',t:'5 Min.',e:'g',p:'Vorsätze an konkrete Situationen koppeln, damit sie tatsächlich passieren.',i:'Ein Vorsatz wie „mehr Sport“ bleibt vage. „Wenn ich montags nach Hause komme, ziehe ich sofort die Laufschuhe an“ startet fast von selbst.',s:[
+ {h:'Vorsatz',q:'Was willst du regelmäßig tun oder lassen?',f:[F('vorsatz','Mein Vorsatz','',2)]},
+ {h:'Situationen',q:'Wann und wo soll es passieren? Oder in welchen Situationen scheiterst du meistens?',f:[F('sit','Passende oder kritische Situationen','',5)]},
+ {h:'Pläne',q:'Schreib 1–3 Pläne nach dem Muster „Wenn [Situation], dann [Handlung]“.',f:[F('plaene','Meine Wenn-dann-Pläne','Wenn …, dann …',5)]}]},
+bestself:{n:'Bestmögliches Selbst',o:'Laura King',t:'15–20 Min.',e:'g',p:'Optimismus stärken und klarer sehen, was du dir eigentlich wünschst.',i:'Du beschreibst eine Zukunft, in der vieles gut gelaufen ist, und zwar realistisch und nicht als Märchen.',s:[
+ {h:'In fünf Jahren',q:'Stell dir dein Leben in fünf Jahren vor. Alles ist so gut gelaufen, wie es realistischerweise möglich ist. Schreib 15 Minuten in der Gegenwart: Beruf, Beziehungen, Gesundheit, Alltag.',tm:15,f:[F('zukunft','Mein Leben in fünf Jahren','',14)]},
+ {h:'Anstoßen',q:'Was davon kannst du in den nächsten Wochen anstoßen?',f:[F('jetzt','Erste Schritte','',5)]}]},
+expressive:{n:'Expressives Schreiben',o:'James Pennebaker',t:'3–4 Tage je 15–20 Min.',e:'g',p:'Belastendes verarbeiten, indem du Gedanken und Gefühle dazu in Worte fasst.',i:'Du schreibst ohne Pause über das, was dich beschäftigt. Rechtschreibung ist egal. Am meisten bringt es, die Übung an mehreren Tagen hintereinander zu wiederholen.',w:'Das kann kurzfristig aufwühlen. Wenn es zu viel wird, hör auf. Du musst nichts speichern: Mit „Verwerfen“ ist alles weg.',s:[
+ {h:'Schreiben',q:'Schreib ohne Pause über deine tiefsten Gedanken und Gefühle zu dem, was dich beschäftigt. Was ist passiert, was hat es mit dir gemacht, wie hängt es mit deinem Leben zusammen?',tm:15,f:[F('text','Deine Gedanken und Gefühle','',16)]},
+ {h:'Danach',q:'Wie geht es dir jetzt? Ist dir beim Schreiben etwas klar geworden?',f:[F('danach','Danach','',4)]}]},
+selfcomp:{n:'Selbstmitgefühls-Brief',o:'Kristin Neff',t:'15 Min.',e:'s',p:'Selbstkritik durch einen freundlicheren und hilfreicheren Blick ersetzen.',i:'Du schreibst dir selbst so, wie ein guter Freund dir schreiben würde: ehrlich, aber wohlwollend.',s:[
+ {h:'Was dich stört',q:'Wofür kritisierst du dich gerade? Beschreib es ehrlich.',f:[F('kritik','Wofür ich mich kritisiere','',5)]},
+ {h:'Der Brief',q:'Schreib dir einen Brief aus der Sicht eines Freundes, der dich mag und versteht. Was würde er sagen? Niemand ist perfekt, und anderen geht es ähnlich.',f:[F('brief','Lieber …','',12)]},
+ {h:'Ein Satz zum Mitnehmen',q:'Welchen Satz aus dem Brief willst du dir merken?',f:[F('satz','Mein Satz','',2)]}]},
+three:{n:'Drei gute Dinge',o:'Martin Seligman',t:'5 Min. am Abend',e:'g',p:'Den Blick auf das lenken, was gut läuft.',i:'Am meisten bringt die Übung, wenn du sie eine Woche lang jeden Abend machst. Wichtig ist das „Warum“.',s:[
+ {h:'Drei gute Dinge',q:'Was lief heute gut? Schreib zu jedem Punkt auch, warum es passiert ist.',f:[F('g1','Erstens, und warum','',3),F('g2','Zweitens, und warum','',3),F('g3','Drittens, und warum','',3)]}]},
+gratitude:{n:'Dankbarkeitsbrief',o:'Martin Seligman',t:'20 Min.',e:'s',p:'Dankbarkeit ausdrücken und eine Beziehung stärken.',i:'Du schreibst einer Person, der du nie richtig gedankt hast. Am stärksten wirkt es, wenn du den Brief vorliest.',s:[
+ {h:'Die Person',q:'Wem verdankst du etwas, dem du nie richtig gedankt hast?',f:[F('person','Person','',2)]},
+ {h:'Der Brief',q:'Was hat die Person getan, und wie hat es dein Leben beeinflusst? Sei konkret, etwa eine Seite.',f:[F('brief','Liebe …','',14)]},
+ {h:'Überbringen',q:'Wann und wie überbringst du den Brief?',f:[F('wann','Plan','',2)]}]},
+stoic:{n:'Abendrückblick',o:'Seneca',t:'5 Min. am Abend',e:'p',p:'Jeden Tag ein wenig lernen, ohne dich fertigzumachen.',i:'Seneca ging jeden Abend seinen Tag durch, freundlich, aber ehrlich.',s:[
+ {h:'Dein Tag',q:'Drei kurze Fragen zum heutigen Tag.',f:[F('gut','Was lief heute gut?','',3),F('besser','Was hätte ich besser machen können?','',3),F('morgen','Was nehme ich mir für morgen vor?','',3)]}]},
+odyssey:{n:'Odyssee-Plan',o:'Bill Burnett und Dave Evans („Design Your Life“)',t:'30 Min.',e:'p',p:'Mehrere mögliche Lebenswege sehen statt nur einen.',i:'Du skizzierst drei völlig verschiedene Versionen deiner nächsten fünf Jahre. Keine ist die richtige, jede zeigt dir etwas.',s:[
+ {h:'Weg 1: so weiter',q:'Wie sehen die nächsten fünf Jahre aus, wenn du so weitermachst wie bisher?',f:[F('w1','Weg 1','',6)]},
+ {h:'Weg 2: Plan B',q:'Was würdest du tun, wenn Weg 1 plötzlich wegfiele?',f:[F('w2','Weg 2','',6)]},
+ {h:'Weg 3: der wilde Plan',q:'Was würdest du tun, wenn Geld und die Meinung anderer keine Rolle spielten?',f:[F('w3','Weg 3','',6)]},
+ {h:'Vergleich',q:'Wie sehr reizt dich jeder Weg? Wie sicher fühlst du dich dabei? Was könntest du von Weg 2 oder 3 im Kleinen ausprobieren?',f:[F('vgl','Vergleich und Experiment','',6)]}]},
+values:{n:'Werte-Schreiben',o:'Geoffrey Cohen und David Sherman',t:'10–15 Min.',e:'s',p:'Dich darauf besinnen, was dir wichtig ist, und gelassener mit Druck umgehen.',i:'Kurz vor stressigen Situationen wie Prüfungen oder schwierigen Gesprächen hilft die Übung besonders.',s:[
+ {h:'Wert wählen',q:'Welcher Wert ist dir besonders wichtig? Zum Beispiel Familie, Freundschaft, Kreativität, Ehrlichkeit, Lernen, Unabhängigkeit, Gesundheit oder Humor.',f:[F('wert','Mein Wert','',2)]},
+ {h:'Darüber schreiben',q:'Schreib 10 Minuten darüber, warum dir dieser Wert wichtig ist und wann du zuletzt danach gehandelt hast.',tm:10,f:[F('warum','Warum er mir wichtig ist','',12)]}]}
+};
+const GOALS=[
+ ['angst','Ich habe Angst vor einem Schritt','Kündigen, umziehen, etwas wagen',['fear','regret','woop']],
+ ['sorgen','Ich grüble zu viel','Sorgen und Gedankenkreisen',['thought','worry','dump']],
+ ['entscheidung','Ich muss mich entscheiden','Zwei oder mehr Optionen, keine klare Antwort',['ten','premortem','inversion']],
+ ['ziel','Ich will ein Ziel umsetzen','Vorsätze, die sonst liegen bleiben',['woop','ifthen','bestself']],
+ ['verarbeiten','Mich beschäftigt etwas, das passiert ist','Ein Erlebnis, ein Konflikt, ein Verlust',['expressive','selfcomp','thought']],
+ ['zufrieden','Ich will zufriedener sein','Mehr Blick für das, was gut läuft',['three','gratitude','stoic']],
+ ['richtung','Ich suche eine Richtung','Beruf, Leben, was als Nächstes kommt',['odyssey','bestself','values']],
+ ['kritik','Ich bin zu streng mit mir','Selbstkritik und hohe Ansprüche',['selfcomp','values','three']]
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const stage=$('#stage');
+const chip=e=>'<span class="chip '+EV[e][0]+'">'+EV[e][1]+'</span>';
+let S={view:'goals',goal:null,ex:null,step:0,ans:{},doc:null};
+let notes=LS.get('ks-notes',[]);
+let tmr=null,saveT=null,armed=null;
+
+function saveDraft(){clearTimeout(saveT);saveT=setTimeout(()=>{LS.set('ks-draft',{goal:S.goal,ex:S.ex,step:S.step,ans:S.ans});const s=$('#saved');if(s)s.textContent='Entwurf gespeichert'},400)}
+function stopTimer(){clearInterval(tmr);tmr=null}
+function go(v){stopTimer();S.view=v;render();stage.scrollIntoView({block:'start',behavior:'smooth'})}
+
+function render(){
+  if(S.view==='goals')return vGoals();
+  if(S.view==='picks')return vPicks();
+  if(S.view==='ex')return vEx();
+  if(S.view==='done')return vDone();
+}
+
+function vGoals(){
+  const d=LS.get('ks-draft',null);
+  const res=d&&EX[d.ex]&&Object.values(d.ans||{}).some(v=>v&&v.trim())?'<div class="resume"><span>Angefangen: <b>'+esc(EX[d.ex].n)+'</b>, Schritt '+Math.max(1,d.step)+' von '+EX[d.ex].s.length+'</span><button class="btn" id="resume" type="button">Weiterschreiben</button></div>':'';
+  stage.innerHTML=res+'<h2>Worum geht es dir gerade?</h2><p class="sub">Wähle das Anliegen, das am besten passt. Du bekommst drei Übungen zur Auswahl.</p><div class="grid">'
+   +GOALS.map(g=>'<button class="goal" type="button" data-g="'+g[0]+'"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></button>').join('')
+   +'</div><details class="all"><summary>Oder direkt eine der 18 Übungen wählen</summary><div class="alllist">'
+   +Object.keys(EX).map(k=>'<button type="button" data-x="'+k+'"><b>'+esc(EX[k].n)+'</b><br><span style="color:var(--mute);font-size:14px">'+esc(EX[k].t)+'</span></button>').join('')+'</div></details>';
+  stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.goal=b.dataset.g;go('picks')});
+  stage.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>start(b.dataset.x,null));
+  const r=$('#resume');if(r)r.onclick=()=>{S.goal=d.goal;S.ex=d.ex;S.step=d.step;S.ans=d.ans||{};go('ex')};
+}
+
+function vPicks(){
+  const g=GOALS.find(x=>x[0]===S.goal);
+  stage.innerHTML='<div class="row between noprint" style="margin-bottom:10px"><button class="btn link" id="back" type="button">← Anderes Anliegen</button></div><h2>'+esc(g[1])+'</h2><p class="sub">Drei Übungen, die dazu passen. Die erste ist meine Empfehlung für den Einstieg.</p><div class="picks">'
+   +g[3].map((k,i)=>{const x=EX[k];return '<article class="pick'+(i?'':' rec')+'">'+(i?'':'<span class="rec-l">Empfehlung</span>')+'<h3>'+esc(x.n)+'</h3><p>'+esc(x.p)+'</p><div class="meta"><span class="chip ct">'+esc(x.t)+'</span>'+chip(x.e)+'</div><p style="font-size:14px;color:var(--mute)">'+esc(x.o)+'</p><button class="btn'+(i?' alt':'')+'" type="button" data-x="'+k+'">Diese Übung machen</button></article>'}).join('')+'</div>';
+  $('#back').onclick=()=>go('goals');
+  stage.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>start(b.dataset.x,S.goal));
+}
+
+function start(k,g){S.ex=k;S.goal=g;S.step=0;S.ans={};LS.del('ks-draft');go('ex')}
+
+function vEx(){
+  const x=EX[S.ex],n=x.s.length;
+  const bar='<div class="steps" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i class="'+(i<S.step?'on':'')+'"></i>').join('')+'</div>';
+  if(S.step===0){
+    stage.innerHTML='<div class="row between noprint" style="margin-bottom:10px"><button class="btn link" id="back" type="button">← Zurück zur Auswahl</button></div>'+bar
+     +'<div class="intro"><p class="kicker">Übung</p><h2>'+esc(x.n)+'</h2><p class="q" style="margin-top:8px">'+esc(x.p)+'</p><p>'+esc(x.i)+'</p>'
+     +'<dl class="facts"><dt>Dauer</dt><dd>'+esc(x.t)+'</dd><dt>Schritte</dt><dd>'+n+'</dd><dt>Belege</dt><dd>'+chip(x.e)+'</dd><dt>Herkunft</dt><dd>'+esc(x.o)+'</dd></dl>'
+     +(x.w?'<p class="note">'+esc(x.w)+'</p>':'')+'</div><div class="row"><button class="btn" id="next" type="button">Los geht’s</button></div>';
+    $('#back').onclick=()=>go(S.goal?'picks':'goals');
+    $('#next').onclick=()=>{S.step=1;saveDraft();go('ex')};
+    return;
+  }
+  const st=x.s[S.step-1];
+  stage.innerHTML='<div class="row between noprint" style="margin-bottom:10px"><button class="btn link" id="back" type="button">← '+(S.step===1?'Einleitung':'Vorheriger Schritt')+'</button><span class="saved" id="saved"></span></div>'+bar
+   +'<p class="kicker">'+esc(x.n)+' · Schritt '+S.step+' von '+n+'</p><h2>'+esc(st.h)+'</h2><p class="q" style="margin-top:8px">'+esc(st.q)+'</p>'
+   +(st.tm?'<div class="timer"><button class="btn alt" id="tbtn" type="button">Timer starten ('+st.tm+' Min.)</button><b id="tval" aria-live="off"></b></div>':'')
+   +'<div class="fields'+(st.c?' cols':'')+'">'+st.f.map(f=>'<label class="f" for="f-'+f[0]+'">'+esc(f[1])+'<textarea id="f-'+f[0]+'" data-k="'+f[0]+'" rows="'+f[3]+'" placeholder="'+esc(f[2])+'">'+esc(S.ans[f[0]]||'')+'</textarea></label>').join('')+'</div>'
+   +'<div class="row between"><div class="row"><button class="btn" id="next" type="button">'+(S.step===n?'Abschließen':'Weiter')+'</button></div><button class="btn link" id="drop" type="button">Verwerfen</button></div>';
+  stage.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>{S.ans[t.dataset.k]=t.value;saveDraft()}));
+  $('#back').onclick=()=>{S.step--;saveDraft();go('ex')};
+  $('#next').onclick=()=>{if(S.step===n)finish();else{S.step++;saveDraft();go('ex')}};
+  $('#drop').onclick=()=>{const b=$('#drop');if(armed!=='drop'){armed='drop';b.textContent='Wirklich alles verwerfen?';setTimeout(()=>{if(armed==='drop'){armed=null;if(b.isConnected)b.textContent='Verwerfen'}},4000);return}armed=null;LS.del('ks-draft');S.ans={};go('goals')};
+  const tb=$('#tbtn');
+  if(tb)tb.onclick=()=>{if(tmr){stopTimer();tb.textContent='Timer starten ('+st.tm+' Min.)';$('#tval').textContent='';return}
+    const end=Date.now()+st.tm*60000;tb.textContent='Timer stoppen';
+    const tick=()=>{const r=Math.max(0,Math.round((end-Date.now())/1000));$('#tval').textContent=r?Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'Zeit um. Schreib den Gedanken zu Ende.';if(!r){stopTimer();tb.textContent='Timer starten ('+st.tm+' Min.)'}};
+    tick();tmr=setInterval(tick,1000)};
+  const first=stage.querySelector('textarea');if(first&&!first.value)first.focus({preventScroll:true});
+}
+
+function finish(){
+  const x=EX[S.ex];
+  const note={id:Date.now(),ex:S.ex,d:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),ans:{...S.ans}};
+  notes.unshift(note);notes=notes.slice(0,100);LS.set('ks-notes',notes);LS.del('ks-draft');
+  S.doc=note;renderNotes();go('done');
+}
+
+function plain(n){
+  const x=EX[n.ex];let t=x.n+' – '+n.d+'\n\n';
+  x.s.forEach(st=>{t+=st.h.toUpperCase()+'\n';st.f.forEach(f=>{t+=f[1]+':\n'+((n.ans[f[0]]||'').trim()||'–')+'\n\n'})});
+  return t.trim()+'\n';
+}
+
+function vDone(){
+  const n=S.doc,x=EX[n.ex];
+  stage.innerHTML='<p class="kicker">Abgeschlossen am '+esc(n.d)+'</p><h2>'+esc(x.n)+'</h2><p class="sub">Gespeichert in „Deine Notizen“, nur in diesem Browser. Lies es dir in ein paar Tagen noch einmal durch.</p>'
+   +'<div class="row noprint" style="margin-bottom:8px"><button class="btn" id="copy" type="button">Text kopieren</button><button class="btn alt" id="dl" type="button">Als Textdatei speichern</button><button class="btn alt" id="pr" type="button">Drucken</button><button class="btn link" id="new" type="button">Neue Übung</button></div><p class="toast" id="toast"></p>'
+   +'<div class="doc">'+x.s.map(st=>'<h3>'+esc(st.h)+'</h3>'+st.f.map(f=>{const v=(n.ans[f[0]]||'').trim();return '<p class="lab">'+esc(f[1])+'</p><p class="val'+(v?'':' empty')+'">'+(v?esc(v):'nicht ausgefüllt')+'</p>'}).join('')).join('')+'</div>';
+  const toast=m=>{$('#toast').textContent=m};
+  $('#copy').onclick=async()=>{const t=plain(n);try{await navigator.clipboard.writeText(t);toast('Kopiert.')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?'Kopiert.':'Kopieren wurde blockiert. Markiere den Text unten und kopiere ihn selbst.')}};
+  $('#dl').onclick=()=>{try{const b=new Blob([plain(n)],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='klarschreiben-'+n.ex+'-'+n.d.replace(/\./g,'-')+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Datei wird gespeichert.')}catch(e){toast('Speichern wurde blockiert. Nutze „Text kopieren“.')}};
+  $('#pr').onclick=()=>{try{window.print()}catch(e){toast('Drucken ist hier nicht möglich.')}};
+  $('#new').onclick=()=>{S.goal=null;go('goals')};
+}
+
+function renderNotes(){
+  const el=$('#notes');
+  if(!notes.length){el.innerHTML='<div class="nitem"><span><small>Noch leer</small>Hier erscheinen deine abgeschlossenen Übungen.</span></div>';return}
+  el.innerHTML=notes.map(n=>{const x=EX[n.ex];if(!x)return '';const first=Object.values(n.ans).find(v=>v&&v.trim())||'';return '<div class="nitem"><span><small>'+esc(n.d)+' · '+esc(x.n)+'</small>'+esc(first.slice(0,90))+'</span><span class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn alt" type="button" data-o="'+n.id+'">Öffnen</button><button class="btn link" type="button" data-del="'+n.id+'">Löschen</button></span></div>'}).join('');
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.doc=notes.find(n=>n.id==b.dataset.o);go('done')});
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const id=b.dataset.del;if(armed!==id){armed=id;b.textContent='Sicher?';setTimeout(()=>{if(armed===id){armed=null;if(b.isConnected)b.textContent='Löschen'}},4000);return}armed=null;notes=notes.filter(n=>n.id!=id);LS.set('ks-notes',notes);if(S.view==='done'&&S.doc&&S.doc.id==id){S.view='goals';render()}renderNotes()});
+}
+
+render();renderNotes();
+}
+</script>
+</body>
+</html>

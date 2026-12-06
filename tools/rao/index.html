@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weisheiten von Srikumar Rao: Glück, Arbeit und alte Wurzeln zum Ausprobieren</title>
+<meta name="description" content="Die zentralen Gedanken von Srikumar Rao in eigenen Worten, inklusive Ideen aus „Modern Wisdom, Ancient Roots“: Glück als Normalzustand, gut, schlecht, wer weiß, Prozess statt Ergebnis. Mit Übungen und einem 7-Tage-Experiment. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/rao/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE gentle, curious, a little playful; wisdom as experiments, not dogma
+   IDEA a notebook of ideas you test on yourself for a week
+   PICTURE idea cards like index cards with a yellow "try it" line; the farmer story as three panels
+   COLOUR ultramarine desk, white paper, highlighter yellow for the experiment
+   TYPE system serif for ideas and the story, system sans for UI
+   LAYOUT tabs Gedanken / Gut, schlecht, wer weiß? / 7-Tage-Experiment */
+.idea h3{font-size:21px}
+.idea .k{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.idea .try{background:var(--mark);border-radius:6px;padding:8px 10px;margin-top:10px;font-size:15px}
+.idea .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.idea textarea{min-height:60px;margin-top:8px;font-size:15px}
+.fav{border:0;background:none;font-size:22px;cursor:pointer;color:var(--line);min-width:40px;min-height:40px}
+.fav[aria-pressed=true]{color:#e0b400}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 20px}
+.story div{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.story b{font:700 16px var(--serif);display:block;margin-bottom:4px}
+.story .nb{color:var(--mute);font-style:italic;display:block;margin-top:6px}
+.steps{display:grid;gap:14px}
+.st{border-left:4px solid var(--line);padding-left:14px}
+.st:focus-within{border-left-color:var(--btn)}
+.lab3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0}
+.days button{min-height:64px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:600 15px var(--sans);cursor:pointer;display:grid;place-items:center}
+.days button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.days button small{font-weight:400;font-size:12px}
+@media(max-width:700px){.story{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Weisheiten von Srikumar Rao</h1>
+  <p class="lead">Srikumar Rao lehrte an Business Schools wie Columbia und London Business School, wie man glücklich und erfolgreich zugleich lebt. Seine Ideen verbinden Management mit Gedanken aus Vedanta und Yoga. Seine Ideen sind als Übungen gedacht, nicht als Glaubenssätze: Probier sie aus und schau, was passiert.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="ideen">Gedanken</button>
+      <button type="button" role="tab" data-t="wer">Gut, schlecht, wer weiß?</button>
+      <button type="button" role="tab" data-t="exp">7-Tage-Experiment</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Zum Weiterlesen</h2>
+  <div class="sci">
+    <div><h3>Are You Ready to Succeed?</h3><p>Raos erstes Buch (2006), entstanden aus seinem Kurs „Creativity and Personal Mastery“. Viele Übungen, wenig Theorie.</p></div>
+    <div><h3>Happiness at Work</h3><p>Wie man im Job zufriedener wird, ohne den Job zu wechseln (2010).</p></div>
+    <div><h3>Modern Wisdom, Ancient Roots</h3><p>Raos Brücke zu den alten indischen Lehren: Wer bist du jenseits deiner Gedanken, und was hält dich vom Glück ab, das schon da ist? (2021)</p></div>
+    <div><h3>Ehrlich eingeordnet <span class="ev">Praxis</span></h3><p>Raos Ideen sind Lebensweisheit, keine Studienergebnisse. Manches passt gut zur Forschung, etwa zum Umdeuten von Gedanken oder zu Achtsamkeit.</p><small>Vergleiche Gross (2002); Hayes u. a. (2006)</small></div>
+  </div>
+  <p class="note" style="margin-top:20px">Alle Gedanken hier sind in eigenen Worten zusammengefasst und keine wörtlichen Zitate. Unabhängiges Lernangebot ohne Verbindung zu Srikumar Rao.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Notizen bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+/* [id, Bereich, Titel, Gedanke, Übung, Wurzel/Quelle] */
+const ID=[
+ ['normal','glueck','Glück ist dein Normalzustand','Glück ist nichts, das du dir erst verdienen musst. Es ist da, sobald du aufhörst, es mit Sorgen, Vergleichen und Forderungen zuzudecken. Die Frage ist also nicht „Wie werde ich glücklich?“, sondern „Was hält mich gerade davon ab?“','Denk an einen Moment, in dem du ohne Grund einfach glücklich warst. Was war in diesem Moment nicht da?','Srikumar Rao'],
+ ['wenn','glueck','Die Wenn-dann-Falle','„Wenn ich befördert bin, dann bin ich glücklich.“ Wir knüpfen Glück an Bedingungen. Ist die eine erfüllt, kommt die nächste. So wird Glück immer in die Zukunft verschoben.','Schreib drei Wenn-dann-Sätze auf, die du in dir trägst. Lies sie dann ohne den Wenn-Teil.','Srikumar Rao'],
+ ['wer','glueck','Gut, schlecht, wer weiß?','Wir stempeln Ereignisse sofort als gut oder schlecht ab, obwohl wir gar nicht wissen, wie die Geschichte weitergeht. Viele Katastrophen haben sich im Nachhinein als Wendepunkte erwiesen.','Bezeichne eine Woche lang nichts als „schlecht“. Wenn dir das Wort auf der Zunge liegt, sag stattdessen: „Mal sehen, wozu es gut ist.“','Eine von Raos bekannten Übungen; alte chinesische Erzählung'],
+ ['prozess','arbeit','Investiere in den Prozess, nicht ins Ergebnis','Gib alles für das, was du tust, aber hänge dein Wohlbefinden nicht an den Ausgang. Den hast du nie ganz in der Hand. Wer so arbeitet, ist ruhiger und oft sogar erfolgreicher.','Nimm ein Ziel, das dich stresst. Schreib auf, was du heute dafür tun kannst. Und dann: Könntest du jeden Ausgang annehmen?','Bhagavad Gita, Karma Yoga'],
+ ['lehrer','arbeit','Jeder schwierige Mensch ist ein Lehrer','Der Kollege, der dich nervt, zeigt dir genau, wo du noch empfindlich bist. Statt dich zu ärgern, kannst du fragen: Was soll ich hier lernen?','Denk an die Person, die dich gerade am meisten aufregt. Welche Eigenschaft könntest du durch sie üben: Geduld, Klarheit, Grenzen setzen?','Srikumar Rao'],
+ ['vision','arbeit','Eine Vision, größer als du','Arbeit wird leicht, wenn sie einem Zweck dient, der über dich hinausgeht. Dann sind Rückschläge Teil der Reise, nicht persönliche Niederlagen.','Vervollständige den Satz: „Meine Arbeit macht die Welt ein kleines Stück besser, weil …“','Srikumar Rao'],
+ ['ursache','arbeit','Sei Ursache, nicht Wirkung','Du kannst dich als Opfer der Umstände sehen oder als jemand, der auf sie antwortet. Die Umstände sind dieselben, dein Spielraum nicht.','Wo hast du diese Woche gesagt: „Da kann man nichts machen“? Was könntest du doch tun?','Srikumar Rao'],
+ ['modelle','denken','Du lebst in deinen Modellen','Wir sehen die Welt nicht, wie sie ist, sondern durch Annahmen darüber, wie sie zu sein hat. Viele dieser mentalen Modelle sind unbewusst, und einige schaden uns.','Nimm eine Überzeugung wie „Ohne Druck leiste ich nichts“. Frag: Woher weiß ich das? Was wäre, wenn das Gegenteil stimmt?','Srikumar Rao'],
+ ['plappern','denken','Das innere Geplapper','In deinem Kopf läuft ein Kommentar, der alles bewertet. Du musst ihm nicht glauben. Allein ihn zu bemerken, schafft Abstand.','Setz dich fünf Minuten hin und zähl, wie oft dein Kopf etwas bewertet: gut, schlecht, zu laut, langweilig.','Srikumar Rao'],
+ ['zeuge','wurzeln','Der stille Zeuge','In dir gibt es etwas, das deine Gedanken und Gefühle beobachtet, ohne selbst davon erfasst zu werden. Die alten Lehren nennen es den Zeugen. Dort ist Ruhe, auch im Sturm.','Wenn das nächste Mal Ärger aufsteigt, sag innerlich: „Ich bemerke Ärger.“ Wer bemerkt da?','Vedanta: Sakshi'],
+ ['werbin','wurzeln','Wer bin ich?','Du bist nicht dein Job, deine Rolle oder deine Geschichte. Die Frage „Wer bin ich?“ ist eine der ältesten Übungen überhaupt. Jede Antwort, die du loslassen kannst, bist du nicht.','Frag dich zehnmal hintereinander „Wer bin ich?“ und schreib jede Antwort auf. Was bleibt, wenn du alle Rollen streichst?','Ramana Maharshi; Vedanta'],
+ ['anhaften','wurzeln','Genießen ohne festzuhalten','Freude an Dingen ist gut. Leid entsteht, wenn wir uns daran klammern und sie behalten wollen. Loslassen heißt nicht, weniger zu lieben.','Genieß heute etwas ganz bewusst und sag dir am Ende: „Das war schön, und es darf vorbei sein.“','Yoga: Vairagya'],
+ ['spiel','wurzeln','Das Leben als Spiel','Die alten Lehren sehen das Leben als Spiel. Spiel es mit voller Hingabe, aber nicht verbissen. Ein Spieler, der nur gewinnen muss, hat keinen Spaß mehr.','Nimm eine Aufgabe, die dich gerade schwer drückt. Wie würdest du sie angehen, wenn sie ein Spiel wäre?','Hinduistische Tradition: Lila'],
+ ['dienen','wurzeln','Dienen ohne Lohn','Tu regelmäßig etwas für andere, ohne Dank zu erwarten. Das löst den Blick von den eigenen Sorgen und verbindet dich mit etwas Größerem.','Tu diese Woche drei Dinge für andere, ohne dass jemand davon erfährt.','Seva; vergleiche Glücksforschung zu Freundlichkeit']
+];
+const AR={alle:'Alle',glueck:'Glück',arbeit:'Arbeit und Erfolg',denken:'Denken',wurzeln:'Alte Wurzeln (Modern Wisdom, Ancient Roots)'};
+const EXP=['wer','prozess','lehrer','plappern','zeuge','anhaften','dienen','wenn'];
+let S=Object.assign({ar:'alle',fav:[],note:{},only:false,wer:{},exp:null},LS.get('rao',{}));
+const save=()=>LS.set('rao',S);
+const stage=$('#stage');let show;
+const byId=id=>ID.find(x=>x[0]===id);
+
+function vIdeen(){
+  let L=ID.filter(x=>S.ar==='alle'||x[1]===S.ar);if(S.only)L=L.filter(x=>S.fav.includes(x[0]));
+  stage.innerHTML='<h2>14 Gedanken zum Ausprobieren</h2><p class="intro">Wähl einen Bereich. Markier mit dem Stern, was dich anspricht, und notier, was es für dich bedeutet.</p>'
+   +'<div class="fl" role="group" aria-label="Bereich">'+Object.entries(AR).map(([k,v])=>'<button type="button" class="chip" data-a="'+k+'" aria-pressed="'+(S.ar===k)+'">'+v+'</button>').join('')+'<button type="button" class="chip" id="onl" aria-pressed="'+S.only+'">★ Nur Favoriten ('+S.fav.length+')</button><button type="button" class="chip" id="rnd">Zufälliger Gedanke</button></div>'
+   +'<div class="cards" id="cl">'+(L.length?L.map(card).join(''):'<p class="empty">Noch keine Favoriten in diesem Bereich.</p>')+'</div>';
+  stage.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.ar=b.dataset.a;save();vIdeen()});
+  $('#onl').onclick=()=>{S.only=!S.only;save();vIdeen()};
+  $('#rnd').onclick=()=>{const x=ID[Math.floor(Math.random()*ID.length)];S.ar='alle';S.only=false;save();vIdeen();const c=$('[data-id="'+x[0]+'"]');c.scrollIntoView({behavior:'smooth',block:'center'});c.style.outline='3px solid #ffe94d';setTimeout(()=>c.style.outline='',2200)};
+  bind();
+}
+function card(x){const f=S.fav.includes(x[0]);return '<article class="card idea" data-id="'+x[0]+'"><span class="k">'+AR[x[1]]+'</span><h3>'+x[2]+'</h3><p>'+x[3]+'</p><div class="try"><b>Probier es:</b> '+x[4]+'</div><p class="src">'+x[5]+'</p><div class="acts"><button type="button" class="fav" data-f="'+x[0]+'" aria-pressed="'+f+'" aria-label="Favorit">★</button><button type="button" class="btn alt sm" data-e="'+x[0]+'">7 Tage testen</button></div><textarea data-n="'+x[0]+'" aria-label="Meine Notiz" placeholder="Was heißt das für mich?">'+esc(S.note[x[0]]||'')+'</textarea></article>'}
+function bind(){
+  stage.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const k=b.dataset.f;S.fav=S.fav.includes(k)?S.fav.filter(x=>x!==k):[...S.fav,k];save();b.setAttribute('aria-pressed',S.fav.includes(k));$('#onl').textContent='★ Nur Favoriten ('+S.fav.length+')'});
+  stage.querySelectorAll('[data-n]').forEach(t=>t.oninput=()=>{S.note[t.dataset.n]=t.value;save()});
+  stage.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.exp={id:b.dataset.e,start:dkey(),d:[],r:''};save();show('exp')});
+}
+
+/* ---------- Gut, schlecht, wer weiß ---------- */
+function vWer(){
+  const W=S.wer;
+  stage.innerHTML='<h2>Gut, schlecht, wer weiß?</h2><p class="intro">Eine alte Geschichte, die Rao gern erzählt, hier in eigenen Worten:</p>'
+   +'<div class="story"><div><b>Das Pferd läuft weg.</b>Die Nachbarn sagen: Wie schrecklich! Der Bauer sagt: Wer weiß?</div><div><b>Es kommt mit wilden Pferden zurück.</b>Die Nachbarn: Was für ein Glück! Der Bauer: Wer weiß?<span class="nb">Der Sohn reitet eins zu und bricht sich das Bein.</span></div><div><b>Soldaten kommen ins Dorf.</b>Sie holen alle jungen Männer in den Krieg, nur den Sohn mit dem gebrochenen Bein nicht. Gut oder schlecht? Wer weiß.</div></div>'
+   +'<h3>Deine Geschichte</h3><div class="steps">'
+   +'<div class="st"><label class="f" for="w1">Was ist passiert, das du als schlecht empfindest?</label><textarea id="w1" data-w="a">'+esc(W.a||'')+'</textarea></div>'
+   +'<div class="st"><label class="f" for="w2">Welches Etikett klebst du drauf?</label><div class="lab3">'+['Katastrophe','Ungerecht','Peinlich','Verschwendet','Gescheitert'].map(l=>'<button type="button" class="chip" data-l="'+l+'" aria-pressed="'+(W.l===l)+'">'+l+'</button>').join('')+'</div></div>'
+   +'<div class="st"><label class="f" for="w3">Wie könnte es sich in einem Jahr als gut herausstellen? <small>Mindestens drei Möglichkeiten, auch unwahrscheinliche</small></label><textarea id="w3" data-w="b" style="min-height:110px">'+esc(W.b||'')+'</textarea></div>'
+   +'<div class="st"><label class="f" for="w4">Was kannst du daraus lernen?</label><textarea id="w4" data-w="c">'+esc(W.c||'')+'</textarea></div>'
+   +'<div class="st"><label class="f" for="w5">Was ist jetzt der nächste sinnvolle Schritt?</label><input type="text" id="w5" data-w="d" value="'+esc(W.d||'')+'"></div></div>'
+   +'<div class="out" id="wo" style="margin-top:18px"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="wcp">Kopieren</button><button type="button" class="btn alt" id="wclr">Neu</button></div>'
+   +'<p class="note">Wichtig: Es geht nicht darum, Schmerz kleinzureden. Trauer, Ärger und Enttäuschung dürfen da sein. Es geht nur darum, nicht vorschnell das letzte Urteil zu fällen. Die Psychologie nennt das kognitive Neubewertung, eine der wirksamsten Arten, mit Gefühlen umzugehen (Gross 2002).</p>';
+  const out=()=>{$('#wo').textContent=W.a?'Was passiert ist: '+W.a.trim()+'\n'+(W.l?'Mein erstes Urteil: '+W.l+'. Wer weiß?\n':'')+(W.b?'Vielleicht wird es gut, weil: '+W.b.trim()+'\n':'')+(W.c?'Was ich lerne: '+W.c.trim()+'\n':'')+(W.d?'Mein nächster Schritt: '+W.d.trim():''):'Füll die Felder aus. Hier entsteht deine neue Sicht.'};
+  stage.querySelectorAll('[data-w]').forEach(t=>t.oninput=()=>{W[t.dataset.w]=t.value;S.wer=W;save();out()});
+  stage.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{W.l=W.l===b.dataset.l?'':b.dataset.l;S.wer=W;save();vWer()});
+  $('#wcp').onclick=()=>copyText($('#wo').textContent);$('#wclr').onclick=()=>{S.wer={};save();vWer()};
+  out();
+}
+
+/* ---------- 7-Tage-Experiment ---------- */
+function vExp(){
+  const E=S.exp;
+  if(!E){stage.innerHTML='<h2>Ein Gedanke, sieben Tage</h2><p class="intro">Rao betont: Weisheit muss man üben, nicht nur lesen. Wähl einen Gedanken und mach seine Übung sieben Tage lang. Danach entscheidest du, ob er bleibt.</p><div class="cards">'+EXP.map(id=>{const x=byId(id);return '<article class="card idea"><span class="k">'+AR[x[1]]+'</span><h3>'+x[2]+'</h3><div class="try">'+x[4]+'</div><div class="acts"><button type="button" class="btn sm" data-s="'+id+'">Starten</button></div></article>'}).join('')+'</div>';
+    stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.exp={id:b.dataset.s,start:dkey(),d:[],r:''};save();vExp()});return}
+  const x=byId(E.id),st=new Date(E.start+'T12:00');
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(st);d.setDate(st.getDate()+i);return dkey(d)});
+  const n=E.d.length,over=dkey()>days[6];
+  stage.innerHTML='<h2>Dein Experiment: '+x[2]+'</h2><div class="try idea" style="background:var(--mark);border-radius:8px;padding:12px 14px">'+x[4]+'</div>'
+   +'<div class="days" role="group" aria-label="Tage">'+days.map((d,i)=>'<button type="button" data-d="'+d+'" aria-pressed="'+E.d.includes(d)+'"'+(d>dkey()?' disabled style="opacity:.45"':'')+'>Tag '+(i+1)+'<small>'+dfmt(d)+'</small></button>').join('')+'</div>'
+   +'<p><b>'+n+' von 7</b> Tagen geübt.'+(n>=5?' Stark.':'')+'</p>'
+   +'<label class="f" for="er">Was hast du bemerkt? Was hat sich verändert?</label><textarea id="er">'+esc(E.r)+'</textarea>'
+   +(over||n===7?'<div class="box" style="margin-top:14px"><h3>Und jetzt?</h3><div class="row"><button type="button" class="btn" id="keep">Behalten und Favorit</button><button type="button" class="btn alt" id="new">Nächstes Experiment</button></div></div>':'<div class="row" style="margin-top:14px"><button type="button" class="btn alt" id="new">Abbrechen und neu wählen</button></div>');
+  stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;E.d=E.d.includes(d)?E.d.filter(y=>y!==d):[...E.d,d];save();vExp()});
+  $('#er').oninput=e=>{E.r=e.target.value;save()};
+  if($('#keep'))$('#keep').onclick=()=>{if(!S.fav.includes(E.id))S.fav.push(E.id);S.note[E.id]=(S.note[E.id]?S.note[E.id]+'\n':'')+'Experiment ab '+dfmt(E.start)+': '+E.r;S.exp=null;save();toast('Als Favorit gespeichert');vExp()};
+  $('#new').onclick=()=>{S.exp=null;save();vExp()};
+}
+show=makeTabs({ideen:vIdeen,wer:vWer,exp:vExp},'ideen');
+}
+</script>
+</body>
+</html>

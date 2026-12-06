@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony Robbins zum Mitmachen: RPM-Planer, 6 Grundbedürfnisse, Priming</title>
+<meta name="description" content="Drei bekannte Werkzeuge von Tony Robbins interaktiv: ergebnisorientiert planen mit RPM, die sechs menschlichen Grundbedürfnisse prüfen und die 10-Minuten-Morgenübung Priming mit Timer. Mit ehrlicher Einordnung. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/robbins/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE energetic but honest; useful ideas, clearly labelled as practice not science
+   IDEA three tools on one bench: plan by outcome, check your needs, prime your morning
+   PICTURE result cards with a big "why"; six bars for the needs; a calm timer with three phases
+   COLOUR ultramarine desk, white paper, highlighter yellow for the result and the active phase
+   TYPE system serif for results and phases, system sans for UI
+   LAYOUT tabs RPM-Planer / 6 Grundbedürfnisse / Priming */
+.rpm{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin-bottom:16px;background:var(--paper)}
+.rpm .res{font:700 clamp(20px,2.6vw,26px)/1.3 var(--serif);border:0;border-bottom:2px solid var(--markS);padding:4px 0;width:100%;background:transparent;color:var(--ink)}
+.rpm .res:focus{outline:none;border-bottom-color:var(--btn)}
+.rpm .lab{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px;display:block}
+.acts{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.acts li{display:grid;grid-template-columns:auto minmax(0,1fr) 70px auto auto;gap:8px;align-items:center}
+.acts li.done span.t{text-decoration:line-through;color:var(--mute)}
+.acts .ck{width:22px;height:22px;accent-color:var(--btn)}
+.acts .min{width:70px;padding:6px 8px}
+.acts .star{border:0;background:none;cursor:pointer;font-size:20px;color:var(--line);min-width:32px;min-height:32px}
+.acts .star[aria-pressed=true]{color:#e0b400}
+.acts .x{border:0;background:none;color:var(--mute);cursor:pointer;font:600 16px var(--sans);min-width:32px;min-height:32px}
+.sum{font-size:14px;color:var(--mute);margin-top:8px}
+.need{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:1px solid var(--line);padding:14px 0}
+.need h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.need h3 small{font:400 14px var(--sans);color:var(--mute)}
+.sc{display:flex;flex-wrap:wrap;gap:3px}
+.sc button{min-width:34px;height:36px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.veh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.veh input{flex:1;min-width:200px}
+.bars{display:grid;gap:8px}
+.bar6{display:grid;grid-template-columns:130px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:15px}
+.bar6 .b{height:16px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bar6 .b i{display:block;height:100%;background:var(--btn)}
+.bar6.top span:first-child{font-weight:700}
+.bar6.top .b i{background:var(--markS)}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.phases div{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.phases div.on{border-color:var(--ink);background:var(--mark)}
+.phases div.ok{opacity:.55}
+.phases b{font:700 17px var(--serif);display:block}
+.phases span{font-size:13.5px;color:var(--mute)}
+.phases div.on span{color:inherit}
+.prime{text-align:center;padding:16px 0}
+.prime .t{font:700 clamp(48px,8vw,72px)/1 var(--sans);font-variant-numeric:tabular-nums}
+.prime .g{font:700 clamp(21px,3vw,28px)/1.35 var(--serif);max-width:34ch;margin:12px auto;min-height:2.7em;text-wrap:balance}
+@media(max-width:600px){.acts li{grid-template-columns:auto minmax(0,1fr) auto auto}.acts .min{grid-column:2;width:90px}.bar6{grid-template-columns:100px minmax(0,1fr) 26px}.phases{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Tony Robbins zum Mitmachen</h1>
+  <p class="lead">Drei der bekanntesten Werkzeuge des US-Coaches, in eigenen Worten und zum Ausprobieren: planen vom Ergebnis her, deine Grundbedürfnisse prüfen und in zehn Minuten gut in den Tag starten.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="rpm">RPM-Planer</button>
+      <button type="button" role="tab" data-t="needs">6 Grundbedürfnisse</button>
+      <button type="button" role="tab" data-t="prime">Priming</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Ehrlich eingeordnet</h2>
+  <div class="sci">
+    <div><h3>Praxis, nicht Wissenschaft <span class="ev">Praxis</span></h3><p>Robbins’ Methoden stammen aus seiner Coaching-Praxis und wurden kaum in Studien geprüft. Sie sind trotzdem nützlich, weil einzelne Bausteine gut belegt sind.</p><small>Robbins, „Das Robbins Power Prinzip“ (1991); RPM-Unterlagen von tonyrobbins.com</small></div>
+    <div><h3>Ziel plus Warum wirkt <span class="ev g">gut belegt</span></h3><p>Konkrete, herausfordernde Ziele steigern die Leistung, besonders mit klaren Schritten. Das ist der Kern von RPM.</p><small>Locke &amp; Latham (2002); Gollwitzer &amp; Sheeran (2006)</small></div>
+    <div><h3>Dankbarkeit und Vorstellung <span class="ev s">Studien</span></h3><p>Dankbarkeitsübungen heben die Stimmung leicht. Sich das Ziel vorzustellen hilft vor allem, wenn du dir auch den Weg und die Hindernisse vorstellst, nicht nur den Erfolg.</p><small>Davis u. a. (2016); Taylor u. a. (1998); Oettingen (2014)</small></div>
+    <div><h3>Bedürfnisse: gut gedacht, wenig geprüft</h3><p>Die sechs Bedürfnisse sind ein Modell von Robbins und Cloé Madanes. Gut erforscht ist ein ähnliches Modell: Autonomie, Kompetenz und Verbundenheit.</p><small>Deci &amp; Ryan, Selbstbestimmungstheorie (2000)</small></div>
+  </div>
+  <p class="note" style="margin-top:20px">Dieses Werkzeug ist ein unabhängiges Lernangebot und steht in keiner Verbindung zu Tony Robbins oder seinen Unternehmen.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const NEEDS=[
+ ['sich','Sicherheit','Gewissheit, Kontrolle, Komfort, Verlässlichkeit','Routinen, Ersparnisse, Planung','alles kontrollieren wollen, Veränderung meiden'],
+ ['abw','Abwechslung','Neues, Überraschung, Herausforderung','Reisen, Sport, neue Hobbys','Drama, Streit, Risiko ohne Sinn'],
+ ['bed','Bedeutung','sich wichtig, besonders, gebraucht fühlen','Leistung, Können, Verantwortung','andere kleinmachen, Status über alles'],
+ ['verb','Verbindung und Liebe','Nähe, Zugehörigkeit, geliebt werden','Freundschaft, Partnerschaft, Gemeinschaft','sich anpassen um jeden Preis, Abhängigkeit'],
+ ['wachs','Wachstum','dazulernen, sich entwickeln','Lernen, Training, neue Fähigkeiten',''],
+ ['beitr','Beitrag','über sich hinaus etwas geben','Helfen, Ehrenamt, Weitergeben','']
+];
+const PH=[['Atmen','3 Minuten','Atme tief und kräftig: durch die Nase ein, schnell wieder aus. Drei Runden à 30 Atemzüge, dazwischen kurz normal atmen. Wem schwindelig wird: langsamer.',180],
+ ['Dankbarkeit','3 Minuten','Denk an drei Momente, für die du dankbar bist. Steig richtig hinein: Was hast du gesehen, gehört, gefühlt? Eine Minute pro Moment.',180],
+ ['Drei Ziele','4 Minuten','Stell dir drei Ziele vor, als wären sie schon erreicht. Und dann den Weg: Was ist der erste Schritt heute? Welches Hindernis könnte kommen und wie reagierst du?',240]];
+const PG=[[0,'Setz dich aufrecht hin. Runde 1: 30 kräftige Atemzüge.'],[50,'Kurz normal atmen.'],[60,'Runde 2: 30 kräftige Atemzüge.'],[110,'Kurz normal atmen.'],[120,'Runde 3: 30 kräftige Atemzüge.'],[170,'Atme ruhig aus. Spür deinen Körper.'],
+ [180,'Erster Moment der Dankbarkeit. Wo warst du? Was hast du gefühlt?'],[240,'Zweiter Moment. Vielleicht etwas ganz Kleines von gestern.'],[300,'Dritter Moment. Ein Mensch, für den du dankbar bist.'],
+ [360,'Erstes Ziel: Stell dir vor, es ist erreicht. Wie fühlt sich das an?'],[420,'Zweites Ziel. Sieh es klar vor dir.'],[480,'Drittes Ziel. Was ist dein erster Schritt heute?'],[540,'Welches Hindernis könnte kommen? Wenn es kommt, dann …'],[590,'Öffne die Augen. Los geht’s.']];
+let S=Object.assign({rpm:[],needs:{},veh:{},top:[],plog:[],pg:['','',''],pz:['','','']},LS.get('robbins',{}));
+const save=()=>LS.set('robbins',S);
+const stage=$('#stage');let show;
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+/* ---------- RPM ---------- */
+function vRpm(){
+  stage.innerHTML='<h2>RPM: Result, Purpose, Massive Action Plan</h2><p class="intro">Statt einer langen To-do-Liste fragst du zuerst: Was genau will ich erreichen? Warum ist es mir wichtig? Erst dann kommen die Schritte. So arbeitest du an Ergebnissen, nicht an Aufgaben. Sterne markieren die Schritte, die wirklich zählen.</p>'
+   +'<div id="blocks"></div><div class="row"><button type="button" class="btn" id="nb">+ Neues Ergebnis</button>'+(S.rpm.some(b=>b.a.length&&b.a.every(x=>x.d))?'<button type="button" class="btn alt" id="cl">Erledigte Blöcke entfernen</button>':'')+'</div>'
+   +'<div class="box" style="margin-top:20px"><h3>So geht’s</h3><ol style="margin:6px 0 0;padding-left:1.2em"><li><b>Sammeln:</b> Schreib alles auf, was dir im Kopf herumgeht.</li><li><b>Bündeln:</b> Welche Aufgaben gehören zu einem gemeinsamen Ergebnis?</li><li><b>Ergebnis:</b> Formuliere es konkret und messbar.</li><li><b>Warum:</b> Schreib Gründe, die dich wirklich bewegen.</li><li><b>Aktionsplan:</b> Alle Schritte, mit Zeit. Markier die 20 Prozent, die 80 Prozent bringen.</li></ol></div>';
+  const B=$('#blocks');
+  if(!S.rpm.length)S.rpm.push({id:uid(),r:'',p:'',a:[]});
+  B.innerHTML=S.rpm.map((b,bi)=>{const tot=b.a.reduce((s,x)=>s+(+x.m||0),0),must=b.a.filter(x=>x.s).reduce((s,x)=>s+(+x.m||0),0),done=b.a.filter(x=>x.d).length;
+    return '<div class="rpm" data-b="'+bi+'"><span class="lab">Ergebnis: Was genau will ich erreichen?</span><input class="res" data-f="r" value="'+esc(b.r)+'" placeholder="z. B. Bis 31. März 5 kg leichter und 10 km am Stück laufen" aria-label="Ergebnis">'
+     +'<span class="lab">Warum: Was bringt es mir, warum muss es sein?</span><textarea data-f="p" placeholder="z. B. Damit ich mit meinen Kindern ohne Pause toben kann. Weil ich mich wieder stark fühlen will.">'+esc(b.p)+'</textarea>'
+     +'<span class="lab">Aktionsplan</span><ul class="acts">'+b.a.map((x,ai)=>'<li class="'+(x.d?'done':'')+'"><input type="checkbox" class="ck" data-ck="'+ai+'" '+(x.d?'checked':'')+' aria-label="Erledigt"><span class="t">'+esc(x.t)+'</span><input type="number" class="min" data-mn="'+ai+'" value="'+(x.m||'')+'" min="0" step="5" placeholder="Min." aria-label="Minuten"><button type="button" class="star" data-st="'+ai+'" aria-pressed="'+!!x.s+'" aria-label="Wichtigster Schritt">★</button><button type="button" class="x" data-rm="'+ai+'" aria-label="Entfernen">×</button></li>').join('')+'</ul>'
+     +'<div class="row" style="margin-top:8px"><input type="text" data-new placeholder="Nächster Schritt" style="flex:1;min-width:180px"><button type="button" class="btn alt sm" data-add>Hinzufügen</button></div>'
+     +'<p class="sum">'+b.a.length+' Schritte · '+done+' erledigt · '+tot+' Min. gesamt'+(must?' · davon '+must+' Min. für ★':'')+' · <button type="button" class="btn alt sm" data-del>Block löschen</button></p></div>'}).join('');
+  B.querySelectorAll('.rpm').forEach(el=>{const b=S.rpm[+el.dataset.b];
+    el.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{b[i.dataset.f]=i.value;save()});
+    const add=()=>{const i=el.querySelector('[data-new]');const v=i.value.trim();if(!v)return;b.a.push({t:v,m:'',s:false,d:false});save();vRpm();const n=$$('.rpm')[S.rpm.indexOf(b)].querySelector('[data-new]');n.focus()};
+    el.querySelector('[data-add]').onclick=add;el.querySelector('[data-new]').onkeydown=e=>{if(e.key==='Enter')add()};
+    el.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{b.a[+c.dataset.ck].d=c.checked;save();vRpm();if(b.a.every(x=>x.d))toast('Ergebnis geschafft!')});
+    el.querySelectorAll('[data-mn]').forEach(c=>c.onchange=()=>{b.a[+c.dataset.mn].m=c.value;save();vRpm()});
+    el.querySelectorAll('[data-st]').forEach(c=>c.onclick=()=>{const x=b.a[+c.dataset.st];x.s=!x.s;save();vRpm()});
+    el.querySelectorAll('[data-rm]').forEach(c=>c.onclick=()=>{b.a.splice(+c.dataset.rm,1);save();vRpm()});
+    el.querySelector('[data-del]').onclick=()=>{if(confirm('Diesen Block löschen?')){S.rpm.splice(S.rpm.indexOf(b),1);save();vRpm()}};
+  });
+  $('#nb').onclick=()=>{S.rpm.push({id:uid(),r:'',p:'',a:[]});save();vRpm();$$('.rpm .res').pop().focus()};
+  if($('#cl'))$('#cl').onclick=()=>{S.rpm=S.rpm.filter(b=>!(b.a.length&&b.a.every(x=>x.d)));save();vRpm()};
+}
+
+/* ---------- 6 Bedürfnisse ---------- */
+function vNeeds(){
+  stage.innerHTML='<div class="split"><div><h2>Die sechs Grundbedürfnisse</h2><p class="intro">Nach Robbins steuern sechs Bedürfnisse fast alles, was wir tun. Die ersten vier braucht jeder, um sich wohlzufühlen. Die letzten beiden machen das Leben erfüllt. Wie gut ist jedes gerade erfüllt (0 bis 10)? Und auf welchem Weg?</p>'
+   +NEEDS.map(n=>'<div class="need"><h3>'+n[1]+' <small>'+n[2]+'</small></h3><div class="sc" role="group" aria-label="'+n[1]+' erfüllt">'+[0,1,2,3,4,5,6,7,8,9,10].map(v=>'<button type="button" data-n="'+n[0]+'" data-v="'+v+'" aria-pressed="'+(S.needs[n[0]]===v)+'">'+v+'</button>').join('')+'</div><div class="veh"><input type="text" data-veh="'+n[0]+'" value="'+esc(S.veh[n[0]]||'')+'" placeholder="Wodurch? z. B. '+n[3]+'" aria-label="Wodurch erfüllst du '+n[1]+'?"></div>'+(n[4]?'<p class="note" style="margin:0">Ungesunde Wege wären etwa: '+n[4]+'.</p>':'')+'</div>').join('')
+   +'</div><div><div id="nr"></div></div></div>';
+  stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.needs[b.dataset.n]=+b.dataset.v;save();stage.querySelectorAll('[data-n="'+b.dataset.n+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));res()});
+  stage.querySelectorAll('[data-veh]').forEach(i=>i.oninput=()=>{S.veh[i.dataset.veh]=i.value;save()});
+  res();
+}
+function res(){
+  const r=$('#nr');const got=NEEDS.filter(n=>S.needs[n[0]]!=null);
+  const h='<h3>Dein Bild</h3><div class="bars">'+NEEDS.map(n=>{const v=S.needs[n[0]];return '<div class="bar6'+(S.top.includes(n[0])?' top':'')+'"><span>'+n[1]+'</span><div class="b"><i style="width:'+((v||0)*10)+'%"></i></div><b>'+(v==null?'–':v)+'</b></div>'}).join('')+'</div>';
+  let t='';
+  if(got.length===6){const lo=NEEDS.slice().sort((a,b)=>S.needs[a[0]]-S.needs[b[0]])[0];const avg4=NEEDS.slice(0,4).reduce((s,n)=>s+S.needs[n[0]],0)/4,avg2=(S.needs.wachs+S.needs.beitr)/2;
+    t='<div class="box" style="margin-top:16px"><p style="margin-top:0">Am wenigsten erfüllt: <span class="hl">'+lo[1]+'</span>. Wie könntest du dieses Bedürfnis auf eine gesunde Weise stärker stillen, gut für dich, für andere und auf Dauer?</p>'+(avg2<avg4-2?'<p>Deine Grundbedürfnisse sind recht gut versorgt, Wachstum und Beitrag weniger. Laut Robbins liegt dort der Schlüssel zu dauerhafter Erfüllung.</p>':'')+'</div>'}
+  r.innerHTML=h+t+'<h3 style="margin-top:20px">Deine zwei Hauptantriebe</h3><p class="note" style="margin:0 0 8px">Welche zwei Bedürfnisse sind dir am wichtigsten? Sie prägen viele deiner Entscheidungen.</p><div class="chips">'+NEEDS.map(n=>'<button type="button" class="chip" data-tp="'+n[0]+'" aria-pressed="'+S.top.includes(n[0])+'">'+n[1]+'</button>').join('')+'</div>'+(S.top.length===2?'<p class="note">Frag dich bei der nächsten großen Entscheidung: Welche Option erfüllt '+S.top.map(k=>NEEDS.find(n=>n[0]===k)[1]).join(' und ')+' auf gesunde Weise?</p>':'');
+  r.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const k=b.dataset.tp;if(S.top.includes(k))S.top=S.top.filter(x=>x!==k);else{if(S.top.length>=2)S.top.shift();S.top.push(k)}save();res()});
+}
+
+/* ---------- Priming ---------- */
+const P={on:false,iv:0,t:0};
+function vPrime(){
+  clearInterval(P.iv);P.on=false;
+  const last=S.plog.slice(-1)[0];let streak=0;for(let i=0;;i++){const d=new Date();d.setDate(d.getDate()-i);if(S.plog.includes(dkey(d)))streak++;else if(i>0)break;else if(!S.plog.includes(dkey(d)))continue;if(i>400)break}
+  stage.innerHTML='<h2>Priming: zehn Minuten für einen guten Start</h2><p class="intro">Robbins’ Morgenritual in drei Teilen. Du sitzt bequem, die Augen geschlossen. Die Stimme bist du selbst: Lies die Hinweise oder lass dich von den Tönen führen.</p>'
+   +'<div class="phases">'+PH.map((p,i)=>'<div data-ph="'+i+'"><b>'+(i+1)+'. '+p[0]+'</b><span>'+p[1]+'</span></div>').join('')+'</div>'
+   +'<div class="split"><div><label class="f" for="g0">Deine drei Dankbarkeits-Momente <small>optional, zum Vorbereiten</small></label>'+[0,1,2].map(i=>'<input type="text" data-pg="'+i+'" value="'+esc(S.pg[i])+'" style="margin-bottom:6px" id="g'+i+'" aria-label="Dankbarkeit '+(i+1)+'">').join('')
+   +'</div><div><label class="f" for="z0">Deine drei Ziele</label>'+[0,1,2].map(i=>'<input type="text" data-pz="'+i+'" value="'+esc(S.pz[i])+'" style="margin-bottom:6px" id="z'+i+'" aria-label="Ziel '+(i+1)+'">').join('')+'</div></div>'
+   +'<div class="prime"><div class="t" id="pt">10:00</div><p class="g" id="pgd">Bereit, wenn du es bist.</p><div class="row" style="justify-content:center"><button type="button" class="btn" id="pgo" style="min-height:52px;padding:0 28px;font-size:18px">Start</button></div><p class="note">'+(streak?'<b>'+streak+(streak===1?' Tag':' Tage')+'</b> in Folge. ':'')+(last?'Zuletzt: '+dfmt(last):'')+'</p></div>'
+   +'<div class="warn"><b>Zur Atemrunde:</b> Kräftiges, schnelles Atmen kann Schwindel und Kribbeln auslösen. Nur im Sitzen, nie im Wasser oder am Steuer. Bei Schwangerschaft, Epilepsie oder Herzproblemen lieber ruhig atmen, etwa mit der <a href="/tools/atmung/">Resonanzatmung</a>.</div>';
+  stage.querySelectorAll('[data-pg]').forEach(i=>i.oninput=()=>{S.pg[+i.dataset.pg]=i.value;save()});
+  stage.querySelectorAll('[data-pz]').forEach(i=>i.oninput=()=>{S.pz[+i.dataset.pz]=i.value;save()});
+  $('#pgo').onclick=()=>P.on?stopP():startP();
+}
+let actx=null;
+function tone(f){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.08,actx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.8);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.85)}catch(e){}}
+function startP(){
+  P.on=true;P.t=0;$('#pgo').textContent='Abbrechen';$('#pgo').classList.add('alt');let lastG=-1;
+  const tick=()=>{const rem=600-P.t;$('#pt').textContent=Math.floor(rem/60)+':'+String(rem%60).padStart(2,'0');
+    const ph=P.t<180?0:P.t<360?1:2;$$('[data-ph]').forEach((d,i)=>{d.classList.toggle('on',i===ph);d.classList.toggle('ok',i<ph)});
+    const gi=PG.map(x=>x[0]).filter(x=>x<=P.t).length-1;if(gi!==lastG){lastG=gi;let g=PG[gi][1];
+      if(gi>=6&&gi<=8&&S.pg[gi-6].trim())g='Dankbarkeit: '+S.pg[gi-6].trim()+'. Spür es noch einmal.';
+      if(gi>=9&&gi<=11&&S.pz[gi-9].trim())g='Ziel: '+S.pz[gi-9].trim()+'. Stell dir vor, es ist geschafft. '+(gi===11?'Was ist dein erster Schritt heute?':'');
+      $('#pgd').textContent=g;tone(gi%3===0?660:520)}
+    if(rem<=0){clearInterval(P.iv);P.on=false;if(!S.plog.includes(dkey()))S.plog.push(dkey());save();tone(880);$('#pgd').textContent='Geschafft. Guten Start in den Tag!';$('#pgo').textContent='Nochmal';$('#pgo').classList.remove('alt');return}
+    P.t++};
+  tick();P.iv=setInterval(tick,1000);
+}
+function stopP(){clearInterval(P.iv);P.on=false;vPrime()}
+show=makeTabs({rpm:()=>{clearInterval(P.iv);vRpm()},needs:()=>{clearInterval(P.iv);vNeeds()},prime:vPrime},'rpm');
+}
+</script>
+</body>
+</html>

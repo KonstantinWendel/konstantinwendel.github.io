@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schwierige Gefühle: was bei Angst, Sorgen, Wut und Traurigkeit hilft</title>
+<meta name="description" content="Wähle, was du gerade fühlst, und bekomm passende, belegte Techniken: Erdung, Gefühle benennen, Sorgen-Parkplatz, Angstleiter, Gedanken entschärfen, Aktivierung und mehr. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/gefuehle/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE calm, kind, concrete; first help in two minutes, then the deeper work
+   IDEA a first-aid kit for feelings: pick what you feel, get what helps now, today and in the long run
+   PICTURE feeling buttons like a row of labelled drawers; a technique opens like a card on the sheet
+   COLOUR ultramarine desk, white paper, highlighter yellow for "jetzt sofort"
+   TYPE system serif for headings and guided steps, system sans for UI
+   LAYOUT tabs Was fühlst du / Alle Techniken / Gefühlswörter / Angstleiter / Sorgen-Parkplatz */
+.feels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.feels .pick{display:grid;gap:2px;min-height:76px}
+.feels .pick b{font:700 18px var(--serif)}
+.feels .pick span{font-size:13.5px;color:var(--mute)}
+.feels .pick[aria-pressed=true] span{color:inherit}
+.tier{margin-top:26px}
+.tier>h3{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.tier.now>h3{color:inherit}
+.tier.now>h3 span{background:#ffe94d;color:#14110f;padding:2px 8px;border-radius:4px}
+.card h3{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#tool{margin-top:22px}
+#tool:empty{display:none}
+.mini{border:2px solid var(--ink);border-radius:12px;padding:18px 20px;background:var(--paper)}
+.mini h3{font-size:22px}
+.guide{font:700 clamp(24px,3.4vw,34px)/1.3 var(--serif);margin:14px 0;min-height:2.6em;text-wrap:balance}
+.dots5{display:flex;gap:8px;margin:8px 0 14px}
+.dots5 i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots5 i.on{background:var(--btn)}
+.words{display:grid;gap:14px}
+.words .fam h3{margin-bottom:6px}
+.ladder{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.ladder li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px}
+.ladder li.done{background:var(--soft)}
+.ladder .lv{font:700 20px var(--sans);text-align:center;font-variant-numeric:tabular-nums}
+.ladder .lv small{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.ladder li.done .tx{text-decoration:line-through;color:var(--mute)}
+.out2{font:700 20px/1.45 var(--serif);border-left:5px solid var(--markS);padding-left:14px;margin:14px 0}
+.wave{width:100%;height:120px;display:block}
+.wave path{fill:none;stroke:var(--btn);stroke-width:4;stroke-linecap:round}
+.wave circle{fill:#ffe94d;stroke:#14110f;stroke-width:2}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Schwierige Gefühle</h1>
+  <p class="lead">Angst, Sorgen, Wut und Traurigkeit gehören zum Leben. Sie sind Signale, keine Fehler. Hier findest du, was laut Forschung hilft: erst für die nächsten zwei Minuten, dann für heute und auf lange Sicht.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="fuehl">Was fühlst du?</button>
+      <button type="button" role="tab" data-t="alle">Alle Techniken</button>
+      <button type="button" role="tab" data-t="worte">Gefühlswörter</button>
+      <button type="button" role="tab" data-t="leiter">Angstleiter</button>
+      <button type="button" role="tab" data-t="sorgen">Sorgen-Parkplatz</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+    <div><h3>Vermeiden macht Angst größer <span class="ev g">gut belegt</span></h3><p>Wer Angstauslöser meidet, fühlt sich kurz besser, aber die Angst wächst. Schrittweise Konfrontation ist die wirksamste Methode gegen Ängste.</p><small>Hofmann &amp; Smits (2008); Carpenter u. a. (2018), Meta-Analysen zur KVT</small></div>
+    <div><h3>Dampf ablassen hilft nicht <span class="ev g">gut belegt</span></h3><p>Auf ein Kissen einschlagen oder Wut rauslassen steigert Ärger eher. Was hilft: runterfahren, also langsam atmen, Pause, Abstand.</p><small>Bushman (2002); Kjærvik &amp; Bushman (2024), Meta-Analyse</small></div>
+    <div><h3>Benennen beruhigt <span class="ev s">Studien</span></h3><p>Wer ein Gefühl in Worte fasst, dämpft die Aktivität im Angstzentrum des Gehirns. Je genauer das Wort, desto besser kannst du reagieren.</p><small>Lieberman u. a. (2007); Barrett (2017)</small></div>
+    <div><h3>Panik ist nicht gefährlich</h3><p>Eine Panikattacke fühlt sich bedrohlich an, ist aber für gesunde Menschen ungefährlich und klingt meist nach 10 bis 30 Minuten ab. Bei neuen Brustschmerzen oder Atemnot ruf trotzdem 112.</p><small>Craske &amp; Barlow (2007)</small></div>
+  </div>
+  <p class="note" style="margin-top:22px">Wenn Gefühle dich über Wochen stark belasten, ist Psychotherapie die wirksamste Hilfe. Einen ersten Termin bekommst du über die Terminservicestelle 116 117. Sofort und anonym: TelefonSeelsorge 0800 111 0 111. In akuter Gefahr: 112.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser. Kein Ersatz für Therapie.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+/* Techniken: id -> [Titel, Beleg, Text, Quelle, Knopf, Ziel] Ziel: mini-Tool-ID, tab:… oder URL */
+const T={
+ erdung:['5-4-3-2-1 Erdung','p','Hol dich mit deinen Sinnen ins Hier und Jetzt zurück. Gut gegen aufsteigende Angst und Panik.','Praxis aus der Traumatherapie und KVT','Anleitung starten','erdung'],
+ seufzer:['Seufzer-Atmung','s','Zweimal durch die Nase ein, lang durch den Mund aus. Der schnellste Weg, dein Nervensystem runterzufahren.','Balban u. a. (2023)','Zur Atemübung','/tools/atmung/'],
+ benennen:['Gefühl benennen','s','Sag dir genau, was du fühlst: nicht „schlecht“, sondern „enttäuscht“ oder „übergangen“. Das allein dämpft die Reaktion.','Lieberman u. a. (2007); Kashdan u. a. (2015)','Wort finden','tab:worte'],
+ welle:['Die Welle reiten','s','Gefühle steigen an, erreichen einen Gipfel und flauen ab. Beobachte die Welle, statt gegen sie zu kämpfen. Nach ein paar Minuten ist sie meist kleiner.','Akzeptanz-Ansätze, Hayes u. a. (2006); Bowen &amp; Marlatt (2009)','Welle beobachten','welle'],
+ defusion:['Gedanken entschärfen','s','Du bist nicht deine Gedanken. Wer „Ich habe den Gedanken, dass …“ davor setzt, nimmt ihm viel von seiner Macht.','Akzeptanz- und Commitment-Therapie, Hayes u. a. (2006); Levin u. a. (2012)','Gedanken entschärfen','defusion'],
+ pruefen:['Gedanken prüfen','g','Stimmt der Gedanke wirklich? Was spricht dafür, was dagegen? Der Kern der kognitiven Verhaltenstherapie.','Beck (1979); Hofmann u. a. (2012)','ABCDE-Protokoll','/tools/resilienz/#abc'],
+ sorgenzeit:['Sorgen-Parkplatz','s','Schreib Sorgen auf und verschieb das Grübeln auf eine feste Sorgenzeit von 15 Minuten am Nachmittag. Das senkt die Grübelzeit spürbar.','Borkovec u. a. (1983); McGowan &amp; Behar (2013)','Sorge parken','tab:sorgen'],
+ leiter:['Angstleiter','g','Ordne Situationen, die dir Angst machen, von leicht bis schwer. Dann geh Stufe für Stufe hinein, bis die Angst nachlässt.','Expositionstherapie, Carpenter u. a. (2018)','Leiter bauen','tab:leiter'],
+ pause:['Pause und Abstand','g','Bei Wut: raus aus der Situation, 20 Minuten Abstand, langsam atmen, ein Stück gehen. Erst reden, wenn der Puls unten ist.','Kjærvik &amp; Bushman (2024); Gottman (1999)','Abkühl-Timer','pause'],
+ desc:['Ruhig ansprechen','s','Wenn die Wut verflogen ist: das Problem sachlich ansprechen. Mit der DESC-Methode bleibt es fair.','Bower &amp; Bower (1976)','DESC-Baukasten','/tools/gespraeche/#desc'],
+ aktiv:['Etwas Kleines tun','g','Traurigkeit sagt: Bleib liegen. Aktivierung sagt: Tu eine kleine Sache, die dir guttut oder wichtig ist. Die Stimmung folgt dem Handeln.','Verhaltensaktivierung, Cuijpers u. a. (2007); Ekers u. a. (2014)','Aktivität planen','aktiv'],
+ mitgefuehl:['Pause für Selbstmitgefühl','s','Drei Schritte: Das ist gerade schwer. Andere fühlen das auch. Ich bin freundlich zu mir. Hilft besonders bei Scham und Selbstkritik.','Neff &amp; Germer (2013); Ferrari u. a. (2019), Meta-Analyse','Anleitung starten','mitgefuehl'],
+ kontakt:['Jemanden anrufen','g','Ein kurzes Gespräch mit einem vertrauten Menschen beruhigt messbar. Du musst nicht über das Problem reden.','Ozbay u. a. (2007)','Meine Menschen','/tools/glueck/#strat'],
+ bewegung:['Bewegen','g','Zehn Minuten zügig gehen senken Anspannung und heben die Stimmung. Bei Angst und Depression gehört Bewegung zu den wirksamsten Mitteln.','Noetel u. a. (2024); Stubbs u. a. (2017)','Zum Training','/tools/training/'],
+ dump:['Kopf leeren','p','Bei Überforderung: alles aufschreiben, was dich beschäftigt. Dann nur den einen nächsten Schritt wählen.','Praxis; Masicampo &amp; Baumeister (2011)','Sorge parken','tab:sorgen'],
+ prior:['Prioritäten setzen','p','Was ist wichtig, was nur dringend? Die Eisenhower-Matrix sortiert die Flut.','Covey (1989)','Zur Matrix','/tools/7-wege/#w3'],
+ fakten:['Panik verstehen','s','Herzrasen, Schwindel, Atemnot: Das ist der Alarm deines Körpers, keine Gefahr. Sag dir: Das ist Panik, sie geht vorbei.','Psychoedukation in der Panik-Therapie, Craske &amp; Barlow (2007)','Erklärung lesen','fakten'],
+ schlaf:['Schlaf verbessern','g','Unter Schlafmangel reagieren wir auf Ärger und Angst viel heftiger. Guter Schlaf ist Gefühlspflege.','Walker &amp; van der Helm (2009); Scott u. a. (2021)','Zum Schlaf-Planer','/tools/schlaf/']
+};
+const F=[
+ ['angst','Angst, Nervosität','vor etwas, das kommt',['erdung','seufzer','benennen'],['defusion','pruefen'],['leiter','bewegung']],
+ ['panik','Panik','Herzrasen, Atemnot, Schwindel',['fakten','seufzer','erdung'],['welle','kontakt'],['leiter','schlaf']],
+ ['sorgen','Sorgen, Grübeln','die Gedanken kreisen',['benennen','defusion','seufzer'],['sorgenzeit','pruefen'],['bewegung','schlaf']],
+ ['wut','Ärger, Wut','gereizt, ungerecht behandelt',['pause','seufzer','benennen'],['pruefen','desc'],['bewegung','schlaf']],
+ ['trauer','Traurigkeit','niedergeschlagen, leer',['benennen','mitgefuehl','kontakt'],['aktiv','bewegung'],['pruefen','schlaf']],
+ ['scham','Scham, Schuld','peinlich, schlechtes Gewissen',['mitgefuehl','benennen','welle'],['pruefen','defusion'],['desc','kontakt']],
+ ['stress','Überforderung','zu viel auf einmal',['seufzer','dump','benennen'],['prior','pause'],['bewegung','schlaf']],
+ ['einsam','Einsamkeit','allein, nicht verbunden',['benennen','mitgefuehl','kontakt'],['aktiv','pruefen'],['bewegung','schlaf']]
+];
+const W={
+ 'Angst':['besorgt','nervös','angespannt','unsicher','verunsichert','beklommen','ängstlich','panisch','überfordert','gehetzt','unruhig','bedroht'],
+ 'Ärger':['gereizt','genervt','frustriert','verärgert','wütend','empört','gekränkt','übergangen','ungeduldig','verbittert','eifersüchtig','neidisch'],
+ 'Traurigkeit':['enttäuscht','traurig','niedergeschlagen','einsam','leer','hoffnungslos','wehmütig','verletzt','mutlos','erschöpft','ausgelaugt','vermissend'],
+ 'Scham und Schuld':['verlegen','beschämt','schuldig','reumütig','bloßgestellt','minderwertig','unzulänglich','gedemütigt','peinlich berührt'],
+ 'Freude':['erleichtert','zufrieden','dankbar','froh','stolz','gelassen','zuversichtlich','begeistert','verbunden','neugierig','verliebt','lebendig']
+};
+let S=Object.assign({f:'',words:[],lad:[],wor:[],wtime:'17:00',acts:[]},LS.get('gefuehle',{}));
+const save=()=>LS.set('gefuehle',S);
+const stage=$('#stage');let show;
+const EVL={g:'gut belegt',s:'Studien',p:'Praxis'};
+function card(id){const t=T[id];return '<article class="card"><h3>'+t[0]+' <span class="ev '+(t[1]==='p'?'':t[1])+'">'+EVL[t[1]]+'</span></h3><p>'+t[2]+'</p><p class="src">'+t[3]+'</p><div class="acts"><button type="button" class="btn sm" data-x="'+id+'">'+t[4]+'</button></div></article>'}
+function bindCards(){stage.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>open(b.dataset.x))}
+function open(id){const tg=T[id][5];if(tg.startsWith('tab:'))show(tg.slice(4));else if(tg.startsWith('/'))location.href=tg;else mini(tg)}
+
+/* ---------- Was fühlst du ---------- */
+function vFuehl(){
+  const f=F.find(x=>x[0]===S.f);
+  stage.innerHTML='<h2>Was fühlst du gerade?</h2><p class="intro">Wähl, was am ehesten passt. Du bekommst Techniken für jetzt, für heute und für die nächsten Wochen.</p><div class="feels" role="group" aria-label="Gefühl wählen">'
+   +F.map(x=>'<button type="button" class="pick" data-f="'+x[0]+'" aria-pressed="'+(x[0]===S.f)+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')+'</div>'
+   +(f?'<div class="tier now"><h3><span>Jetzt sofort, 2 Minuten</span></h3><div class="cards">'+f[3].map(card).join('')+'</div></div><div class="tier"><h3>Heute</h3><div class="cards">'+f[4].map(card).join('')+'</div></div><div class="tier"><h3>Auf lange Sicht</h3><div class="cards">'+f[5].map(card).join('')+'</div></div>':'')
+   +'<div id="tool"></div>';
+  stage.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.f=b.dataset.f;save();vFuehl();$('.tier').scrollIntoView({behavior:'smooth',block:'start'})});
+  bindCards();
+}
+function vAlle(){
+  stage.innerHTML='<h2>Alle Techniken</h2><p class="intro">'+Object.keys(T).length+' Werkzeuge gegen schwierige Gefühle. Die meisten kommen aus der kognitiven Verhaltenstherapie und der Akzeptanz- und Commitment-Therapie.</p><div class="cards">'+Object.keys(T).map(card).join('')+'</div><div id="tool"></div>';
+  bindCards();
+}
+
+/* ---------- Mini-Tools ---------- */
+function mini(id){
+  const m=$('#tool');clearInterval(mini.iv);clearTimeout(mini.to);
+  let h='<div class="mini">';
+  if(id==='erdung'){h+='<h3>5-4-3-2-1 Erdung</h3><div class="dots5" id="ed">'+[0,1,2,3,4].map(()=>'<i></i>').join('')+'</div><p class="guide" id="eg">Setz dich bequem hin. Atme einmal langsam aus.</p><div class="row"><button type="button" class="btn" id="en">Los geht’s</button></div>'}
+  if(id==='welle'){h+='<h3>Die Welle reiten</h3><svg class="wave" viewBox="0 0 600 120" aria-hidden="true"><path d="M10 110 C150 110 200 12 300 12 C400 12 450 110 590 110"/><circle id="wc" cx="10" cy="110" r="10"/></svg><p class="guide" id="wg">Wo spürst du das Gefühl im Körper? Leg eine Hand dorthin.</p><div class="timer" style="font:700 34px var(--sans)" id="wt">3:00</div><div class="row"><button type="button" class="btn" id="wgo">Start</button></div>'}
+  if(id==='defusion'){h+='<h3>Gedanken entschärfen</h3><label class="f" for="dt">Welcher Gedanke quält dich?</label><input type="text" id="dt" placeholder="z. B. Ich versage bestimmt"><div id="do"></div><p class="note">Lies die drei Sätze langsam nacheinander. Merkst du, wie der Gedanke ein Stück von dir abrückt? Er ist ein Gedanke, keine Tatsache.</p>'}
+  if(id==='pause'){h+='<h3>Abkühl-Timer</h3><p>Sag: „Ich brauche eine kurze Pause, ich komme in 20 Minuten wieder.“ Dann geh raus. Nicht grübeln, wer recht hat, sondern atmen, gehen, Wasser trinken.</p><div style="font:700 48px var(--sans);font-variant-numeric:tabular-nums" id="pt">20:00</div><div class="row"><button type="button" class="btn" id="pgo">Pause starten</button></div><p class="note">Paarforscher John Gottman fand: Ist der Puls über etwa 100, hören wir kaum noch zu. Etwa 20 Minuten Pause bringen ihn runter.</p>'}
+  if(id==='aktiv'){h+='<h3>Eine kleine Aktivität planen</h3><p>Wähl etwas, das dir guttut oder wichtig ist. Klein genug, dass du es heute schaffst, auch ohne Lust.</p><div class="chips" style="margin:10px 0">'+['10 Minuten spazieren gehen','Jemandem schreiben','Duschen und frische Kleidung','Ein Lieblingslied hören','Eine Sache aufräumen','Kurz an die frische Luft','Etwas Warmes kochen','Eine Seite lesen'].map(a=>'<button type="button" class="chip" data-a="'+a+'">'+a+'</button>').join('')+'</div><div class="row"><input type="text" id="ai" placeholder="Eigene Aktivität" style="flex:1"><button type="button" class="btn" id="aa">Planen</button></div><ul class="list" style="margin-top:12px">'+(S.acts.filter(a=>a.d===dkey()).map((a,i)=>'<li class="row" style="justify-content:space-between"><span>'+(a.done?'✓ ':'')+esc(a.t)+'</span>'+(a.done?'<span class="note">Stimmung danach: '+a.m+'/10</span>':'<span class="row">'+'<label class="note" style="margin:0">Stimmung danach</label><select data-m="'+S.acts.indexOf(a)+'"><option value="">–</option>'+[1,2,3,4,5,6,7,8,9,10].map(v=>'<option>'+v+'</option>').join('')+'</select></span>')+'</li>').join('')||'<li class="empty">Noch nichts geplant für heute.</li>')+'</ul><p class="note">Trag nach der Aktivität ein, wie du dich fühlst. So siehst du schwarz auf weiß, dass Handeln die Stimmung hebt.</p>'}
+  if(id==='mitgefuehl'){h+='<h3>Pause für Selbstmitgefühl</h3><div class="dots5" id="md">'+[0,1,2].map(()=>'<i></i>').join('')+'</div><p class="guide" id="mg">Leg eine Hand auf dein Herz oder deinen Bauch. Spür die Wärme.</p><div class="row"><button type="button" class="btn" id="mn">Weiter</button></div><p class="note">Nach Kristin Neff. Wenn sich die Sätze fremd anfühlen, nimm eigene Worte, die freundlich klingen.</p>'}
+  if(id==='fakten'){h+='<h3>Was bei Panik passiert</h3><ul><li><b>Herzrasen</b> pumpt mehr Blut in die Muskeln. Dein Herz ist dafür gebaut.</li><li><b>Atemnot</b> fühlt sich so an, weil du zu schnell atmest. Du bekommst genug Luft. Atme langsam und lang aus.</li><li><b>Schwindel und Kribbeln</b> kommen vom schnellen Atmen. Ungefährlich.</li><li><b>„Ich werde verrückt“ oder „Ich sterbe“</b>: typische Panikgedanken, keine Tatsachen.</li><li>Eine Attacke erreicht meist nach etwa 10 Minuten ihren Höhepunkt und klingt dann ab.</li></ul><p class="out2">Das ist Panik. Sie ist unangenehm, aber nicht gefährlich. Sie geht vorbei.</p><div class="row"><a class="btn" href="/tools/atmung/">Langsam atmen</a><button type="button" class="btn alt" data-x="erdung">5-4-3-2-1</button></div><p class="note">Hast du so etwas zum ersten Mal, oder Brustschmerzen, die in den Arm ziehen? Ruf 112. Wiederholte Panikattacken lassen sich mit Therapie sehr gut behandeln.</p>'}
+  h+='</div>';m.innerHTML=h;m.scrollIntoView({behavior:'smooth',block:'nearest'});
+  bindMini(id);
+}
+function bindMini(id){
+  if(id==='erdung'){const ST=['Nenne 5 Dinge, die du sehen kannst. Langsam, eins nach dem anderen.','Nenne 4 Dinge, die du fühlen kannst: Stuhl, Kleidung, Boden, Luft.','Nenne 3 Dinge, die du hören kannst.','Nenne 2 Dinge, die du riechen kannst.','Nenne 1 Sache, die du schmecken kannst. Dann atme lang aus.'];let i=-1;$('#en').onclick=()=>{i++;if(i<5){$('#eg').textContent=ST[i];$$('#ed i').forEach((d,j)=>d.classList.toggle('on',j<=i));$('#en').textContent=i<4?'Weiter':'Fertig'}else{$('#eg').textContent='Gut gemacht. Du bist hier, jetzt, in Sicherheit. Wie geht es dir?';$('#en').textContent='Nochmal';i=-1}}}
+  if(id==='welle'){const G=[[0,'Wo spürst du das Gefühl im Körper? Leg eine Hand dorthin.'],[30,'Beschreib es dir: Ist es eng, warm, drückend, flatternd?'],[60,'Atme in diese Stelle hinein. Du musst nichts ändern.'],[90,'Die Welle ist vielleicht gerade auf dem Gipfel. Bleib dabei.'],[120,'Spürst du, ob sie sich verändert? Kleiner, anders, wandert sie?'],[150,'Lass die Welle auslaufen. Sie darf da sein und gehen.']];$('#wgo').onclick=()=>{let s=0;$('#wgo').hidden=true;mini.iv=setInterval(()=>{s++;const r=180-s;$('#wt').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');const g=G.filter(x=>x[0]<=s).pop();$('#wg').textContent=g[1];const t=s/180,x=10+580*t,y=110-98*Math.sin(Math.PI*t);$('#wc').setAttribute('cx',x.toFixed(1));$('#wc').setAttribute('cy',y.toFixed(1));if(r<=0){clearInterval(mini.iv);$('#wg').textContent='Die Welle ist durch. Wie stark ist das Gefühl jetzt?';$('#wgo').hidden=false;$('#wgo').textContent='Nochmal'}},1000)}}
+  if(id==='defusion'){const f=()=>{let t=$('#dt').value.trim().replace(/[.!]+$/,'');if(!t){$('#do').innerHTML='';return}$('#do').innerHTML='<p class="out2">'+esc(t)+'.</p><p class="out2">Ich habe den Gedanken: „'+esc(t)+'.“</p><p class="out2">Ich bemerke, dass mein Kopf mir gerade wieder erzählt: „'+esc(t)+'.“</p>'};$('#dt').oninput=f}
+  if(id==='pause'){$('#pgo').onclick=()=>{let s=1200;$('#pgo').hidden=true;mini.iv=setInterval(()=>{s--;$('#pt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(mini.iv);$('#pt').textContent='Zeit';toast('20 Minuten um. Bereit zum Reden?')}},1000)}}
+  if(id==='aktiv'){const add=t=>{t=t.trim();if(!t)return;S.acts.push({d:dkey(),t,done:false,m:0});S.acts=S.acts.slice(-60);save();mini('aktiv')};stage.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>add(b.dataset.a));$('#aa').onclick=()=>add($('#ai').value);stage.querySelectorAll('[data-m]').forEach(s=>s.onchange=()=>{if(!s.value)return;const a=S.acts[+s.dataset.m];a.done=true;a.m=+s.value;save();mini('aktiv');toast('Eingetragen')})}
+  if(id==='mitgefuehl'){const ST=['Sag dir: Das ist gerade ein schwerer Moment. Das tut weh.','Sag dir: So etwas erleben alle Menschen. Ich bin damit nicht allein.','Sag dir: Möge ich freundlich zu mir sein. Was würde ich jetzt einem guten Freund sagen?'];let i=-1;$('#mn').onclick=()=>{i++;if(i<3){$('#mg').textContent=ST[i];$$('#md i').forEach((d,j)=>d.classList.toggle('on',j<=i));$('#mn').textContent=i<2?'Weiter':'Fertig'}else{$('#mg').textContent='Bleib noch einen Atemzug so. Du hast dir gerade selbst geholfen.';$('#mn').textContent='Nochmal';i=-1}}}
+  if(id==='fakten')stage.querySelectorAll('#tool [data-x]').forEach(b=>b.onclick=()=>open(b.dataset.x));
+}
+
+/* ---------- Gefühlswörter ---------- */
+function vWorte(){
+  const recent=S.words.slice(-8).reverse();
+  stage.innerHTML='<h2>Das genaue Wort finden</h2><p class="intro">Menschen, die ihre Gefühle fein unterscheiden, kommen besser mit ihnen klar. Tippe auf das Wort, das am genauesten passt. Es wird mit Datum notiert.</p><div class="words">'
+   +Object.entries(W).map(([k,v])=>'<div class="fam"><h3>'+k+'</h3><div class="chips">'+v.map(w=>'<button type="button" class="chip" data-w="'+w+'">'+w+'</button>').join('')+'</div></div>').join('')+'</div>'
+   +'<div id="wout" style="margin-top:18px"></div>'
+   +(recent.length?'<h3 style="margin-top:22px">Zuletzt benannt</h3><p>'+recent.map(w=>'<b>'+esc(w.w)+'</b> <span class="note">'+dfmt(w.d)+'</span>').join(' · ')+'</p>':'');
+  stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;S.words.push({w,d:dkey()});S.words=S.words.slice(-100);save();vWorte();$('#wout').innerHTML='<p class="out2">Ich fühle mich gerade '+esc(w)+'.</p><p class="note">Sag den Satz leise oder in Gedanken. Und dann: Was brauchst du jetzt? Unter „Was fühlst du?“ findest du passende Hilfen.</p>'})
+}
+
+/* ---------- Angstleiter ---------- */
+function vLeiter(){
+  const L=S.lad.slice().sort((a,b)=>a.a-b.a);
+  stage.innerHTML='<div class="split"><div><h2>Deine Angstleiter</h2><p class="intro">Schreib Situationen auf, die dir Angst machen, und schätz ein, wie viel Angst sie auslösen (0 bis 100). Fang mit einer Stufe um 30 bis 40 an. Bleib in der Situation, bis die Angst merklich sinkt. Wiederhol sie, bis sie leicht fällt, dann nimm die nächste.</p>'
+   +'<label class="f" for="ls">Situation</label><input type="text" id="ls" placeholder="z. B. Im Meeting eine Frage stellen">'
+   +'<label class="f" for="la">Angst: <output id="lao">50</output> von 100</label><input type="range" id="la" min="0" max="100" step="5" value="50" style="width:100%;accent-color:var(--btn)">'
+   +'<div class="row" style="margin-top:10px"><button type="button" class="btn" id="ladd">Auf die Leiter</button></div>'
+   +'<p class="note">Wichtig: Lass Sicherheitsverhalten weg, also kein Handy als Ablenkung, keine Begleitung „für alle Fälle“. Nur so lernt dein Gehirn, dass es sicher ist.</p></div><div>'
+   +(L.length?'<ol class="ladder">'+L.reverse().map(x=>{const i=S.lad.indexOf(x);return '<li class="'+(x.n>=3?'done':'')+'"><span class="lv">'+x.a+'<small>Angst</small></span><span class="tx">'+esc(x.t)+(x.n?' <span class="note">'+x.n+'× geübt</span>':'')+'</span><span class="row"><button type="button" class="btn alt sm" data-p="'+i+'">Geübt</button><button type="button" class="btn alt sm" data-r="'+i+'" aria-label="Entfernen">×</button></span></li>'}).join('')+'</ol><p class="note">Unten leicht, oben schwer. Nach drei Übungen gilt eine Stufe als geschafft.</p>':'<p class="empty">Noch keine Stufen. Beispiele: jemanden nach dem Weg fragen, allein ins Café gehen, im Team eine Idee vorstellen.</p>')
+   +'</div></div>';
+  $('#la').oninput=e=>$('#lao').textContent=e.target.value;
+  const add=()=>{const t=$('#ls').value.trim();if(!t)return;S.lad.push({t,a:+$('#la').value,n:0});save();vLeiter()};
+  $('#ladd').onclick=add;$('#ls').onkeydown=e=>{if(e.key==='Enter')add()};
+  stage.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=S.lad[+b.dataset.p];x.n++;const v=prompt('Wie viel Angst hattest du diesmal? (0 bis 100)',x.a);if(v!==null&&!isNaN(+v)&&v.trim()!=='')x.a=Math.max(0,Math.min(100,Math.round(+v)));save();vLeiter();toast(x.n>=3?'Stufe geschafft. Stark!':'Eingetragen')});
+  stage.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.lad.splice(+b.dataset.r,1);save();vLeiter()});
+}
+
+/* ---------- Sorgen-Parkplatz ---------- */
+function vSorgen(){
+  const open=S.wor.filter(w=>!w.x);
+  stage.innerHTML='<div class="split"><div><h2>Sorgen-Parkplatz</h2><p class="intro">Wenn eine Sorge kommt: aufschreiben, parken, weitermachen. In deiner festen Sorgenzeit gehst du die Liste 15 Minuten lang durch. Viele Sorgen haben sich bis dahin erledigt.</p>'
+   +'<label class="f" for="wi">Was beschäftigt dich?</label><div class="row"><input type="text" id="wi" style="flex:1"><button type="button" class="btn" id="wa">Parken</button></div>'
+   +'<label class="f" for="wt">Meine tägliche Sorgenzeit <small>nicht kurz vor dem Schlafen</small></label><input type="time" id="wt" value="'+esc(S.wtime)+'" style="width:auto">'
+   +'<div class="box" style="margin-top:18px"><h3>In der Sorgenzeit fragst du bei jeder Sorge:</h3><ol style="margin:6px 0 0;padding-left:1.2em"><li>Kann ich etwas dagegen tun? Dann: Was ist der nächste Schritt?</li><li>Kann ich nichts tun? Dann: loslassen und abhaken.</li><li>Ist es schon erledigt oder nie eingetreten? Abhaken.</li></ol></div></div><div>'
+   +'<h3>Geparkt ('+open.length+')</h3>'+(open.length?'<ul class="list">'+open.map(w=>{const i=S.wor.indexOf(w);return '<li class="row" style="justify-content:space-between"><span>'+esc(w.t)+' <span class="note">'+dfmt(w.d)+'</span></span><span class="row"><button type="button" class="btn alt sm" data-s="'+i+'" data-v="tun">Schritt</button><button type="button" class="btn alt sm" data-s="'+i+'" data-v="los">Loslassen</button><button type="button" class="btn alt sm" data-s="'+i+'" data-v="weg">Nicht eingetreten</button></span></li>'}).join('')+'</ul>':'<p class="empty">Kein Auto auf dem Parkplatz.</p>')
+   +(()=>{const done=S.wor.filter(w=>w.x);if(!done.length)return '';const n=done.filter(w=>w.x==='weg').length;return '<p class="note" style="margin-top:16px">'+done.length+(done.length===1?' Sorge':' Sorgen')+' abgehakt, davon <b>'+n+'</b> nie eingetreten.'+(done.length>=5?' Das ist ein guter Beweis gegen den nächsten Grübel-Anfall.':'')+'</p>'})()
+   +'</div></div>';
+  const add=()=>{const t=$('#wi').value.trim();if(!t)return;S.wor.push({t,d:dkey(),x:''});save();vSorgen();toast('Geparkt bis '+S.wtime+' Uhr')};
+  $('#wa').onclick=add;$('#wi').onkeydown=e=>{if(e.key==='Enter')add()};
+  $('#wt').onchange=e=>{S.wtime=e.target.value;save()};
+  stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const w=S.wor[+b.dataset.s];if(b.dataset.v==='tun'){const s=prompt('Was ist der nächste kleine Schritt?');if(!s)return;w.step=s;toast('Notiert: '+s)}w.x=b.dataset.v;save();vSorgen()});
+}
+show=makeTabs({fuehl:vFuehl,alle:vAlle,worte:vWorte,leiter:vLeiter,sorgen:vSorgen},'fuehl');
+}
+</script>
+</body>
+</html>

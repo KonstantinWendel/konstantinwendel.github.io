@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesegeschwindigkeit testen und trainieren – Lesetempo-Trainer</title>
+<meta name="description" content="Kostenloser Lesetest mit Verständnisfragen: Miss deine Lesegeschwindigkeit in Wörtern pro Minute und trainiere mit Textmarker-Taktgeber. Ohne Anmeldung, ohne Tracking.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/lesetempo/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE everyday learning tool, calm and honest, no miracle promises
+   IDEA a printed page on a blue desk, read with a yellow highlighter as the pace guide
+   PICTURE the reading sheet itself: full text, a moving marker band, then the quiz in place
+   COLOUR ultramarine desk, white paper, highlighter yellow as the one accent; night: ink-blue desk, dark paper, dimmed marker
+   TYPE system serif (Charter/Georgia) for reading and titles, system sans for controls; no external fonts
+   LAYOUT laptop: sheet left (~60%), side panel right with settings, result, history; phone: title, sheet, panel stacked */
+:root{color-scheme:light dark;
+--serif:Charter,'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+--desk:light-dark(#1d2bd8,#141a6e);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);
+--paper:light-dark(#ffffff,#181a2e);--card:light-dark(#eef0ff,#12142a);--mute:light-dark(#555970,#a3a6bf);
+--line:light-dark(#d9dcef,#2d304d);--mark:light-dark(#ffe94d,rgba(255,233,77,.3));
+--btn:light-dark(#1d2bd8,#ffe94d);--btnink:light-dark(#ffffff,#14110f);
+--tabon:light-dark(#ffffff,#ffe94d);--tabink:light-dark(#1d2bd8,#14110f);
+--ok:light-dark(#0b7a3b,#62d394);--bad:light-dark(#c4153a,#ff8aa0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--desk);color:#fff;padding-bottom:0}
+.site{display:flex;justify-content:space-between;gap:12px;margin:-8px 0 22px;font-size:15px}
+.site a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{text-decoration:underline}
+footer a{color:inherit}
+.top h1{font:700 clamp(32px,5vw,50px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;max-width:60ch;color:#e3e6ff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tabs a{color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--tabon);color:var(--tabink);border-color:transparent}
+.tabs a:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+.stage{background:var(--desk);padding-top:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:start}
+.paper{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.22);display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:14px 22px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.bar b{color:var(--ink);font-weight:600}
+.meter{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog{height:4px;background:var(--line);position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;background:var(--btn);width:0}
+.sheet{position:relative;height:clamp(380px,58vh,620px);overflow-y:auto;padding:26px clamp(18px,4vw,44px) 40px}
+.txt{position:relative;z-index:0;font:19px/1.75 var(--serif);max-width:64ch}
+.txt h2{font:700 26px/1.2 var(--serif);margin:0 0 14px;letter-spacing:-.01em}
+.txt h3{font:600 19px/1.4 var(--serif);margin:22px 0 6px}
+.txt p{margin:0 0 12px}
+.w.past{opacity:.5}
+.mk{position:absolute;left:-10px;right:-10px;z-index:-1;background:var(--mark);border-radius:3px;transition:top .16s ease,height .16s ease}
+.veil .txt{filter:blur(7px);user-select:none}
+.cover{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.cover div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 22px;max-width:30em;box-shadow:6px 7px 0 rgba(0,0,0,.12)}
+.cover b{display:block;font:600 20px/1.3 var(--serif);margin-bottom:4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
+.btn{font:600 16px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);color:var(--ink);border-radius:6px;padding:22px;display:grid;gap:18px}
+.panel h2{font:700 24px/1.15 var(--serif);margin:0}
+.panel p,.panel ol{margin:0}
+.panel ol{padding-left:1.3em}
+.small{font-size:14px;color:var(--mute)}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+select{font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--btn);height:32px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.big{font:700 clamp(44px,6vw,64px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.scale{position:relative;height:34px;margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.scale .z{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--btn) 22%,transparent)}
+.scale .s{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--bad) 30%,transparent) 5px 7px)}
+.scale .me{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.scale .lb{position:absolute;top:-20px;font-size:13px;color:var(--mute);white-space:nowrap;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.note{border-left:4px solid var(--btn);padding:4px 0 4px 12px;font-size:15px}
+.hist{display:grid;gap:6px;font-size:14px}
+.hr{display:grid;grid-template-columns:4.6em 6.4em minmax(0,1fr) 3.6em;gap:8px;align-items:center}
+.hr .b{height:12px;background:var(--line);border-radius:2px;position:relative}
+.hr .b i{position:absolute;inset:0 auto 0 0;background:var(--btn);border-radius:2px}
+.hr span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hr .m{color:var(--mute)}
+.quiz{font:17px/1.5 var(--sans);max-width:64ch}
+.quiz h2{font:700 24px/1.2 var(--serif);margin:0 0 4px}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend{font-weight:600;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px;cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--btn);flex:none}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+kbd{font:600 13px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--paper)}
+.know h2{font:700 clamp(30px,4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+.know .lead{max-width:68ch;margin:0 0 28px;font-size:17px}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.it{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.it h3{margin:0 0 4px;font:600 18px/1.3 var(--serif)}
+.it p{margin:0;font-size:15px}
+.it a{color:inherit;font-size:14px;color:var(--mute)}
+.chip{align-self:start;font-size:13px;font-weight:600;padding:4px 8px;border-radius:4px;text-align:center}
+.c1{background:var(--mark);color:var(--ink)}
+.c2{border:1px solid var(--line);color:var(--mute)}
+.c3{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.txt{font-size:17px}.txt h2{font-size:22px}.sheet{height:clamp(340px,62vh,560px)}.it{grid-template-columns:minmax(0,1fr);gap:6px}.chip{justify-self:start}.hr{grid-template-columns:4.2em 5.6em minmax(0,1fr) 3.4em}}
+@media(prefers-reduced-motion:reduce){.mk{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Lesetempo-Trainer</h1>
+  <p>Miss dein Lesetempo mit Verständnis-Check, trainiere mit einem Textmarker als Taktgeber und übe gezieltes Überfliegen. Ohne Wundertricks.</p>
+  <nav class="tabs" aria-label="Modus">
+    <a href="#test" data-m="test">Lesetest</a>
+    <a href="#training" data-m="train">Training</a>
+    <a href="#ueberfliegen" data-m="skim">Überfliegen</a>
+    <a href="#wissen">Was wirkt</a>
+  </nav>
+</div></header>
+
+<main class="band stage"><div class="wrap grid">
+  <section class="paper" aria-label="Lesebereich">
+    <div class="bar"><span id="ttl"><b>Text</b></span><span class="meter" id="meter"></span></div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="sheet" id="sheet" tabindex="0"></div>
+    <div class="ctrl" id="ctrl"></div>
+  </section>
+  <aside class="panel" aria-live="polite">
+    <div id="pmain" style="display:grid;gap:14px"></div>
+    <div id="res" style="display:grid;gap:14px"></div>
+    <div>
+      <div class="row"><h2 style="font-size:20px">Dein Verlauf</h2><span class="small">effektives Tempo</span></div>
+      <div class="hist" id="hist" style="margin-top:10px"></div>
+      <p class="small" id="histnote" style="margin-top:8px"></p>
+    </div>
+  </aside>
+</div></main>
+
+<section class="band know" id="wissen"><div class="wrap">
+  <h2>Was beim schnelleren Lesen wirklich hilft</h2>
+  <p class="lead">Tempo und Verständnis hängen zusammen: Wer doppelt so schnell liest, versteht fast immer weniger. Messbar hilft regelmäßiges Üben mit Verständnis-Check, bewusstes Überfliegen, wenn ein Überblick reicht, und das Abfragen nach dem Lesen. Genau darauf ist dieses Tool gebaut.</p>
+  <div class="ev" id="ev"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Alle Texte und Fragen sind eigene Übungstexte. Deine Ergebnisse bleiben nur in diesem Browser. · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+  <button class="btn alt" id="clear" type="button">Verlauf löschen</button>
+</div></footer>
+
+<script>
+{
+const T=[
+{title:'Vom Laufrad zum Fahrrad',sections:[
+{h:'Eine Erfindung ohne Pedale',p:['Im Sommer 1817 rollte Karl Drais durch Mannheim auf einer Maschine, die es so noch nicht gegeben hatte: zwei hintereinander stehende Holzräder, ein Sattel und eine lenkbare Vorderachse. Pedale fehlten noch. Wer fahren wollte, stieß sich mit den Füßen vom Boden ab.','Eine verbreitete Erklärung für die Idee lautet, dass nach dem Ausbruch des Vulkans Tambora im Jahr 1815 Missernten folgten und Pferdefutter knapp und teuer wurde. Ein Fortbewegungsmittel ohne Pferd kam da gelegen. Bei seiner ersten bekannten Ausfahrt war Drais deutlich schneller unterwegs als ein Fußgänger.']},
+{h:'Pedale und Hochräder',p:['In den 1860er-Jahren brachten Handwerker in Paris Tretkurbeln direkt am Vorderrad an. Damit war das Abstoßen überflüssig, doch es gab ein Problem: Eine Umdrehung der Pedale bedeutete genau eine Umdrehung des Rades. Wer schneller sein wollte, brauchte ein größeres Vorderrad.','So entstand in den 1870er-Jahren das Hochrad, dessen Vorderrad weit über einen Meter Durchmesser haben konnte. Es war schnell, aber gefährlich: Schon bei einem kleinen Hindernis kippte der Fahrer leicht kopfüber nach vorn.']},
+{h:'Das Sicherheitsrad setzt sich durch',p:['Die Lösung kam 1885 aus England. John Kemp Starley stellte den „Rover“ vor, ein Rad mit zwei etwa gleich großen Rädern und einem Kettenantrieb auf das Hinterrad. Über die Übersetzung der Kette ließ sich die Geschwindigkeit steigern, ohne das Rad zu vergrößern, und der Fahrer saß tiefer und sicherer.','Wenige Jahre später machte der von John Boyd Dunlop entwickelte Luftreifen die Fahrt auf holprigen Straßen deutlich angenehmer. Damit war die Grundform gefunden, die bis heute fast jedes Fahrrad prägt.']}],
+q:[{q:'Wie bewegte man die Laufmaschine von Drais vorwärts?',a:['Durch Abstoßen mit den Füßen','Mit Pedalen am Vorderrad','Mit einem Kettenantrieb','Mit einer Handkurbel'],c:0},
+{q:'Warum wurde das Vorderrad des Hochrads so groß?',a:['Eine Pedalumdrehung war genau eine Radumdrehung','Man saß darauf bequemer','Große Räder waren leichter','Luftreifen gab es nur in großen Größen'],c:0},
+{q:'Was war neu am „Rover“ von 1885?',a:['Ein Kettenantrieb auf das Hinterrad','Ein besonders großes Vorderrad','Ein kleiner Motor','Ein Rahmen aus Holz'],c:0},
+{q:'Wer entwickelte den Luftreifen?',a:['John Boyd Dunlop','John Kemp Starley','Karl Drais','Ein Pariser Handwerker'],c:0}],
+g:[{q:'Worum geht es hauptsächlich?',a:['Wie das Fahrrad seine heutige Grundform bekam','Wie Vulkanausbrüche das Klima verändern','Warum Hochräder verboten wurden','Wie Mannheim zur Industriestadt wurde'],c:0},
+{q:'Welches Problem zieht sich durch den Text?',a:['Mehr Tempo, ohne dass das Fahren gefährlicher wird','Fahrräder billiger herzustellen','Fahrräder leiser zu machen','Mehr Platz für Gepäck zu schaffen'],c:0}]},
+
+{title:'Wie Bienen den Weg beschreiben',sections:[
+{h:'Ein Tanz statt einer Karte',p:['Wenn eine Honigbiene eine ergiebige Futterquelle gefunden hat, kehrt sie in den Stock zurück und teilt ihren Fund mit, ohne Worte und im Dunkeln. Sie tanzt auf den senkrechten Waben, und die anderen Bienen folgen ihr dicht und ertasten die Bewegungen.','Entschlüsselt hat diese Sprache der österreichische Zoologe Karl von Frisch. Für seine Forschung erhielt er 1973 gemeinsam mit Konrad Lorenz und Nikolaas Tinbergen den Nobelpreis für Physiologie oder Medizin.']},
+{h:'Rundtanz und Schwänzeltanz',p:['Liegt das Futter nahe am Stock, läuft die Biene enge Kreise, mal links, mal rechts herum. Dieser Rundtanz sagt im Kern nur: Hier in der Nähe gibt es etwas, sucht in der Umgebung.','Für weiter entfernte Ziele nutzt sie den Schwänzeltanz. Dabei läuft sie eine gerade Strecke und wackelt kräftig mit dem Hinterleib, kehrt im Bogen zum Anfang zurück und wiederholt die Strecke. Je länger die Schwänzelstrecke dauert, desto weiter ist das Futter entfernt.']},
+{h:'Die Sonne als Kompass',p:['Die Richtung steckt im Winkel. Zeigt die Schwänzelstrecke senkrecht nach oben, liegt das Ziel in Richtung Sonne. Weicht sie um 40 Grad nach rechts von der Senkrechten ab, fliegen die Sammlerinnen 40 Grad rechts an der Sonne vorbei.','Weil die Sonne im Lauf des Tages wandert, passen die Bienen den Winkel an. Zusätzlich nehmen die Zuschauerinnen den Duft der Blüten auf, der am Körper der Tänzerin haftet. So finden sie die Quelle oft erstaunlich genau.']}],
+q:[{q:'Wo tanzen die Bienen?',a:['Auf den senkrechten Waben im Stock','Vor dem Flugloch in der Sonne','Auf den Blüten','In der Luft vor dem Stock'],c:0},
+{q:'Was bedeutet ein Rundtanz?',a:['Futter liegt in der Nähe','Das Futter ist weit entfernt','Es droht Gefahr','Der Stock ist voll'],c:0},
+{q:'Woran erkennen die Bienen die Entfernung?',a:['An der Dauer der Schwänzelstrecke','An der Zahl der Kreise','Am Duft der Blüten','An der Lautstärke des Summens'],c:0},
+{q:'Die Schwänzelstrecke zeigt senkrecht nach oben. Wohin fliegen die Sammlerinnen?',a:['In Richtung Sonne','Von der Sonne weg','Nach Norden','Senkrecht in die Höhe'],c:0}],
+g:[{q:'Worum geht es hauptsächlich?',a:['Wie Bienen Richtung und Entfernung von Futter mitteilen','Wie Bienen Honig herstellen','Warum Bienen bedroht sind','Wie man einen Bienenstock baut'],c:0},
+{q:'Wer hat die Tanzsprache entschlüsselt?',a:['Karl von Frisch','Konrad Lorenz','Nikolaas Tinbergen','Charles Darwin'],c:0}]},
+
+{title:'Warum der Himmel blau ist',sections:[
+{h:'Weißes Licht ist bunt',p:['Sonnenlicht wirkt weiß, enthält aber alle Farben des Regenbogens. Jede Farbe entspricht einer anderen Wellenlänge: Rot hat lange Wellen, Blau und Violett kurze.','Auf dem Weg durch die Lufthülle trifft das Licht auf unzählige Stickstoff- und Sauerstoffmoleküle. Sie sind viel kleiner als die Wellenlänge des Lichts und lenken einen Teil davon in alle Richtungen ab. Physiker nennen das Streuung.']},
+{h:'Kurze Wellen werden stärker gestreut',p:['Entscheidend ist, wie stark die Streuung von der Wellenlänge abhängt. Nach dem britischen Physiker Lord Rayleigh nimmt sie mit der vierten Potenz ab, wenn die Wellenlänge wächst. Blaues Licht wird deshalb etwa fünf- bis sechsmal stärker gestreut als rotes. Wohin wir auch schauen, erreicht uns gestreutes Blau aus der ganzen Luft.','Dass der Himmel nicht violett wirkt, hat mehrere Gründe: Die Sonne sendet weniger violettes Licht aus, ein Teil davon wird hoch in der Atmosphäre verschluckt, und unsere Augen sind für Violett weniger empfindlich.']},
+{h:'Rote Abende und weiße Wolken',p:['Steht die Sonne tief, legt ihr Licht einen viel längeren Weg durch die Luft zurück. Unterwegs wird der größte Teil des Blaus zur Seite gestreut, bei uns kommen vor allem Gelb, Orange und Rot an.','Wolken dagegen sind weiß, weil ihre Wassertröpfchen viel größer sind als Luftmoleküle. Sie streuen alle Farben ungefähr gleich stark, und die Mischung erscheint wieder weiß.']}],
+q:[{q:'Welche Farbe hat die längste Wellenlänge?',a:['Rot','Blau','Violett','Grün'],c:0},
+{q:'Wie viel stärker wird blaues Licht etwa gestreut als rotes?',a:['Etwa fünf- bis sechsmal','Etwa doppelt','Etwa hundertmal','Gleich stark'],c:0},
+{q:'Warum wirkt der Himmel nicht violett?',a:['Mehrere Gründe, unter anderem sind unsere Augen für Violett weniger empfindlich','Violett wird gar nicht gestreut','Wolken filtern das Violett heraus','Violett hat die längste Wellenlänge'],c:0},
+{q:'Warum sind Wolken weiß?',a:['Ihre Tröpfchen streuen alle Farben etwa gleich stark','Sie enthalten Eis, das Blau verschluckt','Sie sind der Sonne näher','Sie bestehen aus Stickstoff'],c:0}],
+g:[{q:'Was ist der Hauptgedanke?',a:['Kurzwelliges Licht wird in der Luft stärker gestreut','Abgase färben die Atmosphäre','Der Himmel spiegelt das Meer','Licht entsteht in den Wolken'],c:0},
+{q:'Warum ist der Abendhimmel oft rot?',a:['Auf dem langen Weg durch die Luft wird das Blau weggestreut','Die Sonne kühlt abends ab','Abends ist mehr Staub in der Luft','Rot wird am stärksten gestreut'],c:0}]},
+
+{title:'Wie ein Kühlschrank Wärme wegträgt',sections:[
+{h:'Kälte entsteht durch Verdampfen',p:['Ein Kühlschrank erzeugt keine Kälte, er transportiert Wärme. Das Prinzip kennt jeder, der nach dem Schwimmen im Wind fröstelt: Wenn eine Flüssigkeit verdampft, nimmt sie Wärme aus ihrer Umgebung auf.','Im Kühlschrank zirkuliert dafür ein Kältemittel, in modernen Haushaltsgeräten meist Isobutan. Es siedet schon bei sehr niedrigen Temperaturen.']},
+{h:'Ein Kreislauf in vier Stationen',p:['Im Verdampfer, den Rohren im Innenraum, verdampft das Kältemittel bei niedrigem Druck und entzieht dabei den Lebensmitteln Wärme. Der Kompressor saugt den Dampf ab und verdichtet ihn. Dadurch wird das Gas heiß.','Im Verflüssiger, dem Gitter oder den Rohren an der Rückseite, gibt es diese Wärme an die Küchenluft ab und wird wieder flüssig. Ein dünnes Rohr, die Drossel, senkt anschließend den Druck, und das Kältemittel strömt zurück in den Verdampfer.']},
+{h:'Was daraus folgt',p:['Deshalb ist die Rückseite eines laufenden Kühlschranks warm. Steht das Gerät direkt an der Wand oder neben dem Herd, wird es seine Wärme schlechter los und braucht mehr Strom.','Auch eine offene Kühlschranktür kühlt die Küche nicht. Der Kompressor läuft dann ununterbrochen, und weil er selbst Wärme erzeugt, wird der Raum insgesamt sogar ein wenig wärmer.']}],
+q:[{q:'Was macht ein Kühlschrank im Kern?',a:['Er transportiert Wärme nach außen','Er erzeugt Kälte','Er lässt Wasser verdunsten','Er filtert die Luft'],c:0},
+{q:'Was passiert im Kompressor?',a:['Der Dampf wird verdichtet und dadurch heiß','Das Kältemittel verdampft','Der Druck wird gesenkt','Die Lebensmittel geben Wärme ab'],c:0},
+{q:'Wo gibt das Kältemittel seine Wärme ab?',a:['Im Verflüssiger an der Rückseite','Im Gefrierfach','In der Drossel','Im Türfach'],c:0},
+{q:'Was passiert, wenn man die Tür offen lässt, um die Küche zu kühlen?',a:['Die Küche wird insgesamt etwas wärmer','Die Küche wird spürbar kühler','Der Kühlschrank schaltet sich ab','Es passiert nichts'],c:0}],
+g:[{q:'Was ist der Hauptgedanke?',a:['Ein Kältemittel trägt Wärme im Kreislauf von innen nach außen','Kühlschränke gehören neben den Herd','Isobutan ist gefährlich','Kühlschränke machen Eis aus Luft'],c:0},
+{q:'Welcher praktische Rat folgt aus dem Text?',a:['Die Rückseite braucht Platz, um Wärme abzugeben','Die Tür öfter öffnen','Den Kühlschrank in die Sonne stellen','Das Kältemittel jährlich wechseln'],c:0}]},
+
+{title:'Warum Schlaf beim Lernen hilft',sections:[
+{h:'Ein alter Befund',p:['Schon 1924 ließen die Psychologen John Jenkins und Karl Dallenbach Versuchspersonen sinnlose Silben lernen. Wer danach schlief, erinnerte sich Stunden später an mehr Silben als jemand, der in der gleichen Zeit wach blieb.','Lange erklärte man das damit, dass im Schlaf schlicht weniger neue Eindrücke das Gelernte stören. Heute weiß man, dass das Gehirn im Schlaf auch aktiv an Erinnerungen arbeitet.']},
+{h:'Nächtliche Wiederholung',p:['Tagsüber speichert vor allem der Hippocampus neue Erlebnisse und Fakten, ein Bereich tief im Schläfenlappen. Im Tiefschlaf werden diese frischen Gedächtnisspuren offenbar erneut abgespielt: In Tierversuchen feuern dieselben Nervenzellen in derselben Reihenfolge wie beim Lernen, nur viel schneller.','Zusammen mit kurzen Aktivitätsschüben, den Schlafspindeln, soll das helfen, Inhalte nach und nach in die Großhirnrinde zu übertragen, wo sie dauerhafter abgelegt werden.']},
+{h:'Was das für Lernende heißt',p:['Wer abends lernt und danach ausreichend schläft, gibt dem Gehirn Gelegenheit, das Gelernte zu festigen. Eine durchwachte Nacht vor einer Prüfung kostet genau diese Phase.','Der Schlaf ersetzt das Üben allerdings nicht. Was man nie richtig verstanden oder wiederholt hat, kann auch die beste Nacht nicht retten.']}],
+q:[{q:'Was fanden Jenkins und Dallenbach 1924?',a:['Nach dem Schlafen erinnerten sich die Personen an mehr','Schlaf löscht Erinnerungen','Man kann im Schlaf neue Silben lernen','Sinnlose Silben merkt sich niemand'],c:0},
+{q:'Welcher Bereich speichert tagsüber neue Inhalte zuerst?',a:['Der Hippocampus','Das Kleinhirn','Die Großhirnrinde','Die Sehrinde'],c:0},
+{q:'Was beobachtet man in Tierversuchen im Tiefschlaf?',a:['Nervenzellen feuern in derselben Reihenfolge wie beim Lernen, nur schneller','Das Gehirn ist fast inaktiv','Es entstehen neue Nervenzellen','Der Hippocampus schaltet sich ab'],c:0},
+{q:'Was sagt der Text über Schlaf und Üben?',a:['Schlaf ersetzt das Üben nicht','Schlaf macht Üben überflüssig','Vor Prüfungen sollte man durchlernen','Ein kurzer Mittagsschlaf reicht immer'],c:0}],
+g:[{q:'Was ist der Hauptgedanke?',a:['Im Schlaf festigt das Gehirn aktiv, was wir gelernt haben','Schlafmangel macht kreativer','Träume sagen die Zukunft voraus','Schlaf erholt nur die Muskeln'],c:0},
+{q:'Welcher Rat folgt aus dem Text?',a:['Nach dem Lernen ausreichend schlafen','Vor Prüfungen die Nacht durchlernen','Nur morgens lernen','Mittagsschlaf vermeiden'],c:0}]}
+];
+
+const EV=[
+['c1','Hilft','Regelmäßig lesen und üben','Das Tempo steigt durch Übung moderat, vor allem bei gleichbleibendem Verständnis. Große Sprünge sind unrealistisch.','Rayner u. a. 2016','https://www.psychologicalscience.org/publications/speed_reading.html'],
+['c1','Hilft','Gezielt überfliegen','Für einen Überblick reicht oft Überschriften, erste Sätze und Schlüsselwörter. Details bleiben dabei auf der Strecke, das ist der Preis.','Duggan & Payne 2009','https://researchportal.bath.ac.uk/en/publications/text-skimming-the-process-and-effectiveness-of-foraging-through-t/'],
+['c1','Hilft','Nach dem Lesen abfragen','Sich selbst Fragen zu beantworten festigt das Gelesene besser als erneutes Lesen (Testing-Effekt).','Rowland 2014, Adesope u. a. 2017','https://pubmed.ncbi.nlm.nih.gov/25150680/'],
+['c1','Hilft','Zurückspringen erlauben','Wer nicht zurückblicken kann, versteht Sätze schlechter. Rücksprünge sind kein Fehler, sondern Teil des Verstehens.','Schotter, Tran & Rayner 2014','https://doi.org/10.1177/0956797614531148'],
+['c3','Schadet eher','Wort-für-Wort-Einblendung (RSVP)','Apps, die Wörter einzeln einblenden, nehmen genau diese Rücksprünge weg. Das Verständnis leidet.','Schotter, Tran & Rayner 2014','https://doi.org/10.1177/0956797614531148'],
+['c2','Kein Effekt','Bionic Reading','Fett gedruckte Wortanfänge machten das Lesen in einer Studie mit 100 Absätzen nicht schneller.','Snell 2024','https://pubmed.ncbi.nlm.nih.gov/38723450/'],
+['c2','Kaum Effekt','Augen- und Blickspannen-Training','Augenbewegungen machen nur rund ein Zehntel der Lesezeit aus. Der Engpass ist das Erkennen und Verarbeiten der Wörter.','Rayner u. a. 2016','https://www.psychologicalscience.org/publications/speed_reading.html'],
+['c3','Schadet eher','Inneres Mitsprechen abstellen','Die innere Stimme unterstützt das Verstehen. Wer sie unterdrückt, versteht schwierige Texte schlechter.','Rayner u. a. 2016','https://www.psychologicalscience.org/publications/speed_reading.html']
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cnt=s=>s.trim().split(/\s+/).length;
+const words=t=>cnt(t.title)+t.sections.reduce((n,s)=>n+cnt(s.h)+s.p.reduce((m,p)=>m+cnt(p),0),0);
+const wrap=s=>s.trim().split(/\s+/).map(w=>'<span class="w">'+esc(w)+'</span>').join(' ');
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const clampW=v=>Math.min(700,Math.max(100,Math.round(v/10)*10));
+const LABEL={test:'Lesetest',train:'Training',skim:'Überfliegen'};
+const HASH={test:'test',train:'training',skim:'ueberfliegen'};
+const sheet=$('#sheet'),ctrl=$('#ctrl'),meter=$('#meter'),prog=$('#prog'),ttl=$('#ttl'),pmain=$('#pmain'),resEl=$('#res');
+
+let hist=LS.get('lt-hist',[]);
+const S={mode:'test',phase:'ready',sel:LS.get('lt-sel',1),target:LS.get('lt-target',0),lines:[],ws:[],i:0,run:false,t0:0,act:0,tm:0,iv:0,lim:0};
+
+const txt=()=>S.mode==='test'?T[0]:T[S.sel];
+function stop(){clearTimeout(S.tm);clearInterval(S.iv);S.run=false}
+
+function textHTML(t){return '<div class="txt"><div class="mk" hidden></div><h2>'+wrap(t.title)+'</h2>'+t.sections.map(s=>'<h3>'+wrap(s.h)+'</h3>'+s.p.map(p=>'<p>'+wrap(p)+'</p>').join('')).join('')+'</div>'}
+
+function setMode(m){
+  stop();S.mode=m;S.phase='ready';
+  document.querySelectorAll('.tabs a[data-m]').forEach(a=>{if(a.dataset.m===m)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  resEl.innerHTML='';renderPanel();ready();
+}
+
+function renderPanel(){
+  const t=txt(),n=words(t);
+  const opts=T.slice(1).map((x,k)=>'<option value="'+(k+1)+'"'+(k+1===S.sel?' selected':'')+'>'+esc(x.title)+'</option>').join('');
+  if(S.mode==='test'){
+    pmain.innerHTML='<h2>Lesetest</h2><p>Lies den Text so, wie du normalerweise einen Sachtext liest: zügig, aber so, dass du ihn verstehst. Danach folgen vier Fragen, ohne Zurückblättern.</p><p class="small">Gemessen werden Tempo in Wörtern pro Minute und Verständnis. Tempo mal Verständnis ergibt dein effektives Lesetempo. Der Text hat '+n+' Wörter.</p>';
+  }else if(S.mode==='train'){
+    if(!S.target)S.target=baseTarget();
+    pmain.innerHTML='<h2>Geführtes Training</h2><label class="f" for="wpm"><span class="row"><span>Zieltempo</span><b id="wpmv" style="font-variant-numeric:tabular-nums">'+S.target+' WpM</b></span><input type="range" id="wpm" min="100" max="700" step="10" value="'+S.target+'"></label><label class="f" for="sel">Text<select id="sel">'+opts+'</select></label><p>Der Textmarker gibt das Tempo vor. Bleib dran, aber nicht um jeden Preis: Wenn du etwas nicht verstanden hast, spring eine Zeile zurück. Rücksprünge gehören zum Verstehen.</p><p class="small"><kbd>Leertaste</kbd> Pause &nbsp; <kbd>←</kbd> Zeile zurück. Am Ende kommen vier Fragen; danach passt sich das Zieltempo an.</p>';
+    $('#wpm').addEventListener('input',e=>{S.target=+e.target.value;$('#wpmv').textContent=S.target+' WpM';LS.set('lt-target',S.target);meterIdle()});
+  }else{
+    S.lim=Math.max(20,Math.round(n/600*60));
+    pmain.innerHTML='<h2>Überfliegen üben</h2><label class="f" for="sel">Text<select id="sel">'+opts+'</select></label><p>Du hast nur '+S.lim+' Sekunden: zu wenig zum Lesen, genug für einen Überblick. So gehst du vor:</p><ol><li>Titel und Zwischenüberschriften lesen</li><li>Den ersten Satz jedes Absatzes lesen</li><li>Nach Namen, Zahlen und Fachbegriffen scannen</li></ol><p class="small">Danach zwei Fragen zum Kern des Textes. Überfliegen ersetzt das Lesen nicht, es zeigt dir, was sich genauer zu lesen lohnt.</p>';
+  }
+  const sel=$('#sel');
+  if(sel)sel.addEventListener('change',e=>{S.sel=+e.target.value;LS.set('lt-sel',S.sel);stop();S.phase='ready';resEl.innerHTML='';renderPanel();ready()});
+}
+
+function baseTarget(){
+  const last=[...hist].reverse().find(h=>h.m==='test');
+  return last?clampW(last.c>=.75?last.w*1.15:last.w):250;
+}
+
+function meterIdle(){
+  const n=words(txt());
+  meter.textContent=S.mode==='train'?n+' Wörter · Ziel '+S.target+' WpM · ca. '+fmt(n/S.target*60):S.mode==='skim'?n+' Wörter · '+S.lim+' Sekunden':n+' Wörter · Zeit 0:00';
+}
+
+function ready(){
+  const t=txt();S.phase='ready';
+  ttl.innerHTML='<b>'+esc(t.title)+'</b>';
+  prog.style.width='0';
+  sheet.innerHTML=textHTML(t);sheet.scrollTop=0;
+  const veil=S.mode!=='train';
+  sheet.classList.toggle('veil',veil);
+  if(veil)sheet.insertAdjacentHTML('beforeend','<div class="cover"><div><b>'+(S.mode==='test'?'Der Text ist noch verdeckt':'Gleich läuft die Uhr')+'</b>'+(S.mode==='test'?'Mit „Start“ wird er sichtbar und die Zeit läuft. Wenn du fertig bist, drück „Fertig gelesen“.':'Mit „Start“ siehst du den Text für '+S.lim+' Sekunden. Danach wird er wieder verdeckt.')+'</div></div>');
+  meterIdle();
+  ctrl.innerHTML='<button class="btn" id="go" type="button">Start</button>';
+  $('#go').onclick=start;
+}
+
+function start(){
+  S.phase='reading';sheet.classList.remove('veil');const c=sheet.querySelector('.cover');if(c)c.remove();
+  sheet.focus({preventScroll:true});
+  const n=words(txt());
+  if(S.mode==='test'){
+    S.t0=performance.now();
+    S.iv=setInterval(()=>{meter.textContent=n+' Wörter · Zeit '+fmt((performance.now()-S.t0)/1000)},250);
+    ctrl.innerHTML='<button class="btn" id="done" type="button">Fertig gelesen</button>';
+    $('#done').onclick=()=>{stop();S.secs=(performance.now()-S.t0)/1000;quiz(txt().q)};
+  }else if(S.mode==='skim'){
+    S.t0=performance.now();
+    S.iv=setInterval(()=>{const e=(performance.now()-S.t0)/1000;meter.textContent='Noch '+fmt(S.lim-e);prog.style.width=Math.min(100,e/S.lim*100)+'%';if(e>=S.lim){stop();S.secs=S.lim;quiz(txt().g)}},200);
+    ctrl.innerHTML='<button class="btn alt" id="done" type="button">Überblick reicht mir</button>';
+    $('#done').onclick=()=>{stop();S.secs=(performance.now()-S.t0)/1000;quiz(txt().g)};
+  }else{
+    lines();S.i=0;S.act=0;S.t0=performance.now();S.run=true;
+    ctrl.innerHTML='<button class="btn" id="pause" type="button">Pause</button><button class="btn alt" id="back" type="button">Zeile zurück</button><button class="btn alt" id="done" type="button">Fertig</button>';
+    $('#pause').onclick=togglePause;$('#back').onclick=back;
+    $('#done').onclick=finishTrain;
+    step();
+  }
+}
+
+function lines(){
+  const ws=[...sheet.querySelectorAll('.txt .w')];const L=[];let cur=null;
+  ws.forEach((w,k)=>{const top=w.offsetTop;if(!cur||Math.abs(top-cur.top)>6){cur={top,h:w.offsetHeight,n:0,first:k};L.push(cur)}cur.n++;cur.h=Math.max(cur.h,w.offsetHeight)});
+  S.lines=L;S.ws=ws;
+}
+
+function show(){
+  const L=S.lines[S.i];if(!L)return;
+  const mk=sheet.querySelector('.mk');mk.hidden=false;mk.style.top=(L.top-3)+'px';mk.style.height=(L.h+6)+'px';
+  S.ws.forEach((w,k)=>w.classList.toggle('past',k<L.first));
+  const y=L.top+sheet.querySelector('.txt').offsetTop;
+  if(y-sheet.scrollTop>sheet.clientHeight*.55||y<sheet.scrollTop)sheet.scrollTo({top:y-sheet.clientHeight*.3,behavior:reduce?'auto':'smooth'});
+  meter.textContent='Ziel '+S.target+' WpM · Zeile '+(S.i+1)+' von '+S.lines.length;
+  prog.style.width=(S.i/S.lines.length*100)+'%';
+}
+
+function step(){
+  if(!S.run)return;show();
+  const ms=Math.max(250,S.lines[S.i].n/S.target*60000);
+  S.tm=setTimeout(()=>{S.i++;if(S.i>=S.lines.length)finishTrain();else step()},ms);
+}
+
+function togglePause(){
+  if(S.phase!=='reading'||S.mode!=='train')return;
+  if(S.run){clearTimeout(S.tm);S.run=false;S.act+=performance.now()-S.t0;$('#pause').textContent='Weiter'}
+  else{S.t0=performance.now();S.run=true;$('#pause').textContent='Pause';step()}
+}
+function back(){
+  if(S.phase!=='reading'||S.mode!=='train')return;
+  clearTimeout(S.tm);S.i=Math.max(0,S.i-1);if(S.run)step();else show();
+}
+function finishTrain(){
+  if(S.run)S.act+=performance.now()-S.t0;stop();S.secs=S.act/1000;
+  S.nw=S.lines.slice(0,Math.min(S.i+1,S.lines.length)).reduce((a,l)=>a+l.n,0);
+  prog.style.width='100%';quiz(txt().q);
+}
+
+function order(q){let h=0;for(const ch of q.q)h=(h*31+ch.charCodeAt(0))>>>0;const o=q.a.map((a,i)=>i);for(let i=o.length-1;i>0;i--){h=(h*16807)%2147483647;const j=h%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o}
+
+function quiz(qs){
+  S.phase='quiz';sheet.classList.remove('veil');
+  sheet.innerHTML='<form class="quiz" id="qf"><h2>Fragen zum Text</h2><p class="small" style="margin:0 0 18px">Ohne Zurückblättern. Wenn du raten musst, rate.</p>'+qs.map((q,k)=>'<fieldset><legend>'+(k+1)+'. '+esc(q.q)+'</legend>'+order(q).map(i=>'<label class="opt"><input type="radio" name="q'+k+'" value="'+i+'" id="q'+k+'o'+i+'"><span>'+esc(q.a[i])+'</span></label>').join('')+'</fieldset>').join('')+'</form>';
+  sheet.scrollTop=0;meter.textContent=qs.length+' Fragen';
+  ctrl.innerHTML='<button class="btn" id="eval" type="button">Auswerten</button>';
+  $('#eval').onclick=()=>grade(qs);
+  $('#qf').addEventListener('submit',e=>e.preventDefault());
+}
+
+function grade(qs){
+  let ok=0;
+  qs.forEach((q,k)=>{const v=sheet.querySelector('input[name=q'+k+']:checked');
+    sheet.querySelectorAll('input[name=q'+k+']').forEach(inp=>{inp.disabled=true;const lab=inp.closest('.opt');if(+inp.value===q.c)lab.classList.add('ok');else if(inp.checked)lab.classList.add('bad')});
+    if(v&&+v.value===q.c)ok++});
+  const c=ok/qs.length,n=S.mode==='train'&&S.nw?S.nw:words(txt()),w=Math.round(n/(Math.max(S.secs,1)/60));
+  const e={d:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}),m:S.mode,w,c,x:txt().title};
+  hist.push(e);hist=hist.slice(-40);LS.set('lt-hist',hist);
+  S.phase='done';result(e,ok,qs.length);renderHist();
+}
+
+function result(e,ok,tot){
+  let msg='',next='';
+  if(e.m==='test'&&e.w>900){
+    msg='Über 900 Wörter pro Minute sind beim echten Lesen kaum möglich. Wiederhole den Test im normalen Tempo, damit das Training passend startet.';
+    next='<button class="btn" id="n2" type="button">Test wiederholen</button><button class="btn alt" id="n1" type="button">Trotzdem zum Training</button>';
+  }else if(e.m==='test'){
+    S.target=clampW(e.c>=.75?e.w*1.15:e.w);LS.set('lt-target',S.target);
+    msg=e.c>=.75?'Gutes Verständnis. Im Training startest du bei '+S.target+' WpM, etwa 15 % über deinem Tempo.':'Verständnis unter 75 %. Trainiere zuerst in deinem jetzigen Tempo ('+S.target+' WpM) und achte aufs Verstehen.';
+    next='<button class="btn" id="n1" type="button">Zum Training</button><button class="btn alt" id="n2" type="button">Test wiederholen</button>';
+  }else if(e.m==='train'){
+    const old=S.target;
+    S.target=clampW(e.c>=.75?old*1.08:e.c>=.5?old:old*.9);LS.set('lt-target',S.target);
+    msg=e.c>=.75?'Verstanden. Nächstes Zieltempo: '+S.target+' WpM (+8 %).':e.c>=.5?'Teilweise verstanden. Bleib bei '+S.target+' WpM, bis du 3 von 4 Fragen schaffst.':'Zu schnell fürs Verstehen. Nächstes Zieltempo: '+S.target+' WpM (−10 %).';
+    next='<button class="btn" id="n1" type="button">Nächster Text</button><button class="btn alt" id="n2" type="button">Gleicher Text nochmal</button>';
+  }else{
+    msg=e.c>=.5?'Den Kern hast du erfasst. Details liest du danach gezielt nach.':'Probier die Reihenfolge: Überschriften, dann erste Sätze, dann Schlüsselwörter.';
+    next='<button class="btn" id="n1" type="button">Nächster Text</button><button class="btn alt" id="n2" type="button">Nochmal</button>';
+  }
+  const eff=Math.round(e.w*e.c),pos=v=>Math.min(100,v/800*100);
+  const sk=e.m==='skim';
+  resEl.innerHTML='<div style="border-top:1px solid var(--line);padding-top:16px"><div class="row"><span><span class="big">'+(sk?Math.round(e.c*100)+' %':e.w)+'</span> <span class="small">'+(sk?'vom Kern erfasst':'Wörter pro Minute')+'</span></span></div>'
+   +'<div class="kv" style="margin-top:10px"><span>'+(sk?'Kernfragen':'Verständnis')+'</span><b>'+ok+' von '+tot+(sk?'':' ('+Math.round(e.c*100)+' %)')+'</b>'+(sk?'<span>Zeit genutzt</span><b>'+fmt(S.secs)+' von '+fmt(S.lim)+'</b>':'<span>Effektives Tempo</span><b>'+eff+' WpM</b>')+(e.m==='train'?'<span>Aktive Lesezeit</span><b>'+fmt(S.secs)+'</b>':'')+'</div>'
+   +(sk?'':'<div class="scale" aria-hidden="true"><div class="z" style="left:'+pos(200)+'%;width:'+(pos(300)-pos(200))+'%"></div><div class="s" style="left:'+pos(500)+'%"></div><div class="me" style="left:'+pos(e.w)+'%"></div><span class="lb" style="left:'+Math.min(95,Math.max(5,pos(e.w)))+'%">du</span></div>'
+   +'<div class="legend"><span>0</span><span>blau: typisch 200–300</span><span>schraffiert: ab 500, Verständnis leidet meist</span><span>800</span></div>')+'</div>'
+   +'<p class="note">'+esc(msg)+'</p><div style="display:flex;flex-wrap:wrap;gap:10px">'+next+'</div>'
+   +'<p class="small">Zum Vergleich: Erwachsene lesen englische Sachtexte im Schnitt mit 238 Wörtern pro Minute (Brysbaert 2019). Deutsche Wörter sind länger, die Werte liegen daher oft etwas darunter.</p>';
+  ctrl.innerHTML='';
+  $('#n1').onclick=()=>{if(e.m==='test')location.hash='training';else{S.sel=S.sel%(T.length-1)+1;LS.set('lt-sel',S.sel);resEl.innerHTML='';renderPanel();ready()}};
+  $('#n2').onclick=()=>{resEl.innerHTML='';renderPanel();ready()};
+  if(e.m==='train'){const r=$('#wpm');if(r){r.value=S.target;$('#wpmv').textContent=S.target+' WpM'}}
+}
+
+function renderHist(){
+  const real=hist.length>0;
+  const rows=real?hist.slice(-8).reverse():[{d:'03.12.',m:'train',w:262,c:1},{d:'02.12.',m:'train',w:270,c:.5},{d:'01.12.',m:'skim',w:540,c:.5},{d:'30.11.',m:'train',w:250,c:.75},{d:'29.11.',m:'test',w:218,c:.75}];
+  const mx=Math.max(...rows.filter(r=>r.m!=='skim').map(r=>Math.min(900,r.w)*r.c),1);
+  $('#hist').innerHTML=rows.map(r=>{const sk=r.m==='skim',v=Math.min(900,r.w)*r.c;return '<div class="hr"><span class="m">'+esc(r.d)+'</span><span>'+esc(LABEL[r.m]||'')+'</span><span class="b"><i style="width:'+(sk?0:Math.min(100,v/mx*100))+'%"></i></span><span>'+(sk?'Kern '+Math.round(r.c*100)+' %':Math.round(r.w*r.c))+'</span></div>'}).join('');
+  $('#histnote').textContent=real?'Effektives Tempo = Wörter pro Minute × Anteil richtiger Antworten. Beim Überfliegen zählt nur, wie viel vom Kern du erfasst hast.':'Beispielverlauf. Er wird nach deiner ersten Runde durch deine Werte ersetzt.';
+}
+
+$('#ev').innerHTML=EV.map(e=>'<div class="it"><span class="chip '+e[0]+'">'+esc(e[1])+'</span><div><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><a href="'+esc(e[5])+'" target="_blank" rel="noopener">'+esc(e[4])+'</a></div></div>').join('');
+
+$('#clear').onclick=()=>{hist=[];LS.set('lt-hist',hist);renderHist()};
+
+document.addEventListener('keydown',e=>{
+  if(S.mode!=='train'||S.phase!=='reading')return;
+  const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='button'&&e.key===' ')return;
+  if(e.key===' '){e.preventDefault();togglePause()}
+  if(e.key==='ArrowLeft'){e.preventDefault();back()}
+});
+
+const ro=new ResizeObserver(()=>{if(S.mode==='train'&&S.phase==='reading'&&S.lines.length){const f=S.lines[S.i]?.first||0;lines();S.i=Math.max(0,S.lines.findIndex((l,k)=>k===S.lines.length-1||S.lines[k+1].first>f));show()}});
+ro.observe(sheet);
+
+function route(){
+  const h=location.hash.slice(1);
+  const m=Object.keys(HASH).find(k=>HASH[k]===h);
+  if(m&&m!==S.mode)setMode(m);
+  else if(!m&&h!=='wissen'&&S.phase==='ready'&&!sheet.innerHTML)setMode('test');
+}
+addEventListener('hashchange',route);
+const h0=location.hash.slice(1);
+setMode(Object.keys(HASH).find(k=>HASH[k]===h0)||'test');
+renderHist();
+}
+</script>
+</body>
+</html>

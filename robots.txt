@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://konstantinwendel.de/sitemap.xml

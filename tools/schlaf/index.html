@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besser schlafen: Schlafplan, Strategien und Schlaftagebuch nach Protocols und Outlive</title>
+<meta name="description" content="Belegte Strategien für besseren Schlaf, angelehnt an Andrew Hubermans „Protocols“ und Peter Attias „Outlive“: persönlicher Tagesplan von Morgenlicht bis Schlafenszeit, Schlaf-Check, Tagebuch und Hilfe bei Schlaflosigkeit. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/schlaf/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE calm, evidence first, no gadgets needed
+   IDEA your day as a timeline that ends in good sleep: light in the morning, coffee cut-off, dim evening, cool bed
+   PICTURE a horizontal sun-to-moon timeline with markers; a diary bar chart of nights
+   COLOUR ultramarine desk turning to night blue, highlighter yellow for daylight, soft blue for night
+   TYPE system serif for headings, system sans tabular for times
+   LAYOUT tabs Mein Schlafplan / Strategien / Schlaf-Check / Tagebuch / Nicht einschlafen */
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 16px}
+.tl{list-style:none;padding:0;margin:18px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:68px;top:8px;bottom:8px;width:3px;background:linear-gradient(#ffe94d,#ffe94d 45%,#1d2bd8 70%,#141a6e)}
+.tl li{display:grid;grid-template-columns:56px 28px minmax(0,1fr);gap:0 0;align-items:start;padding:6px 0}
+.tl .tm{font:700 16px var(--sans);font-variant-numeric:tabular-nums;text-align:right;padding-top:2px}
+.tl .dt{width:16px;height:16px;border-radius:50%;margin:4px 0 0 4px;background:var(--paper);border:3px solid var(--ink);position:relative;z-index:1}
+.tl li.day .dt{background:#ffe94d}
+.tl li.night .dt{background:#1d2bd8;border-color:#1d2bd8}
+.tl b{font:700 17px var(--serif);display:block}
+.tl span.d{font-size:14.5px;color:var(--mute)}
+.tl .ev{margin-left:4px}
+.card h3{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.src2{font:600 12px var(--sans);color:var(--mute);letter-spacing:.03em}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.yn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.yn .b{display:flex;gap:4px}
+.yn .b button{min-width:56px;height:40px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.yn .b button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.big{font:700 54px/1 var(--serif)}
+.chart{display:flex;align-items:flex-end;gap:4px;height:160px;border-bottom:1.5px solid var(--ink);position:relative;margin-top:8px}
+.chart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%}
+.chart .c i{display:block;width:100%;background:#1d2bd8;border-radius:3px 3px 0 0}
+.chart .c i.q1,.chart .c i.q2{background:#8b94f0}
+.chart .c small{font-size:11px;color:var(--mute)}
+.chart .goal{position:absolute;left:0;right:0;border-top:2px dashed #e0b400}
+.chart .goal span{position:absolute;right:0;top:-18px;font-size:11.5px;color:var(--mute);background:var(--paper);padding:0 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stats .card b{font:700 30px var(--serif);display:block}
+.nsdr{font:700 clamp(21px,3vw,28px)/1.4 var(--serif);min-height:3em;text-wrap:balance}
+@media(max-width:560px){.tl::before{left:52px}.tl li{grid-template-columns:44px 24px minmax(0,1fr)}.tl .tm{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Besser schlafen</h1>
+  <p class="lead">Guter Schlaf beginnt am Morgen. Hier bekommst du einen persönlichen Tagesplan von der Aufwachzeit bis ins Bett, angelehnt an Andrew Hubermans „Protocols“ und Peter Attias „Outlive“, ergänzt um den Stand der Schlafforschung.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="plan">Mein Schlafplan</button>
+      <button type="button" role="tab" data-t="strat">Strategien</button>
+      <button type="button" role="tab" data-t="check">Schlaf-Check</button>
+      <button type="button" role="tab" data-t="log">Tagebuch</button>
+      <button type="button" role="tab" data-t="wach">Wenn du wach liegst</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Einordnung</h2>
+  <div class="sci">
+    <div><h3>Zwei Bücher, eine Linie</h3><p>Huberman setzt auf Licht, Temperatur und Timing, Attia auf Schlaf als Grundpfeiler für ein langes, gesundes Leben. Beide sagen: erst die Gewohnheiten, dann Hilfsmittel.</p><small>Huberman, Protocols (2025); Attia &amp; Gifford, Outlive (2023)</small></div>
+    <div><h3>Erste Wahl bei Schlaflosigkeit <span class="ev g">gut belegt</span></h3><p>Bei anhaltenden Schlafproblemen ist die kognitive Verhaltenstherapie für Insomnie (KVT-I) die empfohlene erste Behandlung, noch vor Schlafmitteln. Es gibt sie auch als Online-Programm auf Rezept.</p><small>Leitlinie Insomnie der DGSM (2017, aktualisiert); van Straten u. a. (2018)</small></div>
+    <div><h3>Schnarchen ernst nehmen</h3><p>Lautes Schnarchen mit Atemaussetzern und starker Tagesmüdigkeit kann auf eine Schlafapnoe hindeuten. Das lässt sich gut behandeln. Sprich mit deiner Hausarztpraxis.</p><small>Attia &amp; Gifford (2023); Benjafield u. a. (2019)</small></div>
+    <div><h3>Kein Perfektionismus</h3><p>Wer seinen Schlaf zu genau überwacht, schläft manchmal schlechter. Tracker sind Hinweise, keine Noten.</p><small>Baron u. a. (2017), „Orthosomnie“</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser. Kein Ersatz für ärztlichen Rat.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+/* Strategien: [Titel, Beleg, Text, Quelle, Buch h/a/b, Thema] */
+const ST=[
+ ['Feste Aufstehzeit, auch am Wochenende','g','Die wichtigste Regel für deine innere Uhr. Wer jeden Tag zur gleichen Zeit aufsteht, schläft abends leichter ein. Eine Stunde Abweichung ist okay.','Phillips u. a. (2017); Windred u. a. (2024)','b','rhythmus'],
+ ['Morgens raus ins Tageslicht','s','In der ersten Stunde nach dem Aufwachen 5 bis 10 Minuten nach draußen, bei Bewölkung 15 bis 30. Ohne Sonnenbrille, nicht direkt in die Sonne schauen. Das stellt die innere Uhr.','Wright u. a. (2013); Huberman, Protocols','h','licht'],
+ ['Abends wenig, nachts kein helles Licht','s','Ab etwa zwei Stunden vor dem Schlafen nur gedimmtes, warmes Licht, am besten von unten statt von der Decke. Helles Licht zwischen 22 und 4 Uhr verschiebt die innere Uhr.','Gooley u. a. (2011); Huberman, Protocols','h','licht'],
+ ['Koffein früh beenden','g','Koffein wirkt viele Stunden nach. In einer Studie kostete Kaffee sechs Stunden vor dem Schlafen noch eine Stunde Schlaf. Huberman rät zu 8 bis 10 Stunden Abstand.','Drake u. a. (2013); Gardiner u. a. (2023)','b','stoffe'],
+ ['Kein Alkohol am Abend','g','Alkohol macht müde, zerstört aber den Tiefschlaf und den REM-Schlaf in der zweiten Nachthälfte. Attia rät: wenn überhaupt, dann früh und wenig.','Ebrahim u. a. (2013); Attia, Outlive','b','stoffe'],
+ ['Kühles, dunkles, ruhiges Schlafzimmer','s','Zum Einschlafen muss die Körpertemperatur sinken. Ideal sind etwa 16 bis 19 Grad, Verdunkelung und Ruhe, notfalls Schlafmaske und Ohrstöpsel.','Okamoto-Mizuno &amp; Mizuno (2012); Attia, Outlive','b','umgebung'],
+ ['Warm duschen oder baden, 1 bis 2 Stunden vorher','s','Klingt paradox, hilft aber: Die Wärme weitet die Gefäße, danach kühlt der Körper schneller ab. Man schläft im Schnitt etwa zehn Minuten schneller ein.','Haghayegh u. a. (2019), Meta-Analyse','h','umgebung'],
+ ['Letzte große Mahlzeit 2 bis 3 Stunden vorher','s','Ein voller Magen und hoher Blutzucker stören den Schlaf. Attia empfiehlt mindestens drei Stunden Abstand.','Chung u. a. (2020); Attia, Outlive','a','stoffe'],
+ ['Regelmäßig bewegen','g','Wer sich tagsüber bewegt, schläft tiefer und schneller ein. Intensives Training lieber nicht in der letzten Stunde vor dem Schlafen.','Kredlow u. a. (2015), Meta-Analyse; Stutz u. a. (2019)','b','tag'],
+ ['Bildschirme eine Stunde vorher weg','s','Weniger wegen des blauen Lichts, mehr weil Nachrichten, Serien und Social Media wach halten. Mach eine feste „Landebahn“ ohne Bildschirm.','Hale u. a. (2019); Attia, Outlive','a','abend'],
+ ['Nickerchen kurz und früh','s','Höchstens 20 bis 30 Minuten und vor 15 Uhr, sonst fehlt abends der Schlafdruck. Huberman nutzt alternativ NSDR, eine geführte Tiefenentspannung.','Dutheil u. a. (2021); Huberman, Protocols','h','tag'],
+ ['Bett nur zum Schlafen','g','Wer lange wach im Bett liegt, verknüpft das Bett mit Wachsein. Nach etwa 20 Minuten aufstehen, im Dämmerlicht etwas Ruhiges tun, erst müde zurück. Ein Kern der KVT-I.','Bootzin (1972); Leitlinie Insomnie','b','wach'],
+ ['7 bis 9 Stunden einplanen','g','Erwachsene brauchen meist 7 bis 9 Stunden. Attia sieht dauerhaft weniger als 7 als Risiko für Herz, Stoffwechsel und Gehirn.','Watson u. a. (2015); Attia, Outlive','a','rhythmus'],
+ ['Sorgen vor dem Schlafen aufschreiben','s','Fünf Minuten To-do-Liste für morgen vor dem Schlafen halfen in einer Studie, schneller einzuschlafen.','Scullin u. a. (2018)','p','abend']
+];
+const BK={h:'Huberman',a:'Attia',b:'Huberman und Attia',p:'Forschung'};
+const TH={alle:'Alle',licht:'Licht',rhythmus:'Rhythmus',stoffe:'Koffein, Alkohol, Essen',umgebung:'Schlafzimmer',abend:'Abend',tag:'Tagsüber',wach:'Wach liegen'};
+const EVL={g:'gut belegt',s:'Studien',p:'Praxis'};
+const CK=[['Ich stehe jeden Tag ungefähr zur gleichen Zeit auf (± 1 Stunde).',1],['Ich bin morgens in der ersten Stunde draußen im Tageslicht.',1],['Ich trinke nach 14 Uhr keinen Kaffee, schwarzen Tee oder Energydrink.',1],['Ich trinke abends keinen Alkohol.',1],['Mein Schlafzimmer ist kühl, dunkel und ruhig.',1],['Ich schaue in der letzten Stunde vor dem Schlafen nicht aufs Handy.',1],['Ich bewege mich an den meisten Tagen mindestens 30 Minuten.',1],['Ich esse meist zwei bis drei Stunden vor dem Schlafen nichts Großes mehr.',1],['Ich gebe mir 7 bis 9 Stunden Zeit im Bett.',1],['Ich schlafe meist innerhalb von 30 Minuten ein.',1]];
+const AP=['Ich schnarche laut, oder andere sagen das.','Jemand hat Atemaussetzer bei mir im Schlaf bemerkt.','Ich bin tagsüber oft so müde, dass ich ungewollt einschlafe.','Ich habe Bluthochdruck.'];
+let S=Object.assign({wake:'07:00',need:8,chrono:'mid',ck:{},ap:{},log:[],th:'alle'},LS.get('schlaf',{}));
+const save=()=>LS.set('schlaf',S);
+const stage=$('#stage');let show;
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+
+/* ---------- Plan ---------- */
+function vPlan(){
+  stage.innerHTML='<h2>Dein persönlicher Schlafplan</h2><p class="intro">Gib deine Aufstehzeit ein. Daraus berechnet das Werkzeug deinen Tag: wann Licht, wann der letzte Kaffee, wann das Licht runter und wann ins Bett.</p>'
+   +'<div class="inp"><div><label class="f" for="wk">Aufstehzeit</label><input type="time" id="wk" value="'+S.wake+'"></div><div><label class="f" for="nd">Gewünschter Schlaf</label><select id="nd">'+[7,7.5,8,8.5,9].map(v=>'<option value="'+v+'"'+(S.need==v?' selected':'')+'>'+String(v).replace('.',',')+' Stunden</option>').join('')+'</select></div><div><label class="f" for="ch">Typ</label><select id="ch"><option value="early"'+(S.chrono==='early'?' selected':'')+'>Eher Frühaufsteher</option><option value="mid"'+(S.chrono==='mid'?' selected':'')+'>Dazwischen</option><option value="late"'+(S.chrono==='late'?' selected':'')+'>Eher Nachteule</option></select></div></div>'
+   +'<ol class="tl" id="tl"></ol><div class="row" style="margin-top:16px"><button type="button" class="btn" id="cp">Plan kopieren</button><button type="button" class="btn alt" id="pr">Drucken</button></div>'
+   +'<p class="note">Die Uhrzeiten sind Richtwerte. Die Einschlafzeit enthält 15 Minuten zum Einschlafen. Huberman empfiehlt zusätzlich, Koffein erst 90 bis 120 Minuten nach dem Aufwachen zu trinken; dafür gibt es bisher kaum Belege, schaden tut es aber nicht.</p>';
+  const draw=()=>{
+    const w=toMin(S.wake),bed=w-S.need*60-15+1440,late=S.chrono==='late'?30:S.chrono==='early'?-15:0;
+    const L=[[w,'day','Aufstehen','Jeden Tag zur gleichen Zeit, auch am Wochenende.','g'],
+     [w+15,'day','Raus ins Tageslicht','5 bis 10 Minuten bei Sonne, 15 bis 30 bei Wolken. Gern mit Spaziergang.','s'],
+     [w+90,'day','Erster Kaffee (optional)','Wenn du Koffein trinkst: nicht unbedingt gleich nach dem Aufstehen.','w'],
+     [Math.min(w+7*60,bed-9*60),'day','Letzter Kaffee','Danach koffeinfrei, auch kein schwarzer Tee, keine Cola, kein Energydrink.','g'],
+     [w+6*60+late,'day','Bewegung','Ideal am Vormittag oder Nachmittag. Intensives Training nicht in der letzten Stunde vor dem Bett.','g'],
+     [Math.min(w+8*60,bed-5*60),'day','Nickerchen spätestens jetzt','Wenn überhaupt: höchstens 20 bis 30 Minuten.','s'],
+     [bed-4*60,'eve','Kein Alkohol mehr','Am besten ganz weglassen. Alkohol raubt Tiefschlaf.','g'],
+     [bed-3*60,'eve','Letzte große Mahlzeit','Danach höchstens noch eine Kleinigkeit.','s'],
+     [bed-2*60,'eve','Licht dimmen','Deckenlicht aus, warme Lampen tief im Raum.','s'],
+     [bed-90,'eve','Warm duschen oder baden','10 Minuten genügen. Danach kühlt der Körper ab.','s'],
+     [bed-60,'eve','Bildschirme weg','Lesen, Dehnen, Tagebuch, Sorgen für morgen aufschreiben.','s'],
+     [bed-15,'night','Ins Bett','Zimmer kühl (16 bis 19 °C), dunkel, ruhig.','s'],
+     [bed,'night','Einschlafen','Nicht nach 20 Minuten noch wach? Kurz aufstehen.','g']];
+    L.sort((a,b)=>((a[0]-w+1440)%1440)-((b[0]-w+1440)%1440));
+    $('#tl').innerHTML=L.map(x=>'<li class="'+x[1]+'"><span class="tm">'+fmt(x[0])+'</span><span class="dt"></span><span><b>'+x[2]+(x[4]?' <span class="ev '+(x[4]==='p'?'':x[4])+'">'+(x[4]==='w'?'wenig belegt':EVL[x[4]])+'</span>':'')+'</b><span class="d">'+x[3]+'</span></span></li>').join('');
+    draw.txt='Mein Schlafplan\n'+L.map(x=>fmt(x[0])+'  '+x[2]).join('\n');
+  };
+  $('#wk').onchange=e=>{S.wake=e.target.value||'07:00';save();draw()};
+  $('#nd').onchange=e=>{S.need=+e.target.value;save();draw()};
+  $('#ch').onchange=e=>{S.chrono=e.target.value;save();draw()};
+  $('#cp').onclick=()=>copyText(draw.txt);$('#pr').onclick=()=>print();
+  draw();
+}
+
+/* ---------- Strategien ---------- */
+function vStrat(){
+  const L=ST.filter(s=>S.th==='alle'||s[5]===S.th);
+  stage.innerHTML='<h2>14 Strategien für besseren Schlaf</h2><p class="intro">Jeweils mit Beleg und mit Hinweis, aus welchem Buch der Tipp stammt. Fang mit den gut belegten an.</p><div class="fl" role="group" aria-label="Thema">'+Object.entries(TH).map(([k,v])=>'<button type="button" class="chip" data-th="'+k+'" aria-pressed="'+(S.th===k)+'">'+v+'</button>').join('')+'</div>'
+   +'<div class="cards">'+L.map(s=>'<article class="card"><span class="src2">'+BK[s[4]].toUpperCase()+'</span><h3>'+s[0]+' <span class="ev '+(s[1]==='p'?'':s[1])+'">'+EVL[s[1]]+'</span></h3><p>'+s[2]+'</p><p class="src">'+s[3]+'</p></article>').join('')+'</div>'
+   +'<div class="box" style="margin-top:20px"><h3>Und Schlafmittel oder Supplements?</h3><p style="margin:4px 0">Huberman nennt Magnesium, Apigenin und Theanin, rät aber, erst die Gewohnheiten zu ändern. Die Belege für diese Mittel sind dünn. Melatonin hilft vor allem bei Jetlag. Mehr dazu unter <a href="/tools/supplements/">Supplements und Makros</a>.</p></div>';
+  stage.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.th=b.dataset.th;save();vStrat()});
+}
+
+/* ---------- Check ---------- */
+function vCheck(){
+  stage.innerHTML='<div class="split"><div><h2>Wie schlaffreundlich lebst du?</h2><p class="intro">Zehn Gewohnheiten, die laut Forschung und beiden Büchern am meisten bringen.</p>'
+   +CK.map((c,i)=>'<div class="yn"><span>'+c[0]+'</span><span class="b">'+['Ja','Nein'].map(v=>'<button type="button" data-c="'+i+'" data-v="'+v+'" aria-pressed="'+(S.ck[i]===v)+'">'+v+'</button>').join('')+'</span></div>').join('')
+   +'<h2 style="margin-top:28px">Warnzeichen für Schlafapnoe</h2>'+AP.map((c,i)=>'<div class="yn"><span>'+c+'</span><span class="b">'+['Ja','Nein'].map(v=>'<button type="button" data-a="'+i+'" data-v="'+v+'" aria-pressed="'+(S.ap[i]===v)+'">'+v+'</button>').join('')+'</span></div>').join('')
+   +'</div><div id="cr"></div></div>';
+  stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.ck[b.dataset.c]=b.dataset.v;save();vCheck()});
+  stage.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.ap[b.dataset.a]=b.dataset.v;save();vCheck()});
+  const done=CK.filter((c,i)=>S.ck[i]).length,yes=CK.filter((c,i)=>S.ck[i]==='Ja').length,no=CK.map((c,i)=>S.ck[i]==='Nein'?c[0]:null).filter(Boolean);
+  const apY=AP.filter((c,i)=>S.ap[i]==='Ja').length;
+  $('#cr').innerHTML='<div class="box" style="position:sticky;top:16px"><span class="big">'+yes+'</span> <span>von '+CK.length+' Gewohnheiten'+(done<CK.length?' ('+(CK.length-done)+' offen)':'')+'</span>'
+   +(no.length?'<h3 style="margin-top:14px">Hier steckt Potenzial</h3><ul style="margin:4px 0;padding-left:1.2em">'+no.slice(0,3).map(x=>'<li>Noch nicht: „'+x+'“</li>').join('')+'</ul><p class="note" style="margin:0">Nimm dir eine Sache für die nächsten zwei Wochen vor. Nicht alles auf einmal.</p>':done===CK.length?'<p>Stark. Deine Gewohnheiten sind sehr schlaffreundlich.</p>':'')
+   +(S.ck[9]==='Nein'?'<p class="note">Liegst du seit über drei Monaten an mindestens drei Nächten pro Woche lange wach? Dann sprich mit deiner Hausarztpraxis über KVT-I.</p>':'')
+   +(apY>=2?'<div class="warn" style="margin-top:12px"><b>Bitte abklären lassen:</b> Mehrere Warnzeichen für eine Schlafapnoe. Sie ist häufig, oft unerkannt und gut behandelbar.</div>':'')+'</div>';
+}
+
+/* ---------- Tagebuch ---------- */
+function vLog(){
+  const today=dkey();
+  stage.innerHTML='<div class="split"><div><h2>Schlaftagebuch</h2><p class="intro">Trag morgens kurz ein, wie du geschlafen hast. Nach zwei Wochen siehst du Muster, etwa ob späte Bildschirmzeit oder Alkohol einen Unterschied machen.</p>'
+   +'<label class="f" for="ld">Nacht zum</label><input type="date" id="ld" value="'+today+'">'
+   +'<div class="inp"><div><label class="f" for="lb">Ins Bett</label><input type="time" id="lb" value="23:00"></div><div><label class="f" for="lw">Aufgestanden</label><input type="time" id="lw" value="'+S.wake+'"></div><div><label class="f" for="ls">Einschlafdauer (Min.)</label><input type="number" id="ls" value="15" min="0" step="5"></div></div>'
+   +'<label class="f">Wie erholt fühlst du dich?</label><div class="chips" id="lq">'+[1,2,3,4,5].map(v=>'<button type="button" class="chip" data-q="'+v+'" aria-pressed="false">'+['sehr schlecht','schlecht','okay','gut','sehr gut'][v-1]+'</button>').join('')+'</div>'
+   +'<label class="f">Was war gestern?</label><div class="chips" id="lt">'+['Alkohol','Spät Kaffee','Spät gegessen','Sport','Bildschirm im Bett','Stress','Morgenlicht'].map(t=>'<button type="button" class="chip" data-t2="'+t+'" aria-pressed="false">'+t+'</button>').join('')+'</div>'
+   +'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="lsv">Eintragen</button></div></div><div id="lres"></div></div>';
+  let q=0,tags=[];
+  $$('#lq [data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;$$('#lq [data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $$('#lt [data-t2]').forEach(b=>b.onclick=()=>{const t=b.dataset.t2;tags=tags.includes(t)?tags.filter(x=>x!==t):[...tags,t];b.setAttribute('aria-pressed',tags.includes(t))});
+  $('#lsv').onclick=()=>{const d=$('#ld').value||today;const b=toMin($('#lb').value||'23:00'),w=toMin($('#lw').value||S.wake);const inBed=((w-b)+1440)%1440;const sl=Math.max(0,inBed-(+$('#ls').value||0));
+    S.log=S.log.filter(x=>x.d!==d);S.log.push({d,b:$('#lb').value,w:$('#lw').value,m:sl,q,t:tags});S.log.sort((a,c)=>a.d.localeCompare(c.d));S.log=S.log.slice(-90);save();toast('Eingetragen');vLog()};
+  res();
+}
+function res(){
+  const L=S.log.slice(-14),r=$('#lres');
+  if(!L.length){r.innerHTML='<p class="empty">Noch keine Nächte eingetragen.</p>';return}
+  const avg=L.reduce((s,x)=>s+x.m,0)/L.length,wt=L.map(x=>toMin(x.w)),mw=wt.reduce((a,b)=>a+b,0)/wt.length,sd=Math.sqrt(wt.reduce((s,x)=>s+(x-mw)**2,0)/wt.length);
+  const max=Math.max(600,...L.map(x=>x.m)),goal=S.need*60;
+  let tagInfo='';const tg={};S.log.forEach(x=>(x.t||[]).forEach(t=>{(tg[t]=tg[t]||[]).push(x.q)}));
+  const allQ=S.log.filter(x=>x.q).map(x=>x.q),mq=allQ.length?allQ.reduce((a,b)=>a+b,0)/allQ.length:0;
+  const diffs=Object.entries(tg).filter(([t,v])=>v.filter(Boolean).length>=2).map(([t,v])=>{const f=v.filter(Boolean);return[t,f.reduce((a,b)=>a+b,0)/f.length-mq]}).sort((a,b)=>a[1]-b[1]);
+  if(diffs.length&&Math.abs(diffs[0][1])>=.5)tagInfo='<p class="box">Nach Nächten mit <b>'+diffs[0][0]+'</b> fühlst du dich im Schnitt '+(diffs[0][1]<0?'schlechter':'besser')+' erholt ('+(diffs[0][1]>0?'+':'')+diffs[0][1].toFixed(1).replace('.',',')+' Punkte). Ein Muster, kein Beweis.</p>';
+  r.innerHTML='<div class="stats"><div class="card"><b>'+Math.floor(avg/60)+':'+String(Math.round(avg%60)).padStart(2,'0')+'</b>Ø Schlaf, letzte '+L.length+(L.length===1?' Nacht':' Nächte')+'</div><div class="card"><b>± '+Math.round(sd)+' Min.</b>Schwankung der Aufstehzeit'+(sd>60?' · zu groß':sd<=30?' · sehr gut':'')+'</div></div>'
+   +'<div class="chart" role="img" aria-label="Schlafdauer der letzten Nächte">'+L.map(x=>'<div class="c"><i class="q'+x.q+'" style="height:'+(x.m/max*100).toFixed(1)+'%" title="'+dfmt(x.d)+': '+Math.floor(x.m/60)+' h '+x.m%60+' min, Erholung '+(x.q||'–')+'"></i><small>'+dfmt(x.d).slice(0,2)+'</small></div>').join('')+'<div class="goal" style="bottom:'+(goal/max*100)+'%"><span>Ziel '+String(S.need).replace('.',',')+' h</span></div></div>'
+   +'<p class="note">Hellere Balken: Nächte, nach denen du dich schlecht erholt gefühlt hast.</p>'+tagInfo
+   +'<div class="row"><button type="button" class="btn alt sm" id="lclr">Tagebuch löschen</button></div>';
+  $('#lclr').onclick=()=>{if(confirm('Alle Einträge im Schlaftagebuch löschen?')){S.log=[];save();vLog()}};
+}
+
+/* ---------- Wach liegen ---------- */
+const NS=['Leg dich bequem auf den Rücken. Schließ die Augen.','Atme zweimal tief durch die Nase ein und lang durch den Mund aus.','Spür deine Füße. Lass sie schwer werden.','Spür deine Waden und Knie. Schwer und warm.','Deine Oberschenkel und dein Becken sinken in die Matratze.','Dein Bauch hebt und senkt sich von allein.','Deine Brust, deine Schultern. Lass sie los.','Deine Arme, deine Hände. Schwer und warm.','Dein Gesicht. Kiefer locker, Stirn glatt.','Du musst nicht schlafen. Nur ruhen. Das allein erholt schon.','Bleib einfach so liegen. Atme.'];
+function vWach(){
+  stage.innerHTML='<div class="split"><div><h2>Wenn du nicht einschlafen kannst</h2><p class="intro">Das Schlimmste ist, sich unter Druck zu setzen. Diese Schritte stammen aus der kognitiven Verhaltenstherapie für Insomnie und aus Hubermans Protokollen.</p><ol class="list" style="list-style:decimal;padding-left:1.4em">'
+   +'<li><b>Nicht auf die Uhr schauen.</b> Rechnen erzeugt Stress.</li><li><b>Nach etwa 20 Minuten aufstehen.</b> In einen anderen Raum, Dämmerlicht, etwas Langweiliges lesen. Erst müde zurück ins Bett.</li><li><b>Gedanken parken.</b> Was dich beschäftigt, auf einen Zettel schreiben. Morgen ist dafür Zeit.</li><li><b>Den Körper runterfahren.</b> Lange Ausatmung oder die geführte Tiefenentspannung rechts.</li><li><b>Gedanken-Mischen.</b> Denk an ein Wort, etwa „Garten“. Zu jedem Buchstaben stellst du dir Dinge vor: G wie Gabel, Giraffe … Das lenkt den Kopf ab, ohne zu stressen.</li><li><b>Am nächsten Tag zur gleichen Zeit aufstehen.</b> Nicht ausschlafen. So baut sich Schlafdruck für die nächste Nacht auf.</li></ol>'
+   +'<p class="note">Gedanken-Mischen nach Beaudoin (2016). Bei längeren Problemen hilft KVT-I, auch als Online-Programm auf Rezept.</p></div>'
+   +'<div><h2>Tiefenentspannung</h2><p class="intro">Eine kurze geführte Körperreise, ähnlich dem, was Huberman NSDR nennt (Non-Sleep Deep Rest). Die Texte wechseln langsam. Du kannst das Handy weglegen.</p><div class="box"><p class="nsdr" id="nt">Bereit?</p><div class="row"><button type="button" class="btn" id="ngo">Start (5 Minuten)</button></div></div><p class="note">Belege: Yoga Nidra und ähnliche Übungen verbessern Entspannung und Schlafqualität in kleinen Studien (Datta u. a. 2017; Moszeik u. a. 2022).</p></div></div>';
+  $('#ngo').onclick=()=>{let i=0;clearInterval(vWach.iv);$('#ngo').hidden=true;const nt=$('#nt');nt.textContent=NS[0];vWach.iv=setInterval(()=>{i++;if(i<NS.length){nt.textContent=NS[i]}else{clearInterval(vWach.iv);nt.textContent='Gute Nacht.';$('#ngo').hidden=false;$('#ngo').textContent='Nochmal'}},27000)};
+}
+show=makeTabs({plan:vPlan,strat:vStrat,check:vCheck,log:vLog,wach:vWach},'plan');
+}
+</script>
+</body>
+</html>

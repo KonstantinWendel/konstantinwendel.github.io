@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resilienz stärken: Selbst-Check, Strategien, Gedanken prüfen und Notfallplan</title>
+<meta name="description" content="Wie du Krisen besser überstehst: Resilienz-Check, 12 belegte Schutzfaktoren mit Übungen, ABCDE-Gedankenprotokoll, Erfolgsliste und persönlicher Notfallplan zum Ausdrucken. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/resilienz/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE steady, kind, practical; never blaming, always with a next step
+   IDEA a toolbox for hard times: check where you stand, strengthen your supports, keep a plan ready
+   PICTURE white sheet on the blue desk; a bar for each protective factor; a printable emergency card
+   COLOUR ultramarine desk, white paper, highlighter yellow for your two weakest factors
+   TYPE system serif for headings and your own thoughts, system sans for UI
+   LAYOUT tabs Check / Strategien / Gedanken prüfen / Erfolge / Notfallplan */
+.q{margin:0 0 14px}
+.q .t{font-weight:600;margin-bottom:6px}
+.sc{display:flex;flex-wrap:wrap;gap:4px}
+.sc button{min-width:44px;height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 15px var(--sans);cursor:pointer;padding:0 10px}
+.sc button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.scl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);max-width:280px}
+.fac{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 36px;gap:10px;align-items:center;margin:6px 0}
+.fac .bar{height:16px;background:var(--soft);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.fac .bar i{display:block;height:100%;background:var(--btn)}
+.fac.low .bar i{background:var(--markS)}
+.fac.low span:first-child{font-weight:700}
+.big{font:700 54px/1 var(--serif)}
+.steps{counter-reset:s;display:grid;gap:16px}
+.st{border-left:4px solid var(--line);padding-left:14px}
+.st h3 .k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--btn);color:var(--btnink);font:700 15px var(--sans);margin-right:8px}
+.st:focus-within{border-left-color:var(--btn)}
+.rng{display:flex;align-items:center;gap:10px}
+.rng input{flex:1;accent-color:var(--btn)}
+.rng output{font:700 20px var(--sans);min-width:2ch;text-align:right}
+.plan h3{margin-top:18px}
+.plan .pn{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.plan .pn>b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--markS);color:#14110f;font:700 14px var(--sans)}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media print{.plan textarea,.plan input{border:0;padding:0;resize:none;min-height:0}.plan .pn>b{border:1px solid #000}}
+@media(max-width:560px){.fac{grid-template-columns:minmax(0,1fr) 36px}.fac .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Resilienz stärken</h1>
+  <p class="lead">Resilienz heißt nicht, dass dich nichts umhaut. Es heißt, dass du wieder aufstehst. Das kann man üben. Finde heraus, wo du stehst, stärke deine Schutzfaktoren und hab einen Plan für schwere Tage.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="check">Check</button>
+      <button type="button" role="tab" data-t="strat">Strategien</button>
+      <button type="button" role="tab" data-t="abc">Gedanken prüfen</button>
+      <button type="button" role="tab" data-t="erfolg">Was ich schon geschafft habe</button>
+      <button type="button" role="tab" data-t="plan">Notfallplan</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Was die Forschung sagt</h2>
+  <div class="sci">
+    <div><h3>Resilienz ist normal <span class="ev g">gut belegt</span></h3><p>Die meisten Menschen erholen sich nach schweren Ereignissen erstaunlich gut. Widerstandskraft ist keine seltene Superkraft, sondern die Regel.</p><small>Bonanno (2004), American Psychologist</small></div>
+    <div><h3>Menschen sind der stärkste Schutz <span class="ev g">gut belegt</span></h3><p>Gute Beziehungen schützen in Krisen mehr als fast jeder andere Faktor.</p><small>Southwick &amp; Charney (2012); Ozbay u. a. (2007)</small></div>
+    <div><h3>Resilienz-Trainings helfen etwas <span class="ev s">Studien</span></h3><p>Trainings mit kognitiven Techniken, Achtsamkeit und Problemlösen verbessern Resilienz und Wohlbefinden leicht bis mäßig.</p><small>Joyce u. a. (2018); Liu u. a. (2020), Meta-Analysen</small></div>
+    <div><h3>Notfallpläne wirken <span class="ev s">Studien</span></h3><p>Ein schriftlicher Plan für Krisen senkte in Studien suizidales Verhalten deutlich. Am besten machst du ihn an einem guten Tag.</p><small>Stanley &amp; Brown (2012); Stanley u. a. (2018), JAMA Psychiatry</small></div>
+  </div>
+  <p class="note" style="margin-top:22px">Wenn es dir gerade sehr schlecht geht: TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222, rund um die Uhr, kostenlos und anonym. Ärztlicher Bereitschaftsdienst 116 117. In akuter Gefahr: 112.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Einträge bleiben nur in diesem Browser. Kein Ersatz für Therapie.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+/* Kurzskala, angelehnt an die Brief Resilience Scale (Smith u. a. 2008); r = umgepolt */
+const BRS=[['Nach schweren Zeiten komme ich meist schnell wieder auf die Beine.',0],['Belastende Ereignisse durchzustehen fällt mir schwer.',1],['Ich brauche nicht lange, um mich von Stress zu erholen.',0],['Wenn etwas Schlimmes passiert, komme ich nur schwer darüber hinweg.',1],['Schwierige Phasen überstehe ich meist ohne große Probleme.',0],['Rückschläge werfen mich oft lange aus der Bahn.',1]];
+/* Schutzfaktoren: [id, Name, Frage, Karten-IDs] */
+const FAC=[['menschen','Menschen','Ich habe Menschen, die mir in schweren Zeiten beistehen.',['menschen']],['koerper','Körper','Ich schlafe genug und bewege mich regelmäßig.',['koerper']],['opt','Zuversicht','Ich glaube, dass ich auch schwierige Situationen bewältigen kann.',['opt','selbstw']],['flex','Flexibles Denken','Ich kann eine schwierige Lage auch aus einem anderen Blickwinkel sehen.',['flex']],['akz','Akzeptanz','Ich kann Dinge annehmen, die ich nicht ändern kann.',['akz']],['loes','Problemlösen','Wenn etwas schiefgeht, werde ich aktiv und suche nach Lösungen.',['loes']],['sinn','Sinn und Werte','Ich weiß, wofür ich lebe und was mir wichtig ist.',['sinn','werte']],['fuer','Selbstfürsorge','Ich gehe freundlich mit mir um und gönne mir Pausen.',['mitg','erhol']]];
+/* Strategien: [id, Titel, Beleg, Text, Übung, Quelle, Ziel (tab:… oder URL)] */
+const STR=[
+ ['menschen','Beziehungen pflegen','g','Sprich mit Menschen, bevor die Krise kommt. Wer ein Netz hat, fällt weicher. Um Hilfe zu bitten ist eine Stärke.','Trag deine Vertrauten im Notfallplan ein.','Southwick &amp; Charney (2012)','tab:plan'],
+ ['opt','Realistisch zuversichtlich','s','Nicht alles schönreden, aber davon ausgehen, dass es besser werden kann, und etwas dafür tun. Blinder Optimismus hilft nicht, aktiver schon.','Prüfe einen düsteren Gedanken mit der ABCDE-Methode.','Southwick &amp; Charney (2012); Seligman (1990)','tab:abc'],
+ ['flex','Gedanken prüfen','g','Nicht das Ereignis allein bestimmt, wie du dich fühlst, sondern deine Bewertung. Gedanken lassen sich hinterfragen. Das ist der Kern der kognitiven Verhaltenstherapie.','ABCDE-Protokoll ausfüllen.','Ellis (1962); Beck (1979); Reivich &amp; Shatté (2002)','tab:abc'],
+ ['akz','Annehmen, was nicht zu ändern ist','s','Für jedes Problem gibt es drei Wege: ändern, annehmen oder loslassen. Kampf gegen das Unabänderliche kostet Kraft, die dir woanders fehlt.','Frag dich: Was davon kann ich beeinflussen, was nicht?','Hayes u. a. (2006), Akzeptanz- und Commitment-Therapie','tab:abc'],
+ ['loes','Aktiv werden','s','Wer handelt, fühlt sich weniger ausgeliefert. Zerlege das Problem in den kleinsten nächsten Schritt und mach ihn heute.','Schreib den nächsten kleinen Schritt im Gedankenprotokoll auf.','D\'Zurilla &amp; Nezu (2010), Problemlösetraining','tab:abc'],
+ ['selbstw','An frühere Erfolge erinnern','s','Selbstwirksamkeit wächst vor allem durch eigene Erfahrung: Du hast schon Schweres geschafft. Mach dir das bewusst.','Liste anlegen, was du schon geschafft hast.','Bandura (1997)','tab:erfolg'],
+ ['mitg','Freundlich mit dir sein','s','Sprich mit dir wie mit einem guten Freund. Selbstmitgefühl hängt eng mit weniger Angst und Niedergeschlagenheit zusammen und macht nicht faul.','Was würdest du einem Freund in deiner Lage sagen? Schreib es auf.','MacBeth &amp; Gumley (2012); Neff (2003)','tab:abc'],
+ ['koerper','Körper als Fundament','g','Schlaf, Bewegung und Essen sind keine Nebensache. Unter Schlafmangel wirkt jede Krise größer.','Schlaf und Training planen.','Southwick &amp; Charney (2012)','/tools/schlaf/'],
+ ['erhol','Bewusst erholen','s','Stress ist nicht das Problem, fehlende Erholung schon. Plane Pausen, in denen du wirklich abschaltest.','Eine Atemübung machen.','Sonnentag &amp; Fritz (2007)','/tools/atmung/'],
+ ['sinn','Sinn finden','s','Wer ein Warum hat, erträgt fast jedes Wie. Auch in schweren Zeiten kann man entscheiden, wie man ihnen begegnet.','Den Sinn-Kompass ausprobieren.','Frankl (1946); Southwick &amp; Charney (2012)','/tools/sinn/'],
+ ['werte','Moralischer Kompass','s','Klare Werte geben Halt, wenn alles wackelt. Du weißt dann, wie du handeln willst, auch wenn du nicht weißt, wie es ausgeht.','Den Werte-Test machen.','Southwick &amp; Charney (2012)','/tools/werte-test/'],
+ ['angst','Der Angst begegnen','s','Vermeidung macht Angst größer, kleine mutige Schritte machen sie kleiner. Resiliente Menschen stellen sich ihren Ängsten dosiert.','Werkzeuge gegen Angst ansehen.','Southwick &amp; Charney (2012)','/tools/gefuehle/']
+];
+const DQ=['Welche Beweise sprechen dafür, welche dagegen?','Gibt es eine andere Erklärung?','Was ist das Schlimmste, das Beste und das Wahrscheinlichste?','Ist das in fünf Jahren noch wichtig?','Was würde ich einem Freund in dieser Lage sagen?','Was davon kann ich beeinflussen?','Was ist der kleinste nächste Schritt?'];
+let S=Object.assign({brs:[0,0,0,0,0,0],fac:{},abc:[],erf:[],plan:{}},LS.get('resilienz',{}));
+const save=()=>LS.set('resilienz',S);
+const stage=$('#stage');
+let show;
+
+/* ---------- Check ---------- */
+function vCheck(){
+  stage.innerHTML='<div class="split"><div><h2>Wie schnell kommst du wieder hoch?</h2><p class="intro">Sechs Aussagen, angelehnt an die Brief Resilience Scale. Antworte, wie es meistens ist.</p>'
+   +BRS.map((b,i)=>'<div class="q"><div class="t">'+(i+1)+'. '+b[0]+'</div><div class="sc" role="group" aria-label="Aussage '+(i+1)+'">'+[1,2,3,4,5].map(v=>'<button type="button" data-b="'+i+'" data-v="'+v+'" aria-pressed="'+(S.brs[i]===v)+'">'+v+'</button>').join('')+'</div><div class="scl"><span>stimmt gar nicht</span><span>stimmt völlig</span></div></div>').join('')
+   +'<div id="brsr"></div></div><div><h2>Deine Schutzfaktoren</h2><p class="intro">Wie sehr trifft das auf dich zu? 1 = gar nicht, 5 = völlig.</p>'
+   +FAC.map(f=>'<div class="q"><div class="t">'+f[2]+'</div><div class="sc" role="group" aria-label="'+f[1]+'">'+[1,2,3,4,5].map(v=>'<button type="button" data-f="'+f[0]+'" data-v="'+v+'" aria-pressed="'+(S.fac[f[0]]===v)+'">'+v+'</button>').join('')+'</div></div>').join('')
+   +'</div></div><div id="facr" style="margin-top:22px"></div>';
+  stage.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{S.brs[+b.dataset.b]=+b.dataset.v;save();stage.querySelectorAll('[data-b="'+b.dataset.b+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));res()});
+  stage.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.fac[b.dataset.f]=+b.dataset.v;save();stage.querySelectorAll('[data-f="'+b.dataset.f+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));res()});
+  res();
+}
+function res(){
+  const r=$('#brsr');
+  if(S.brs.includes(0))r.innerHTML='<p class="note">Noch '+S.brs.filter(v=>!v).length+' Aussagen offen.</p>';
+  else{const m=S.brs.reduce((a,v,i)=>a+(BRS[i][1]?6-v:v),0)/6;const t=m<3?['Eher niedrig','Rückschläge kosten dich gerade viel Kraft. Das ist kein Charakterfehler, sondern ein Zustand, den man verändern kann. Fang bei deinen schwächsten Schutzfaktoren an.']:m<=4.3?['Im normalen Bereich','So geht es den meisten Menschen. Du hast eine gute Basis, die du gezielt stärken kannst.']:['Hoch','Du erholst dich meist schnell. Pflege, was dir hilft, und hab trotzdem einen Plan für schwere Tage.'];
+   r.innerHTML='<div class="box" style="margin-top:10px"><div class="row" style="gap:16px"><span class="big">'+m.toFixed(1).replace('.',',')+'</span><div><b style="font-size:20px">'+t[0]+'</b><br><span class="note" style="margin:0">Durchschnitt von 1 bis 5</span></div></div><p>'+t[1]+'</p></div><p class="note">Einordnung nach Smith u. a. (2008). Eigene Übersetzung, kein Diagnose-Instrument.</p>'}
+  const fr=$('#facr'),got=FAC.filter(f=>S.fac[f[0]]);
+  if(got.length<FAC.length){fr.innerHTML='';return}
+  const sorted=FAC.slice().sort((a,b)=>S.fac[a[0]]-S.fac[b[0]]),low=sorted.slice(0,2).map(f=>f[0]);
+  fr.innerHTML='<h2>Dein Profil</h2>'+FAC.map(f=>'<div class="fac'+(low.includes(f[0])?' low':'')+'"><span>'+f[1]+'</span><div class="bar"><i style="width:'+S.fac[f[0]]*20+'%"></i></div><b>'+S.fac[f[0]]+'</b></div>').join('')
+   +'<div class="box" style="margin-top:16px"><h3>Hier fängst du an</h3><p>Deine zwei schwächsten Bereiche sind <span class="hl">'+sorted[0][1]+'</span> und <span class="hl">'+sorted[1][1]+'</span>. Schon eine kleine Verbesserung dort bringt oft am meisten.</p><button type="button" class="btn" id="toS">Passende Strategien zeigen</button></div>';
+  $('#toS').onclick=()=>{vStrat(sorted.slice(0,2).flatMap(f=>f[3]));$$('.tabs [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==='strat'));window.scrollTo({top:stage.offsetTop-20,behavior:'smooth'})};
+}
+
+/* ---------- Strategien ---------- */
+function vStrat(hi){
+  hi=Array.isArray(hi)?hi:[];
+  const L=STR.slice().sort((a,b)=>hi.includes(b[0])-hi.includes(a[0]));
+  stage.innerHTML='<h2>12 Schutzfaktoren, die du stärken kannst</h2><p class="intro">Vor allem nach Southwick und Charney, die untersucht haben, was Menschen durch Krieg, Gefangenschaft und schwere Verluste getragen hat.'+(hi.length?' <span class="hl">Gelb markiert:</span> passend zu deinem Profil.':'')+'</p><div class="cards">'
+   +L.map(s=>'<article class="card"'+(hi.includes(s[0])?' style="border-color:var(--ink);background:var(--mark)"':'')+'><h3>'+s[1]+' <span class="ev '+s[2]+'">'+(s[2]==='g'?'gut belegt':'Studien')+'</span></h3><p>'+s[3]+'</p><p><b>Übung:</b> '+s[4]+'</p><p class="src"'+''+'>'+s[5]+'</p><div class="acts">'+(s[6].startsWith('tab:')?'<button type="button" class="btn sm" data-go="'+s[6].slice(4)+'">Los</button>':'<a class="btn sm" href="'+s[6]+'">Öffnen →</a>')+'</div></article>').join('')+'</div>';
+  stage.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+}
+
+/* ---------- ABCDE ---------- */
+let cur=null;
+function blank(){return{d:dkey(),a:'',b:'',c:'',c1:7,dd:'',e:'',e1:5,s:''}}
+function vAbc(){
+  cur=cur||blank();
+  stage.innerHTML='<h2>Gedanken prüfen mit der ABCDE-Methode</h2><p class="intro">Nach Albert Ellis und Martin Seligman. Nimm eine Situation, die dich gerade belastet, und geh sie Schritt für Schritt durch.</p><div class="steps">'
+   +'<div class="st"><h3><span class="k">A</span>Auslöser</h3><label class="f" for="a">Was ist passiert? Nur die Fakten, wie eine Kamera es sehen würde.</label><textarea id="a">'+esc(cur.a)+'</textarea></div>'
+   +'<div class="st"><h3><span class="k">B</span>Bewertung</h3><label class="f" for="b">Was hast du in dem Moment gedacht? Was sagst du dir darüber?</label><textarea id="b" placeholder="z. B. Ich bekomme das nie hin.">'+esc(cur.b)+'</textarea></div>'
+   +'<div class="st"><h3><span class="k">C</span>Konsequenz</h3><label class="f" for="c">Wie hast du dich gefühlt und was hast du getan?</label><textarea id="c">'+esc(cur.c)+'</textarea><label class="f" for="c1">Wie stark war das Gefühl?</label><div class="rng"><input type="range" id="c1" min="0" max="10" value="'+cur.c1+'"><output id="c1o">'+cur.c1+'</output></div></div>'
+   +'<div class="st"><h3><span class="k">D</span>Disput: Gedanken hinterfragen</h3><p class="note" style="margin:0 0 8px">Tippe auf eine Frage, um sie in dein Feld zu übernehmen.</p><div class="chips">'+DQ.map((q,i)=>'<button type="button" class="chip" data-q="'+i+'">'+q+'</button>').join('')+'</div><label class="f" for="dd">Deine Antworten</label><textarea id="dd" style="min-height:140px">'+esc(cur.dd)+'</textarea></div>'
+   +'<div class="st"><h3><span class="k">E</span>Energie: neue Sicht</h3><label class="f" for="e">Was ist eine hilfreichere, realistische Sicht?</label><textarea id="e">'+esc(cur.e)+'</textarea><label class="f" for="s">Mein kleinster nächster Schritt</label><input type="text" id="s" value="'+esc(cur.s)+'"><label class="f" for="e1">Wie stark ist das Gefühl jetzt?</label><div class="rng"><input type="range" id="e1" min="0" max="10" value="'+cur.e1+'"><output id="e1o">'+cur.e1+'</output></div></div>'
+   +'</div><div class="row" style="margin-top:18px"><button type="button" class="btn" id="sv">Speichern</button><button type="button" class="btn alt" id="nw">Neu beginnen</button></div><div id="old" style="margin-top:28px"></div>';
+  ['a','b','c','dd','e','s'].forEach(k=>$('#'+k).oninput=e=>cur[k]=e.target.value);
+  ['c1','e1'].forEach(k=>$('#'+k).oninput=e=>{cur[k]=+e.target.value;$('#'+k+'o').textContent=e.target.value});
+  stage.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const t=$('#dd');t.value=(t.value.trim()?t.value.trim()+'\n\n':'')+DQ[+b.dataset.q]+'\n';cur.dd=t.value;t.focus();t.setSelectionRange(t.value.length,t.value.length)});
+  $('#sv').onclick=()=>{if(!cur.a.trim()&&!cur.b.trim()){toast('Schreib zuerst A oder B');return}const i=S.abc.indexOf(cur);if(i<0)S.abc.unshift(cur);save();toast(cur.c1>cur.e1?'Gespeichert. Von '+cur.c1+' auf '+cur.e1+' runter.':'Gespeichert');cur=null;vAbc()};
+  $('#nw').onclick=()=>{cur=blank();vAbc()};
+  $('#old').innerHTML=S.abc.length?'<h3>Frühere Einträge</h3><ul class="list">'+S.abc.map((x,i)=>'<li class="row" style="justify-content:space-between"><span><b>'+dfmt(x.d)+'</b> '+esc((x.b||x.a).slice(0,80))+' <span class="note">'+x.c1+' → '+x.e1+'</span></span><span class="row"><button type="button" class="btn alt sm" data-o="'+i+'">Öffnen</button><button type="button" class="btn alt sm" data-x="'+i+'" aria-label="Löschen">×</button></span></li>').join('')+'</ul>':'';
+  stage.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{cur=S.abc[+b.dataset.o];vAbc();window.scrollTo({top:stage.offsetTop-20})});
+  stage.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Diesen Eintrag löschen?')){S.abc.splice(+b.dataset.x,1);save();vAbc()}});
+}
+
+/* ---------- Erfolge ---------- */
+function vErf(){
+  stage.innerHTML='<div class="split"><div><h2>Was ich schon geschafft habe</h2><p class="intro">Die stärkste Quelle für Zuversicht ist deine eigene Erfahrung. Schreib schwierige Zeiten auf, die du überstanden hast, und was dir damals geholfen hat. Lies die Liste, wenn du zweifelst.</p>'
+   +'<label class="f" for="e1">Was war schwer?</label><input type="text" id="e1" placeholder="z. B. Umzug in eine fremde Stadt">'
+   +'<label class="f" for="e2">Was hat mir geholfen?</label><input type="text" id="e2" placeholder="z. B. Laufen, mein Bruder, ein klarer Plan">'
+   +'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="ea">Hinzufügen</button></div></div><div>'
+   +(S.erf.length?'<ul class="list">'+S.erf.map((e,i)=>'<li><b style="font-family:var(--serif);font-size:18px">'+esc(e.t)+'</b>'+(e.h?'<br><span class="note">Geholfen hat: '+esc(e.h)+'</span>':'')+' <button type="button" class="btn alt sm" data-x="'+i+'" aria-label="Entfernen">×</button></li>').join('')+'</ul>'
+      +(()=>{const h=S.erf.map(e=>e.h).filter(Boolean);return h.length?'<div class="box" style="margin-top:16px"><h3>Was dir immer wieder hilft</h3><p>'+h.map(esc).join(' · ')+'</p><p class="note" style="margin:0">Das sind deine Kraftquellen. Trag sie in deinen Notfallplan ein.</p></div>':''})()
+     :'<p class="empty">Noch leer. Denk an Prüfungen, Trennungen, Krankheiten, Jobwechsel, Verluste. Du hast mehr geschafft, als du gerade denkst.</p>')
+   +'</div></div>';
+  $('#ea').onclick=()=>{const t=$('#e1').value.trim();if(!t)return;S.erf.unshift({t,h:$('#e2').value.trim()});save();vErf();toast('Hinzugefügt')};
+  stage.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.erf.splice(+b.dataset.x,1);save();vErf()});
+}
+
+/* ---------- Notfallplan (Safety Planning nach Stanley & Brown) ---------- */
+const PL=[['warn','Meine Warnzeichen','Woran merke ich, dass es mir schlechter geht? Gedanken, Gefühle, Verhalten.','z. B. ziehe mich zurück, schlafe schlecht, denke „alles ist sinnlos“'],
+['selbst','Was mir allein hilft','Was kann ich selbst tun, um mich zu beruhigen oder abzulenken?','z. B. Spaziergang, Musik, kalt duschen, Atemübung'],
+['orte','Menschen und Orte, die mich ablenken','Wo und mit wem kann ich unter Leute gehen, ohne über alles reden zu müssen?','z. B. Café um die Ecke, Sportverein, Nachbarin'],
+['hilfe','Wen ich um Hilfe bitten kann','Namen und Telefonnummern von Menschen, die ich anrufen kann.','z. B. Lisa 0170 …'],
+['profi','Professionelle Hilfe','Praxis, Therapeutin, Beratungsstelle. Die Notrufe stehen schon da.','z. B. Hausarztpraxis Dr. … 030 …'],
+['sicher','Meine Umgebung sicherer machen','Was entferne oder meide ich, wenn es mir schlecht geht?','z. B. keinen Alkohol im Haus'],
+['wofuer','Wofür es sich lohnt','Menschen, Pläne, Dinge, die mir wichtig sind.','z. B. meine Kinder, die Reise im Sommer']];
+function vPlan(){
+  stage.innerHTML='<h2>Mein Notfallplan</h2><p class="intro">Ein Plan für schwere Tage, entwickelt in der Krisenforschung. Füll ihn an einem guten Tag aus. Druck ihn aus oder mach ein Foto. In der Krise geh einfach Schritt für Schritt durch.</p><div class="plan">'
+   +PL.map((p,i)=>'<div class="pn"><b>'+(i+1)+'</b><div><h3 style="margin-top:0">'+p[1]+'</h3><label class="f" for="p'+p[0]+'" style="margin-top:0;font-weight:400;color:var(--mute)">'+p[2]+'</label><textarea id="p'+p[0]+'" data-p="'+p[0]+'" placeholder="'+p[3]+'">'+esc(S.plan[p[0]]||'')+'</textarea>'+(p[0]==='profi'?'<p class="note"><b>TelefonSeelsorge:</b> 0800 111 0 111 oder 0800 111 0 222 (rund um die Uhr, kostenlos) · <b>Ärztlicher Bereitschaftsdienst:</b> 116 117 · <b>Notruf:</b> 112</p>':'')+'</div></div>').join('<div style="height:14px"></div>')
+   +'</div><div class="row" style="margin-top:20px"><button type="button" class="btn" id="pr">Drucken</button><button type="button" class="btn alt" id="cp">Als Text kopieren</button></div>';
+  stage.querySelectorAll('[data-p]').forEach(t=>t.oninput=()=>{S.plan[t.dataset.p]=t.value;save()});
+  $('#pr').onclick=()=>print();
+  $('#cp').onclick=()=>copyText('Mein Notfallplan\n\n'+PL.map((p,i)=>(i+1)+'. '+p[1]+'\n'+(S.plan[p[0]]||'–')).join('\n\n')+'\n\nTelefonSeelsorge 0800 111 0 111 · 116 117 · Notruf 112');
+}
+show=makeTabs({check:vCheck,strat:vStrat,abc:vAbc,erfolg:vErf,plan:vPlan},'check');
+}
+</script>
+</body>
+</html>

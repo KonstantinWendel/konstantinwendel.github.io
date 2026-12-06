@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgenroutine-Planer: Deine Routine planen, durchziehen, dranbleiben</title>
+<meta name="description" content="Kostenloser Morgenroutine-Planer mit den besten Strategien aus Büchern wie Atomic Habits, Miracle Morning und Deep Work: Routine zusammenstellen, Abend vorbereiten, morgens mit Timer durchgehen und dranbleiben. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/morgenroutine/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE calm, practical morning coach: small steps, no 5-am heroics, honest about evidence
+   IDEA the morning as a timeline on a sheet: from wake-up time, block after block, until the day starts
+   PICTURE a vertical time rail with clock times and blocks hanging on it like a timetable
+   COLOUR ultramarine desk, white paper, highlighter yellow for "now" and for completed days
+   TYPE system serif for headings and block names, system sans tabular numbers for times and timer
+   LAYOUT plan: settings left, timeline right; morning mode: one big block with timer; history: 4-week grid */
+:root{color-scheme:light dark;
+--serif:Charter,'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+--desk:light-dark(#1d2bd8,#141a6e);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);
+--paper:light-dark(#ffffff,#181a2e);--soft:light-dark(#f3f4fb,#11132a);--mute:light-dark(#555970,#a3a6bf);
+--line:light-dark(#d9dcef,#2d304d);--mark:light-dark(#ffe94d,rgba(255,233,77,.32));
+--btn:light-dark(#1d2bd8,#ffe94d);--btnink:light-dark(#ffffff,#14110f);--warn:light-dark(#b4231b,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.desk{background:var(--desk);color:#fff}
+.site{display:flex;justify-content:space-between;gap:12px;margin:-8px 0 18px;font-size:15px}
+.site a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{text-decoration:underline}
+h1{font:700 clamp(36px,5.5vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 24px;max-width:64ch;color:#e3e6ff}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.22);padding:clamp(18px,3.5vw,36px)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 16px var(--sans);border:0;background:none;color:var(--mute);padding:0 14px;min-height:46px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--btn)}
+.tabs button:hover{color:var(--ink)}
+h2{font:700 clamp(24px,3vw,30px)/1.2 var(--serif);margin:0 0 8px}
+h3{font:700 20px/1.25 var(--serif);margin:0 0 8px}
+.intro{margin:0 0 18px;max-width:68ch}
+.plan{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fs{display:grid;gap:16px}
+.f label,.f .lab{display:block;font-weight:600;font-size:15.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+select,input[type=time]{font:16px var(--sans);min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+input[type=time]{font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:15px var(--sans);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--mark);border-color:var(--ink);font-weight:600}
+.btn{font:600 16px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.link{border:0;background:none;color:var(--mute);padding:0 4px;text-decoration:underline}
+.btn.big{min-height:56px;font-size:18px;padding:0 26px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ib{width:36px;height:36px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;cursor:pointer;font:600 16px var(--sans);display:inline-grid;place-items:center}
+.ib:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.ib:focus-visible,.chips button:focus-visible,.tabs button:focus-visible,select:focus-visible,input:focus-visible,.lib button:focus-visible,.site a:focus-visible,.ck input:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.tip{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px}
+.tip b{display:block;margin-bottom:2px}
+/* timeline */
+.budget{margin:0 0 14px}
+.budget .h{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.budget .h b{font-variant-numeric:tabular-nums}
+.budget .t{height:10px;background:var(--line);border-radius:3px;overflow:hidden}
+.budget .t i{display:block;height:100%;background:var(--btn)}
+.budget.over .t i{background:var(--warn)}
+.budget.over .h span:last-child{color:var(--warn);font-weight:600}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:3.4em;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:16px;padding:6px 0;position:relative}
+.tl .tm{font:600 14px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);padding-top:12px;text-align:right;padding-right:6px}
+.tl li::after{content:"";position:absolute;left:calc(3.4em - 5px);top:18px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--btn)}
+.tl li.end::after{background:var(--btn)}
+.blk{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:var(--paper);margin-left:12px}
+.blk .nm{font:700 17px/1.25 var(--serif)}
+.blk .st{font-size:13.5px;color:var(--mute);margin-top:2px}
+.blk .ctl{display:flex;gap:4px;align-items:center}
+.blk .dur{font:600 14px var(--sans);font-variant-numeric:tabular-nums;min-width:3.6em;text-align:center}
+.tl li.end .blk{border-style:dashed;background:var(--soft)}
+.empty{color:var(--mute);font-size:15px;margin-left:12px;padding:12px;border:1.5px dashed var(--line);border-radius:8px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+.lib button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:9px 12px;cursor:pointer;font:inherit}
+.lib button:hover{border-color:var(--btn)}
+.lib button:disabled{opacity:.4;cursor:default}
+.lib b{font:700 16px/1.25 var(--serif)}
+.lib .m{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lib .d{grid-column:1/-1;font-size:13.5px;color:var(--mute);line-height:1.35}
+.ev{display:inline-block;font:700 11.5px/1.6 var(--sans);padding:0 7px;border-radius:9px;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.ev.g{background:var(--mark);color:#14110f;border-color:transparent}
+.ev.s{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ev.w{background:transparent;color:var(--warn);border-color:var(--warn)}
+details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+details.more summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+/* evening */
+.eve{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.bed{border:1.5px solid var(--line);border-radius:10px;padding:18px}
+.bed .big{font:700 clamp(44px,7vw,64px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:4px 0 8px}
+.cks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--btn)}
+.ck b{display:block;font-weight:600}
+.ck span{display:block;font-size:14px;color:var(--mute)}
+.ck.on{background:var(--mark);border-color:var(--ink)}
+.ck.on span{color:var(--ink)}
+/* run */
+.run{text-align:center;max-width:640px;margin:0 auto}
+.dots{display:flex;justify-content:center;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.d{background:var(--btn)}.dots i.m{background:var(--mark);outline:1px solid var(--ink)}.dots i.s{background:var(--line);opacity:.5}.dots i.c{background:var(--ink)}
+.run .stack{font-size:15px;color:var(--mute);margin:0 0 4px}
+.run .now{font:700 clamp(32px,5vw,46px)/1.1 var(--serif);margin:0 0 6px}
+.run .why{color:var(--mute);margin:0 auto 16px;max-width:52ch;font-size:15.5px}
+.clock{font:700 clamp(64px,13vw,112px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:8px 0 6px}
+.clock.done{color:var(--btn)}
+.mini{display:inline-block;background:var(--soft);border-radius:8px;padding:8px 14px;font-size:15px;margin:6px 0 18px}
+.run .row{justify-content:center}
+.fin .big{font:700 clamp(48px,8vw,72px)/1 var(--sans);font-variant-numeric:tabular-nums}
+/* history */
+.hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:420px}
+.cal .wd{font-size:12.5px;color:var(--mute);text-align:center}
+.cal .c{aspect-ratio:1;border-radius:6px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.cal .c.l1{background:color-mix(in srgb,var(--btn) 25%,var(--paper));color:var(--ink)}
+.cal .c.l2{background:color-mix(in srgb,var(--btn) 60%,var(--paper));color:var(--btnink)}
+.cal .c.l3{background:var(--btn);color:var(--btnink);font-weight:700}
+.cal .c.today{outline:2px solid var(--ink);outline-offset:1px}
+.cal .c.fut{opacity:.35}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.kpi{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi b{display:block;font:700 30px/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13.5px;color:var(--mute)}
+.alert{border-left:4px solid var(--btn);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15.5px;margin:0 0 14px}
+/* info */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px 28px;margin:0 0 36px;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px}
+.rules li::before{content:counter(r);font:700 28px/1 var(--serif);color:var(--btn)}
+.rules b{display:block;font:700 18px/1.3 var(--serif);margin-bottom:2px}
+.rules p{margin:0 0 4px;font-size:15.5px}
+.rules small{color:var(--mute);font-size:13.5px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.bk{border:1.5px solid var(--line);border-radius:8px;padding:14px 16px}
+.bk h3{font-size:18px;margin:0}
+.bk .au{font-size:13.5px;color:var(--mute);margin:0 0 6px}
+.bk p{margin:0 0 6px;font-size:15px}
+.bk .use{font-size:13.5px;color:var(--mute)}
+.honest{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;max-width:78ch;font-size:15.5px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:820px){.plan,.eve,.hist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.blk{grid-template-columns:minmax(0,1fr)}.blk .ctl{justify-content:flex-start}.tabs button{padding:0 10px;font-size:15px}.kpi b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Morgenroutine-Planer</h1>
+  <p class="lead">Die besten Strategien aus 12 Büchern über Morgenroutinen und Gewohnheiten in einem Werkzeug: Stell deine Routine zusammen, bereite den Abend vor, geh morgens Schritt für Schritt mit Timer durch und sieh, wie du dranbleibst.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet" id="sheet">
+    <div class="tabs" role="tablist" aria-label="Bereiche">
+      <button type="button" role="tab" id="t-plan" aria-controls="stage" aria-selected="true">1 · Planen</button>
+      <button type="button" role="tab" id="t-eve" aria-controls="stage" aria-selected="false">2 · Abend</button>
+      <button type="button" role="tab" id="t-run" aria-controls="stage" aria-selected="false">3 · Morgen starten</button>
+      <button type="button" role="tab" id="t-hist" aria-controls="stage" aria-selected="false">4 · Verlauf</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:18px">7 Regeln, auf die sich die Bücher einigen</h2>
+  <ol class="rules">
+    <li><div><b>Klein anfangen</b><p>Lieber 10 Minuten jeden Tag als 60 Minuten, die nach einer Woche wieder verschwinden. Jeder Baustein hat hier eine 2-Minuten-Version für schlechte Tage.</p><small>Atomic Habits, Wake Up Successful</small></div></li>
+    <li><div><b>An Bestehendes anhängen</b><p>„Nach dem Zähneputzen mache ich …“ Ein fester Auslöser wirkt besser als ein guter Vorsatz. <span class="ev g">gut belegt</span></p><small>Atomic Habits, The Power of Habit, Forschung zu Wenn-dann-Plänen (Gollwitzer)</small></div></li>
+    <li><div><b>Schlaf kommt zuerst</b><p>Früher aufstehen nur, wenn du auch früher ins Bett gehst. Eine feste Aufstehzeit, auch am Wochenende, stabilisiert die innere Uhr. <span class="ev g">gut belegt</span></p><small>Thrive, The Sleep Solution</small></div></li>
+    <li><div><b>Das Wichtigste zuerst</b><p>Morgens gehört die Zeit dir, bevor E-Mails und andere Leute den Tag übernehmen. Nutze sie für das, was sonst untergeht.</p><small>What the Most Successful People Do Before Breakfast, Deep Work</small></div></li>
+    <li><div><b>Handy erst später</b><p>Wer morgens zuerst Nachrichten und Feeds checkt, reagiert den Rest des Tages. Lade das Handy außerhalb des Schlafzimmers.</p><small>Thrive, Deep Work</small></div></li>
+    <li><div><b>Nie zweimal hintereinander auslassen</b><p>Ein verpasster Tag schadet der Gewohnheit kaum. Gefährlich wird es erst, wenn daraus eine Pause wird. <span class="ev s">Studien</span></p><small>Atomic Habits, Lally u. a. (2010)</small></div></li>
+    <li><div><b>Es gibt keine perfekte Routine</b><p>Hunderte Künstler, Gründer und Forschende haben völlig unterschiedliche Morgen. Was zählt: Sie passt zu dir und du hältst sie.</p><small>Daily Rituals, My Morning Routine</small></div></li>
+  </ol>
+
+  <h2 style="margin-bottom:6px">Die Bücher und was davon im Planer steckt</h2>
+  <p class="intro">Grundlage ist eine Liste der besten Bücher zu Morgenroutinen. Zusammengefasst in eigenen Worten.</p>
+  <div class="books" id="books"></div>
+
+  <div class="honest">
+    <p><b>Ehrlich gesagt:</b> 5 Uhr ist kein Muss. Ob du eher früh oder spät wach bist, ist zum Teil angeboren. Eine Routine nach zu wenig Schlaf bringt weniger als eine Stunde mehr Schlaf. Die Kennzeichnungen bedeuten: <span class="ev g">gut belegt</span> = viele Studien, <span class="ev s">Studien</span> = einige Belege, <span class="ev">Praxis</span> = bewährt, aber kaum erforscht, <span class="ev w">wenig belegt</span> = beliebt, aber die Studienlage ist dünn.</p>
+    <p>Neue Gewohnheiten brauchten in einer Studie im Mittel 66 Tage, bis sie automatisch liefen. Die Spanne reichte von 18 bis 254 Tagen (Lally u. a., 2010). Gib dir also Zeit.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Routine und dein Verlauf bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+
+const EVN={g:'gut belegt',s:'Studien',p:'Praxis',w:'wenig belegt'};
+const ev=k=>'<span class="ev '+(k==='p'?'':k)+'">'+EVN[k]+'</span>';
+/* Bausteine: id, Name, Minuten, Ziele, Beleglage, Quelle, Warum, 2-Minuten-Version */
+const B=[
+['wasser','Ein Glas Wasser',1,['energie'],'p','Miracle Morning','Nach der Nacht fehlt dem Körper Flüssigkeit. Das Glas am Bett ist der einfachste erste Erfolg.','Glas abends ans Bett stellen und morgens austrinken'],
+['bett','Bett machen',2,['struktur'],'p','Make Your Bed','Die erste erledigte Aufgabe des Tages. Ein kleiner Erfolg, der Schwung gibt.','Decke glatt ziehen'],
+['licht','Tageslicht tanken',10,['energie','ruhe'],'g','The Sleep Solution, Schlafforschung','Helles Licht am Morgen stellt die innere Uhr. Du wirst schneller wach und abends früher müde. Draußen ist es selbst bei Wolken heller als drinnen.','2 Minuten ans offene Fenster'],
+['bewegung','Bewegung',10,['gesund','energie'],'g','The 5 AM Club, Miracle Morning','Bewegung macht wach, hebt die Stimmung und ist das, was die Bücher am häufigsten nennen. Dehnen, Yoga, Workout oder Laufen: Hauptsache, du kommst in Gang.','10 Kniebeugen'],
+['spaziergang','Kurzer Spaziergang',15,['gesund','ruhe','energie'],'s','Daily Rituals','Viele Künstler und Denker gingen morgens spazieren. Du kombinierst dabei Licht, Bewegung und freie Gedanken.','Einmal um den Block'],
+['stille','Stille und Atmen',5,['ruhe'],'s','Miracle Morning, The 5 AM Club','Ein paar Minuten ohne Input. Meditation senkt in Studien Stress leicht bis mäßig.','5 tiefe, langsame Atemzüge'],
+['schreiben','Schreiben',10,['ruhe','fokus'],'s','Miracle Morning, The 5 AM Club','Gedanken aufschreiben räumt den Kopf auf. Schreib frei, was dich beschäftigt, ohne auf Stil zu achten.','Ein Satz: Wie geht es mir gerade?'],
+['dank','Drei gute Dinge',3,['ruhe'],'s','The 5 AM Club','Drei Dinge notieren, für die du dankbar bist. Das lenkt den Blick auf das, was schon gut läuft.','Ein Ding aufschreiben'],
+['vordenken','Tag vordenken',3,['fokus'],'s','Miracle Morning, ergänzt um WOOP','Stell dir vor, was heute gut laufen soll, was dazwischenkommen könnte und wie du dann reagierst. Nur positiv visualisieren hilft laut Studien wenig, mit dem Hindernis zusammen deutlich mehr.','Einen Satz denken: Wenn …, dann …'],
+['prio','Die eine wichtigste Aufgabe',3,['fokus','struktur'],'s','What the Most Successful People Do Before Breakfast, Deep Work','Entscheide, was heute auf jeden Fall passieren soll, und plane, wann du es tust. Ein konkreter Zeitpunkt macht die Umsetzung deutlich wahrscheinlicher.','Aufgabe auf einen Zettel schreiben'],
+['lesen','Lesen',15,['fokus'],'p','Miracle Morning, The 5 AM Club','Ein paar Seiten eines guten Buchs, bevor der Strom an Nachrichten beginnt. Über ein Jahr kommen so viele Bücher zusammen.','Eine Seite lesen'],
+['fokus','Fokusblock ohne Ablenkung',60,['fokus'],'s','Deep Work','Die frischesten Stunden für die anspruchsvollste Arbeit nutzen. Handy weg, Mails zu. Jeder Wechsel zwischen Aufgaben kostet Konzentration.','10 Minuten an der wichtigsten Aufgabe'],
+['fruehstueck','Ruhig frühstücken',15,['energie','struktur'],'p','My Morning Routine','Im Sitzen, ohne Bildschirm. Viele in den Interviews nennen genau das als festen Anker.','Etwas essen, ohne aufs Handy zu schauen'],
+['menschen','Zeit für Familie oder Partner',15,['ruhe'],'p','What the Most Successful People Do Before Breakfast','Morgens ist oft die einzige ruhige Zeit für die Menschen, die dir wichtig sind, bevor alle in ihren Tag verschwinden.','Eine echte Frage stellen und zuhören'],
+['dusche','Kalt abduschen',2,['energie'],'w','The 5 AM Club und viele Ratgeber','Fühlt sich für viele belebend an. Die Studienlage zu langfristigem Nutzen ist aber dünn.','30 Sekunden kalt am Ende der Dusche'],
+['plan','Tagesplan prüfen',5,['struktur','fokus'],'p','Deep Work, Wake Up Successful','Einmal auf Kalender und Aufgaben schauen und grob festlegen, was wann passiert. Dann musst du es nicht ständig neu entscheiden.','Kalender einmal öffnen und schließen']
+];
+const BM=Object.fromEntries(B.map(b=>[b[0],{id:b[0],n:b[1],m:b[2],g:b[3],e:b[4],src:b[5],why:b[6],mini:b[7]}]));
+const GOALS={energie:'Mehr Energie',ruhe:'Ruhiger Start',fokus:'Fokus fürs Wichtige',gesund:'Bewegung und Gesundheit',struktur:'Weniger Hektik'};
+const SUGG={energie:['wasser','licht','bewegung','dusche','fruehstueck','prio'],ruhe:['wasser','licht','stille','schreiben','dank','fruehstueck','spaziergang'],fokus:['wasser','licht','prio','vordenken','fokus','lesen'],gesund:['wasser','licht','bewegung','spaziergang','fruehstueck'],struktur:['bett','wasser','licht','prio','plan','fruehstueck']};
+const CHRONO={frueh:'Eher früh wach',mitte:'Weder noch',spaet:'Eher spät wach'};
+const EVE=[
+['handy','Handy außerhalb des Schlafzimmers laden','So greifst du morgens nicht als Erstes danach. (Thrive)'],
+['wecker','Wecker außer Reichweite stellen','Du musst aufstehen, um ihn auszuschalten. Kein Snoozen.'],
+['bereit','Kleidung und Sachen bereitlegen','Was sichtbar bereitliegt, wird eher genutzt. (Atomic Habits)'],
+['prio','Wichtigste Aufgabe für morgen notieren','Dann startest du mit einem klaren Ziel statt mit dem Posteingang. (Deep Work)'],
+['wasser','Glas Wasser ans Bett stellen','Der erste Baustein liegt schon bereit.'],
+['bild','Eine Stunde vor dem Schlafen: Bildschirme runter','Helles Licht und spannende Inhalte halten wach. (The Sleep Solution)']
+];
+const BOOKS=[
+['The Miracle Morning','Hal Elrod','Sechs Bausteine für den Morgen: Stille, Affirmationen, Visualisieren, Bewegung, Lesen und Schreiben. Es gibt sogar eine Version mit je einer Minute.','Bausteine Stille, Schreiben, Lesen, Bewegung, Tag vordenken'],
+['The 5 AM Club','Robin Sharma','Die erste Stunde in drei Teile à 20 Minuten: bewegen, nachdenken, lernen. Die Uhrzeit ist weniger wichtig als die geschützte Stunde.','Bausteine Bewegung, Schreiben, Lesen; Hinweis zum Chronotyp'],
+['What the Most Successful People Do Before Breakfast','Laura Vanderkam','Morgens Zeit für das, was im Tagesverlauf untergeht: eigene Projekte, Sport, Familie. Am Abend vorher planen.','Wichtigste Aufgabe, Zeit für Menschen, Abendvorbereitung'],
+['Deep Work','Cal Newport','Konzentration ist selten und wertvoll. Die besten Stunden für anspruchsvolle Arbeit schützen, Ablenkung konsequent aussperren.','Fokusblock, Handy-Regel, Tagesplan'],
+['Atomic Habits','James Clear','Gewohnheiten offensichtlich, attraktiv, einfach und befriedigend machen. Neue Gewohnheiten an alte hängen, mit 2 Minuten starten, nie zweimal auslassen.','Verkettung „Nach … mache ich …“, 2-Minuten-Versionen, Verlauf'],
+['The Power of Habit','Charles Duhigg','Jede Gewohnheit folgt der Schleife Auslöser, Routine, Belohnung. Manche Schlüsselgewohnheiten wie Sport ziehen andere mit.','Feste Reihenfolge mit Auslösern, Abschluss als Belohnung'],
+['Make Your Bed','William H. McRaven','Den Tag mit einer kleinen, erledigten Aufgabe beginnen. Wer die kleinen Dinge im Griff hat, packt die großen besser an.','Baustein Bett machen'],
+['Thrive','Arianna Huffington','Erfolg ohne Erschöpfung: Schlaf, Erholung und Gesundheit sind keine Schwäche, sondern Grundlage. Handy raus aus dem Schlafzimmer.','Schlafenszeit, Handy-Regel'],
+['The Sleep Solution','W. Chris Winter','Guter Schlaf ist lernbar: feste Aufstehzeit, Licht am Morgen, weniger Druck beim Einschlafen.','Tageslicht, feste Aufstehzeit, Schlafenszeit-Rechner'],
+['Daily Rituals','Mason Currey','Tagesabläufe von 161 Kreativen: von 4 Uhr bis mittags ist alles dabei. Gemeinsam ist ihnen nur die Beständigkeit.','Freie Zusammenstellung, Spaziergang'],
+['My Morning Routine','Benjamin Spall und Michael Xander','Interviews mit Menschen über ihre Morgen. Wichtigste Lehre: Routinen sind individuell und dürfen sich ändern.','Anpassbare Bausteine, Frühstück als Anker'],
+['Wake Up Successful','S. J. Scott','Eine kurze Routine aus kleinen Gewohnheiten aufbauen und Schritt für Schritt erweitern.','Klein anfangen, Zeitbudget']
+];
+
+/* ---------- Zustand ---------- */
+const D0={wake:'06:30',budget:30,sleep:7.5,goal:'energie',chrono:'mitte',blocks:[],eve:{},log:{},sound:true,setup:false};
+let S=Object.assign({},D0,LS.get('morgenroutine',{}));
+const save=()=>LS.set('morgenroutine',S);
+const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const total=()=>S.blocks.reduce((a,b)=>a+b.m,0);
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+function suggest(){
+  const out=[];let t=0;
+  for(const id of SUGG[S.goal]){const b=BM[id];let m=b.m;
+    if(id==='fokus')m=Math.min(90,Math.max(25,S.budget-t-3));
+    if(t+m<=S.budget){out.push({id,m});t+=m}}
+  if(!out.length)out.push({id:'wasser',m:1});
+  S.blocks=out;S.setup=true;save();
+}
+
+/* ---------- Tabs ---------- */
+const stage=$('#stage');let tab='plan';
+const TABS={plan:viewPlan,eve:viewEve,run:viewRun,hist:viewHist};
+function show(t){
+  if(tab==='run'&&t!=='run')stopRun();
+  tab=t;['plan','eve','run','hist'].forEach(k=>$('#t-'+k).setAttribute('aria-selected',k===t));
+  TABS[t]();
+}
+['plan','eve','run','hist'].forEach(k=>$('#t-'+k).onclick=()=>show(k));
+
+/* ---------- 1 Planen ---------- */
+function viewPlan(){
+  if(!S.setup)suggest();
+  const tot=total(),over=tot>S.budget;
+  stage.innerHTML='<div class="plan"><div class="fs">'
+   +'<div><h2>Deine Routine</h2><p class="intro" style="margin:0">Leg Rahmen und Ziel fest. Der Planer schlägt passende Bausteine vor, die du rechts anpasst.</p></div>'
+   +'<div class="row" style="align-items:flex-start;gap:16px"><div class="f"><label for="wk">Aufstehzeit</label><input type="time" id="wk" value="'+S.wake+'" step="300"></div>'
+   +'<div class="f"><label for="bg">Zeit für die Routine</label><select id="bg">'+[5,10,15,20,30,45,60,90,120].map(v=>'<option value="'+v+'"'+(v===S.budget?' selected':'')+'>'+v+' Minuten</option>').join('')+'</select></div></div>'
+   +'<div class="f"><span class="lab" id="gl">Was soll dir dein Morgen vor allem bringen?</span><div class="chips" role="group" aria-labelledby="gl" id="goals">'+Object.keys(GOALS).map(k=>'<button type="button" data-g="'+k+'" aria-pressed="'+(k===S.goal)+'">'+GOALS[k]+'</button>').join('')+'</div></div>'
+   +'<div class="f"><span class="lab" id="cl">Bist du eher früh oder spät wach?</span><div class="chips" role="group" aria-labelledby="cl" id="chrono">'+Object.keys(CHRONO).map(k=>'<button type="button" data-c="'+k+'" aria-pressed="'+(k===S.chrono)+'">'+CHRONO[k]+'</button>').join('')+'</div>'
+   +(S.chrono==='spaet'?'<p class="tip" style="margin-top:10px"><b>Kein Grund für 5 Uhr.</b>Spättypen sind nicht faul, ihre innere Uhr tickt später. Verschiebe deine Aufstehzeit höchstens um 15 Minuten alle paar Tage und hol dir morgens viel Licht.</p>':'')+'</div>'
+   +'<div><button type="button" class="btn alt" id="sug">Neu vorschlagen lassen</button><p class="note">Ersetzt deine Bausteine durch einen Vorschlag passend zu Ziel und Zeit.</p></div>'
+   +'</div><div>'
+   +'<div class="budget'+(over?' over':'')+'"><div class="h"><span>Deine Routine: <b>'+tot+' Min.</b> von '+S.budget+'</span><span>'+(over?(tot-S.budget)+' Min. zu viel':'noch '+(S.budget-tot)+' Min. frei')+'</span></div><div class="t"><i style="width:'+Math.min(100,tot/Math.max(1,S.budget)*100)+'%"></i></div></div>'
+   +'<ol class="tl" id="tl">'+tlHTML()+'</ol>'
+   +'<div class="row" style="margin-top:16px"><button type="button" class="btn" id="go"'+(S.blocks.length?'':' disabled')+'>Morgen-Modus testen →</button></div>'
+   +'<details class="more"'+(S.blocks.length<3?' open':'')+'><summary>Baustein hinzufügen</summary><div class="lib" id="lib">'+B.map(b=>{const x=BM[b[0]],has=S.blocks.some(y=>y.id===x.id);return '<button type="button" data-a="'+x.id+'"'+(has?' disabled':'')+'><b>'+esc(x.n)+'</b><span class="m">'+x.m+' Min.</span><span class="d">'+ev(x.e)+' '+esc(x.src)+'</span></button>'}).join('')+'</div></details>'
+   +'</div></div>';
+  $('#wk').onchange=e=>{if(e.target.value){S.wake=e.target.value;save();viewPlan()}};
+  $('#bg').onchange=e=>{S.budget=+e.target.value;save();viewPlan()};
+  $('#goals').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.goal=b.dataset.g;save();viewPlan()};
+  $('#chrono').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.chrono=b.dataset.c;save();viewPlan()};
+  $('#sug').onclick=()=>{suggest();viewPlan();toast('Neuer Vorschlag')};
+  $('#go').onclick=()=>show('run');
+  $('#lib').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;S.blocks.push({id:b.dataset.a,m:BM[b.dataset.a].m});save();viewPlan();toast(BM[b.dataset.a].n+' hinzugefügt')};
+  $('#tl').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i,a=b.dataset.act,L=S.blocks;
+    if(a==='up'&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
+    else if(a==='dn'&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+    else if(a==='rm')L.splice(i,1);
+    else if(a==='mi')L[i].m=Math.max(1,L[i].m-(L[i].m>10?5:1));
+    else if(a==='pl')L[i].m=Math.min(120,L[i].m+(L[i].m>=10?5:1));
+    save();viewPlan();const f=stage.querySelector('[data-act="'+a+'"][data-i="'+(a==='up'?i-1:a==='dn'?i+1:i)+'"]');if(f&&!f.disabled)f.focus()};
+}
+function tlHTML(){
+  let t=toMin(S.wake);
+  if(!S.blocks.length)return '<li><span class="tm">'+hm(t)+'</span><div class="empty">Noch keine Bausteine. Füge unten welche hinzu.</div></li>';
+  const L=S.blocks.map((x,i)=>{const b=BM[x.id],prev=i?BM[S.blocks[i-1].id].n:'dem Aufstehen';const h='<li><span class="tm">'+hm(t)+'</span><div class="blk"><div><div class="nm">'+esc(b.n)+'</div><div class="st">Nach '+esc(prev)+' · '+ev(b.e)+'</div></div>'
+    +'<div class="ctl"><button type="button" class="ib" data-act="mi" data-i="'+i+'" aria-label="'+esc(b.n)+' kürzer">−</button><span class="dur">'+x.m+' Min.</span><button type="button" class="ib" data-act="pl" data-i="'+i+'" aria-label="'+esc(b.n)+' länger">+</button>'
+    +'<button type="button" class="ib" data-act="up" data-i="'+i+'" aria-label="'+esc(b.n)+' nach oben"'+(i?'':' disabled')+'>↑</button><button type="button" class="ib" data-act="dn" data-i="'+i+'" aria-label="'+esc(b.n)+' nach unten"'+(i<S.blocks.length-1?'':' disabled')+'>↓</button><button type="button" class="ib" data-act="rm" data-i="'+i+'" aria-label="'+esc(b.n)+' entfernen">×</button></div></div></li>';
+    t+=x.m;return h}).join('');
+  return L+'<li class="end"><span class="tm">'+hm(t)+'</span><div class="blk"><div><div class="nm">Dein Tag beginnt</div><div class="st">Jetzt erst Handy, Mails und Nachrichten</div></div></div></li>';
+}
+
+/* ---------- 2 Abend ---------- */
+function viewEve(){
+  const d=today();if(S.eve.d!==d)S.eve={d,c:{}};
+  const bed=toMin(S.wake)-S.sleep*60;
+  stage.innerHTML='<div class="eve"><div><h2>Heute Abend</h2><p class="intro">Ein guter Morgen beginnt am Abend vorher. Dein Schlaf ist das Fundament, auf dem die Routine steht.</p>'
+   +'<div class="bed"><span class="kick" style="font-size:14px;color:var(--mute)">Licht aus spätestens um</span><div class="big">'+hm(bed-15)+'</div>'
+   +'<div class="f"><label for="sl">Wie viel Schlaf brauchst du?</label><select id="sl">'+[6.5,7,7.5,8,8.5,9].map(v=>'<option value="'+v+'"'+(v===S.sleep?' selected':'')+'>'+String(v).replace('.',',')+' Stunden</option>').join('')+'</select><small>Aufstehen um '+S.wake+' minus Schlafdauer minus 15 Minuten zum Einschlafen. Die meisten Erwachsenen brauchen 7 bis 9 Stunden.</small></div></div></div>'
+   +'<div><h3>Vorbereitung für morgen</h3><ul class="cks" id="cks">'+EVE.map(e=>{const on=!!S.eve.c[e[0]];return '<li><label class="ck'+(on?' on':'')+'"><input type="checkbox" data-k="'+e[0]+'"'+(on?' checked':'')+'><span><b>'+esc(e[1])+'</b><span>'+esc(e[2])+'</span></span></label></li>'}).join('')+'</ul>'
+   +'<p class="note">Die Häkchen gelten für heute Abend und sind morgen wieder leer.</p></div></div>';
+  $('#sl').onchange=e=>{S.sleep=+e.target.value;save();viewEve()};
+  $('#cks').onchange=e=>{const k=e.target.dataset.k;if(!k)return;S.eve.c[k]=e.target.checked;e.target.closest('.ck').classList.toggle('on',e.target.checked);save()};
+}
+
+/* ---------- 3 Morgen-Modus ---------- */
+const R={i:0,res:[],left:0,run:false,last:0,iv:0,lock:null,rang:false};
+function stopRun(){clearInterval(R.iv);R.run=false;if(R.lock){R.lock.release().catch(()=>{});R.lock=null}}
+async function keepAwake(){try{if('wakeLock' in navigator&&!R.lock)R.lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function viewRun(){
+  stopRun();
+  if(!S.blocks.length){stage.innerHTML='<div class="run"><h2>Noch keine Routine</h2><p class="intro" style="margin:0 auto 16px">Stell zuerst unter „Planen“ deine Bausteine zusammen.</p><button class="btn" type="button" id="tp">Zum Planen</button></div>';$('#tp').onclick=()=>show('plan');return}
+  const L=S.blocks,done=S.log[today()];
+  stage.innerHTML='<div class="run"><h2>Bereit für deinen Morgen?</h2><p class="intro" style="margin:0 auto 18px;max-width:52ch">'+L.length+' Bausteine, zusammen '+total()+' Minuten. Du gehst sie einzeln durch. Wenn es mal schnell gehen muss, nimm die 2-Minuten-Version: Auch die zählt.</p>'
+   +(done?'<p class="alert" style="text-align:left">Heute schon eingetragen: '+(done.d+done.m)+' von '+done.n+' Bausteinen. Ein neuer Durchgang ersetzt den Eintrag.</p>':'')
+   +'<ol style="text-align:left;display:inline-block;margin:0 0 20px;padding-left:1.3em">'+L.map(x=>'<li>'+esc(BM[x.id].n)+' <span style="color:var(--mute)">· '+x.m+' Min.</span></li>').join('')+'</ol>'
+   +'<div class="row"><button class="btn big" type="button" id="st">Los geht’s</button></div>'
+   +'<p class="note"><label><input type="checkbox" id="snd"'+(S.sound?' checked':'')+'> Leiser Ton, wenn die Zeit eines Bausteins um ist</label></p></div>';
+  $('#snd').onchange=e=>{S.sound=e.target.checked;save()};
+  $('#st').onclick=()=>{R.i=0;R.res=[];keepAwake();step()};
+}
+function beep(){if(!S.sound)return;try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=660;g.gain.setValueAtTime(.0001,A.currentTime);g.gain.exponentialRampToValueAtTime(.15,A.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+.9);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+1)}catch(e){}if(navigator.vibrate)navigator.vibrate(200)}
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function step(){
+  clearInterval(R.iv);
+  if(R.i>=S.blocks.length){finish();return}
+  const x=S.blocks[R.i],b=BM[x.id],prev=R.i?BM[S.blocks[R.i-1].id].n:'dem Aufstehen';
+  R.left=x.m*60;R.run=true;R.last=performance.now();R.rang=false;
+  stage.innerHTML='<div class="run"><div class="dots" aria-label="Fortschritt">'+S.blocks.map((_,k)=>'<i class="'+(k<R.i?R.res[k]:k===R.i?'c':'')+'"></i>').join('')+'</div>'
+   +'<p class="stack">Baustein '+(R.i+1)+' von '+S.blocks.length+' · nach '+esc(prev)+'</p><p class="now">'+esc(b.n)+'</p><p class="why">'+esc(b.why)+'</p>'
+   +'<div class="clock" id="clk" role="timer" aria-live="off">'+fmt(R.left)+'</div>'
+   +'<div class="row" style="margin-bottom:8px"><button type="button" class="btn alt" id="pp">Pause</button><button type="button" class="btn alt" id="p1">+1 Min.</button></div>'
+   +'<div class="mini"><b>2-Minuten-Version:</b> '+esc(b.mini)+'</div>'
+   +'<div class="row"><button type="button" class="btn big" id="dn">Erledigt ✓</button><button type="button" class="btn alt" id="mn">Mini-Version gemacht</button><button type="button" class="btn link" id="sk">Überspringen</button></div>'
+   +'<p class="note"><button type="button" class="btn link" id="ab">Morgen-Modus beenden</button></p></div>';
+  R.iv=setInterval(tick,250);
+  $('#pp').onclick=()=>{R.run=!R.run;R.last=performance.now();$('#pp').textContent=R.run?'Pause':'Weiter'};
+  $('#p1').onclick=()=>{R.left+=60;R.rang=false;tick()};
+  $('#dn').onclick=()=>next('d');$('#mn').onclick=()=>next('m');$('#sk').onclick=()=>next('s');
+  $('#ab').onclick=()=>{if(confirm('Morgen-Modus beenden? Bisher erledigte Bausteine werden gespeichert.')){for(let k=R.i;k<S.blocks.length;k++)R.res[k]='s';finish()}};
+  $('#dn').focus({preventScroll:true});
+}
+function tick(){
+  const now=performance.now();if(R.run)R.left-=(now-R.last)/1000;R.last=now;
+  const c=$('#clk');if(!c)return;c.textContent=fmt(R.left);
+  if(R.left<=0){c.classList.add('done');if(!R.rang){R.rang=true;beep()}}else c.classList.remove('done');
+}
+function next(r){R.res[R.i]=r;R.i++;step()}
+function finish(){
+  stopRun();
+  const n=S.blocks.length,d=R.res.filter(x=>x==='d').length,m=R.res.filter(x=>x==='m').length;
+  S.log[today()]={d,m,n};save();
+  const st=streak();
+  stage.innerHTML='<div class="run fin"><p class="kick" style="color:var(--mute);margin:0">Geschafft</p><div class="big">'+(d+m)+'<span style="font-size:.4em;color:var(--mute)"> / '+n+'</span></div><p>'+d+' komplett, '+m+' als Mini-Version'+(n-d-m?', '+(n-d-m)+' übersprungen':'')+'.</p>'
+   +'<p style="font:700 22px/1.3 var(--serif);margin:14px 0">'+(d+m===0?'Heute hat es nicht geklappt. Wichtig ist nur: morgen wieder.':st>1?st+' Tage in Folge. Weiter so.':'Der erste Tag zählt am meisten. Morgen wieder.')+'</p>'
+   +'<p class="intro" style="margin:0 auto 18px;max-width:50ch">Jetzt beginnt dein Tag. Wenn du magst, schau erst jetzt aufs Handy.</p>'
+   +'<div class="row"><button class="btn" type="button" id="th">Verlauf ansehen</button><button class="btn alt" type="button" id="tp">Routine anpassen</button></div></div>';
+  $('#th').onclick=()=>show('hist');$('#tp').onclick=()=>show('plan');
+}
+
+/* ---------- 4 Verlauf ---------- */
+const lvl=e=>{if(!e||!e.n)return 0;const p=(e.d+e.m*.5)/e.n;return e.d+e.m===0?0:p>=.999?3:p>=.5?2:1};
+function streak(){
+  let d=new Date(),n=0;if(!(S.log[dkey(d)]&&lvl(S.log[dkey(d)])))d.setDate(d.getDate()-1);
+  while(S.log[dkey(d)]&&lvl(S.log[dkey(d)])){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function viewHist(){
+  const now=new Date(),t=today();
+  /* 4 volle Wochen, Montag bis Sonntag, die aktuelle Woche zuletzt */
+  const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7)-21);
+  const days=[];for(let k=0;k<28;k++){const d=new Date(mon);d.setDate(mon.getDate()+k);days.push(d)}
+  const keys=Object.keys(S.log).filter(k=>lvl(S.log[k])).sort();
+  const last28=days.filter(d=>dkey(d)<=t).map(d=>S.log[dkey(d)]).filter(e=>lvl(e)).length;
+  const y=new Date(now);y.setDate(now.getDate()-1);const y2=new Date(now);y2.setDate(now.getDate()-2);
+  const missedY=keys.length&&!lvl(S.log[dkey(y)])&&!lvl(S.log[t]);
+  const first=keys[0],dayN=first?Math.round((new Date(t)-new Date(first))/864e5)+1:0;
+  const te=S.log[t],st=streak();
+  stage.innerHTML='<div class="hist"><div><h2>Dein Verlauf</h2>'
+   +(missedY?'<p class="alert"><b>Gestern hat es nicht geklappt.</b> Kein Problem. Die wichtigste Regel: nie zweimal hintereinander. Heute reicht auch die Mini-Version.</p>':'')
+   +'<div class="kpis"><div class="kpi"><b>'+st+'</b><span>'+(st===1?'Tag':'Tage')+' in Folge</span></div><div class="kpi"><b>'+last28+'</b><span>von 28 Tagen geschafft</span></div><div class="kpi"><b>'+(dayN?dayN:'–')+'</b><span>'+(dayN?(dayN===1?'Tag':'Tage')+' seit Start':'noch kein Eintrag')+'</span></div></div>'
+   +'<div class="cal" role="img" aria-label="Kalender der letzten vier Wochen">'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>'<span class="wd">'+w+'</span>').join('')
+   +days.map(d=>{const k=dkey(d),l=lvl(S.log[k]);return '<span class="c l'+l+(k===t?' today':'')+(k>t?' fut':'')+'" title="'+d.toLocaleDateString('de-DE')+'">'+d.getDate()+'</span>'}).join('')+'</div>'
+   +'<div class="leg"><span><i style="background:var(--soft)"></i>nicht gemacht</span><span><i style="background:color-mix(in srgb,var(--btn) 25%,var(--paper))"></i>teilweise</span><span><i style="background:color-mix(in srgb,var(--btn) 60%,var(--paper))"></i>überwiegend</span><span><i style="background:var(--btn)"></i>komplett</span></div>'
+   +(dayN?'<p class="note">Neue Gewohnheiten brauchen im Mittel etwa 66 Tage, bis sie automatisch laufen. Du bist bei Tag '+dayN+'.</p>':'')
+   +'</div><div><h3>Heute ohne Timer eintragen</h3><p class="intro" style="font-size:15.5px">Du hast deine Routine gemacht, aber nicht den Morgen-Modus benutzt? Trag es hier ein.</p>'
+   +'<div class="row"><button type="button" class="btn" data-q="full">Komplett gemacht</button><button type="button" class="btn alt" data-q="mini">Mini-Version</button><button type="button" class="btn link" data-q="del"'+(te?'':' disabled')+'>Eintrag von heute löschen</button></div>'
+   +(te?'<p class="note">Heute: '+(te.d+te.m)+' von '+te.n+' Bausteinen'+(te.m?' (davon '+te.m+' als Mini-Version)':'')+'.</p>':'')
+   +'<h3 style="margin-top:26px">Wochen-Check am Sonntag</h3><ul style="margin:0;padding-left:1.2em;font-size:15.5px"><li>Welcher Baustein hat mir diese Woche am meisten gebracht?</li><li>Welcher war jedes Mal ein Kampf? Kürzer machen, verschieben oder streichen?</li><li>Bin ich früh genug ins Bett gegangen?</li></ul>'
+   +'<p class="note">Die Routine darf sich ändern. Pass sie lieber an, als sie ganz aufzugeben.</p></div></div>';
+  stage.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q,n=S.blocks.length||1;
+    if(q==='full')S.log[t]={d:n,m:0,n};else if(q==='mini')S.log[t]={d:0,m:n,n};else delete S.log[t];save();viewHist();toast(q==='del'?'Eintrag gelöscht':'Eingetragen')});
+}
+
+$('#books').innerHTML=BOOKS.map(b=>'<div class="bk"><h3>'+esc(b[0])+'</h3><p class="au">'+esc(b[1])+'</p><p>'+esc(b[2])+'</p><p class="use"><b>Im Planer:</b> '+esc(b[3])+'</p></div>').join('');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&tab==='run'&&R.iv)keepAwake()});
+show(S.setup&&S.log[today()]===undefined&&new Date().getHours()<11&&S.blocks.length?'run':'plan');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinn-Kompass: deinen persönlichen Sinn finden</title>
+<meta name="description" content="Was gibt deinem Leben Sinn? Sinn-Check nach der Forschung von Martela und Steger, Frankls drei Quellen, 12 Reflexionsfragen, Job Crafting und dein eigener Sinn-Satz. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/sinn/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE thoughtful, unhurried, no guru talk; meaning is built, not found under a stone
+   IDEA a compass: four directions of meaning, you see where you are strong and where to look
+   PICTURE a four-armed compass rose whose arms grow with your answers; one question at a time like a quiet conversation
+   COLOUR ultramarine desk, white paper, highlighter yellow for the weakest direction
+   TYPE system serif for questions and your sentence, system sans for UI
+   LAYOUT tabs Check / Drei Quellen / Fragen / Arbeit / Sinn-Satz */
+.q{margin:0 0 14px}
+.q .t{font-weight:600;margin-bottom:6px}
+.sc{display:flex;flex-wrap:wrap;gap:4px}
+.sc button{min-width:42px;height:42px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.scl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);max-width:330px}
+.rose{width:100%;max-width:360px;display:block;margin:0 auto}
+.rose text{font:700 15px var(--sans);fill:var(--ink)}
+.rose .ax{stroke:var(--line);stroke-width:1.5}
+.rose .arm{fill:light-dark(#1d2bd8,#8b94f0)}
+.rose .arm.low{fill:var(--markS);stroke:#14110f;stroke-width:1.5}
+.src3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.src3 .card h3{font-size:22px}
+.src3 .card .k{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.qa{max-width:720px}
+.qa .qq{font:700 clamp(24px,3.2vw,32px)/1.25 var(--serif);margin:6px 0 14px;text-wrap:balance}
+.qa textarea{min-height:160px;font:18px/1.55 var(--serif)}
+.prog{display:flex;gap:4px;margin:0 0 10px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.d{background:var(--btn)}
+.prog i.c{background:var(--markS)}
+.sat{font:700 clamp(22px,3vw,30px)/1.35 var(--serif);border-left:6px solid var(--markS);padding:6px 0 6px 18px;margin:16px 0}
+.ans{display:grid;gap:12px}
+.ans div{border-bottom:1px solid var(--line);padding-bottom:10px}
+.ans b{display:block;font-size:14.5px;color:var(--mute);font-weight:600}
+.ans p{margin:2px 0 0;font-family:var(--serif);font-size:17px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Sinn-Kompass</h1>
+  <p class="lead">Sinn findet man selten wie einen Schatz. Meistens baut man ihn: aus dem, was man gibt, was man erlebt und wie man mit Schwerem umgeht. Dieses Werkzeug hilft dir, deine Richtung klarer zu sehen.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="check">Sinn-Check</button>
+      <button type="button" role="tab" data-t="quellen">Drei Quellen</button>
+      <button type="button" role="tab" data-t="fragen">12 Fragen</button>
+      <button type="button" role="tab" data-t="arbeit">Sinn in der Arbeit</button>
+      <button type="button" role="tab" data-t="satz">Mein Sinn-Satz</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Was die Forschung sagt</h2>
+  <div class="sci">
+    <div><h3>Sinn hat mehrere Seiten <span class="ev s">Studien</span></h3><p>Sinn besteht aus Verstehen (mein Leben ergibt Sinn), Richtung (ich habe Ziele) und Bedeutung (mein Leben zählt). Neuere Arbeiten ergänzen das Erleben: tiefe Momente bewusst wahrnehmen.</p><small>Martela &amp; Steger (2016); Kim u. a. (2022), Nature Human Behaviour</small></div>
+    <div><h3>Sinn schützt die Gesundheit <span class="ev g">gut belegt</span></h3><p>Menschen mit starkem Lebenssinn leben im Schnitt länger und erkranken seltener an Herz-Kreislauf-Leiden.</p><small>Cohen, Bavishi &amp; Rozanski (2016), Meta-Analyse</small></div>
+    <div><h3>Wer anderen hilft, sieht mehr Sinn <span class="ev s">Studien</span></h3><p>Geben und Beitragen hängt stärker mit Sinn zusammen als Glück. Wer den Menschen begegnet, denen seine Arbeit nützt, arbeitet motivierter.</p><small>Baumeister u. a. (2013); Grant (2007)</small></div>
+    <div><h3>Eine Warnung zu Ikigai</h3><p>Die bekannte Grafik mit vier Kreisen stammt nicht aus Japan, sondern von einem westlichen Blogger (2014). In Japan meint Ikigai eher kleine Freuden des Alltags.</p><small>Kamiya (1966); Mogi (2017)</small></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Antworten bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const FAC=[
+ ['ver','Verstehen','Dein Leben ergibt für dich einen Zusammenhang.',['Mein Leben ergibt für mich Sinn. Ich verstehe, wie die Teile zusammenhängen.','Ich weiß, wer ich bin und was mich ausmacht.'],'Schreib deine Lebensgeschichte in Kapiteln auf: Was waren Wendepunkte? Was zieht sich durch? Und mach den Werte-Test, um deinen inneren Kompass zu kennen.',[['12 Fragen','tab:fragen'],['Werte-Test','/tools/werte-test/']]],
+ ['ric','Richtung','Du hast Ziele, die dir wirklich wichtig sind.',['Ich habe Ziele, die mir wirklich am Herzen liegen.','Ich weiß, wohin ich mit meinem Leben will.'],'Beantworte die 12 Fragen und formuliere deinen Sinn-Satz. Dann mach daraus ein konkretes Ziel für dieses Jahr.',[['12 Fragen','tab:fragen'],['Sinn-Satz','tab:satz']]],
+ ['bed','Bedeutung','Dein Leben macht für andere einen Unterschied.',['Was ich tue, macht für andere Menschen einen Unterschied.','Ich habe das Gefühl, dass mein Leben zählt.'],'Frag dich, wem deine Arbeit und dein Alltag nützen, und such den Kontakt zu diesen Menschen. Kleine Hilfen zählen auch.',[['Sinn in der Arbeit','tab:arbeit'],['Glücks-Tool: gute Taten','/tools/glueck/#strat']]],
+ ['erl','Erleben','Du nimmst wahr, was dein Leben reich macht.',['Ich nehme mir Zeit, das Schöne im Alltag wahrzunehmen.','Ich erlebe oft Momente, die sich tief und erfüllt anfühlen.'],'Sinn steckt auch in Momenten, nicht nur in großen Zielen. Übe, bewusst zu genießen: Musik, Natur, Gespräche.',[['Drei Quellen','tab:quellen'],['Glücks-Tool: genießen','/tools/glueck/#strat']]]
+];
+const FR=[
+ ['Wann hast du dich zuletzt richtig lebendig gefühlt?','Was hast du gemacht, mit wem, wo?'],
+ ['Bei welchen Tätigkeiten vergisst du die Zeit?','Das sind oft Hinweise auf deine Stärken.'],
+ ['Welches Problem in der Welt lässt dich nicht los?','Was ärgert dich so, dass du es ändern willst?'],
+ ['Wofür danken dir andere Menschen?','Wofür fragen sie dich um Rat oder Hilfe?'],
+ ['Was würdest du tun, wenn Geld keine Rolle spielte?','Nach dem ersten Jahr Urlaub.'],
+ ['Welche Menschen bewunderst du, und wofür genau?','Was du bewunderst, sagt viel über deine Werte.'],
+ ['Was hast du als Kind stundenlang gern gemacht?','Manches davon steckt heute noch in dir.'],
+ ['Was sollen Menschen an deinem 80. Geburtstag über dich sagen?','Familie, Freunde, Kollegen: Welche Geschichten erzählen sie?'],
+ ['Welche schwere Erfahrung hat dich geprägt, und was hast du daraus gelernt?','Viele finden Sinn gerade in dem, was sie überstanden haben.'],
+ ['Wem möchtest du helfen?','Eine Gruppe, ein Mensch, eine Sache.'],
+ ['Worauf bist du am meisten stolz?','Nicht, was andere beeindruckt, sondern dich.'],
+ ['Wenn du nur noch ein Jahr hättest, was würdest du anders machen?','Was davon kannst du schon jetzt anfangen?']
+];
+const SRC=[
+ ['geben','Was du der Welt gibst','Schöpferische Werte','Arbeit, Taten, etwas erschaffen, für jemanden da sein. Sinn durch das, was du beiträgst.',['Was hast du in letzter Zeit geschaffen oder bewirkt, das dir wichtig ist?','Welche Aufgabe wartet auf dich, die nur du so erfüllen kannst?']],
+ ['erleben','Was du erlebst','Erlebniswerte','Liebe, Begegnungen, Natur, Kunst, Musik. Sinn durch das, was du empfängst und wahrnimmst.',['Welcher Mensch, welcher Ort, welche Musik berührt dich tief?','Welchen Moment der letzten Wochen würdest du gern noch einmal erleben?']],
+ ['haltung','Wie du Schwerem begegnest','Einstellungswerte','Wo du nichts ändern kannst, bleibt die Freiheit, deine Haltung zu wählen. Sinn durch die Art, wie du Leid trägst.',['Was in deinem Leben kannst du gerade nicht ändern?','Welche Haltung dazu willst du wählen? Wer willst du darin sein?']]
+];
+const JC=[
+ ['aufg','Aufgaben','Was du tust','Welche Aufgaben geben dir Energie? Wie kannst du mehr davon machen, Aufgaben anders erledigen oder neue übernehmen, die zu deinen Stärken passen?','z. B. Ich übernehme die Einarbeitung neuer Kollegen, weil ich gern erkläre.'],
+ ['bez','Beziehungen','Mit wem du arbeitest','Mit wem willst du mehr zu tun haben? Wem nützt deine Arbeit am Ende, und wie kannst du diese Menschen öfter erleben?','z. B. Ich frage einmal im Monat einen Kunden, was unser Produkt ihm gebracht hat.'],
+ ['sicht','Sichtweise','Wie du deine Arbeit siehst','Wie würdest du den tieferen Zweck deiner Arbeit beschreiben? Reinigungskräfte im Krankenhaus, die sich als Teil des Heilungsteams sahen, empfanden ihre Arbeit als sinnvoller.','z. B. Ich verkaufe keine Software, ich nehme Menschen nervige Arbeit ab.']
+];
+let S=Object.assign({c:{},fr:{},fi:0,src:{},jc:{},jcb:'',sz:{a:'',b:'',c:'',d:''}},LS.get('sinn',{}));
+const save=()=>LS.set('sinn',S);
+const stage=$('#stage');
+let show;
+const go=t=>{if(t.startsWith('tab:'))show(t.slice(4));else location.href=t};
+
+/* ---------- Check ---------- */
+function vCheck(){
+  stage.innerHTML='<div class="split"><div><h2>Wie viel Sinn erlebst du gerade?</h2><p class="intro">Acht Aussagen zu den vier Seiten von Sinn. 1 = stimmt gar nicht, 7 = stimmt völlig.</p>'
+   +FAC.map(f=>f[3].map((q,j)=>{const k=f[0]+j;return '<div class="q"><div class="t">'+q+'</div><div class="sc" role="group" aria-label="'+esc(q)+'">'+[1,2,3,4,5,6,7].map(v=>'<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(S.c[k]===v)+'">'+v+'</button>').join('')+'</div></div>'}).join('')).join('')
+   +'</div><div id="res"></div></div>';
+  stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.c[b.dataset.k]=+b.dataset.v;save();stage.querySelectorAll('[data-k="'+b.dataset.k+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));res()});
+  res();
+}
+function res(){
+  const r=$('#res');const v=FAC.map(f=>{const a=S.c[f[0]+0],b=S.c[f[0]+1];return a&&b?(a+b)/2:0});
+  const done=v.filter(Boolean).length;
+  /* compass rose */
+  const C=180,R=130,ang=[-90,0,90,180],pts=(i,len)=>{const a=ang[i]*Math.PI/180,p=a+Math.PI/2;const w=18;return [[C+Math.cos(p)*w,C+Math.sin(p)*w],[C+Math.cos(a)*len,C+Math.sin(a)*len],[C-Math.cos(p)*w,C-Math.sin(p)*w]].map(x=>x.map(n=>n.toFixed(1)).join(',')).join(' ')};
+  const min=done===4?Math.min(...v):0;
+  let svg='<svg class="rose" viewBox="0 0 360 360" role="img" aria-label="Sinn-Kompass: '+FAC.map((f,i)=>f[1]+' '+(v[i]?v[i].toFixed(1):'offen')).join(', ')+'"><circle cx="180" cy="180" r="'+R+'" fill="none" class="ax" stroke-dasharray="3 5"/><circle cx="180" cy="180" r="'+R/2+'" fill="none" class="ax" stroke-dasharray="3 5"/>';
+  FAC.forEach((f,i)=>{const len=v[i]?18+(R-18)*(v[i]-1)/6:0;if(len)svg+='<polygon class="arm'+(done===4&&v[i]===min?' low':'')+'" points="'+pts(i,len)+'"/>'});
+  svg+='<circle cx="180" cy="180" r="9" fill="var(--ink)"/><text x="180" y="30" text-anchor="middle">Verstehen</text><text x="335" y="185" text-anchor="end">Richtung</text><text x="180" y="345" text-anchor="middle">Bedeutung</text><text x="25" y="185">Erleben</text></svg>';
+  if(done<4){r.innerHTML=svg+'<p class="note" style="text-align:center">Beantworte alle Aussagen, dann siehst du, wo du suchen kannst.</p>';return}
+  const i=v.indexOf(min),f=FAC[i];
+  r.innerHTML=svg+'<div class="box" style="margin-top:12px"><h3>Dein Hebel: <span class="hl">'+f[1]+'</span></h3><p style="margin:4px 0">'+f[2]+' Hier hast du gerade am wenigsten.</p><p>'+f[4]+'</p><div class="row">'+f[5].map((l,j)=>'<button type="button" class="btn'+(j?' alt':'')+' sm" data-go="'+l[1]+'">'+l[0]+'</button>').join('')+'</div></div><p class="note">Angelehnt an Martela &amp; Steger (2016) und Kim u. a. (2022). Eigene Formulierungen, kein Diagnose-Instrument.</p>';
+  r.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+
+/* ---------- Drei Quellen nach Frankl ---------- */
+function vQuellen(){
+  stage.innerHTML='<h2>Die drei Quellen von Sinn</h2><p class="intro">Viktor Frankl überlebte mehrere Konzentrationslager und entwickelte daraus die Logotherapie. Er beschrieb drei Wege, auf denen Menschen Sinn finden. Beantworte zu jedem die zwei Fragen.</p><div class="src3">'
+   +SRC.map(s=>'<article class="card"><span class="k">'+s[2]+'</span><h3>'+s[1]+'</h3><p>'+s[3]+'</p>'+s[4].map((q,j)=>'<label class="f" for="'+s[0]+j+'">'+q+'</label><textarea id="'+s[0]+j+'" data-s="'+s[0]+j+'">'+esc(S.src[s[0]+j]||'')+'</textarea>').join('')+'</article>').join('')
+   +'</div><p class="note">Nach Frankl, „… trotzdem Ja zum Leben sagen“ (1946). Frankls Ansatz ist einflussreich, aber als Therapie wenig in kontrollierten Studien geprüft.</p>';
+  stage.querySelectorAll('[data-s]').forEach(t=>t.oninput=()=>{S.src[t.dataset.s]=t.value;save()});
+}
+
+/* ---------- 12 Fragen ---------- */
+function vFragen(){
+  const i=S.fi;
+  if(i>=FR.length){summary();return}
+  stage.innerHTML='<div class="qa"><div class="prog" aria-hidden="true">'+FR.map((q,j)=>'<i class="'+(j===i?'c':S.fr[j]?'d':'')+'"></i>').join('')+'</div><p class="note" style="margin:0">Frage '+(i+1)+' von '+FR.length+'</p><p class="qq">'+FR[i][0]+'</p><label class="f" for="fa" style="font-weight:400;color:var(--mute);margin-top:0">'+FR[i][1]+'</label><textarea id="fa">'+esc(S.fr[i]||'')+'</textarea>'
+   +'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="nx">'+(i===FR.length-1?'Fertig':'Weiter →')+'</button>'+(i?'<button type="button" class="btn alt" id="bk">← Zurück</button>':'')+'<button type="button" class="btn alt" id="all">Alle Antworten</button></div></div>';
+  const ta=$('#fa');ta.oninput=()=>{S.fr[i]=ta.value;save()};ta.focus();
+  $('#nx').onclick=()=>{S.fi=i+1;save();vFragen()};
+  if($('#bk'))$('#bk').onclick=()=>{S.fi=i-1;save();vFragen()};
+  $('#all').onclick=summary;
+}
+function summary(){
+  const n=FR.filter((q,j)=>(S.fr[j]||'').trim()).length;
+  stage.innerHTML='<h2>Deine Antworten</h2><p class="intro">'+n+' von '+FR.length+' Fragen beantwortet. Lies alles in Ruhe durch und markiere im Kopf, was immer wieder auftaucht: Tätigkeiten, Menschen, Themen. Daraus baust du deinen Sinn-Satz.</p><div class="ans">'
+   +FR.map((q,j)=>'<div><b>'+q[0]+'</b>'+((S.fr[j]||'').trim()?'<p>'+esc(S.fr[j])+'</p>':'<p class="empty" style="font-family:var(--sans);font-size:15px">offen · <button type="button" class="btn alt sm" data-j="'+j+'">beantworten</button></p>')+'</div>').join('')
+   +'</div><div class="row" style="margin-top:18px"><button type="button" class="btn" id="toS">Zum Sinn-Satz →</button><button type="button" class="btn alt" id="rs">Von vorn durchgehen</button></div>';
+  stage.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{S.fi=+b.dataset.j;save();vFragen()});
+  $('#toS').onclick=()=>show('satz');$('#rs').onclick=()=>{S.fi=0;save();vFragen()};
+}
+
+/* ---------- Job Crafting ---------- */
+function vArbeit(){
+  stage.innerHTML='<h2>Mehr Sinn in deiner Arbeit</h2><p class="intro">Du musst nicht kündigen, um mehr Sinn zu erleben. Beim „Job Crafting“ gestaltest du deine Arbeit in drei Bereichen ein Stück um. Das gilt auch für Studium, Haushalt oder Ehrenamt.</p>'
+   +'<label class="f" for="jcb">Wem nützt deine Arbeit am Ende? Wessen Leben wird dadurch etwas besser?</label><input type="text" id="jcb" value="'+esc(S.jcb)+'" placeholder="z. B. Patienten, Kunden, Kollegen, meine Familie">'
+   +'<div class="cards" style="margin-top:18px">'+JC.map(j=>'<article class="card"><h3>'+j[1]+'</h3><p class="note" style="margin:0">'+j[2]+'</p><p>'+j[3]+'</p><label class="f" for="j'+j[0]+'">Meine Veränderung</label><textarea id="j'+j[0]+'" data-j="'+j[0]+'" placeholder="'+esc(j[4])+'">'+esc(S.jc[j[0]]||'')+'</textarea></article>').join('')+'</div>'
+   +'<p class="note">Nach Wrzesniewski &amp; Dutton (2001) und Berg, Dutton &amp; Wrzesniewski (2013). Zu Krankenhaus-Reinigungskräften: Wrzesniewski u. a. (2003). Kontakt zu den Nutznießern: Grant (2007).</p>';
+  $('#jcb').oninput=e=>{S.jcb=e.target.value;save()};
+  stage.querySelectorAll('[data-j]').forEach(t=>t.oninput=()=>{S.jc[t.dataset.j]=t.value;save()});
+}
+
+/* ---------- Sinn-Satz ---------- */
+function coreValues(){const w=LS.get('werte-test',null);return w&&w.deep?Object.keys(w.deep).slice(0,5):[]}
+function vSatz(){
+  const cv=coreValues();
+  stage.innerHTML='<div class="split"><div><h2>Dein Sinn-Satz</h2><p class="intro">Ein Satz, der zusammenfasst, wofür du deine Zeit einsetzen willst. Er muss nicht perfekt sein, du kannst ihn jederzeit ändern.</p>'
+   +'<label class="f" for="za">Was kannst du gut oder tust du gern? <small>als Tätigkeit: durch …</small></label><input type="text" id="za" data-z="a" value="'+esc(S.sz.a)+'" placeholder="z. B. Erklären, Bauen, Zuhören, Organisieren">'
+   +'<label class="f" for="zb">Wem willst du helfen? <small>wem …</small></label><input type="text" id="zb" data-z="b" value="'+esc(S.sz.b)+'" placeholder="z. B. Einsteigern, meiner Familie, Menschen mit wenig Zeit">'
+   +'<label class="f" for="zc">Wobei? <small>Was soll sich für sie verändern?</small></label><input type="text" id="zc" data-z="c" value="'+esc(S.sz.c)+'" placeholder="z. B. schneller zu lernen, gesünder zu leben">'
+   +'<label class="f" for="zd">Weil mir wichtig ist … <small>deine Werte</small></label><input type="text" id="zd" data-z="d" value="'+esc(S.sz.d)+'" placeholder="z. B. Freiheit, Ehrlichkeit, Gemeinschaft">'
+   +(cv.length?'<p class="note">Aus deinem Werte-Test: '+cv.map(v=>'<button type="button" class="chip" data-v="'+esc(v)+'">'+esc(v)+'</button>').join(' ')+'</p>':'<p class="note">Tipp: Mit dem <a href="/tools/werte-test/">Werte-Test</a> findest du deine Kernwerte. Sie erscheinen dann hier.</p>')
+   +hints()+'</div><div><h3>So klingt er</h3><p class="sat" id="out"></p><div class="row"><button type="button" class="btn" id="cp">Kopieren</button></div><div class="box" style="margin-top:20px"><h3>Prüf deinen Satz</h3><ul style="margin:6px 0 0;padding-left:1.2em"><li>Fühlt er sich nach dir an, nicht nach einem Werbespruch?</li><li>Gibt er dir eine Richtung für morgen?</li><li>Würdest du ihn einem Freund sagen, ohne rot zu werden?</li></ul></div></div></div>';
+  const upd=()=>{const z=S.sz;const t='Ich will durch '+(z.a||'…')+' '+(z.b||'…')+' helfen, '+(z.c||'…')+', weil mir '+(z.d||'…')+' wichtig '+(/,| und /.test(z.d)?'sind':'ist')+'.';$('#out').textContent=t};
+  stage.querySelectorAll('[data-z]').forEach(i=>i.oninput=()=>{S.sz[i.dataset.z]=i.value;save();upd()});
+  stage.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const d=$('#zd');d.value=d.value.trim()?d.value.trim()+', '+b.dataset.v:b.dataset.v;S.sz.d=d.value;save();upd()});
+  $('#cp').onclick=()=>copyText($('#out').textContent);
+  upd();
+}
+function hints(){
+  const pick=[1,3,9,2].map(j=>[FR[j][0],(S.fr[j]||'').trim()]).filter(x=>x[1]);
+  return pick.length?'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Deine Antworten als Hilfe</summary><div class="ans" style="margin-top:8px">'+pick.map(x=>'<div><b>'+x[0]+'</b><p>'+esc(x[1])+'</p></div>').join('')+'</div></details>':'';
+}
+show=makeTabs({check:vCheck,quellen:vQuellen,fragen:vFragen,arbeit:vArbeit,satz:vSatz},'check');
+}
+</script>
+</body>
+</html>

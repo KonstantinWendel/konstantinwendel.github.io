@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training-Planer: belegte Strategien und dein persönlicher Trainingsplan</title>
+<meta name="description" content="Erstelle in einer Minute deinen Trainingsplan: Kraft, Zone-2-Ausdauer, Intervalle und Stabilität, nach WHO-Empfehlungen, Sportwissenschaft und Peter Attias „Outlive“. Mit Zone-2-Rechner und Wochen-Tracker. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/training/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE coach-like, clear numbers, honest about what matters most (doing it at all)
+   IDEA a weekly training board: seven day columns, each session a card you can tick off
+   PICTURE the week as columns; strength cards in blue, endurance in yellow; bars that fill toward the WHO targets
+   COLOUR ultramarine desk, white paper, blue for strength, highlighter yellow for cardio
+   TYPE system serif for session names, system sans tabular for sets, reps and minutes
+   LAYOUT tabs Mein Plan / Woche abhaken / Grundlagen / Zone-2-Rechner */
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:20px}
+.day{border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:120px;background:var(--soft)}
+.day>b{font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:6px}
+.ses{border-radius:8px;padding:8px 10px;background:var(--paper);border-left:5px solid #1d2bd8;margin-bottom:6px}
+.ses.c{border-left-color:#ffe94d}
+.ses.h{border-left-color:#e05a2a}
+.ses.r{border-left-color:var(--line)}
+.ses h3{font-size:16px;margin:0}
+.ses .m{font-size:12.5px;color:var(--mute)}
+.det{margin-top:24px;display:grid;gap:14px}
+.det .card h3{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.ex{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.ex td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.ex td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.ex small{display:block;color:var(--mute);font-size:13px}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
+.meter{height:14px;background:var(--soft);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--btn)}
+.meter i.full{background:#2e9e5b}
+.lg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.lg .d{border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:110px}
+.lg .d.today{border-color:var(--ink)}
+.lg .d b{font:700 13px var(--sans);color:var(--mute);display:block}
+.lg .it{font-size:13px;display:flex;justify-content:space-between;gap:4px;border-bottom:1px dotted var(--line);padding:2px 0}
+.lg .it button{border:0;background:none;color:var(--mute);cursor:pointer;padding:0 2px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:14px}
+.addrow>div{display:grid;gap:4px}
+.zone{display:grid;gap:6px;margin-top:14px}
+.zone div{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:15px}
+.zone div i{height:22px;border-radius:4px;display:block}
+.zone div b{font-variant-numeric:tabular-nums;text-align:right}
+.card h3 .ev{margin-left:4px}
+@media(max-width:860px){.week,.lg{grid-template-columns:minmax(0,1fr)}.day,.lg .d{min-height:0}.day:not(:has(.ses)){display:none}.zone div{grid-template-columns:110px minmax(0,1fr) 90px}}
+@media print{.week{grid-template-columns:repeat(7,1fr)}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Training-Planer</h1>
+  <p class="lead">Was Training wirklich wirksam macht, und ein Plan, der zu deiner Woche passt. Kraft, lockere Ausdauer, ein bisschen Intensität und Stabilität: die Mischung, die laut Forschung und Peter Attias „Outlive“ am meisten für ein langes, fittes Leben bringt.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="plan">Mein Plan</button>
+      <button type="button" role="tab" data-t="log">Woche abhaken</button>
+      <button type="button" role="tab" data-t="wissen">Grundlagen</button>
+      <button type="button" role="tab" data-t="zone">Pulszonen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Die wichtigsten Zahlen</h2>
+  <div class="sci">
+    <div><h3>WHO-Empfehlung <span class="ev g">gut belegt</span></h3><p>150 bis 300 Minuten moderate Ausdauer pro Woche oder 75 bis 150 Minuten intensive. Dazu an mindestens zwei Tagen Krafttraining für alle großen Muskelgruppen.</p><small>WHO-Leitlinie (2020), Bull u. a.</small></div>
+    <div><h3>Fitness verlängert das Leben <span class="ev g">gut belegt</span></h3><p>Die Ausdauerfitness (VO2max) hängt stärker mit Lebenserwartung zusammen als fast jeder andere Messwert. Der Sprung von „sehr unfit“ zu „etwas fit“ bringt am meisten.</p><small>Mandsager u. a. (2018), JAMA Netw Open; Attia, Outlive</small></div>
+    <div><h3>Kraft schützt im Alter <span class="ev g">gut belegt</span></h3><p>Schon 30 bis 60 Minuten Krafttraining pro Woche senken das Sterberisiko. Muskeln sind dein Polster gegen Stürze und Gebrechlichkeit.</p><small>Momma u. a. (2022), Br J Sports Med</small></div>
+    <div><h3>Schritte zählen <span class="ev s">Studien</span></h3><p>Das Sterberisiko sinkt deutlich bis etwa 8.000 bis 10.000 Schritte am Tag, bei Älteren schon ab etwa 6.000.</p><small>Paluch u. a. (2022), Lancet Public Health</small></div>
+  </div>
+  <p class="note" style="margin-top:20px">Wenn du lange keinen Sport gemacht hast, Vorerkrankungen hast oder älter als 35 bist und intensiv starten willst: Lass dich vorher ärztlich durchchecken.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Dein Plan und deine Einträge bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const POS={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5],6:[0,1,2,3,4,5]};
+const GOALS={gesund:['Fit und gesund','Ausgewogen: Kraft und Ausdauer'],muskel:['Muskeln aufbauen','Mehr Krafttraining, etwas Ausdauer'],ausdauer:['Ausdauer verbessern','Mehr Ausdauer, Kraft als Basis'],lang:['Langlebigkeit nach Attia','Kraft, Zone 2, VO2max und Stabilität']};
+const PLANS={
+ gesund:{2:['GA','GB'],3:['GA','Z2','GB'],4:['GA','Z2','GB','Z2'],5:['GA','Z2','GB','VO2','Z2L'],6:['UP','Z2','LO','VO2','GA','Z2L']},
+ muskel:{2:['GA','GB'],3:['GA','GB','GC'],4:['UP','LO','UP2','LO2'],5:['UP','LO','Z2','UP2','LO2'],6:['UP','LO','Z2','UP2','LO2','Z2L']},
+ ausdauer:{2:['GA','Z2L'],3:['Z2','GA','Z2L'],4:['Z2','VO2','GA','Z2L'],5:['Z2','VO2','GA','Z2','Z2L'],6:['Z2','VO2','GA','Z2','GB','Z2L']},
+ lang:{2:['GA','Z2'],3:['GA','Z2','GB'],4:['GA','Z2','GB','Z2'],5:['GA','Z2','GB','Z2','VO2'],6:['UP','Z2','LO','Z2','GA','VO2']}
+};
+/* Bewegungsmuster -> Übung je Ausstattung: [Studio, Kurzhanteln, ohne Geräte, Hinweis] */
+const EX={
+ squat:['Kniebeuge mit Langhantel','Goblet Squat mit Kurzhantel','Kniebeuge, langsam runter','Knie zeigen in Richtung Zehen, Rücken gerade'],
+ hinge:['Rumänisches Kreuzheben','Rumänisches Kreuzheben mit Kurzhanteln','Einbeiniges Hüftheben','Hüfte nach hinten schieben, Rücken neutral'],
+ hpush:['Bankdrücken','Kurzhantel-Bodendrücken','Liegestütze (erhöht, wenn nötig)','Schulterblätter zusammen, Ellbogen etwa 45 Grad'],
+ vpush:['Schulterdrücken mit Kurzhanteln','Schulterdrücken im Sitzen','Pike-Liegestütze','Rumpf fest, kein Hohlkreuz'],
+ hpull:['Rudern am Kabelzug','Einarmiges Kurzhantelrudern','Rudern unter einem stabilen Tisch','Schulterblätter nach hinten unten ziehen'],
+ vpull:['Latzug oder Klimmzüge','Klimmzüge an der Türstange oder Rudern vorgebeugt','Türrahmen-Rudern mit Handtuch','Brust raus, Ellbogen nach unten'],
+ lunge:['Bulgarische Split Squats','Ausfallschritte mit Kurzhanteln','Ausfallschritte rückwärts','Vorderes Knie stabil über dem Fuß'],
+ carry:['Farmer’s Walk (schwere Hanteln tragen)','Farmer’s Walk mit Kurzhanteln','Bärengang','Aufrecht, kurze Schritte, Rumpf fest'],
+ core:['Pallof Press am Kabel','Seitstütz','Unterarmstütz','Nicht durchhängen, ruhig atmen'],
+ hang:['Hängen an der Stange','Hängen an der Türstange','Hängen am Spielplatz oder Ast','Für Griffkraft, Attias Lieblingstest']
+};
+const SES={
+ GA:['Ganzkörper A','k',['squat','hpush','hpull','core','lunge','carry','hang']],
+ GB:['Ganzkörper B','k',['hinge','vpush','vpull','lunge','carry','core','hang']],
+ GC:['Ganzkörper C','k',['lunge','hpush','vpull','hinge','core','carry','hang']],
+ UP:['Oberkörper','k',['hpush','hpull','vpush','vpull','core','hang','carry']],
+ UP2:['Oberkörper 2','k',['vpush','vpull','hpush','hpull','carry','core','hang']],
+ LO:['Unterkörper','k',['squat','hinge','lunge','carry','core','hang','vpull']],
+ LO2:['Unterkörper 2','k',['hinge','lunge','squat','core','carry','hang','hpull']],
+ Z2:['Zone 2','c'],Z2L:['Zone 2 lang','c'],VO2:['Intervalle 4×4','h']
+};
+const NEX={30:4,45:5,60:6,90:7};
+let S=Object.assign({goal:'gesund',days:3,min:45,eq:0,lvl:'beg',log:{}},LS.get('training',{}));
+const save=()=>LS.set('training',S);
+const stage=$('#stage');let show;
+const weekStart=(off=0)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);return d};
+
+function build(){
+  const L=PLANS[S.goal][S.days],pos=POS[S.days],out=Array(7).fill(null);
+  L.forEach((k,i)=>out[pos[i]]=k);
+  return out;
+}
+function sesInfo(k){
+  const s=SES[k],min=S.min;
+  if(s[1]==='k'){
+    const n=NEX[min],sets=S.lvl==='beg'?(min<=30?2:3):(min<=30?3:4);
+    const reps=S.goal==='muskel'?'8–12':S.goal==='lang'?'6–10':S.goal==='ausdauer'?'12–15':'8–15';
+    const ex=s[2].slice(0,n).map((p,i)=>{const e=EX[p];const isC=p==='carry',isH=p==='hang',isCore=p==='core';
+      return [e[S.eq],e[3],isC?sets+' × 30–40 m':isH?sets+' × so lange wie möglich':isCore?sets+' × 20–40 Sek.':sets+' × '+(i===0&&S.goal==='lang'?'5–8':reps)]});
+    return {t:s[0],c:'k',m:min,lines:ex,note:'5 Min. aufwärmen. Hör 1 bis 3 Wiederholungen vor dem Versagen auf. Wenn alle Sätze leicht gehen: nächstes Mal etwas mehr Gewicht oder Wiederholungen. Pause 1,5 bis 3 Min.'};
+  }
+  if(k==='Z2'||k==='Z2L'){const m=k==='Z2L'?Math.min(120,Math.round(min*1.5/5)*5):min;return {t:s[0],c:'c',m,lines:[['Lockeres Radfahren, Joggen, Rudern oder zügiges Gehen bergauf','Du kannst noch in ganzen Sätzen reden, aber nicht singen. Atmen durch die Nase klappt meist.',m+' Min.']],note:'Puls etwa 60 bis 70 Prozent deines Maximums. Siehe Pulszonen.'}}
+  if(k==='VO2'){const beg=S.lvl==='beg';return {t:s[0],c:'h',m:beg?35:40,lines:[['Einlaufen, locker','','10 Min.'],[beg?'3 × 3 Min. hart, dazwischen 3 Min. locker':'4 × 4 Min. sehr hart, dazwischen 3 Min. locker','So hart, dass du nur noch einzelne Wörter sagen kannst, etwa 90 Prozent des Maximalpulses.',beg?'18 Min.':'25 Min.'],['Auslaufen','','5 Min.']],note:beg?'Für Einsteiger: Mach die ersten 4 bis 6 Wochen lieber nur Zone 2 und steigere dann.':'Das „norwegische 4×4“ verbessert die VO2max besonders wirksam.'}}
+}
+function vPlan(){
+  stage.innerHTML='<h2>Dein Trainingsplan</h2><p class="intro">Wähl Ziel, Zeit und Ausstattung. Der Plan aktualisiert sich sofort.</p>'
+   +'<label class="f">Ziel</label><div class="seg" role="group" aria-label="Ziel">'+Object.entries(GOALS).map(([k,v])=>'<button type="button" class="chip" data-g="'+k+'" aria-pressed="'+(S.goal===k)+'" title="'+v[1]+'">'+v[0]+'</button>').join('')+'</div>'
+   +'<div class="opt"><div><label class="f" for="dy">Tage pro Woche</label><select id="dy">'+[2,3,4,5,6].map(v=>'<option'+(S.days===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+   +'<div><label class="f" for="mn">Minuten pro Einheit</label><select id="mn">'+[30,45,60,90].map(v=>'<option'+(S.min===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+   +'<div><label class="f" for="eq">Ausstattung</label><select id="eq">'+['Fitnessstudio','Zuhause mit Kurzhanteln','Ohne Geräte'].map((v,i)=>'<option value="'+i+'"'+(S.eq===i?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+   +'<div><label class="f" for="lv">Erfahrung</label><select id="lv"><option value="beg"'+(S.lvl==='beg'?' selected':'')+'>Einsteiger</option><option value="adv"'+(S.lvl==='adv'?' selected':'')+'>Fortgeschritten</option></select></div></div>'
+   +'<div id="pl"></div>';
+  stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.goal=b.dataset.g;save();vPlan()});
+  $('#dy').onchange=e=>{S.days=+e.target.value;save();plan()};$('#mn').onchange=e=>{S.min=+e.target.value;save();plan()};
+  $('#eq').onchange=e=>{S.eq=+e.target.value;save();plan()};$('#lv').onchange=e=>{S.lvl=e.target.value;save();plan()};
+  plan();
+}
+function plan(){
+  const W=build();let kraft=0,mod=0,vig=0;
+  W.forEach(k=>{if(!k)return;const i=sesInfo(k);if(i.c==='k')kraft++;if(i.c==='c')mod+=i.m;if(i.c==='h')vig+=25});
+  const eq=mod+vig*2;
+  $('#pl').innerHTML='<div class="week">'+W.map((k,d)=>{const i=k&&sesInfo(k);return '<div class="day"><b>'+WD[d]+'</b>'+(i?'<div class="ses '+i.c+'"><h3>'+i.t+'</h3><span class="m">'+i.m+' Min.</span></div>':'<div class="ses r"><h3 style="font-weight:600;font-size:14px">Aktive Pause</h3><span class="m">Spazieren, 7.000+ Schritte</span></div>')+(S.goal==='lang'?'<div class="ses r"><span class="m">10 Min. Stabilität</span></div>':'')+'</div>'}).join('')+'</div>'
+   +'<div class="tot"><div class="card"><b>Kraft: '+kraft+' Tage</b><div class="meter"><i class="'+(kraft>=2?'full':'')+'" style="width:'+Math.min(100,kraft/2*100)+'%"></i></div><span class="note" style="margin:0">WHO: mindestens 2 Tage '+(kraft>=2?'✓':'')+'</span></div>'
+   +'<div class="card"><b>Ausdauer: '+eq+' Min.</b><div class="meter"><i class="'+(eq>=150?'full':'')+'" style="width:'+Math.min(100,eq/150*100)+'%"></i></div><span class="note" style="margin:0">WHO: 150 bis 300 moderate Minuten, intensive zählen doppelt '+(eq>=150?'✓':'· Ergänze zügige Spaziergänge')+'</span></div></div>'
+   +'<div class="det">'+[...new Set(W.filter(Boolean))].map(k=>{const i=sesInfo(k);return '<article class="card"><h3>'+i.t+'<span class="note" style="margin:0">'+W.map((x,d)=>x===k?WD[d]:'').filter(Boolean).join(', ')+' · '+i.m+' Min.</span></h3><table class="ex">'+i.lines.map(l=>'<tr><td>'+l[0]+(l[1]?'<small>'+l[1]+'</small>':'')+'</td><td>'+l[2]+'</td></tr>').join('')+'</table><p class="note">'+i.note+'</p></article>'}).join('')
+   +(S.goal==='lang'?'<article class="card"><h3>Stabilität, täglich 10 Min.<span class="note" style="margin:0">nach Attia</span></h3><table class="ex"><tr><td>Bauchatmung im Liegen<small>Hand auf den Bauch, 360 Grad in den Rumpf atmen</small></td><td>2 Min.</td></tr><tr><td>Fußkraft: Zehen spreizen, auf einem Bein stehen</td><td>2 Min.</td></tr><tr><td>Hängen an der Stange</td><td>3 × max.</td></tr><tr><td>Hüftöffner, tiefe Hocke halten</td><td>2 Min.</td></tr></table><p class="note">Attia nennt Stabilität die Grundlage, auf der Kraft und Ausdauer sicher aufbauen.</p></article>':'')
+   +'</div><div class="row" style="margin-top:16px"><button type="button" class="btn" id="cp">Plan kopieren</button><button type="button" class="btn alt" id="pr">Drucken</button><button type="button" class="btn alt" id="tolog">Woche abhaken →</button></div>';
+  $('#cp').onclick=()=>copyText('Mein Trainingsplan ('+GOALS[S.goal][0]+')\n\n'+W.map((k,d)=>{if(!k)return WD[d]+': aktive Pause';const i=sesInfo(k);return WD[d]+': '+i.t+' ('+i.m+' Min.)\n'+i.lines.map(l=>'  - '+l[0]+': '+l[2]).join('\n')}).join('\n'));
+  $('#pr').onclick=()=>print();$('#tolog').onclick=()=>show('log');
+}
+
+/* ---------- Log ---------- */
+const TY={k:['Kraft','#1d2bd8'],c:['Ausdauer locker','#e0b400'],h:['Intensiv','#e05a2a'],s:['Stabilität','#8b94f0']};
+let wOff=0;
+function vLog(){
+  const ws=weekStart(wOff),days=[...Array(7)].map((_,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);return dkey(d)});
+  const W=build();let kraft=new Set(),mod=0,vig=0;
+  days.forEach(d=>(S.log[d]||[]).forEach(x=>{if(x.t==='k')kraft.add(d);if(x.t==='c')mod+=x.m;if(x.t==='h')vig+=x.m}));
+  const eq=mod+2*vig;
+  stage.innerHTML='<h2>Woche abhaken</h2><div class="row" style="justify-content:space-between"><p class="intro" style="margin:0">Trag ein, was du gemacht hast. Ein Tipp auf die geplante Einheit genügt.</p><div class="row"><button type="button" class="btn alt sm" id="pw">← Woche</button><b>'+dfmt(days[0])+' bis '+dfmt(days[6])+'</b><button type="button" class="btn alt sm" id="nw"'+(wOff>=0?' disabled':'')+'>Woche →</button></div></div>'
+   +'<div class="lg" style="margin-top:14px">'+days.map((d,i)=>{const p=W[i]&&sesInfo(W[i]);const L=S.log[d]||[];return '<div class="d'+(d===dkey()?' today':'')+'"><b>'+WD[i]+' '+dfmt(d)+'</b>'+L.map((x,j)=>'<div class="it"><span style="border-left:4px solid '+TY[x.t][1]+';padding-left:5px">'+TY[x.t][0]+' '+x.m+'′</span><button type="button" data-rm="'+d+':'+j+'" aria-label="Entfernen">×</button></div>').join('')+(p&&!L.length?'<button type="button" class="btn alt sm" data-q="'+d+'" data-t="'+p.c+'" data-m="'+p.m+'" style="margin-top:6px;width:100%">✓ '+p.t+'</button>':'')+'</div>'}).join('')+'</div>'
+   +'<div class="addrow"><div><label for="ad">Tag</label><select id="ad">'+days.map((d,i)=>'<option value="'+d+'"'+(d===dkey()?' selected':'')+'>'+WD[i]+' '+dfmt(d)+'</option>').join('')+'</select></div><div><label for="at">Art</label><select id="at">'+Object.entries(TY).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('')+'</select></div><div><label for="am">Minuten</label><input type="number" id="am" value="30" min="5" step="5" style="width:100px"></div><button type="button" class="btn" id="aa">Eintragen</button></div>'
+   +'<div class="tot"><div class="card"><b>Krafttage: '+kraft.size+' von 2</b><div class="meter"><i class="'+(kraft.size>=2?'full':'')+'" style="width:'+Math.min(100,kraft.size*50)+'%"></i></div></div><div class="card"><b>Ausdauer: '+eq+' von 150 Min.</b><div class="meter"><i class="'+(eq>=150?'full':'')+'" style="width:'+Math.min(100,eq/1.5)+'%"></i></div><span class="note" style="margin:0">'+mod+' locker + '+vig+' intensiv (zählt doppelt)</span></div></div>'
+   +(kraft.size>=2&&eq>=150?'<p class="box" style="margin-top:12px">WHO-Ziel erreicht. Sehr gut!</p>':'');
+  $('#pw').onclick=()=>{wOff--;vLog()};$('#nw').onclick=()=>{if(wOff<0){wOff++;vLog()}};
+  const add=(d,t,m)=>{(S.log[d]=S.log[d]||[]).push({t,m:+m});save();vLog()};
+  stage.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{add(b.dataset.q,b.dataset.t,b.dataset.m);toast('Stark!')});
+  $('#aa').onclick=()=>add($('#ad').value,$('#at').value,+$('#am').value||30);
+  stage.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [d,j]=b.dataset.rm.split(':');S.log[d].splice(+j,1);if(!S.log[d].length)delete S.log[d];save();vLog()});
+}
+
+/* ---------- Wissen ---------- */
+const KN=[
+ ['Regelmäßigkeit schlägt alles','g','Der größte Sprung passiert zwischen „gar nicht“ und „ein bisschen“. Ein Plan, den du durchhältst, ist besser als ein perfekter, den du abbrichst.','Arem u. a. (2015); WHO (2020)'],
+ ['Progressive Überlastung','g','Muskeln wachsen nur, wenn die Anforderung steigt: etwas mehr Gewicht, mehr Wiederholungen oder mehr Sätze über die Wochen.','ACSM Position Stand (2009); Plotkin u. a. (2022)'],
+ ['10 harte Sätze pro Muskel und Woche','g','Mehr Sätze bringen mehr Muskelwachstum, bis etwa 10 bis 20 Sätze pro Muskelgruppe und Woche. Einsteiger wachsen schon mit weniger.','Schoenfeld, Ogborn &amp; Krieger (2017), Meta-Analyse'],
+ ['Wiederholungen: fast egal','g','Für Muskelaufbau funktionieren 6 bis 30 Wiederholungen ähnlich gut, solange du nah ans Muskelversagen gehst. Für Maximalkraft sind schwere Gewichte besser.','Schoenfeld u. a. (2017); Lopez u. a. (2021)'],
+ ['Nah ans Versagen, aber nicht ganz','s','1 bis 3 Wiederholungen im Tank lassen reicht. Bis zum völligen Versagen bringt kaum mehr, kostet aber mehr Erholung.','Refalo u. a. (2023), Meta-Analyse'],
+ ['Zone 2 als Fundament','s','Viel lockere Ausdauer, bei der du noch reden kannst, verbessert die Fettverbrennung und die Mitochondrien. Attia empfiehlt etwa 3 Stunden pro Woche.','San-Millán &amp; Brooks (2018); Attia, Outlive'],
+ ['VO2max mit Intervallen steigern','g','Harte Intervalle wie 4 × 4 Minuten verbessern die maximale Sauerstoffaufnahme schneller als lockeres Training allein.','Helgerud u. a. (2007); Milanović u. a. (2015)'],
+ ['Protein für die Muskeln','g','Etwa 1,6 Gramm Eiweiß pro Kilogramm Körpergewicht und Tag holen das Meiste aus dem Krafttraining heraus. Attia empfiehlt eher mehr.','Morton u. a. (2018), Meta-Analyse'],
+ ['Schlaf ist Training','s','Wer schlecht schläft, erholt sich schlechter, ist schwächer und verletzt sich eher.','Fullagar u. a. (2015); Milewski u. a. (2014)'],
+ ['Bewegungshäppchen','s','Schon ein paar Minuten zügiges Treppensteigen oder Kniebeugen über den Tag verteilt verbessern die Fitness.','Stamatakis u. a. (2022), „VILPA“; Jenkins u. a. (2019)'],
+ ['Die „Hundertjährigen-Zehnkampf“-Idee','p','Attia fragt: Was willst du mit 90 noch können? Enkel hochheben, Koffer ins Gepäckfach, vom Boden aufstehen? Trainiere heute dafür, mit Reserve.','Attia, Outlive (2023)']
+];
+function vWissen(){
+  stage.innerHTML='<h2>Was Training wirksam macht</h2><p class="intro">Die wichtigsten Prinzipien aus Sportwissenschaft und „Outlive“, mit ehrlicher Einordnung.</p><div class="cards">'+KN.map(k=>'<article class="card"><h3>'+k[0]+' <span class="ev '+(k[1]==='p'?'':k[1])+'">'+({g:'gut belegt',s:'Studien',p:'Praxis'})[k[1]]+'</span></h3><p>'+k[2]+'</p><p class="src">'+k[3]+'</p></article>').join('')+'</div>'
+   +'<div class="box" style="margin-top:18px"><h3>Die vier Säulen nach Attia</h3><p style="margin:4px 0"><b>Stabilität</b> als Basis, darauf <b>Kraft</b>, dazu <b>Zone 2</b> für den Motor und <b>VO2max</b> für die Spitze. Hubermans „Protocols“ setzt ähnlich: Kraft an mehreren Tagen, eine lange lockere Einheit und eine harte Intervalleinheit pro Woche.</p></div>';
+}
+
+/* ---------- Pulszonen ---------- */
+function vZone(){
+  stage.innerHTML='<div class="split"><div><h2>Deine Pulszonen</h2><p class="intro">Die maximale Herzfrequenz schätzen wir mit der Tanaka-Formel. Das ist nur eine Schätzung, die bei einzelnen Menschen um 10 bis 15 Schläge abweichen kann. Genauer ist ein Leistungstest.</p>'
+   +'<label class="f" for="za">Alter</label><input type="number" id="za" min="14" max="90" value="'+(S.age||35)+'">'
+   +'<label class="f" for="zr">Ruhepuls <small>optional, morgens im Liegen messen</small></label><input type="number" id="zr" min="35" max="100" value="'+(S.rhr||'')+'" placeholder="z. B. 60">'
+   +'<div class="box" style="margin-top:18px"><h3>Ohne Pulsuhr: der Sprechtest</h3><p style="margin:4px 0"><b>Zone 2:</b> Du kannst in ganzen Sätzen reden, singen geht nicht mehr.<br><b>Intervalle:</b> Nur noch einzelne Wörter.</p></div></div><div id="zo"></div></div>';
+  const upd=()=>{const a=+$('#za').value||35,r=+$('#zr').value||0;S.age=a;S.rhr=r||'';save();const mx=Math.round(208-.7*a);
+    const Z=[['Locker, Erholung',.5,.6,'#cfd3f5'],['Zone 2, Grundlage',.6,.7,'#ffe94d'],['Zügig',.7,.8,'#f0b840'],['Schwelle',.8,.9,'#e88a3a'],['Intervalle, VO2max',.9,1,'#e05a2a']];
+    const bpm=p=>Math.round(r?r+(mx-r)*p:mx*p);
+    $('#zo').innerHTML='<h3>Maximalpuls etwa <span class="hl">'+mx+'</span></h3><p class="note" style="margin:0">'+(r?'Mit Ruhepuls nach der Karvonen-Methode berechnet.':'Prozent vom Maximalpuls. Mit Ruhepuls wird es genauer.')+'</p><div class="zone">'+Z.map(z=>'<div><span>'+z[0]+'</span><i style="background:'+z[3]+';width:'+((z[2]-.4)*160)+'%"></i><b>'+bpm(z[1])+'–'+bpm(z[2])+'</b></div>').join('')+'</div><p class="note">Zone 2 liegt bei vielen Menschen etwas tiefer, als sie denken. Wenn du schnaufst, bist du zu schnell. Die genaueste Bestimmung ist ein Laktattest.</p>'};
+  $('#za').oninput=upd;$('#zr').oninput=upd;upd();
+}
+show=makeTabs({plan:vPlan,log:vLog,wissen:vWissen,zone:vZone},'plan');
+}
+</script>
+</body>
+</html>

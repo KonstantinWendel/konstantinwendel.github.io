@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gedächtnistraining: Mnemotechniken lernen und üben</title>
+<meta name="description" content="Kostenloses Gedächtnistraining: Gedächtnispalast, Geschichtenmethode, Major-System und Schlüsselwort-Methode verständlich erklärt. Mit Wortlisten- und Zahlentraining, Major-System-Trainer und Karteikarten mit verteilter Wiederholung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/gedaechtnis/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE a friendly memory coach: playful images, sober about what training can and cannot do
+   IDEA memory techniques as a walk through rooms; trainings feel like a quiet exam sheet
+   PICTURE a floor plan of a flat with numbered places, where words are placed as pictures
+   COLOUR ultramarine desk, white paper, highlighter yellow for the current item and for hits
+   TYPE system serif for words and technique names, system sans tabular for numbers and digits
+   LAYOUT tabs: techniques, words, numbers, major system, flashcards; each training: settings, study, recall, result */
+:root{color-scheme:light dark;
+--serif:Charter,'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+--desk:light-dark(#1d2bd8,#141a6e);--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);
+--paper:light-dark(#ffffff,#181a2e);--soft:light-dark(#f3f4fb,#11132a);--mute:light-dark(#555970,#a3a6bf);
+--line:light-dark(#d9dcef,#2d304d);--mark:light-dark(#ffe94d,rgba(255,233,77,.32));
+--btn:light-dark(#1d2bd8,#ffe94d);--btnink:light-dark(#ffffff,#14110f);
+--ok:light-dark(#0b7a3b,#62d394);--bad:light-dark(#c4153a,#ff8aa0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.desk{background:var(--desk);color:#fff}
+.site{display:flex;justify-content:space-between;gap:12px;margin:-8px 0 18px;font-size:15px}
+.site a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{text-decoration:underline}
+h1{font:700 clamp(36px,5.5vw,54px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 24px;max-width:64ch;color:#e3e6ff}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.22);padding:clamp(18px,3.5vw,36px)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 16px var(--sans);border:0;background:none;color:var(--mute);padding:0 13px;min-height:46px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--btn)}
+h2{font:700 clamp(24px,3vw,30px)/1.2 var(--serif);margin:0 0 8px}
+h3{font:700 20px/1.25 var(--serif);margin:0 0 6px}
+.intro{margin:0 0 18px;max-width:70ch}
+.btn{font:600 16px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.link{border:0;background:none;color:var(--mute);padding:0 4px;text-decoration:underline}
+.btn.big{min-height:54px;font-size:18px;padding:0 24px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.tq:focus-visible,.site a:focus-visible{outline:3px solid #ffe94d;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+input[type=text],textarea,select{font:16px var(--sans);min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+input[type=text],textarea{width:100%}
+textarea{resize:vertical;line-height:1.5}
+.f{display:grid;gap:6px}
+.f label,.f .lab{font-weight:600;font-size:15px}
+.set{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;margin:0 0 18px}
+.ev{display:inline-block;font:700 11.5px/1.6 var(--sans);padding:0 7px;border-radius:9px;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap;vertical-align:2px}
+.ev.g{background:var(--mark);color:#14110f;border-color:transparent}
+.ev.s{background:transparent;color:var(--ink);border-color:var(--ink)}
+/* Techniken */
+.tech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.tq{border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper)}
+.tq h3{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tq p{margin:0 0 8px;font-size:15.5px}
+.tq ol{margin:0 0 8px;padding-left:1.25em;font-size:15.5px}
+.tq .ex{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:15px;margin:8px 0}
+.tq .src{font-size:13px;color:var(--mute)}
+.tq.wide{grid-column:1/-1}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.pal label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.pal input{min-height:40px;font-size:15px;padding:6px 8px}
+.pegs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:14.5px;margin:8px 0}
+.pegs span{background:var(--soft);border-radius:6px;padding:6px 8px}
+.pegs b{font:700 18px var(--sans);margin-right:6px}
+.prin{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.prin div{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.prin b{display:block;font:700 17px var(--serif);margin-bottom:2px}
+/* Training */
+.study{text-align:center;padding:12px 0}
+.study .cnt{font-size:15px;color:var(--mute);margin:0 0 6px}
+.study .w{font:700 clamp(40px,7vw,68px)/1.1 var(--serif);margin:10px 0}
+.study .loc{display:inline-block;background:var(--mark);color:#14110f;border-radius:6px;padding:4px 12px;font-size:15px;margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px;margin:14px auto 0}
+.bar i{display:block;height:100%;background:var(--btn)}
+.digits{font:700 clamp(30px,5.5vw,52px)/1.3 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.06em;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:16px 0}
+.digits span{display:inline-grid;justify-items:center}
+.digits small{font:400 14px var(--serif);letter-spacing:0;color:var(--mute)}
+.res{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,44px);align-items:start}
+.big{font:700 clamp(52px,8vw,80px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.wl{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.wl li{border:1.5px solid var(--line);border-radius:6px;padding:4px 10px;font:16px var(--serif)}
+.wl li.hit{background:color-mix(in srgb,var(--ok) 14%,var(--paper));border-color:var(--ok)}
+.wl li.miss{border-color:var(--bad);color:var(--bad);border-style:dashed}
+.wl li small{font:12px var(--sans);color:var(--mute);margin-right:4px}
+.dg{font:700 24px/1.6 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.08em;word-break:break-all}
+.dg .o{color:var(--ok)}.dg .x{color:var(--bad);text-decoration:underline}
+.hist{margin-top:16px;font-size:15px}
+.hist table{border-collapse:collapse;width:100%}
+.hist td,.hist th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist th{font-size:13px;color:var(--mute);font-weight:600}
+/* Major */
+.mj{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:8px 0 16px}
+.mj span{border:1.5px solid var(--line);border-radius:6px;padding:6px 4px;text-align:center;font-size:13px;line-height:1.3}
+.mj b{display:block;font:700 22px var(--sans)}
+.mtrain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.num{font:700 clamp(56px,9vw,84px)/1 var(--sans);font-variant-numeric:tabular-nums;margin:6px 0 12px}
+.fb{border-left:4px solid var(--line);padding:6px 0 6px 12px;margin-top:12px;font-size:15.5px}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.grid100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:10px}
+.grid100 span{font-size:11px;text-align:center;border-radius:3px;padding:3px 0;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums}
+.grid100 span.on{background:var(--btn);color:var(--btnink)}
+/* Karten */
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.flash{border:2px solid var(--ink);border-radius:12px;min-height:200px;padding:22px;display:grid;place-items:center;text-align:center;font:clamp(22px,3vw,28px)/1.35 var(--serif);background:var(--paper)}
+.flash .back{display:block;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85em}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:110px;margin:10px 0 4px}
+.boxes div{display:grid;align-content:end;justify-items:center;gap:4px;height:100%;font-size:12.5px;color:var(--mute)}
+.boxes i{display:block;width:100%;background:var(--btn);border-radius:3px 3px 0 0;min-height:3px}
+.clist{list-style:none;margin:8px 0 0;padding:0;font-size:15px;max-height:260px;overflow:auto;border-top:1px solid var(--line)}
+.clist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.clist small{color:var(--mute)}
+.honest{margin-top:8px;max-width:78ch;font-size:15.5px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:820px){.tech,.res,.mtrain,.cards{grid-template-columns:minmax(0,1fr)}.pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mj{grid-template-columns:repeat(5,minmax(0,1fr))}.pegs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{padding:0 9px;font-size:14.5px}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Gedächtnistraining</h1>
+  <p class="lead">Lerne die Techniken, mit denen Gedächtnissportler hunderte Wörter und Ziffern behalten, und übe sie direkt: mit Wortlisten, Zahlen, dem Major-System und Karteikarten, die du in klug wachsenden Abständen wiederholst.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet" id="sheet">
+    <div class="tabs" role="tablist" aria-label="Bereiche">
+      <button type="button" role="tab" id="t-tech" aria-controls="stage" aria-selected="true">Techniken</button>
+      <button type="button" role="tab" id="t-words" aria-controls="stage" aria-selected="false">Wörter</button>
+      <button type="button" role="tab" id="t-nums" aria-controls="stage" aria-selected="false">Zahlen</button>
+      <button type="button" role="tab" id="t-major" aria-controls="stage" aria-selected="false">Major-System</button>
+      <button type="button" role="tab" id="t-cards" aria-controls="stage" aria-selected="false">Karteikarten</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2>Was Gedächtnistraining kann und was nicht</h2>
+  <div class="honest">
+    <p>Mnemotechniken wirken, und zwar deutlich. In einer Studie trainierten Menschen ohne Vorerfahrung sechs Wochen lang die Gedächtnispalast-Methode. Danach behielten sie aus einer Liste von 72 Wörtern mehr als doppelt so viele wie vorher, und das auch noch vier Monate später (Dresler u. a., 2017).</p>
+    <p>Allgemein klüger macht dich das Training aber nicht. Du wirst vor allem in dem besser, was du übst. Programme, die eine allgemeine Steigerung der geistigen Leistung versprechen, halten dem in Studien meist nicht stand (Simons u. a., 2016). Darum lohnt es sich, die Techniken für Dinge zu nutzen, die du wirklich behalten willst: Vokabeln, Namen, Fakten, Vorträge.</p>
+    <p>Beleglage: <span class="ev g">gut belegt</span> = viele Studien, <span class="ev s">Studien</span> = einige gute Belege, <span class="ev">Praxis</span> = bewährt, wenig erforscht.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Listen, Karten und Ergebnisse bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1900)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+const addD=(k,n)=>{const [y,m,d]=k.split('-').map(Number);const x=new Date(y,m-1,d+n);return dkey(x)};
+const dShort=k=>{const [y,m,d]=k.split('-');return d+'.'+m+'.'};
+let S=Object.assign({hist:[],major:{},cards:[],palace:['Haustür','Garderobe','Spiegel','Küchentür','Herd','Kühlschrank','Esstisch','Sofa','Fernseher','Fenster']},LS.get('gedaechtnis',{}));
+const save=()=>LS.set('gedaechtnis',S);
+
+const WORDS='Apfel Anker Ananas Ballon Banane Besen Brille Brücke Burg Delfin Drache Eimer Elefant Eule Fahrrad Fallschirm Feder Fenster Flasche Frosch Gabel Geige Giraffe Gitarre Glocke Hammer Handschuh Hase Helm Hubschrauber Hut Igel Insel Kaktus Kamel Kamera Karotte Kerze Kirsche Koala Koffer Kompass Kran Krokodil Krone Kuchen Kuh Lampe Laterne Leiter Leuchtturm Löffel Löwe Magnet Mantel Mikrofon Mond Motorrad Muschel Nadel Nest Orange Palme Papagei Pferd Pfeife Pilz Pinguin Pinsel Pirat Pizza Pyramide Rakete Regenschirm Ring Roboter Rose Rucksack Säge Schatztruhe Schaukel Schere Schlange Schlüssel Schneemann Schrank Schwert Segelboot Sofa Sonne Spiegel Stern Stiefel Stuhl Tasse Taucher Teppich Tiger Tomate Traktor Trommel Trompete Turm Uhr Vase Vulkan Wal Wecker Wolf Wolke Würfel Zahnbürste Zauberer Zebra Zelt Zitrone Zug Zwiebel'.split(' ');
+const PEGS=['Kerze','Schwan','Dreizack','Segelboot','Hand','Würfel','Bumerang','Sanduhr','Luftballon','Ball und Schläger'];
+const SUG={'00':'Soße','01':'Saat','02':'Sahne','03':'Saum','04':'Säure','05':'Seil','06':'Soja','07':'Sack','08':'Sofa','09':'Suppe','10':'Tasse','11':'Tüte','12':'Tanne','13':'Dame','14':'Tor','15':'Tal','16':'Tasche','17':'Decke','18':'Tofu','19':'Taube','20':'Nase','21':'Note','22':'Nonne','23':'Name','24':'Narr','25':'Nil','26':'Nische','27':'Nike','28':'Neffe','29':'Nabe','30':'Maus','31':'Mut','32':'Mine','33':'Mumie','34':'Meer','35':'Mehl','36':'Masche','37':'Mücke','38':'Möwe','39':'Mappe','40':'Rose','41':'Rad','42':'Ruine','43':'Rum','44':'Rohr','45':'Rolle','46':'Rauch','47':'Rock','48':'Riff','49':'Rabe','50':'Lasso','51':'Latte','52':'Leine','53':'Lamm','54':'Lore','55':'Lolli','56':'Loch','57':'Lok','58':'Löwe','59':'Lupe','60':'Schuss','61':'Schutt','62':'Schnee','63':'Schaum','64':'Schere','65':'Schal','66':'Schach','67':'Scheck','68':'Schaf','69':'Schippe','70':'Kasse','71':'Kette','72':'Kanu','73':'Kamm','74':'Krähe','75':'Keule','76':'Koch','77':'Kakao','78':'Kaffee','79':'Kappe','80':'Fass','81':'Watte','82':'Wein','84':'Feuer','85':'Falle','86':'Fisch','87':'Waage','88':'Waffe','89':'Wippe','90':'Bus','91':'Bett','92':'Biene','93':'Baum','94':'Bär','95':'Ball','96':'Buch','97':'Bock','98':'Pfau','99':'Puppe'};
+const MAJ=[['0','s, z, ß','S wie Saft, Z wie Zahl (eine Null)'],['1','t, d','ein senkrechter Strich'],['2','n','zwei Beinchen'],['3','m','drei Beinchen'],['4','r','vieR'],['5','l','L, die fünf Finger mit gespreiztem Daumen'],['6','sch, ch, j','sechs, „sch“'],['7','k, g, ck','ein K aus zwei Siebenen'],['8','f, w, v, ph','ein geschwungenes f wie eine 8'],['9','p, b','ein gespiegeltes P']];
+/* Major-System: Konsonanten eines Wortes in Ziffern übersetzen (vereinfachte Regeln) */
+function dec(w){w=w.toLowerCase().normalize('NFC').replace(/ß/g,'s').replace(/([a-zäöü])\1+/g,'$1')
+  .replace(/sch/g,'6').replace(/ch/g,'6').replace(/ck/g,'7').replace(/ph/g,'8').replace(/qu/g,'7').replace(/tz/g,'0').replace(/x/g,'70');
+  const M={s:0,z:0,c:7,t:1,d:1,n:2,m:3,r:4,l:5,j:6,k:7,g:7,q:7,f:8,v:8,w:8,p:9,b:9};let o='';for(const ch of w){if(/\d/.test(ch))o+=ch;else if(ch in M)o+=M[ch]}return o}
+
+const stage=$('#stage');let tab='tech',timer=0;
+function show(t){clearInterval(timer);tab=t;['tech','words','nums','major','cards'].forEach(k=>$('#t-'+k).setAttribute('aria-selected',k===t));({tech:vTech,words:vWords,nums:vNums,major:vMajor,cards:vCards})[t]()}
+['tech','words','nums','major','cards'].forEach(k=>$('#t-'+k).onclick=()=>show(k));
+const go=t=>{show(t);$('#sheet').scrollIntoView({behavior:'smooth'})};
+
+/* ---------- Techniken ---------- */
+function vTech(){
+  stage.innerHTML='<h2>Die wichtigsten Mnemotechniken</h2><p class="intro">Alle Techniken nutzen dasselbe Prinzip: Unser Gedächtnis behält Bilder, Orte und Geschichten viel besser als abstrakte Wörter oder Zahlen. Du übersetzt also das, was du dir merken willst, in etwas Anschauliches.</p><div class="tech">'
+   +'<div class="tq wide"><h3>Gedächtnispalast (Loci-Methode) <span class="ev g">gut belegt</span></h3><p>Die älteste und stärkste Technik, bekannt seit der Antike. Du legst Bilder an festen Orten eines Weges ab, den du gut kennst, und gehst ihn beim Erinnern im Kopf ab.</p>'
+     +'<ol><li>Wähle einen vertrauten Weg, zum Beispiel durch deine Wohnung, mit 10 festen Stationen in immer gleicher Reihenfolge.</li><li>Verwandle jedes Wort in ein lebendiges Bild: groß, bunt, bewegt, gern absurd.</li><li>Lass das Bild mit der Station zusammenstoßen: Ein riesiger <i>Anker</i> zertrümmert deine <i>Haustür</i>.</li><li>Zum Abrufen gehst du den Weg in Gedanken ab und schaust, was an jeder Station liegt.</li></ol>'
+     +'<p style="margin-top:10px"><b>Dein Palast:</b> Trag hier deine 10 Stationen ein. Im Wörter-Training werden sie dir beim Einprägen angezeigt.</p><div class="pal" id="pal">'+S.palace.map((p,i)=>'<label>'+(i+1)+'<input type="text" data-p="'+i+'" value="'+esc(p)+'" maxlength="30"></label>').join('')+'</div>'
+     +'<p class="src">Simonides von Keos (überliefert von Cicero); Dresler u. a. (2017), Neuron</p><button type="button" class="btn" data-go="words">Im Wörter-Training ausprobieren →</button></div>'
+   +'<div class="tq"><h3>Geschichtenmethode <span class="ev s">Studien</span></h3><p>Du verbindest die Begriffe der Reihe nach zu einer verrückten Geschichte. Jedes Bild löst das nächste aus.</p><div class="ex"><b>Beispiel:</b> Kerze, Elefant, Brücke, Zitrone. Eine <i>Kerze</i> setzt den Rüssel eines <i>Elefanten</i> in Brand, der rennt über eine wackelige <i>Brücke</i> und rutscht auf einer riesigen <i>Zitrone</i> aus.</div><p class="src">In einem klassischen Versuch erinnerten Teilnehmende mit Geschichten ein Vielfaches mehr (Bower &amp; Clark, 1969)</p></div>'
+   +'<div class="tq"><h3>Schlüsselwort-Methode für Vokabeln <span class="ev g">gut belegt</span></h3><p>Suche ein deutsches Wort, das ähnlich klingt wie die Vokabel, und verbinde es mit der Bedeutung in einem Bild.</p><div class="ex"><b>Beispiel:</b> Spanisch <i>pato</i> heißt Ente. Klingt wie „Pate“: Stell dir eine Ente als Taufpate in Anzug und Krawatte vor.</div><p class="src">Atkinson &amp; Raugh (1975) und viele Folgestudien</p><button type="button" class="btn alt" data-go="cards">Vokabeln als Karteikarten üben →</button></div>'
+   +'<div class="tq"><h3>Major-System für Zahlen <span class="ev">Praxis</span></h3><p>Jede Ziffer bekommt einen Konsonanten. Aus Zahlen werden so Wörter, und Wörter lassen sich in Bilder verwandeln. 34 wird m + r, also „Meer“.</p><div class="ex"><b>Beispiel:</b> Die PIN 9134 wird zu „Bett“ (91) und „Meer“ (34): ein Bett, das auf dem Meer treibt.</div><p class="src">Seit dem 17. Jahrhundert entwickelt, Standard im Gedächtnissport</p><button type="button" class="btn alt" data-go="major">Major-System lernen →</button></div>'
+   +'<div class="tq"><h3>Zahl-Form-System <span class="ev">Praxis</span></h3><p>Für kurze Listen bis 10: Jede Zahl hat ein festes Bild, das ihr ähnlich sieht. Du verknüpfst den 1. Punkt mit der Kerze, den 2. mit dem Schwan und so weiter.</p><div class="pegs">'+PEGS.map((p,i)=>'<span><b>'+(i+1)+'</b>'+p+'</span>').join('')+'</div></div>'
+   +'<div class="tq"><h3>Merksätze und Abkürzungen <span class="ev">Praxis</span></h3><p>Die Anfangsbuchstaben bilden einen Satz, der leichter hängen bleibt als die Liste selbst.</p><div class="ex"><b>Beispiel:</b> „Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel“ für die Planeten Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun.</div></div>'
+   +'<div class="tq"><h3>Chunking <span class="ev g">gut belegt</span></h3><p>Das Arbeitsgedächtnis fasst nur etwa vier Einheiten gleichzeitig. Bündelst du Ziffern zu Gruppen, passen viel mehr hinein: 0171 4839 266 statt 01714839266.</p><p class="src">Miller (1956), Cowan (2001)</p></div>'
+   +'<div class="tq wide"><h3>So bleibt es dauerhaft hängen</h3><div class="prin">'
+     +'<div><b>Abrufen statt Wiederlesen <span class="ev g">gut belegt</span></b>Sich selbst abzufragen festigt Wissen stärker als nochmaliges Lesen. Darum fragt dich jedes Training hier ab.</div>'
+     +'<div><b>Verteilt wiederholen <span class="ev g">gut belegt</span></b>Wiederholungen in wachsenden Abständen schlagen Pauken am Stück. Genau das machen die Karteikarten.</div>'
+     +'<div><b>Darüber schlafen <span class="ev g">gut belegt</span></b>Im Schlaf festigt das Gehirn Gelerntes. Lernen am Abend und Wiederholen am Morgen ist ein gutes Paar.</div>'
+     +'<div><b>Mit Sinn verknüpfen <span class="ev s">Studien</span></b>Je mehr du dir zu einer Sache denkst, ob Bild, Gefühl oder Bezug zu dir, desto mehr Wege führen später zurück.</div>'
+   +'</div></div></div>';
+  stage.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $('#pal').addEventListener('input',e=>{const i=e.target.dataset.p;if(i==null)return;S.palace[+i]=e.target.value.trim()||('Station '+(+i+1));save()});
+}
+
+/* ---------- Wörter ---------- */
+const W={n:10,sec:6,meth:'ohne',list:[],i:0,t0:0};
+const METH={ohne:'Ohne Technik',geschichte:'Geschichtenmethode',palast:'Gedächtnispalast',zahlform:'Zahl-Form-System'};
+const norm=s=>s.toLowerCase().trim().replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü').replace(/ss/g,'ß').replace(/[^a-zäöüß]/g,'');
+function vWords(){
+  const H=S.hist.filter(h=>h.t==='w').slice(-6).reverse();
+  stage.innerHTML='<h2>Wörter merken</h2><p class="intro">Du siehst nacheinander eine Reihe von Begriffen und schreibst danach alle auf, die du noch weißt. Tipp: Mach den ersten Durchgang ohne Technik und den zweiten mit Gedächtnispalast. Der Unterschied ist oft verblüffend.</p>'
+   +'<div class="set"><div class="f"><label for="wn">Anzahl Wörter</label><select id="wn">'+[10,15,20,30].map(v=>'<option'+(v===W.n?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+   +'<div class="f"><label for="ws">Sekunden pro Wort</label><select id="ws">'+[3,6,10,15].map(v=>'<option'+(v===W.sec?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+   +'<div class="f"><label for="wm">Deine Technik</label><select id="wm">'+Object.keys(METH).map(k=>'<option value="'+k+'"'+(k===W.meth?' selected':'')+'>'+METH[k]+'</option>').join('')+'</select></div>'
+   +'<button type="button" class="btn big" id="wgo">Start</button></div>'
+   +'<p class="note" id="whint"></p>'
+   +(H.length?'<div class="hist"><h3>Deine letzten Durchgänge</h3><table><tr><th>Datum</th><th>Technik</th><th>Ergebnis</th><th>Richtige Reihenfolge</th></tr>'+H.map(h=>'<tr><td>'+dShort(h.d)+'</td><td>'+esc(METH[h.m]||h.m)+'</td><td>'+h.ok+' von '+h.n+'</td><td>'+(h.o??'–')+'</td></tr>').join('')+'</table></div>':'');
+  const hint=()=>{$('#whint').textContent=W.meth==='palast'?(W.n>10?'Dein Palast hat 10 Stationen. Ab dem 11. Wort legst du an jeder Station ein zweites Bild ab.':'Beim Einprägen siehst du, an welcher Station das Wort landet. Stationen änderst du unter „Techniken“.'):W.meth==='zahlform'?(W.n>10?'Das Zahl-Form-System reicht nur für 10 Wörter. Wähle 10 oder eine andere Technik.':'Beim Einprägen siehst du das Zahl-Bild, mit dem du das Wort verknüpfst.'):W.meth==='geschichte'?'Verbinde jedes neue Wort in einer Geschichte mit dem vorherigen.':'Einfach so merken, wie du es gewohnt bist.'};
+  $('#wn').onchange=e=>{W.n=+e.target.value;hint()};$('#ws').onchange=e=>{W.sec=+e.target.value};$('#wm').onchange=e=>{W.meth=e.target.value;hint()};
+  $('#wgo').onclick=()=>{W.list=shuf(WORDS).slice(0,W.n);W.i=0;wStudy()};hint();
+}
+function wStudy(){
+  clearInterval(timer);
+  if(W.i>=W.list.length){wRecall();return}
+  const i=W.i,loc=W.meth==='palast'?'Station '+(i%10+1)+': '+S.palace[i%10]:W.meth==='zahlform'&&i<10?(i+1)+' = '+PEGS[i]:'';
+  stage.innerHTML='<div class="study"><p class="cnt">Wort '+(i+1)+' von '+W.list.length+'</p>'+(loc?'<span class="loc">'+esc(loc)+'</span>':'')+'<div class="w">'+esc(W.list[i])+'</div><div class="bar"><i id="wb" style="width:100%"></i></div><div class="row" style="justify-content:center;margin-top:18px"><button type="button" class="btn alt" id="wn2">Weiter</button><button type="button" class="btn link" id="wab">Abbrechen</button></div></div>';
+  const t0=performance.now(),dur=W.sec*1000;
+  timer=setInterval(()=>{const p=1-(performance.now()-t0)/dur;const b=$('#wb');if(b)b.style.width=Math.max(0,p*100)+'%';if(p<=0){W.i++;wStudy()}},100);
+  $('#wn2').onclick=()=>{W.i++;wStudy()};$('#wab').onclick=()=>vWords();
+}
+function wRecall(){
+  clearInterval(timer);
+  stage.innerHTML='<h2>Welche Wörter weißt du noch?</h2><p class="intro">Schreib sie möglichst in der richtigen Reihenfolge auf, eines pro Zeile oder mit Komma getrennt. Rechtschreibung ist nicht so wichtig: ae statt ä geht auch.'+(W.meth==='palast'?' Geh in Gedanken deinen Weg ab.':'')+'</p><textarea id="wr" rows="8" placeholder="Apfel, Brücke, …"></textarea><div class="row" style="margin-top:12px"><button type="button" class="btn" id="wdone">Auswerten</button></div>';
+  $('#wr').focus();
+  $('#wdone').onclick=()=>{
+    const ans=$('#wr').value.split(/[\n,;]+/).map(norm).filter(Boolean);
+    const L=W.list.map(norm),hits=L.map(w=>ans.includes(w));
+    let inOrder=0;L.forEach((w,i)=>{if(ans[i]===w)inOrder++});
+    const ok=hits.filter(Boolean).length;
+    S.hist.push({t:'w',d:today(),n:L.length,ok,o:inOrder,m:W.meth});S.hist=S.hist.slice(-60);save();
+    const prev=S.hist.filter(h=>h.t==='w'&&h.n===L.length).slice(0,-1);const best=prev.length?Math.max(...prev.map(h=>h.ok)):null;
+    stage.innerHTML='<div class="res"><div><p class="note" style="margin:0">Dein Ergebnis</p><div class="big">'+ok+'<span style="font-size:.4em;color:var(--mute)"> / '+L.length+'</span></div><p>'+inOrder+' davon an der richtigen Stelle. Technik: '+esc(METH[W.meth])+'.</p>'
+     +(best!=null?'<p>'+(ok>best?'Neue Bestleistung bei '+L.length+' Wörtern!':'Deine Bestleistung bei '+L.length+' Wörtern: '+best+'.')+'</p>':'')
+     +'<p class="note">'+(W.meth==='ohne'?'Jetzt probier denselben Umfang mit dem Gedächtnispalast und vergleiche.':'Wiederhole den Durchgang ein paar Mal. Nach etwa zehn Übungen fühlt sich die Technik natürlich an.')+'</p>'
+     +'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="wa">Nochmal</button><button type="button" class="btn alt" id="wt">Techniken ansehen</button></div></div>'
+     +'<div><h3>Die Liste</h3><ul class="wl">'+W.list.map((w,i)=>'<li class="'+(hits[i]?'hit':'miss')+'"><small>'+(i+1)+'</small>'+esc(w)+'</li>').join('')+'</ul></div></div>';
+    $('#wa').onclick=()=>{W.list=shuf(WORDS).slice(0,W.n);W.i=0;wStudy()};$('#wt').onclick=()=>show('tech');
+  };
+}
+
+/* ---------- Zahlen ---------- */
+const N={n:12,sec:4,help:false,num:''};
+function vNums(){
+  const H=S.hist.filter(h=>h.t==='z').slice(-6).reverse();
+  stage.innerHTML='<h2>Zahlen merken</h2><p class="intro">Eine lange Zahl erscheint, in Zweiergruppen gebündelt. Präge sie dir ein und tippe sie danach aus dem Kopf ab. Ohne Technik schaffen die meisten etwa 7 Ziffern. Mit dem Major-System werden aus je zwei Ziffern ein Bild, und die Bilder legst du in deinem Gedächtnispalast ab.</p>'
+   +'<div class="set"><div class="f"><label for="nn">Ziffern</label><select id="nn">'+[6,8,10,12,16,20,30,40].map(v=>'<option'+(v===N.n?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+   +'<div class="f"><label for="ns">Sekunden pro Zweiergruppe</label><select id="ns">'+[2,4,6,10].map(v=>'<option'+(v===N.sec?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+   +'<div class="f"><span class="lab">Lernhilfe</span><label style="font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="nh"'+(N.help?' checked':'')+'> Major-Wörter unter den Ziffern zeigen</label></div>'
+   +'<button type="button" class="btn big" id="ngo">Start</button></div>'
+   +(H.length?'<div class="hist"><h3>Deine letzten Durchgänge</h3><table><tr><th>Datum</th><th>Ziffern</th><th>Richtig an der Stelle</th><th>Fehlerfrei bis</th></tr>'+H.map(h=>'<tr><td>'+dShort(h.d)+'</td><td>'+h.n+(h.m?' (mit Hilfe)':'')+'</td><td>'+h.ok+'</td><td>'+h.o+'</td></tr>').join('')+'</table></div>':'');
+  $('#nn').onchange=e=>N.n=+e.target.value;$('#ns').onchange=e=>N.sec=+e.target.value;$('#nh').onchange=e=>N.help=e.target.checked;
+  $('#ngo').onclick=nStudy;
+}
+function nStudy(){
+  N.num=Array.from({length:N.n},()=>Math.floor(Math.random()*10)).join('');
+  const pairs=N.num.match(/.{1,2}/g);
+  const dur=pairs.length*N.sec*1000,t0=performance.now();
+  stage.innerHTML='<div class="study"><p class="cnt">Präge dir diese Zahl ein</p><div class="digits">'+pairs.map(p=>'<span>'+p+(N.help?'<small>'+esc(S.major[p]||SUG[p]||'')+'</small>':'')+'</span>').join('')+'</div><div class="bar"><i id="nb" style="width:100%"></i></div><div class="row" style="justify-content:center;margin-top:18px"><button type="button" class="btn alt" id="nr">Ich bin so weit</button><button type="button" class="btn link" id="nab">Abbrechen</button></div></div>';
+  clearInterval(timer);timer=setInterval(()=>{const p=1-(performance.now()-t0)/dur;const b=$('#nb');if(b)b.style.width=Math.max(0,p*100)+'%';if(p<=0)nRecall()},100);
+  $('#nr').onclick=nRecall;$('#nab').onclick=()=>{clearInterval(timer);vNums()};
+}
+function nRecall(){
+  clearInterval(timer);
+  stage.innerHTML='<h2>Wie lautete die Zahl?</h2><p class="intro">Tippe alle '+N.n+' Ziffern. Leerzeichen sind egal.</p><input type="text" id="ni" inputmode="numeric" autocomplete="off" style="font:700 26px var(--sans);letter-spacing:.08em;max-width:560px"><div class="row" style="margin-top:12px"><button type="button" class="btn" id="ndone">Auswerten</button></div>';
+  $('#ni').focus();$('#ni').onkeydown=e=>{if(e.key==='Enter')$('#ndone').click()};
+  $('#ndone').onclick=()=>{
+    const a=$('#ni').value.replace(/\D/g,'');let ok=0,first=-1;
+    const html=[...N.num].map((d,i)=>{const r=a[i]===d;if(r)ok++;else if(first<0)first=i;return '<span class="'+(r?'o':'x')+'">'+d+'</span>'+(i%2?' ':'')}).join('');
+    const upto=first<0?N.n:first;
+    S.hist.push({t:'z',d:today(),n:N.n,ok,o:upto,m:N.help?1:0});S.hist=S.hist.slice(-60);save();
+    stage.innerHTML='<div class="res"><div><p class="note" style="margin:0">Fehlerfrei bis Stelle</p><div class="big">'+upto+'<span style="font-size:.4em;color:var(--mute)"> / '+N.n+'</span></div><p>'+ok+' von '+N.n+' Ziffern an der richtigen Stelle.</p><p class="note">'+(upto===N.n?'Perfekt. Probier mehr Ziffern oder weniger Zeit.':upto>=7?'Mehr als die üblichen 7 Ziffern. Mit dem Major-System geht noch mehr.':'Übersetze je zwei Ziffern mit dem Major-System in ein Bild und lege die Bilder im Palast ab.')+'</p>'
+     +'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="na">Nochmal</button><button type="button" class="btn alt" id="nm">Major-System üben</button></div></div>'
+     +'<div><h3>Die Zahl</h3><div class="dg">'+html+'</div><p class="note">Grün: richtig. Rot unterstrichen: falsch oder fehlt.'+(a.length?' Deine Eingabe: '+esc(a):'')+'</p></div></div>';
+    $('#na').onclick=nStudy;$('#nm').onclick=()=>show('major');
+  };
+}
+
+/* ---------- Major ---------- */
+const M={mode:'build',cur:null,shown:false};
+const pad=n=>String(n).padStart(2,'0');
+function vMajor(){
+  const own=Object.keys(S.major).length;
+  stage.innerHTML='<h2>Das Major-System</h2><p class="intro">Jede Ziffer steht für bestimmte Konsonanten. Vokale und h, y zählen nicht, Doppelbuchstaben zählen einfach. So wird aus jeder Zahl von 00 bis 99 ein Wort. Bau dir deine eigene Liste: Wörter, die du dir selbst ausgedacht hast, merkst du dir am besten.</p>'
+   +'<div class="mj">'+MAJ.map(m=>'<span title="'+esc(m[2])+'"><b>'+m[0]+'</b>'+m[1]+'</span>').join('')+'</div>'
+   +'<div class="mtrain"><div><div class="tabs" style="margin-bottom:14px" role="group" aria-label="Modus"><button type="button" id="mb" aria-selected="'+(M.mode==='build')+'">Liste aufbauen</button><button type="button" id="mq" aria-selected="'+(M.mode==='quiz')+'"'+(own<5?' disabled title="Erst mindestens 5 Wörter anlegen"':'')+'>Abfragen</button></div><div id="mx"></div></div>'
+   +'<div><h3>Wort prüfen</h3><div class="f"><label for="mc">Welche Zahl steckt in einem Wort?</label><input type="text" id="mc" placeholder="z. B. Meer" maxlength="30"></div><p id="mco" style="font:700 28px var(--sans);margin:8px 0 0;min-height:1.4em"></p>'
+   +'<h3 style="margin-top:22px">Deine Liste: '+own+' von 100</h3><div class="grid100" aria-label="Fortschritt der Liste">'+Array.from({length:100},(_,i)=>'<span class="'+(S.major[pad(i)]?'on':'')+'" title="'+esc(S.major[pad(i)]||'')+'">'+pad(i)+'</span>').join('')+'</div>'
+   +'<p class="note">Vereinfachte Regeln nach Schreibweise. Bei „ch“ und „g“ hängt es im echten Major-System vom Klang ab.</p></div></div>';
+  $('#mc').oninput=e=>{const v=e.target.value.trim();$('#mco').textContent=v?(dec(v)||'keine Ziffer'):''};
+  $('#mb').onclick=()=>{M.mode='build';M.cur=null;vMajor()};$('#mq').onclick=()=>{M.mode='quiz';M.cur=null;vMajor()};
+  M.mode==='build'?mBuild():mQuiz();
+}
+function mBuild(){
+  if(M.cur==null){const free=Array.from({length:100},(_,i)=>pad(i)).filter(k=>!S.major[k]);M.cur=free.length?free[0]:pad(Math.floor(Math.random()*100))}
+  const k=M.cur;
+  $('#mx').innerHTML='<p class="note" style="margin:0">Finde ein Wort für</p><div class="num">'+k+'</div><p style="margin:0 0 10px">Laute: <b>'+MAJ[+k[0]][1]+'</b> + <b>'+MAJ[+k[1]][1]+'</b></p>'
+   +'<form id="mf" class="row" autocomplete="off"><input type="text" id="mw" value="'+esc(S.major[k]||'')+'" placeholder="Dein Wort" maxlength="30" style="flex:1;min-width:10em"><button class="btn" type="submit">Speichern</button></form>'
+   +'<div id="mfb"></div><div class="row" style="margin-top:12px">'+(SUG[k]?'<button type="button" class="btn alt" id="ms">Vorschlag: '+esc(SUG[k])+'</button>':'')+'<button type="button" class="btn link" id="mskip">Andere Zahl</button></div>';
+  $('#mw').focus({preventScroll:true});
+  $('#mf').onsubmit=e=>{e.preventDefault();const w=$('#mw').value.trim();if(!w)return;const d=dec(w);
+    if(d!==k){$('#mfb').innerHTML='<p class="fb bad">„'+esc(w)+'“ ergibt '+(d||'keine Ziffer')+', nicht '+k+'. Achte auf die Konsonanten.</p>';return}
+    S.major[k]=w;save();toast(k+' = '+w);M.cur=null;vMajor()};
+  if($('#ms'))$('#ms').onclick=()=>{$('#mw').value=SUG[k];$('#mf').requestSubmit()};
+  $('#mskip').onclick=()=>{M.cur=pad(Math.floor(Math.random()*100));mBuild()};
+}
+function mQuiz(){
+  const keys=Object.keys(S.major);if(!keys.length){M.mode='build';mBuild();return}
+  if(M.cur==null||!S.major[M.cur])M.cur=keys[Math.floor(Math.random()*keys.length)];
+  const k=M.cur;
+  $('#mx').innerHTML='<p class="note" style="margin:0">Welches Wort gehört zu</p><div class="num">'+k+'</div><form id="qf" class="row" autocomplete="off"><input type="text" id="qw" placeholder="Dein Wort" maxlength="30" style="flex:1;min-width:10em"><button class="btn" type="submit">Prüfen</button></form><div id="qfb"></div>';
+  $('#qw').focus({preventScroll:true});
+  $('#qf').onsubmit=e=>{e.preventDefault();const w=$('#qw').value.trim();if(!w)return;
+    const ok=w.toLowerCase()===S.major[k].toLowerCase(),fits=dec(w)===k;
+    $('#qfb').innerHTML='<p class="fb '+(ok?'ok':'bad')+'">'+(ok?'Richtig.':fits?'Passt zum Code, aber dein gespeichertes Wort ist „'+esc(S.major[k])+'“.':'Dein Wort für '+k+' ist „'+esc(S.major[k])+'“.')+'</p><button type="button" class="btn" id="qn">Nächste Zahl</button>';
+    $('#qn').onclick=()=>{M.cur=null;mQuiz()};$('#qn').focus()};
+}
+
+/* ---------- Karteikarten ---------- */
+const IV=[0,1,2,4,8,16,32];
+const C={q:[],i:0,shown:false};
+function vCards(){
+  const t=today(),dueC=S.cards.filter(c=>c.due<=t);
+  const bx=[0,1,2,3,4,5].map(b=>S.cards.filter(c=>Math.min(c.box,5)===b).length),mx=Math.max(1,...bx);
+  stage.innerHTML='<div class="cards"><div><h2>Karteikarten</h2><p class="intro" style="font-size:16px">Verteilte Wiederholung nach dem Leitner-Prinzip: Weißt du eine Karte, kommt sie ein Fach weiter und erst später wieder dran: nach 1, 2, 4, 8, 16 und 32 Tagen. Weißt du sie nicht, startet sie von vorn. So übst du genau das, was noch wackelt.</p>'
+   +(S.cards.length?'<p style="font:700 22px var(--serif);margin:0 0 10px">Heute fällig: '+dueC.length+'</p><button type="button" class="btn big" id="cgo"'+(dueC.length?'':' disabled')+'>Wiederholen</button>'+(dueC.length?'':'<p class="note">Alles erledigt für heute. Komm morgen wieder.</p>'):'<p>Noch keine Karten. Leg rechts deine erste an, zum Beispiel eine Vokabel mit Schlüsselwort.</p>')
+   +'<h3 style="margin-top:22px">Deine Fächer</h3><div class="boxes" role="img" aria-label="Karten pro Fach">'+bx.map((n,i)=>'<div><span>'+n+'</span><i style="height:'+(n/mx*70)+'px"></i><span>Fach '+(i+1)+'</span></div>').join('')+'</div></div>'
+   +'<div><h3>Neue Karte</h3><form id="cf" autocomplete="off" style="display:grid;gap:10px"><div class="f"><label for="cfr">Vorderseite (Frage)</label><input type="text" id="cfr" maxlength="200" placeholder="z. B. pato (Spanisch)"></div><div class="f"><label for="cba">Rückseite (Antwort und Merkbild)</label><textarea id="cba" rows="2" maxlength="300" placeholder="z. B. Ente. Bild: Eine Ente als Taufpate"></textarea></div><div><button class="btn" type="submit">Karte hinzufügen</button></div></form>'
+   +(S.cards.length?'<ul class="clist">'+S.cards.slice().reverse().map(c=>'<li><span>'+esc(c.f)+' <small>· Fach '+(Math.min(c.box,5)+1)+', fällig '+(c.due<=t?'heute':dShort(c.due))+'</small></span><button type="button" class="btn link" data-del="'+c.id+'" aria-label="Karte '+esc(c.f)+' löschen">Löschen</button></li>').join('')+'</ul>':'')+'</div></div>';
+  $('#cf').onsubmit=e=>{e.preventDefault();const f=$('#cfr').value.trim(),b=$('#cba').value.trim();if(!f||!b){toast('Bitte Vorder- und Rückseite ausfüllen');return}
+    S.cards.push({id:'c'+Date.now().toString(36),f,b,box:0,due:t});save();toast('Karte angelegt');vCards();$('#cfr').focus()};
+  stage.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.cards=S.cards.filter(c=>c.id!==b.dataset.del);save();vCards()});
+  if($('#cgo'))$('#cgo').onclick=()=>{C.q=shuf(dueC.map(c=>c.id));C.i=0;cShow()};
+}
+function cShow(){
+  if(C.i>=C.q.length){stage.innerHTML='<div class="study"><h2>Fertig für heute</h2><p class="intro" style="margin:0 auto 16px">Alle fälligen Karten wiederholt. Die nächsten kommen genau dann, wenn du sie fast vergessen hättest.</p><button type="button" class="btn" id="cb">Zur Übersicht</button></div>';$('#cb').onclick=vCards;return}
+  const c=S.cards.find(x=>x.id===C.q[C.i]);if(!c){C.i++;cShow();return}
+  C.shown=false;
+  stage.innerHTML='<p class="note" style="margin:0 0 10px">Karte '+(C.i+1)+' von '+C.q.length+' · Fach '+(Math.min(c.box,5)+1)+'</p><div class="flash" id="fl"><div>'+esc(c.f)+'<span class="back" id="bk" hidden>'+esc(c.b)+'</span></div></div><p class="note" style="text-align:center">Erst selbst überlegen, dann umdrehen. Das Abrufen ist das eigentliche Training.</p><div class="row" style="justify-content:center;margin-top:12px" id="ca"><button type="button" class="btn big" id="cflip">Umdrehen</button></div>';
+  $('#cflip').onclick=()=>{$('#bk').hidden=false;$('#ca').innerHTML='<button type="button" class="btn big" id="cy">Gewusst</button><button type="button" class="btn alt big" id="cn">Nicht gewusst</button>';
+    $('#cy').onclick=()=>rate(c,true);$('#cn').onclick=()=>rate(c,false);$('#cy').focus()};
+  $('#cflip').focus();
+}
+function rate(c,ok){c.box=ok?Math.min(c.box+1,6):0;c.due=addD(today(),ok?IV[c.box]:1);save();C.i++;cShow()}
+
+show('tech');
+}
+</script>
+</body>
+</html>

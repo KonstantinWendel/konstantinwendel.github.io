@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplements und Makros: ehrlich bewertet, angelehnt an Hubermans Protocols</title>
+<meta name="description" content="Makro-Rechner für Kalorien, Eiweiß, Fett und Kohlenhydrate, dazu die Supplements aus Andrew Hubermans „Protocols“ mit ehrlicher Bewertung der Studienlage, deutschen Höchstmengen und Warnhinweisen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/supplements/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE sober and honest; foundations first, pills last; no product names, no shopping links
+   IDEA a pyramid: sleep, movement, food at the base; supplements as the small tip
+   PICTURE a stacked pyramid; a plate split into macro portions; supplement cards with an evidence meter
+   COLOUR ultramarine desk, white paper, highlighter yellow for protein, blue for the evidence meter
+   TYPE system serif for headings, system sans tabular for grams and doses
+   LAYOUT tabs Makro-Rechner / Supplements / Grundlagen */
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:4px 16px}
+.res{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
+.donut{width:100%;max-width:260px}
+.donut text{font:700 26px var(--sans);fill:var(--ink)}
+.donut .s{font:600 13px var(--sans);fill:var(--mute)}
+.mac{display:grid;gap:10px}
+.mac .m{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.mac .m i{width:18px;height:18px;border-radius:4px}
+.mac .m b{font:700 24px var(--sans);font-variant-numeric:tabular-nums}
+.mac .m span small{display:block;color:var(--mute);font-size:13px}
+.kcal{font:700 46px/1 var(--serif)}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:10px}
+.foods div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14.5px}
+.foods b{font-variant-numeric:tabular-nums}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sup h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.evm{display:flex;gap:3px;align-items:center;font-size:12.5px;color:var(--mute)}
+.evm i{width:14px;height:8px;border-radius:2px;background:var(--line)}
+.evm i.on{background:var(--btn)}
+.sup dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14.5px;margin:8px 0}
+.sup dt{color:var(--mute);font-weight:600}
+.sup dd{margin:0}
+.sup .warn{padding:8px 12px;font-size:14px;margin-top:8px}
+.sup .acts{margin-top:10px}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.stack div{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:80px}
+.stack h3{font-size:15px;margin-bottom:6px}
+.stack ul{margin:0;padding-left:1.1em;font-size:14.5px}
+.pyr{display:grid;gap:4px;justify-items:center;margin:16px auto;max-width:640px}
+.pyr div{text-align:center;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+.pyr div small{display:block;font-weight:400;font-size:13px}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}.donut{margin:0 auto}.stack{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Supplements und Makros</h1>
+  <p class="lead">Wie viel Eiweiß, Fett und Kohlenhydrate brauchst du? Und welche Nahrungsergänzungsmittel aus Andrew Hubermans „Protocols“ sind gut belegt, welche eher Hoffnung? Ehrlich bewertet, mit deutschen Höchstmengen.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="makro">Makro-Rechner</button>
+      <button type="button" role="tab" data-t="sup">Supplements</button>
+      <button type="button" role="tab" data-t="basis">Grundlagen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Wichtig</h2>
+  <div class="sci">
+    <div><h3>Keine Beratung</h3><p>Diese Seite informiert allgemein und ersetzt keine ärztliche oder ernährungsfachliche Beratung. Sprich vor jeder Einnahme mit deiner Ärztin, deinem Arzt oder in der Apotheke, besonders bei Medikamenten, Schwangerschaft, Stillzeit oder Vorerkrankungen.</p></div>
+    <div><h3>Nahrungsergänzung ist kaum geprüft</h3><p>In Deutschland werden Nahrungsergänzungsmittel vor dem Verkauf nicht auf Wirksamkeit geprüft. Qualität und Gehalt schwanken. Achte auf unabhängig getestete Produkte.</p><small>Bundesinstitut für Risikobewertung (BfR); Verbraucherzentrale</small></div>
+    <div><h3>Was Huberman selbst sagt</h3><p>In „Protocols“ betont Huberman: Supplements kommen erst, wenn Schlaf, Licht, Bewegung und Ernährung stimmen. Die Bewertungen auf dieser Seite sind meine eigenen, nach der Studienlage.</p><small>Huberman, Protocols (2025)</small></div>
+  </div>
+  <p class="note" style="margin-top:20px">Unabhängiges Lernangebot, keine Verbindung zu Andrew Huberman oder Herstellern. Keine Werbung, keine Produktlinks.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Angaben bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+/* Supplements: [id, Name, Ziele, Beleg 1-4, wofür, in Studien üblich, Zeitpunkt m/t/a, Hinweis/Vorsicht, Quelle] */
+const SUP=[
+ ['kreatin','Kreatin-Monohydrat',['training','fokus'],4,'Mehr Kraft und Muskelmasse beim Krafttraining. Erste Hinweise auf Vorteile für das Gehirn, etwa bei Schlafmangel.','3–5 g täglich, Zeitpunkt egal','m','Eines der am besten untersuchten Supplements überhaupt. Kann anfangs 1–2 kg Wasser einlagern. Bei Nierenerkrankungen vorher ärztlich abklären.','Kreider u. a. (2017), ISSN Position Stand; Avgerinos u. a. (2018)'],
+ ['omega3','Omega-3 (EPA und DHA)',['gesund','stimmung'],3,'Herz-Kreislauf-Gesundheit, Entzündungswerte. EPA-reiche Präparate verbesserten in Meta-Analysen die Stimmung bei Depression leicht.','1–2 g EPA plus DHA täglich','t','Huberman nennt eher hohe EPA-Mengen. Das BfR rät, 1,5 g pro Tag aus Nahrungsergänzung nicht zu überschreiten. Bei Blutverdünnern ärztlich abklären. Fetter Fisch zweimal pro Woche ist die Alternative.','Liao u. a. (2019); BfR (2021)'],
+ ['vitd','Vitamin D3',['gesund'],3,'Knochen, Immunsystem. Sinnvoll vor allem bei nachgewiesenem Mangel, der im deutschen Winter häufig ist.','800–1000 IE (20–25 µg) täglich ohne Test','m','Höhere Dosen nur nach Bluttest und ärztlicher Rücksprache. Das BfR empfiehlt aus Nahrungsergänzung höchstens 20 µg pro Tag. Zu viel kann schaden.','BfR (2021); Bouillon u. a. (2022)'],
+ ['protein','Eiweißpulver',['training'],4,'Bequemer Weg, auf genug Eiweiß zu kommen. Wirkt nicht anders als Eiweiß aus Essen.','20–40 g pro Portion, wenn das Essen nicht reicht','t','Kein Muss. Nur nützlich, wenn du mit normaler Ernährung dein Ziel nicht erreichst.','Morton u. a. (2018)'],
+ ['koffein','Koffein',['fokus','training'],4,'Wacher, konzentrierter, etwas leistungsfähiger im Sport.','1–3 mg pro kg vor dem Training, maximal 400 mg pro Tag','m','Huberman: 90–120 Minuten nach dem Aufwachen, 8–10 Stunden vor dem Schlafen nichts mehr. Schwangere maximal 200 mg pro Tag.','Grgic u. a. (2019); EFSA (2015)'],
+ ['magnesium','Magnesium',['schlaf'],2,'Huberman nutzt Magnesium-Threonat oder -Bisglycinat für den Schlaf. Bei Menschen mit Mangel kann es helfen, ansonsten sind die Belege schwach.','Laut BfR höchstens 250 mg täglich zusätzlich','a','Mehr kann Durchfall auslösen. Bei Nierenerkrankungen nur nach ärztlicher Rücksprache.','Mah &amp; Pitre (2021), Übersicht; BfR (2021)'],
+ ['theanin','L-Theanin',['schlaf','stress','fokus'],2,'Aminosäure aus grünem Tee. Kann zusammen mit Koffein die Konzentration verbessern und vor dem Schlafen beruhigen.','100–200 mg','a','Huberman berichtet, dass manche Menschen davon sehr lebhafte Träume bekommen. Für Kinder nicht empfohlen.','Hidese u. a. (2019); Williams u. a. (2020)'],
+ ['apigenin','Apigenin',['schlaf'],1,'Pflanzenstoff aus Kamille, Teil von Hubermans Schlaf-Kombination.','in „Protocols“: um 50 mg','a','Für den Schlaf beim Menschen kaum untersucht. Eine Tasse Kamillentee ist die mildere Alternative. Nicht in der Schwangerschaft.','Salehi u. a. (2019), Übersicht'],
+ ['glycin','Glycin',['schlaf'],2,'Senkt die Körpertemperatur leicht und verbesserte in kleinen Studien das Schlafgefühl.','3 g vor dem Schlafen','a','Nur wenige kleine Studien.','Bannai u. a. (2012)'],
+ ['melatonin','Melatonin',['schlaf'],3,'Hilft gut bei Jetlag und Schichtwechsel, verkürzt die Einschlafzeit aber nur um wenige Minuten.','0,5–1 mg, 30–60 Min. vor dem Schlafen','a','Huberman rät eher davon ab, weil viele Produkte zu hoch dosiert sind. In Deutschland sind höhere Dosen verschreibungspflichtig. Nicht dauerhaft ohne ärztliche Rücksprache.','Ferracioli-Oda u. a. (2013); Herxheimer &amp; Petrie (2002)'],
+ ['ashwa','Ashwagandha',['stress','schlaf'],2,'Senkte in mehreren kleinen Studien Stress und Cortisol und verbesserte den Schlaf.','300–600 mg Wurzelextrakt','a','Das BfR warnt vor möglichen Leberschäden und Wirkung auf die Schilddrüse. Nicht in Schwangerschaft und Stillzeit. Huberman empfiehlt Pausen.','Lopresti u. a. (2019); BfR (2024)'],
+ ['elektro','Elektrolyte',['training','fokus'],3,'Natrium, Kalium und Magnesium bei viel Schwitzen. Huberman trinkt sie morgens und beim Sport.','nach Bedarf, vor allem bei Hitze und langem Sport','t','Bei Bluthochdruck oder Herz- und Nierenerkrankungen kein zusätzliches Salz ohne ärztliche Rücksprache.','Sawka u. a. (2007), ACSM'],
+ ['ferment','Fermentierte Lebensmittel',['gesund','stimmung'],3,'Joghurt, Kefir, Sauerkraut, Kimchi. In einer Stanford-Studie stieg die Vielfalt der Darmbakterien und Entzündungsmarker sanken.','2–4 Portionen täglich','t','Kein Supplement, sondern Essen. Von Huberman als eine der wichtigsten Gewohnheiten genannt.','Wastyk u. a. (2021), Cell'],
+ ['tongkat','Tongkat Ali',['training'],1,'Wird für Testosteron und Libido beworben.','in „Protocols“: um 400 mg','t','Studien klein und oft von Herstellern finanziert. Qualität sehr schwankend. Hier ehrlich: Lass es weg.','Leisegang u. a. (2022), Übersicht']
+];
+const GOAL={alle:'Alle',schlaf:'Schlaf',fokus:'Fokus',training:'Training',stress:'Stress',stimmung:'Stimmung',gesund:'Gesundheit'};
+const EVT=['','kaum belegt','wenig belegt','gut belegt','sehr gut belegt'];
+const TIMES={m:'Morgens',t:'Tagsüber, zum Essen',a:'Abends'};
+const FOODS=[['Magerquark, 250 g',30],['Hähnchenbrust, 150 g',35],['Linsen gekocht, 250 g',22],['Griechischer Joghurt, 200 g',20],['Tofu, 200 g',30],['3 Eier',19],['Lachs, 150 g',30],['Thunfisch (Dose), 1 Dose',25],['Eiweißpulver, 30 g',24],['Harzer Käse, 100 g',30],['Kichererbsen gekocht, 250 g',21],['Edamame, 150 g',17]];
+let S=Object.assign({sex:'m',age:35,h:180,w:80,act:1.55,goal:'halten',meals:4,pf:'1.8',g:'alle',stack:[]},LS.get('supplements',{}));
+const save=()=>LS.set('supplements',S);
+const stage=$('#stage');let show;
+const nf=n=>Math.round(n).toLocaleString('de-DE');
+
+/* ---------- Makros ---------- */
+function vMakro(){
+  stage.innerHTML='<h2>Dein Makro-Rechner</h2><p class="intro">Grundumsatz nach der Mifflin-St-Jeor-Formel, mal deine Aktivität, dann passend zum Ziel. Eiweiß zuerst, denn das ist laut Huberman und Attia der wichtigste Baustein, dann Fett, der Rest Kohlenhydrate.</p>'
+   +'<div class="opt"><div><label class="f" for="sx">Geschlecht <small>für die Formel</small></label><select id="sx"><option value="m"'+(S.sex==='m'?' selected':'')+'>männlich</option><option value="w"'+(S.sex==='w'?' selected':'')+'>weiblich</option></select></div>'
+   +'<div><label class="f" for="ag">Alter</label><input type="number" id="ag" min="16" max="99" value="'+S.age+'"></div>'
+   +'<div><label class="f" for="hh">Größe (cm)</label><input type="number" id="hh" min="130" max="220" value="'+S.h+'"></div>'
+   +'<div><label class="f" for="ww">Gewicht (kg)</label><input type="number" id="ww" min="35" max="250" value="'+S.w+'"></div>'
+   +'<div><label class="f" for="ac">Aktivität</label><select id="ac">'+[[1.2,'Kaum Bewegung'],[1.375,'Leicht aktiv (1–2× Sport)'],[1.55,'Aktiv (3–4× Sport)'],[1.725,'Sehr aktiv (5–6× Sport)'],[1.9,'Extrem aktiv']].map(a=>'<option value="'+a[0]+'"'+(S.act==a[0]?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></div>'
+   +'<div><label class="f" for="gl">Ziel</label><select id="gl">'+[['ab','Abnehmen (−15 %)'],['halten','Gewicht halten'],['auf','Muskelaufbau (+10 %)']].map(a=>'<option value="'+a[0]+'"'+(S.goal===a[0]?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></div>'
+   +'<div><label class="f" for="pf">Eiweiß</label><select id="pf">'+[['1.2','1,2 g/kg · Basis'],['1.6','1,6 g/kg · Krafttraining'],['1.8','1,8 g/kg · empfohlen'],['2.2','2,2 g/kg · Huberman (1 g pro Pfund)']].map(a=>'<option value="'+a[0]+'"'+(S.pf===a[0]?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></div>'
+   +'<div><label class="f" for="ml">Mahlzeiten pro Tag</label><select id="ml">'+[2,3,4,5].map(v=>'<option'+(S.meals===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'
+   +'<div id="mr"></div>';
+  const bind=(id,k,num)=>$(id).onchange=$(id).oninput=e=>{S[k]=num?+e.target.value:e.target.value;save();calc()};
+  bind('#sx','sex');bind('#ag','age',1);bind('#hh','h',1);bind('#ww','w',1);bind('#ac','act',1);bind('#gl','goal');bind('#pf','pf');bind('#ml','meals',1);
+  calc();
+}
+function calc(){
+  const {sex,age,h,w,act,goal}=S;if(!(age&&h&&w)){$('#mr').innerHTML='';return}
+  const bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161),tdee=bmr*act,kcal=tdee*(goal==='ab'?.85:goal==='auf'?1.1:1);
+  const P=+S.pf*w,F=Math.max(.8*w,kcal*.25/9),C=Math.max(0,(kcal-P*4-F*9)/4),fib=Math.round(kcal/1000*14);
+  const parts=[[P*4,'#ffe94d','Eiweiß'],[F*9,'#1d2bd8','Fett'],[C*4,'#8b94f0','Kohlenhydrate']],tot=parts.reduce((s,p)=>s+p[0],0);
+  let a=-Math.PI/2,arcs='';parts.forEach(p=>{const f=p[0]/tot,a2=a+f*2*Math.PI,lg=f>.5?1:0,R=110,r=70,c=130;const P1=[c+R*Math.cos(a),c+R*Math.sin(a)],P2=[c+R*Math.cos(a2),c+R*Math.sin(a2)],P3=[c+r*Math.cos(a2),c+r*Math.sin(a2)],P4=[c+r*Math.cos(a),c+r*Math.sin(a)];arcs+='<path d="M'+P1+' A'+R+' '+R+' 0 '+lg+' 1 '+P2+' L'+P3+' A'+r+' '+r+' 0 '+lg+' 0 '+P4+'Z" fill="'+p[1]+'"/>';a=a2});
+  const perMeal=P/S.meals;
+  $('#mr').innerHTML='<div class="res"><svg class="donut" viewBox="0 0 260 260" role="img" aria-label="Kalorienverteilung: '+parts.map(p=>p[2]+' '+Math.round(p[0]/tot*100)+' Prozent').join(', ')+'">'+arcs+'<text x="130" y="134" text-anchor="middle">'+nf(kcal)+'</text><text class="s" x="130" y="156" text-anchor="middle">kcal pro Tag</text></svg>'
+   +'<div class="mac"><div class="m"><i style="background:#ffe94d;border:1px solid #14110f"></i><span>Eiweiß<small>'+String(S.pf).replace('.',',')+' g pro kg · '+Math.round(P*4/tot*100)+' % der Kalorien</small></span><b>'+nf(P)+' g</b></div>'
+   +'<div class="m"><i style="background:#1d2bd8"></i><span>Fett<small>mindestens 0,8 g pro kg · '+Math.round(F*9/tot*100)+' %</small></span><b>'+nf(F)+' g</b></div>'
+   +'<div class="m"><i style="background:#8b94f0"></i><span>Kohlenhydrate<small>der Rest · '+Math.round(C*4/tot*100)+' %</small></span><b>'+nf(C)+' g</b></div>'
+   +'<div class="m"><i style="background:var(--line)"></i><span>Ballaststoffe<small>DGE: mindestens 30 g</small></span><b>'+Math.max(30,fib)+' g</b></div>'
+   +'<p class="note" style="margin:0">Grundumsatz '+nf(bmr)+' kcal · Gesamtumsatz '+nf(tdee)+' kcal</p></div></div>'
+   +(C<100?'<p class="warn" style="margin-top:12px"><b>Hinweis:</b> Bei diesen Einstellungen bleiben wenig Kohlenhydrate übrig. Für viel Sport eher Eiweiß etwas senken.</p>':'')
+   +'<div class="box" style="margin-top:20px"><h3>Pro Mahlzeit etwa <span class="hl">'+nf(perMeal)+' g Eiweiß</span></h3><p style="margin:4px 0">Attia rät, Eiweiß auf mehrere Mahlzeiten mit je 30 bis 50 g zu verteilen. So viel Eiweiß steckt in:</p><div class="foods">'+FOODS.map(f=>'<div>'+f[0]+': <b>'+f[1]+' g</b></div>').join('')+'</div></div>'
+   +'<p class="note">Formeln liefern Schätzungen, oft ±10 Prozent. Wieg dich zwei Wochen lang und passe die Kalorien an, wenn sich das Gewicht anders entwickelt als gewünscht. Eiweiß-Belege: Morton u. a. (2018) sehen den Nutzen fürs Krafttraining bis etwa 1,6 g/kg ausgereizt, ältere Menschen und Diäten profitieren von etwas mehr. Bei Nierenerkrankungen ärztlich abklären.</p>';
+}
+
+/* ---------- Supplements ---------- */
+function vSup(){
+  const L=SUP.filter(s=>S.g==='alle'||s[2].includes(S.g)).sort((a,b)=>b[3]-a[3]);
+  stage.innerHTML='<h2>Supplements aus „Protocols“, ehrlich bewertet</h2><p class="intro">Sortiert nach Studienlage. Die Mengen sind die, die in Studien oder im Buch genannt werden, keine persönliche Empfehlung. Mit „Merken“ baust du dir eine Übersicht, die du mit deiner Ärztin oder deinem Arzt besprechen kannst.</p>'
+   +'<div class="fl" role="group" aria-label="Ziel">'+Object.entries(GOAL).map(([k,v])=>'<button type="button" class="chip" data-g="'+k+'" aria-pressed="'+(S.g===k)+'">'+v+'</button>').join('')+'</div>'
+   +'<div class="cards">'+L.map(s=>'<article class="card sup"><h3>'+s[1]+'<span class="evm" title="'+EVT[s[3]]+'">'+[1,2,3,4].map(i=>'<i class="'+(i<=s[3]?'on':'')+'"></i>').join('')+' '+EVT[s[3]]+'</span></h3><p>'+s[4]+'</p><dl><dt>Menge</dt><dd>'+s[5]+'</dd><dt>Wann</dt><dd>'+TIMES[s[6]]+'</dd></dl><div class="warn"><b>Vorsicht:</b> '+s[7]+'</div><p class="src">'+s[8]+'</p><div class="acts"><button type="button" class="btn alt sm" data-st="'+s[0]+'" aria-pressed="'+S.stack.includes(s[0])+'">'+(S.stack.includes(s[0])?'✓ Gemerkt':'Merken')+'</button></div></article>').join('')+'</div>'
+   +'<div id="stk"></div>';
+  stage.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.g=b.dataset.g;save();vSup()});
+  stage.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const k=b.dataset.st;S.stack=S.stack.includes(k)?S.stack.filter(x=>x!==k):[...S.stack,k];save();const y=scrollY;vSup();scrollTo(0,y)});
+  stack();
+}
+function stack(){
+  const L=S.stack.map(k=>SUP.find(s=>s[0]===k)).filter(Boolean);
+  if(!L.length){$('#stk').innerHTML='';return}
+  $('#stk').innerHTML='<h2 style="margin-top:28px">Meine Übersicht</h2><div class="stack">'+Object.entries(TIMES).map(([k,v])=>'<div><h3>'+v+'</h3><ul>'+L.filter(s=>s[6]===k).map(s=>'<li>'+s[1]+' <span class="note">'+s[5]+'</span></li>').join('')+'</ul></div>').join('')+'</div>'
+   +(L.some(s=>s[3]<=2)?'<p class="warn" style="margin-top:12px"><b>Ehrlich:</b> '+L.filter(s=>s[3]<=2).map(s=>s[1]).join(', ')+' '+(L.filter(s=>s[3]<=2).length>1?'sind':'ist')+' wenig belegt. Gib das Geld lieber für gutes Essen aus, oder teste es bewusst ein paar Wochen und achte darauf, ob du einen Unterschied merkst.</p>':'')
+   +'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="spr">Für die Arztpraxis drucken</button><button type="button" class="btn alt" id="scp">Kopieren</button></div>';
+  $('#spr').onclick=()=>print();
+  $('#scp').onclick=()=>copyText('Supplements, die ich besprechen möchte:\n'+L.map(s=>'- '+s[1]+': '+s[5]+' ('+TIMES[s[6]]+')').join('\n'));
+}
+
+/* ---------- Grundlagen ---------- */
+function vBasis(){
+  stage.innerHTML='<h2>Erst das Fundament</h2><p class="intro">Huberman und Attia sind sich einig: Kein Supplement gleicht schlechten Schlaf, Bewegungsmangel oder schlechtes Essen aus.</p>'
+   +'<div class="pyr" aria-label="Pyramide"><div style="width:30%;background:var(--soft);border:1.5px dashed var(--line)">Supplements<small>die Spitze</small></div><div style="width:55%;background:#8b94f0;color:#14110f">Ernährung<small>Eiweiß, Gemüse, Ballaststoffe, Fermentiertes</small></div><div style="width:78%;background:#1d2bd8;color:#fff">Bewegung<small>Kraft und Ausdauer, siehe Training-Planer</small></div><div style="width:100%;background:#ffe94d;color:#14110f">Schlaf und Licht<small>die Basis von allem, siehe Schlaf-Planer</small></div></div>'
+   +'<div class="cards">'
+   +[['Eiweiß zuerst','g','Bau jede Mahlzeit um eine Eiweißquelle. Das sättigt und erhält Muskeln, besonders beim Abnehmen und im Alter.','Morton u. a. (2018); Attia, Outlive'],
+     ['Viel Gemüse und Ballaststoffe','g','Mindestens 30 g Ballaststoffe pro Tag, aus Gemüse, Hülsenfrüchten, Vollkorn, Nüssen. Gut für Darm, Blutzucker und Herz.','Reynolds u. a. (2019), Lancet; DGE'],
+     ['Fermentiertes jeden Tag','s','Joghurt, Kefir, Sauerkraut oder Kimchi verbessern laut einer Stanford-Studie die Vielfalt der Darmbakterien.','Wastyk u. a. (2021)'],
+     ['Hochverarbeitetes reduzieren','g','Wer viel stark verarbeitete Lebensmittel isst, isst unbemerkt rund 500 kcal mehr am Tag.','Hall u. a. (2019), Cell Metabolism'],
+     ['Genug trinken','p','Huberman: morgens ein großes Glas Wasser, beim Sport zusätzlich etwa 250 ml alle 15 bis 20 Minuten.','Huberman, Protocols'],
+     ['Essenszeiten: kein Wundermittel','s','Intervallfasten hilft beim Abnehmen etwa so gut wie normales Kaloriensparen. Attia selbst ist davon abgerückt und setzt auf Eiweiß und Gesamtmenge.','Lowe u. a. (2020), JAMA Intern Med; Attia, Outlive']]
+   .map(c=>'<article class="card"><h3>'+c[0]+' <span class="ev '+(c[1]==='p'?'':c[1])+'">'+({g:'gut belegt',s:'Studien',p:'Praxis'})[c[1]]+'</span></h3><p>'+c[2]+'</p><p class="src">'+c[3]+'</p></article>').join('')+'</div>'
+   +'<div class="row" style="margin-top:18px"><a class="btn" href="/tools/schlaf/">Zum Schlaf-Planer</a><a class="btn alt" href="/tools/training/">Zum Training-Planer</a></div>';
+}
+show=makeTabs({makro:vMakro,sup:vSup,basis:vBasis},'makro');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naval Ravikant: Gedanken zu Vermögen, Urteilsvermögen, Glück und Gesundheit</title>
+<meta name="description" content="Die wichtigsten Ideen von Naval Ravikant, nach Bereichen sortiert und sinngemäß auf Deutsch: Vermögen, Urteilsvermögen, Glück, Gesundheit, Lernen und Freiheit. Mit Reflexionsfragen und einem Finder für dein spezifisches Wissen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/naval/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* VOICE short, sharp, aphoristic; every idea followed by one honest question
+   IDEA an almanac: pick a chapter, flip through ideas, keep the ones that hit
+   PICTURE chapter chips across the top; one big idea card in focus, the rest as a quiet list
+   COLOUR ultramarine desk, white paper, highlighter yellow for the idea in focus
+   TYPE system serif large for the idea, system sans for the question and UI
+   LAYOUT tabs Ideen / Spezifisches Wissen finden / Meine Sammlung */
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.focus{border:2px solid var(--ink);border-radius:12px;padding:clamp(18px,3vw,28px);background:var(--paper);margin-bottom:22px}
+.focus .k{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.focus .id{font:700 clamp(24px,3.4vw,34px)/1.3 var(--serif);margin:8px 0 12px;text-wrap:balance}
+.focus .id span{background:linear-gradient(transparent 58%,var(--mark) 58%)}
+.focus p{max-width:68ch}
+.focus .q{font-weight:600;margin-top:12px}
+.focus textarea{margin-top:6px}
+.nav3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.fav{border:0;background:none;font-size:24px;cursor:pointer;color:var(--line);min-width:44px;min-height:44px}
+.fav[aria-pressed=true]{color:#e0b400}
+.ilist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.ilist button{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:10px 12px;cursor:pointer;font:600 15px/1.35 var(--serif)}
+.ilist button:hover{border-color:var(--btn)}
+.ilist button[aria-current=true]{border-color:var(--ink);background:var(--mark)}
+.ilist small{display:block;font:400 12.5px var(--sans);color:var(--mute);margin-top:2px}
+.lev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.lev .pick b{display:block;font:700 17px var(--serif)}
+.lev .pick span{font-size:13.5px;color:var(--mute)}
+.lev .pick[aria-pressed=true] span{color:inherit}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><a href="/#tools">Alle Werkzeuge</a></nav>
+  <h1>Naval Ravikant</h1>
+  <p class="lead">Der Unternehmer und Investor ist bekannt für kurze, dichte Gedanken über Vermögen und Glück. Hier sind die wichtigsten, nach Bereichen sortiert, sinngemäß auf Deutsch und jeweils mit einer Frage an dich.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="ideen">Ideen</button>
+      <button type="button" role="tab" data-t="wissen">Spezifisches Wissen finden</button>
+      <button type="button" role="tab" data-t="samm">Meine Sammlung</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Quellen</h2>
+  <div class="sci">
+    <div><h3>How to Get Rich (without getting lucky)</h3><p>Navals berühmte Serie von Kurznachrichten aus dem Jahr 2018, später als Podcast ausführlich erklärt.</p></div>
+    <div><h3>The Almanack of Naval Ravikant</h3><p>Von Eric Jorgenson zusammengestellt (2020), mit Navals Gedanken zu Vermögen und Glück. Kostenlos als E-Book auf navalmanack.com.</p></div>
+    <div><h3>Ehrlich eingeordnet <span class="ev">Praxis</span></h3><p>Navals Ideen sind Erfahrungswissen eines sehr erfolgreichen Investors. Was für ihn funktioniert hat, gilt nicht für jeden. Überlebensirrtum inklusive.</p></div>
+  </div>
+  <p class="note" style="margin-top:20px">Alle Gedanken sind sinngemäß und in eigenen Worten wiedergegeben, keine wörtlichen Übersetzungen. Unabhängiges Lernangebot ohne Verbindung zu Naval Ravikant.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Notizen bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+/* [id, Bereich, Kernsatz, Erklärung, Frage] */
+const N=[
+ ['verm','reich','Such Vermögen, nicht Geld oder Status.','Vermögen sind Dinge, die für dich Wert schaffen, während du schläfst: ein Unternehmen, Software, Rechte, Anteile. Geld ist nur das Mittel, um Vermögen zu tauschen. Status ist ein Spiel, bei dem einer nur gewinnt, wenn ein anderer verliert.','Was besitzt du, das ohne deine Arbeitszeit Wert schafft? Was könnte es in fünf Jahren sein?'],
+ ['zeit','reich','Wer nur seine Zeit vermietet, wird nicht reich.','Solange dein Einkommen an Stunden hängt, hat es eine Obergrenze. Freiheit entsteht durch Eigentum: Anteile an dem, was du mit aufbaust.','Wie viel deines Einkommens hängt direkt an deiner Zeit?'],
+ ['spez','reich','Finde dein spezifisches Wissen.','Wissen, das man nicht in einem Kurs lernen kann. Es entsteht aus echter Neugier und fühlt sich für dich wie Spiel an, für andere wie Arbeit. Genau deshalb kann dich niemand leicht ersetzen.','Was machst du so gern, dass du es kaum als Arbeit empfindest?'],
+ ['hebel','reich','Nutze Hebel: Menschen, Kapital, Code und Medien.','Früher brauchte man Erlaubnis für Hebel: Mitarbeiter oder Geld. Code und Medien sind neu und erlaubnisfrei. Ein Programm oder ein Video arbeitet für dich, millionenfach, ohne dass jemand Ja sagen muss.','Welcher Hebel liegt dir am nächsten: schreiben, filmen, programmieren, Menschen führen?'],
+ ['verant','reich','Übernimm Verantwortung unter deinem Namen.','Wer öffentlich für ein Ergebnis einsteht, trägt Risiko und wird dafür belohnt: mit Vertrauen, Ruf und Anteilen.','Wofür könntest du sichtbar Verantwortung übernehmen?'],
+ ['lang','reich','Spiel lange Spiele mit langfristigen Menschen.','Alle großen Erträge im Leben entstehen durch Zinseszins: bei Geld, Wissen und Beziehungen. Dafür brauchst du Partner, denen du über Jahre vertraust.','Mit welchen Menschen willst du in zehn Jahren noch zusammenarbeiten?'],
+ ['bauen','reich','Lerne zu verkaufen. Lerne zu bauen.','Wer beides kann, ist kaum aufzuhalten. Die meisten können nur eins von beiden.','Welche der beiden Fähigkeiten ist bei dir schwächer? Wie übst du sie?'],
+ ['geduld','reich','Ungeduldig beim Handeln, geduldig bei Ergebnissen.','Tu heute, was du tun kannst, sofort. Aber erwarte die Früchte nicht morgen. Gute Dinge brauchen Jahre.','Was schiebst du auf, obwohl du heute damit anfangen könntest?'],
+ ['urteil','denken','Urteilsvermögen ist die wichtigste Fähigkeit.','In einer Welt mit viel Hebel wird jede Entscheidung verstärkt. In die richtige Richtung zu gehen ist wichtiger, als schnell zu gehen.','Welche Entscheidung der letzten Jahre hat dich am weitesten gebracht? Wie bist du darauf gekommen?'],
+ ['grund','denken','Lerne die Grundlagen gründlich.','Mathe, Logik, Überzeugen, Schreiben. Wer die Grundlagen tief versteht, braucht keine Tricks und kann alles Weitere selbst herleiten.','Welche Grundlage würdest du gern wirklich verstehen?'],
+ ['nein','denken','Wenn du dich nicht entscheiden kannst, ist die Antwort Nein.','Wer zögert, hat meist einen guten Grund. Die richtigen Entscheidungen fühlen sich selten nach „vielleicht“ an.','Wo sagst du gerade halbherzig Ja?'],
+ ['ehrlich','denken','Klar denken heißt, ehrlich zu sich zu sein.','Die größte Hürde beim Denken ist der Wunsch, dass etwas wahr sein soll. Frag zuerst, was ist, nicht was du willst.','Welche unbequeme Wahrheit vermeidest du gerade?'],
+ ['faehig','glueck','Glück ist eine Fähigkeit, die man trainieren kann.','Wie Fitness. Mit Gewohnheiten: Meditation, Dankbarkeit, weniger urteilen, weniger Wünsche. Glück ist kein Ereignis, das dir passiert.','Was trainierst du jeden Tag: Zufriedenheit oder Unzufriedenheit?'],
+ ['wunsch','glueck','Jeder Wunsch ist ein Vertrag, unglücklich zu sein.','Wenn du dir etwas wünschst, vereinbarst du mit dir, unzufrieden zu sein, bis du es hast. Deshalb: Wähle deine Wünsche sorgfältig, und hab nur einen großen zur selben Zeit.','Welcher Wunsch kostet dich gerade am meisten Ruhe? Ist er es wert?'],
+ ['frieden','glueck','Glück ist das Fehlen von Mangel.','Glücklich ist man, wenn gerade nichts fehlt. Frieden ist Glück in Ruhe, Glück ist Frieden in Bewegung.','Wann hast du zuletzt gespürt, dass gerade nichts fehlt?'],
+ ['neid','glueck','Würdest du ganz tauschen?','Wenn du jemanden beneidest, frag dich: Würde ich mein ganzes Leben gegen seins tauschen, mit allem, auch dem Schweren? Meist ist die Antwort nein. Dann kannst du den Neid loslassen.','Wen beneidest du? Würdest du komplett tauschen?'],
+ ['gesund','gesund','Gesundheit zuerst.','Ein ruhiger Geist, ein fitter Körper und ein Zuhause voller Liebe. Das kann man nicht kaufen, man muss es sich verdienen.','Welcher der drei Teile braucht gerade am meisten Pflege?'],
+ ['sport','gesund','Bewege dich jeden Tag.','Naval nennt tägliches Training eine der wichtigsten Gewohnheiten überhaupt. Sie hat Vorrang vor fast allem anderen.','Wann am Tag könntest du dein Training fest einplanen?'],
+ ['medit','gesund','Meditation ist Hygiene für den Kopf.','Einfach sitzen und Gedanken kommen und gehen lassen, ohne etwas zu tun. Mit der Zeit wird der Kopf ruhiger.','Könntest du zehn Minuten am Tag einfach nur sitzen?'],
+ ['liebe','lernen','Lies, was du liebst, bis du das Lesen liebst.','Es geht nicht darum, die „richtigen“ Bücher zu lesen. Wer gern liest, liest irgendwann alles.','Welches Buch hast du zuletzt nicht weglegen können?'],
+ ['frei','lernen','Wissen ist frei, der Wille zu lernen ist knapp.','Fast alles Wissen der Welt ist kostenlos verfügbar. Was fehlt, ist der echte Wunsch, es zu lernen.','Was würdest du lernen, wenn niemand eine Prüfung verlangen würde?'],
+ ['quellen','lernen','Lies Klassiker und Originalquellen.','Statt der zehnten Zusammenfassung lieber das Original. Ideen, die Jahrhunderte überlebt haben, sind meist gut.','Welches Grundlagenwerk aus deinem Gebiet hast du noch nie im Original gelesen?'],
+ ['echt','leben','Entkomme dem Wettbewerb durch Echtheit.','Niemand kann besser du sein als du. Wer seiner eigenen Neugier folgt, landet dort, wo es keine Konkurrenz gibt.','Wo versuchst du gerade, jemand anderes zu sein?'],
+ ['produkt','leben','Mach dich selbst zum Produkt.','Finde, was du einzigartig gut kannst, und finde einen Weg, es mit Hebel zu verbreiten: als Produkt, Text, Software, Kurs.','Wie könnte aus deiner Fähigkeit etwas werden, das ohne dich funktioniert?'],
+ ['wenig','leben','Wähle wenige Dinge, und mach sie richtig.','Die meisten Kämpfe sind es nicht wert. Wer zu allem Ja sagt, hat für nichts wirklich Zeit.','Was würdest du sofort weglassen, wenn du müsstest?']
+];
+const AR={alle:'Alle',reich:'Vermögen',denken:'Urteilsvermögen',glueck:'Glück',gesund:'Gesundheit',lernen:'Lernen',leben:'Freiheit und Leben'};
+const SQ=['Was hast du als Kind stundenlang gemacht, ohne dass dich jemand dazu angehalten hat?','Wofür fragen dich Freunde oder Kollegen immer wieder um Rat?','Was fühlt sich für dich wie Spiel an, für andere aber wie Arbeit?','Worüber liest, schaust oder hörst du freiwillig, auch wenn es niemand verlangt?','Welche ungewöhnliche Kombination von zwei oder drei Fähigkeiten hast du?'];
+const LV=[['code','Code','Software, Apps, Automatisierung'],['medien','Medien','Texte, Videos, Podcasts, Newsletter'],['kapital','Kapital','Geld für dich arbeiten lassen'],['menschen','Menschen','ein Team führen, Partner gewinnen']];
+let S=Object.assign({ar:'alle',cur:'verm',fav:[],note:{},sk:['','','','',''],lv:[],step:''},LS.get('naval',{}));
+const save=()=>LS.set('naval',S);
+const stage=$('#stage');let show;
+const byId=id=>N.find(x=>x[0]===id);
+
+function vIdeen(){
+  const L=N.filter(x=>S.ar==='alle'||x[1]===S.ar);
+  if(!L.find(x=>x[0]===S.cur))S.cur=L[0][0];
+  const x=byId(S.cur),i=L.indexOf(x),f=S.fav.includes(x[0]);
+  stage.innerHTML='<div class="fl" role="group" aria-label="Bereich">'+Object.entries(AR).map(([k,v])=>'<button type="button" class="chip" data-a="'+k+'" aria-pressed="'+(S.ar===k)+'">'+v+' <span class="note" style="margin:0;display:inline">'+(k==='alle'?N.length:N.filter(y=>y[1]===k).length)+'</span></button>').join('')+'</div>'
+   +'<article class="focus"><span class="k">'+AR[x[1]]+' · '+(i+1)+' von '+L.length+'</span><p class="id"><span>'+x[2]+'</span></p><p>'+x[3]+'</p><p class="q">'+x[4]+'</p><textarea id="nt" aria-label="Deine Antwort" placeholder="Deine Antwort …">'+esc(S.note[x[0]]||'')+'</textarea>'
+   +'<div class="nav3"><button type="button" class="btn alt" id="pv">← Zurück</button><button type="button" class="btn" id="nx">Weiter →</button><button type="button" class="btn alt" id="rn">Zufällig</button><button type="button" class="fav" id="fv" aria-pressed="'+f+'" aria-label="In meine Sammlung">★</button></div></article>'
+   +'<ul class="ilist">'+L.map(y=>'<li><button type="button" data-i="'+y[0]+'"'+(y[0]===x[0]?' aria-current="true"':'')+'>'+(S.fav.includes(y[0])?'★ ':'')+y[2]+'<small>'+AR[y[1]]+(S.note[y[0]]?' · beantwortet':'')+'</small></button></li>').join('')+'</ul>';
+  stage.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.ar=b.dataset.a;save();vIdeen()});
+  const go=id=>{S.cur=id;save();vIdeen();$('.focus').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  $('#pv').onclick=()=>go(L[(i-1+L.length)%L.length][0]);$('#nx').onclick=()=>go(L[(i+1)%L.length][0]);
+  $('#rn').onclick=()=>{let y;do{y=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&y===x);go(y[0])};
+  $('#fv').onclick=()=>{S.fav=f?S.fav.filter(y=>y!==x[0]):[...S.fav,x[0]];save();vIdeen()};
+  $('#nt').oninput=e=>{S.note[x[0]]=e.target.value;save()};
+  stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(b.dataset.i));
+}
+function vWissen(){
+  stage.innerHTML='<div class="split"><div><h2>Finde dein spezifisches Wissen</h2><p class="intro">Naval sagt sinngemäß: Spezifisches Wissen findet man nicht, indem man fragt „Was ist gefragt?“, sondern indem man ehrlich schaut, was man ohnehin gern tut. Fünf Fragen helfen dabei.</p>'
+   +SQ.map((q,i)=>'<label class="f" for="s'+i+'">'+(i+1)+'. '+q+'</label><textarea id="s'+i+'" data-s="'+i+'">'+esc(S.sk[i])+'</textarea>').join('')
+   +'<h3 style="margin-top:22px">Welcher Hebel passt zu dir?</h3><div class="lev">'+LV.map(l=>'<button type="button" class="pick" data-l="'+l[0]+'" aria-pressed="'+S.lv.includes(l[0])+'"><b>'+l[1]+'</b><span>'+l[2]+'</span></button>').join('')+'</div>'
+   +'<label class="f" for="sx">Dein erster kleiner Schritt diese Woche</label><input type="text" id="sx" value="'+esc(S.step)+'" placeholder="z. B. einen Artikel über mein Thema veröffentlichen"></div>'
+   +'<div><h3>Dein Profil</h3><div class="out" id="so"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="scp">Kopieren</button></div><p class="note">Achte auf Wörter und Themen, die in mehreren Antworten auftauchen. Dort liegt meist dein spezifisches Wissen.</p></div></div>';
+  const out=()=>{const a=S.sk.map((v,i)=>v.trim()?'• '+v.trim():'').filter(Boolean);$('#so').textContent=a.length?'Was mich antreibt:\n'+a.join('\n')+(S.lv.length?'\n\nMein Hebel: '+S.lv.map(k=>LV.find(l=>l[0]===k)[1]).join(', '):'')+(S.step.trim()?'\n\nErster Schritt: '+S.step.trim():''):'Beantworte links die Fragen.'};
+  stage.querySelectorAll('[data-s]').forEach(t=>t.oninput=()=>{S.sk[+t.dataset.s]=t.value;save();out()});
+  stage.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const k=b.dataset.l;S.lv=S.lv.includes(k)?S.lv.filter(x=>x!==k):[...S.lv,k];save();b.setAttribute('aria-pressed',S.lv.includes(k));out()});
+  $('#sx').oninput=e=>{S.step=e.target.value;save();out()};
+  $('#scp').onclick=()=>copyText($('#so').textContent);
+  out();
+}
+function vSamm(){
+  const L=N.filter(x=>S.fav.includes(x[0])||S.note[x[0]]);
+  stage.innerHTML='<h2>Meine Sammlung</h2><p class="intro">Deine Favoriten und alle Gedanken, auf die du geantwortet hast.</p>'
+   +(L.length?'<div class="cards">'+L.map(x=>'<article class="card"><span class="note" style="margin:0">'+(S.fav.includes(x[0])?'★ ':'')+AR[x[1]]+'</span><h3>'+x[2]+'</h3>'+(S.note[x[0]]?'<p style="font-family:var(--serif)">'+esc(S.note[x[0]])+'</p>':'<p class="empty">Noch keine Antwort.</p>')+'<button type="button" class="btn alt sm" data-o="'+x[0]+'">Öffnen</button></article>').join('')+'</div><div class="row" style="margin-top:16px"><button type="button" class="btn" id="cp">Alles kopieren</button></div>'
+     :'<p class="empty">Noch leer. Markier unter „Ideen“ Gedanken mit dem Stern oder beantworte die Fragen.</p>');
+  stage.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.cur=b.dataset.o;S.ar='alle';save();show('ideen')});
+  if($('#cp'))$('#cp').onclick=()=>copyText(L.map(x=>x[2]+'\n'+(S.note[x[0]]||'')).join('\n\n'));
+}
+show=makeTabs({ideen:vIdeen,wissen:vWissen,samm:vSamm},'ideen');
+}
+</script>
+</body>
+</html>
