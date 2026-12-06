@@ -131,6 +131,7 @@ const T={
  reaktion:['Reaktionstraining','Sechs Spiele aus der Forschung','test'],
  entscheidung:['Entscheidungshelfer','Gewichten, 10-10-10 und Pre-Mortem','plan'],
  'werte-test':['Werte-Test','Finde deine Kernwerte','test'],
+ persoenlichkeit:['Persönlichkeitstest: Big Five','Deine fünf Grundzüge nach dem OCEAN-Modell','test'],
  naval:['Naval Ravikant','Gedanken zu Vermögen, Urteil und Glück','lesen'],
  budget:['Budget & Sparziel','50/30/20, Sparziel und Notgroschen','plan'],
  abos:['Abo-Check','Alle Abos mit Jahreskosten auf einen Blick','plan'],
@@ -208,10 +209,10 @@ const A={
    ['Zu viele Abos und Verträge','Ich habe den Überblick verloren',['abos'],['verhalten'],[],'Geh die Liste der oft vergessenen Abos im Abo-Check durch.'],
    ['Keine Rücklagen','Eine kaputte Waschmaschine wäre ein Problem',['budget'],['puffer','sparquote'],[],'Rechne im Budget-Werkzeug aus, wie groß dein Notgroschen sein sollte.']]],
  sinn:['Sinn & Richtung','Wissen, was dir wichtig ist','Was trifft zu?',[
-   ['Ich weiß nicht, was ich will','Mir fehlt die Richtung',['sinn','werte-test','lebenswochen'],['sinnquellen','prototyp'],['erk'],'Mach den Werte-Test. Er dauert zehn Minuten und ist ein guter Anfang.'],
+   ['Ich weiß nicht, was ich will','Mir fehlt die Richtung',['sinn','werte-test','persoenlichkeit','lebenswochen'],['sinnquellen','prototyp'],['erk'],'Mach den Werte-Test. Er dauert zehn Minuten und ist ein guter Anfang.'],
    ['Bewusster leben','Die Tage rauschen vorbei',['lebenswochen','tagebuch','naval'],['ende','bilanz'],['gut','absicht'],'Sieh dir dein Leben in Wochen an und beantworte die Fragen für die nächsten 52 Wochen.'],
    ['Mehr Gelassenheit','Mich weniger aus der Ruhe bringen lassen',['rao','if','resilienz'],['kontrolle','hindernis'],['erk','atem_m'],'Lies die Weisheiten von Srikumar Rao und probier eine davon heute aus.'],
-   ['Beruflich neu ausrichten','Ich bin unzufrieden im Job',['sinn','werte-test','entscheidung'],['koennen','breite','prototyp'],[],'Mach den Sinn-Kompass und notiere drei kleine Experimente, die du ausprobieren könntest.']]]};
+   ['Beruflich neu ausrichten','Ich bin unzufrieden im Job',['sinn','persoenlichkeit','werte-test','entscheidung'],['koennen','breite','prototyp'],[],'Mach den Sinn-Kompass und notiere drei kleine Experimente, die du ausprobieren könntest.']]]};
 const S=Object.assign({ans:null,res:null,plan:null,done:{},review:5,draft:{areas:[],opt:{},time:15,style:'los'},step:0},LS.get(K,{}));
 const save=()=>LS.set(K,S);
 let cur='tag',editP=false;

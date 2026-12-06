@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persönlichkeitstest Big Five (OCEAN): 50 Fragen, wissenschaftlich fundiert</title>
+<meta name="description" content="Kostenloser Big-Five-Persönlichkeitstest (OCEAN) mit 50 Aussagen aus dem International Personality Item Pool (IPIP): Offenheit, Gewissenhaftigkeit, Extraversion, Verträglichkeit und emotionale Stabilität. Mit Erklärung, Alltagstipps und Verlauf. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/persoenlichkeit/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE neutral, respectful; no labels like good or bad
+   IDEA one statement at a time, five big answer buttons, then five calm bars
+   PICTURE progress bar, a large statement in serif, five stacked buttons; results as horizontal bars with a marker
+   COLOUR one accent per trait, muted; the marker in ink
+   LAYOUT single column, max 720px, thumb-friendly */
+.pt{max-width:720px;margin:0 auto}
+.pq{min-height:108px;display:grid;align-content:center}
+.pq p{font:700 clamp(22px,3.6vw,30px)/1.3 var(--serif);margin:0;text-wrap:balance}
+.pq small{color:var(--mute);font-size:14px;display:block;margin-bottom:6px}
+.ans{display:grid;gap:8px;margin-top:18px}
+.ans button{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:54px;padding:0 16px;font:600 16.5px var(--sans);cursor:pointer}
+.ans button:hover{border-color:var(--btn)}
+.ans button[aria-pressed=true]{border-color:var(--ink);background:var(--mark);color:var(--ink)}
+.ans button kbd{font:600 12px var(--sans);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:auto}
+.pbar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:6px 0 18px}
+.pbar i{display:block;height:100%;background:var(--btn);transition:width .2s}
+.tr{padding:16px 0;border-bottom:1px solid var(--line)}
+.tr h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.tr h3 span{font:700 15px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--soft),var(--line))}
+.sc i{position:absolute;top:0;bottom:0;left:0;border-radius:7px;opacity:.85}
+.sc b{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px;gap:10px}
+.tr p{margin:8px 0 0;font-size:15.5px}
+.tr details{margin-top:8px;font-size:15px}
+.tr summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.tr ul{margin:6px 0;padding-left:20px}
+.hist li{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hist .m{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Persönlichkeitstest: Big Five</h1>
+  <p class="lead">Das Big-Five-Modell ist das am besten erforschte Modell der Persönlichkeit. Beantworte 50 kurze Aussagen über dich und sieh, wie ausgeprägt deine fünf Grundzüge sind: Offenheit, Gewissenhaftigkeit, Extraversion, Verträglichkeit und emotionale Stabilität. Dauer: etwa 7 Minuten.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="test">Test</button>
+      <button type="button" role="tab" data-t="ergebnis">Ergebnis</button>
+      <button type="button" role="tab" data-t="modell">Das Modell</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Woher die Fragen stammen</h3><p>Die 50 Aussagen sind die „Big-Five Factor Markers“ von Lewis Goldberg aus dem International Personality Item Pool (IPIP). Sie sind gemeinfrei, werden weltweit in der Forschung genutzt und messen die fünf Faktoren zuverlässig. Die deutsche Übersetzung ist meine eigene.</p><small>Goldberg 1992; Goldberg u. a. 2006, „The International Personality Item Pool“</small></div>
+    <div><h3>Was die Big Five vorhersagen</h3><p>Gewissenhaftigkeit hängt mit Leistung im Beruf, Gesundheit und sogar Lebenserwartung zusammen. Neurotizismus mit Stress und Wohlbefinden, Extraversion mit positiver Stimmung. Die Zusammenhänge sind echt, aber mittelgroß: Persönlichkeit ist ein Faktor unter vielen.</p><small>Roberts u. a. 2007; Ozer &amp; Benet-Martínez 2006</small></div>
+    <div><h3>Persönlichkeit verändert sich</h3><p>Die meisten Menschen werden mit dem Alter gewissenhafter, verträglicher und emotional stabiler. Gezielte Übung und Therapie können Züge in wenigen Wochen messbar verschieben, besonders die emotionale Stabilität.</p><small>Roberts, Walton &amp; Viechtbauer 2006; Roberts u. a. 2017, Meta-Analyse</small></div>
+    <div><h3>Grenzen dieses Tests</h3><p>Es gibt keine Vergleichsgruppe: Die Werte zeigen, wo du auf der Skala der Antworten stehst, nicht wie du im Vergleich zur Bevölkerung abschneidest. Selbstauskunft hängt von Tagesform und Selbstbild ab. Der Test ist keine Diagnose und nicht für Personalauswahl gedacht.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Antworten und Ergebnisse bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='persoenlichkeit';
+/* IPIP Big-Five Factor Markers (50 Items), eigene Übersetzung. f: Faktor, k: +1 / -1 */
+const Q=[
+['E',1,'Ich bin die Stimmungskanone auf Partys.'],['A',-1,'Andere Menschen sind mir ziemlich gleichgültig.'],['C',1,'Ich bin immer gut vorbereitet.'],['N',1,'Ich gerate leicht unter Stress.'],['O',1,'Ich habe einen großen Wortschatz.'],
+['E',-1,'Ich rede nicht viel.'],['A',1,'Ich interessiere mich für Menschen.'],['C',-1,'Ich lasse meine Sachen herumliegen.'],['N',-1,'Ich bin die meiste Zeit entspannt.'],['O',-1,'Abstrakte Gedanken fallen mir schwer.'],
+['E',1,'Unter Menschen fühle ich mich wohl.'],['A',-1,'Ich beleidige andere.'],['C',1,'Ich achte auf Details.'],['N',1,'Ich mache mir viele Sorgen.'],['O',1,'Ich habe eine lebhafte Fantasie.'],
+['E',-1,'Ich halte mich eher im Hintergrund.'],['A',1,'Ich kann die Gefühle anderer gut nachempfinden.'],['C',-1,'Ich bringe Dinge durcheinander.'],['N',-1,'Ich bin selten niedergeschlagen.'],['O',-1,'Abstrakte Ideen interessieren mich nicht.'],
+['E',1,'Ich fange Gespräche an.'],['A',-1,'Die Probleme anderer interessieren mich nicht.'],['C',1,'Pflichten erledige ich sofort.'],['N',1,'Ich bin leicht aus der Fassung zu bringen.'],['O',1,'Ich habe hervorragende Ideen.'],
+['E',-1,'Ich habe wenig zu sagen.'],['A',1,'Ich habe ein weiches Herz.'],['C',-1,'Ich vergesse oft, Dinge an ihren Platz zurückzulegen.'],['N',1,'Ich bin schnell aufgebracht.'],['O',-1,'Ich habe keine gute Vorstellungskraft.'],
+['E',1,'Auf Partys rede ich mit vielen verschiedenen Leuten.'],['A',-1,'Andere interessieren mich nicht wirklich.'],['C',1,'Ich mag Ordnung.'],['N',1,'Meine Stimmung wechselt oft.'],['O',1,'Ich verstehe Dinge schnell.'],
+['E',-1,'Ich ziehe nicht gern Aufmerksamkeit auf mich.'],['A',1,'Ich nehme mir Zeit für andere.'],['C',-1,'Ich drücke mich vor meinen Pflichten.'],['N',1,'Ich habe häufig Stimmungsschwankungen.'],['O',1,'Ich benutze anspruchsvolle Wörter.'],
+['E',1,'Es macht mir nichts aus, im Mittelpunkt zu stehen.'],['A',1,'Ich spüre, was andere fühlen.'],['C',1,'Ich halte mich an einen Zeitplan.'],['N',1,'Ich bin leicht gereizt.'],['O',1,'Ich denke gern über Dinge nach.'],
+['E',-1,'Unter Fremden bin ich still.'],['A',1,'Ich sorge dafür, dass sich andere wohlfühlen.'],['C',1,'Bei meiner Arbeit bin ich sehr genau.'],['N',1,'Ich bin oft niedergeschlagen.'],['O',1,'Ich stecke voller Ideen.']];
+const SCALE=['Trifft gar nicht zu','Trifft eher nicht zu','Teils, teils','Trifft eher zu','Trifft voll zu'];
+const F={
+ O:['Offenheit','Openness','#7a5cd6','neugierig, fantasievoll, offen für Neues','eher praktisch, bodenständig, bevorzugt Bewährtes',
+   'Du hast Freude an Ideen, Kunst und neuen Erfahrungen und denkst gern um die Ecke. Ein Risiko: Vieles anfangen, wenig zu Ende bringen.',
+   'Du bist praktisch veranlagt und schätzt Bewährtes. Das macht dich verlässlich und bodenständig. Neues probierst du lieber, wenn der Nutzen klar ist.',
+   ['Lies außerhalb deines Fachs, ein Buch pro Monat aus einem fremden Gebiet.','Probier im Kleinen Neues aus: ein neues Rezept, ein anderer Weg zur Arbeit.'],['lesetempo','naval','gedaechtnis']],
+ C:['Gewissenhaftigkeit','Conscientiousness','#2f7d5b','organisiert, zuverlässig, zielstrebig','eher spontan, flexibel, locker im Umgang mit Plänen',
+   'Du planst, hältst Zusagen und arbeitest gründlich. Achte darauf, dass Perfektionismus dich nicht ausbremst und Pausen nicht zu kurz kommen.',
+   'Du bist spontan und flexibel und kannst gut improvisieren. Struktur von außen hilft dir: feste Zeiten, kleine Schritte, sichtbare Listen.',
+   ['Arbeite mit festen Fokusblöcken und einer einzigen Hauptaufgabe pro Tag.','Mach Gewohnheiten so klein, dass sie fast nicht scheitern können.'],['gewohnheiten','prioritaeten','fokus']],
+ E:['Extraversion','Extraversion','#d9822b','gesellig, gesprächig, energiegeladen unter Menschen','eher zurückhaltend, ruhig, tankt allein auf',
+   'Du blühst unter Menschen auf, sprichst leicht mit Fremden und bringst Energie in Gruppen. Plane trotzdem ruhige Zeiten für tiefe Arbeit ein.',
+   'Du bist eher ruhig und brauchst Zeit für dich, um Kraft zu tanken. Das ist keine Schüchternheit: Viele Introvertierte sind sozial sehr kompetent, nur in kleinerer Dosis.',
+   ['Achte darauf, welche Begegnungen dir Energie geben und welche sie kosten.','Plane soziale Zeit bewusst, auch wenn sie nicht dein Standard ist: Kontakte schützen nachweislich die Stimmung.'],['gespraeche','glueck','fokus']],
+ A:['Verträglichkeit','Agreeableness','#c2577a','warmherzig, hilfsbereit, kooperativ','eher direkt, kritisch, wettbewerbsorientiert',
+   'Du bist mitfühlend und hilfsbereit, andere fühlen sich bei dir wohl. Achte darauf, deine eigenen Bedürfnisse nicht zu übergehen und auch Nein zu sagen.',
+   'Du bist direkt, sagst, was du denkst, und lässt dich nicht leicht vereinnahmen. In Verhandlungen ein Vorteil. In Beziehungen hilft es, Anerkennung bewusst auszusprechen.',
+   ['Übe, Bitten statt Forderungen zu formulieren.','Hohe Werte: Übe ein freundliches, klares Nein.'],['gespraeche','gefuehle','werte-test']],
+ N:['Emotionale Stabilität','Neuroticism (umgekehrt)','#3a72c4','gelassen, ausgeglichen, belastbar','emotional empfindsam, reagiert stärker auf Stress',
+   'Du bleibst auch unter Druck meist ruhig und erholst dich schnell von Rückschlägen. Das hilft in Krisen. Nimm die Sorgen anderer trotzdem ernst, auch wenn sie dir übertrieben vorkommen.',
+   'Du erlebst Gefühle intensiv und reagierst stärker auf Stress und Sorgen. Das hat auch Vorteile: Du nimmst Risiken früh wahr. Dieser Zug lässt sich von allen fünf am besten trainieren.',
+   ['Atemübungen und Bewegung senken akuten Stress zuverlässig.','Schreib Sorgen auf und trenne, was du beeinflussen kannst, von dem, was nicht.'],['resilienz','atmung','gefuehle']]};
+const ORDER=['O','C','E','A','N'];
+const S=Object.assign({ans:{},pos:0,hist:[]},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+let cur='test';
+function scores(a){const r={};ORDER.forEach(f=>{let s=0,n=0;Q.forEach((q,i)=>{if(q[0]!==f||!a[i])return;s+=q[1]>0?a[i]:6-a[i];n++});let p=n?(s/n-1)/4*100:null;if(f==='N'&&p!=null)p=100-p;r[f]=p});return r}
+const band=p=>p<35?'eher niedrig':p<=65?'mittel':'eher hoch';
+function V_test(){const n=Object.keys(S.ans).length;
+  if(n>=Q.length&&S.pos>=Q.length){$('#stage').innerHTML=`<div class="pt box" style="text-align:center"><h3>Alle 50 Aussagen beantwortet</h3><p>Dein Ergebnis ist fertig.</p><div class="row" style="justify-content:center"><button class="btn" id="res">Ergebnis ansehen</button><button class="btn alt" id="new">Test neu starten</button></div></div>`;
+    $('#res').onclick=()=>show('ergebnis');$('#new').onclick=reset;return}
+  if(!n&&S.pos===0&&!S.started){$('#stage').innerHTML=`<div class="pt"><h2>So funktioniert es</h2><ul><li>50 kurze Aussagen, etwa 7 Minuten.</li><li>Antworte, wie du <b>meistens</b> bist, nicht wie du gern wärst.</li><li>Nicht zu lange nachdenken: Der erste Impuls ist meist der genaueste.</li><li>Am Computer geht es mit den Tasten 1 bis 5 besonders schnell.</li></ul><button class="btn" id="go" style="min-width:220px;margin-top:8px">Test starten</button>${S.hist.length?'<p class="note">Du hast den Test schon gemacht. Dein letztes Ergebnis findest du unter „Ergebnis“.</p>':''}</div>`;
+    $('#go').onclick=()=>{S.started=true;save();draw()};return}
+  const i=Math.min(S.pos,Q.length-1),q=Q[i],a=S.ans[i];
+  $('#stage').innerHTML=`<div class="pt"><div class="row" style="justify-content:space-between;font-size:14px;color:var(--mute)"><span>Aussage ${i+1} von ${Q.length}</span><span>${Math.round(n/Q.length*100)} %</span></div>
+   <div class="pbar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${Q.length}"><i style="width:${n/Q.length*100}%"></i></div>
+   <div class="pq"><small>Wie sehr trifft das auf dich zu?</small><p id="qt">${esc(q[2])}</p></div>
+   <div class="ans" role="group" aria-labelledby="qt">${SCALE.map((s,j)=>`<button type="button" data-v="${j+1}" aria-pressed="${a===j+1}">${s}<kbd>${j+1}</kbd></button>`).join('')}</div>
+   <div class="nav2 row" style="justify-content:space-between;margin-top:16px"><button class="btn alt sm" id="bk" ${i?'':'disabled'}>← Zurück</button>${a&&i<Q.length-1?'<button class="btn alt sm" id="fw">Weiter →</button>':''}${n>=Q.length?'<button class="btn sm" id="fin">Ergebnis ansehen</button>':''}</div></div>`;
+  $$('[data-v]').forEach(b=>b.onclick=()=>answer(+b.dataset.v));
+  $('#bk').onclick=()=>{S.pos=Math.max(0,i-1);save();draw()};
+  const fw=$('#fw');if(fw)fw.onclick=()=>{S.pos=i+1;save();draw()};
+  const fin=$('#fin');if(fin)fin.onclick=complete}
+let lock=false;
+function answer(v){if(lock)return;const i=Math.min(S.pos,Q.length-1);S.ans[i]=v;save();
+  $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));lock=true;
+  setTimeout(()=>{lock=false;const n=Object.keys(S.ans).length;if(n>=Q.length){complete();return}
+    let nx=i+1;if(nx>=Q.length||S.ans[nx]){nx=Q.findIndex((_,j)=>!S.ans[j])}S.pos=nx;save();draw()},180)}
+function complete(){const sc=scores(S.ans);S.hist.unshift({d:dkey(),s:sc});S.hist=S.hist.slice(0,20);S.pos=Q.length;S.last=JSON.parse(JSON.stringify(S.ans));save();toast('Ergebnis gespeichert');show('ergebnis')}
+function reset(){S.ans={};S.pos=0;S.started=true;save();show('test')}
+function V_ergebnis(){const h=S.hist[0];
+  if(!h){$('#stage').innerHTML='<div class="pt"><p class="empty">Noch kein Ergebnis. Mach zuerst den Test.</p><button class="btn" id="go">Zum Test</button></div>';$('#go').onclick=()=>show('test');return}
+  const prev=S.hist[1];
+  $('#stage').innerHTML=`<div class="pt"><p class="note" style="margin:0 0 4px">Ergebnis vom ${new Date(h.d+'T12:00').toLocaleDateString('de-DE')}</p>
+   ${ORDER.map(f=>{const p=h.s[f],t=F[f],hi=p>50;return`<div class="tr"><h3>${t[0]} <span>${Math.round(p)} · ${band(p)}${prev?` <small class="note" style="margin:0">(${(p-prev.s[f]>=0?'+':'')+Math.round(p-prev.s[f])})</small>`:''}</span></h3>
+     <div class="sc" role="img" aria-label="${t[0]}: ${Math.round(p)} von 100"><i style="width:${p}%;background:${t[2]}"></i><b style="left:${p}%"></b></div>
+     <div class="ends"><span>${t[4]}</span><span style="text-align:right">${t[3]}</span></div>
+     <p>${p>=35&&p<=65?'Du liegst im mittleren Bereich: Je nach Situation zeigst du beide Seiten. '+(hi?t[5].split('. ')[0]+'.':t[6].split('. ')[0]+'.'):(hi?t[5]:t[6])}</p>
+     <details><summary>Was kann ich damit anfangen?</summary><ul>${t[7].map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin:4px 0 0">Passende Werkzeuge: ${t[8].map(s=>`<a href="/tools/${s}/">${{lesetempo:'Lesetempo-Trainer',naval:'Naval Ravikant',gedaechtnis:'Gedächtnistraining',gewohnheiten:'Gewohnheiten-Planer',prioritaeten:'Prioritäten-Sortierer',fokus:'Fokus-Timer',gespraeche:'Gute Gespräche',glueck:'Glücklicher werden',gefuehle:'Schwierige Gefühle','werte-test':'Werte-Test',resilienz:'Resilienz stärken',atmung:'Atemübungen'}[s]}</a>`).join(', ')}</p></details></div>`}).join('')}
+   <p class="note">Werte von 0 bis 100 zeigen, wo deine Antworten auf der Skala liegen. 50 ist die Mitte der Skala, nicht der Durchschnitt der Bevölkerung. Bei Verträglichkeit und Gewissenhaftigkeit antworten die meisten Menschen eher zustimmend.</p>
+   <div class="row" style="margin-top:14px"><button class="btn" id="cp">Ergebnis kopieren</button><button class="btn alt" onclick="print()">Drucken</button><button class="btn alt" id="new">Test wiederholen</button></div>
+   ${S.hist.length>1?`<h3 style="margin-top:24px">Frühere Ergebnisse</h3><ul class="list hist">${S.hist.map((x,i)=>`<li><b>${dfmt(x.d)}${x.d.slice(2,4)}</b><span class="m">${ORDER.map(f=>f+' '+Math.round(x.s[f])).join(' · ')}</span>${i?`<button class="udel" data-x="${i}" aria-label="Löschen">×</button>`:''}</li>`).join('')}</ul><p class="note">O = Offenheit, C = Gewissenhaftigkeit, E = Extraversion, A = Verträglichkeit, N = emotionale Stabilität</p>`:''}</div>`;
+  $('#cp').onclick=()=>copyText('Mein Big-Five-Profil ('+dfmt(h.d)+h.d.slice(0,4)+')\n'+ORDER.map(f=>F[f][0]+': '+Math.round(h.s[f])+' von 100 ('+band(h.s[f])+')').join('\n'));
+  $('#new').onclick=()=>{if(confirm('Test neu starten? Dein bisheriges Ergebnis bleibt im Verlauf.'))reset()};
+  $$('[data-x]').forEach(b=>b.onclick=()=>{S.hist.splice(+b.dataset.x,1);save();draw()})}
+function V_modell(){
+  $('#stage').innerHTML=`<div class="pt"><p class="intro">Seit den 1980er-Jahren hat sich das Fünf-Faktoren-Modell als Standard der Persönlichkeitsforschung durchgesetzt. Die fünf Faktoren fanden Forscher, indem sie Tausende Eigenschaftswörter der Alltagssprache statistisch zusammenfassten. Sie tauchen in vielen Sprachen und Kulturen wieder auf. Die Anfangsbuchstaben der englischen Namen ergeben OCEAN.</p>
+   <div class="cards">${ORDER.map(f=>{const t=F[f];return`<div class="card" style="border-top:5px solid ${t[2]}"><h3>${t[0]}</h3><p class="note" style="margin:0">${t[1]}</p><p><b>Hoch:</b> ${t[3]}</p><p><b>Niedrig:</b> ${t[4]}</p></div>`}).join('')}</div>
+   <h3 style="margin-top:22px">Wichtig zu wissen</h3>
+   <ul><li><b>Keine Typen:</b> Jeder Faktor ist ein Kontinuum. Die meisten Menschen liegen irgendwo in der Mitte.</li>
+   <li><b>Kein besser oder schlechter:</b> Jede Ausprägung hat Vor- und Nachteile, je nach Situation.</li>
+   <li><b>Teilweise erblich, teilweise geprägt:</b> Zwillingsstudien zeigen, dass etwa 40 bis 50 Prozent der Unterschiede genetisch erklärbar sind. Der Rest entsteht durch Erfahrungen.</li>
+   <li><b>Anders als Typentests:</b> Bekannte Typentests wie der MBTI ordnen Menschen in feste Schubladen. Die Big Five messen stufenlos und sind wissenschaftlich deutlich besser belegt.</li></ul>
+   <p class="note">Quellen: McCrae &amp; Costa 1987; Goldberg 1990; Vukasović &amp; Bratko 2015 (Meta-Analyse zur Erblichkeit).</p></div>`}
+const views={test:()=>{cur='test';V_test()},ergebnis:()=>{cur='ergebnis';V_ergebnis()},modell:()=>{cur='modell';V_modell()}};
+function draw(){views[cur]()}
+const show=makeTabs(views,S.hist.length&&!S.started?'ergebnis':'test');
+document.addEventListener('keydown',e=>{if(cur!=='test'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;if(/^[1-5]$/.test(e.key)&&$('[data-v]')){e.preventDefault();answer(+e.key)}else if(e.key==='Backspace'&&$('#bk')&&!$('#bk').disabled){e.preventDefault();$('#bk').click()}});
+}
+</script>
+</body>
+</html>
