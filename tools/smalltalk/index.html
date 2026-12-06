@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkzeuge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
+<script src="/assets/app.js?v=1" defer></script>
+<title>Smalltalk lernen: Gespräche beginnen, am Laufen halten und gut beenden</title>
+<meta name="description" content="Smalltalk und Gesprächsführung nach Carnegie, Chris Voss, Charles Duhigg, Debra Fine, Celeste Headlee und aktueller Forschung: Spickzettel für jede Situation, 16 Methoden, Antwort-Trainer, Mut-Leiter und Personen-Notizen. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/smalltalk/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE warm, practical, encouraging; never manipulative
+   IDEA a conversation has four phases: start, keep going, go deeper, end well
+   PICTURE phase strip, cards with one line each, a star to keep a line
+   COLOUR one accent; phases as quiet numbered dots
+   LAYOUT single column, max 760px */
+.st{max-width:760px;margin:0 auto}
+.sits{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.sits button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--fill);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.sits button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:600}
+@media (max-width:600px){.sits{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 20px;padding:0 16px 2px;scrollbar-width:none;scroll-snap-type:x proximity}.sits::-webkit-scrollbar{display:none}.sits button{flex:none;white-space:nowrap;scroll-snap-align:start}}
+.ph{margin:0 0 22px}
+.ph h3{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.ph h3 i{font:700 13px/1 var(--sans);font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);flex:none}
+.ph>p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.lines{list-style:none;margin:0;padding:0;background:var(--soft);border-radius:var(--r-md);overflow:hidden}
+.lines li{display:flex;align-items:center;gap:8px;padding:10px 6px 10px 16px;border-bottom:1px solid var(--line);font:400 17px/1.45 var(--serif)}
+.lines li:last-child{border-bottom:0}
+.lines li span{flex:1}
+.lines li small{display:block;font:400 13px var(--sans);color:var(--mute);margin-top:2px}
+.star{flex:none;width:44px;height:44px;border:0;background:none;border-radius:10px;color:var(--mute);font-size:20px;cursor:pointer}
+.star[aria-pressed=true]{color:var(--accent)}
+.prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.prep li{background:var(--soft);border-radius:var(--r-md);padding:12px 14px;font-size:15px}
+.prep b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.mph{margin:26px 0 10px;font:600 var(--fs-caption,12px)/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.mc{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);margin:0 0 10px}
+.mc summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.mc summary::-webkit-details-marker{display:none}
+.mc summary b{font:600 18px/1.3 var(--serif);display:block}
+.mc summary small{display:block;color:var(--mute);font-size:13.5px;margin-top:3px}
+.mc summary .ev{margin-left:auto;flex:none;margin-top:3px}
+.mc[open]{box-shadow:var(--shadow-1)}
+.mc .in{padding:0 16px 16px}
+.mc .in p{margin:0 0 10px;font-size:16px}
+.mc .in ul{margin:0 0 12px;padding-left:20px}
+.mc .in li{margin:0 0 4px}
+.ex{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15.5px}
+.ex b{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.ex .bad{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--warn) 60%,transparent)}
+.ex .good{color:var(--ink);font-weight:600}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+.task:before{content:"→";color:var(--accent);font-weight:700}
+.src{font-size:13px;color:var(--mute);margin:8px 0 0}
+.tq{background:var(--soft);border-radius:var(--r-lg);padding:20px 18px;margin:0 0 14px}
+.tq small{display:block;color:var(--mute);font-size:13.5px;margin-bottom:6px}
+.tq p{margin:0;font:600 clamp(20px,3.4vw,26px)/1.35 var(--serif);text-wrap:balance}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:54px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 16px/1.4 var(--sans);cursor:pointer}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button.q2{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.q1{border-color:var(--caution);background:var(--caution-soft)}
+.opts button.q0.pick{border-color:var(--warn);background:var(--warn-soft)}
+.opts button .fb{display:block;font-size:14px;color:var(--ink-2);margin-top:6px;font-weight:400}
+.opts button .tg{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:var(--fill);margin-right:6px;vertical-align:1px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.dots{display:flex;gap:4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--fill-2)}
+.dots i.g{background:var(--ok)}.dots i.m{background:var(--caution)}.dots i.b{background:var(--warn)}.dots i.c{box-shadow:0 0 0 2px var(--accent)}
+.lad{list-style:none;margin:0;padding:0;counter-reset:l}
+.lad li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.lad .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--sans);background:var(--fill);color:var(--ink-2)}
+.lad li.done .n{background:var(--ok);color:var(--paper)}
+.lad li.next .n{background:var(--accent);color:var(--accent-ink)}
+.lad .t{flex:1}
+.lad .t b{display:block;font-weight:600}
+.lad .t small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.lad .t em{display:block;font-style:normal;font-size:14px;color:var(--ink-2);margin-top:6px}
+.lad li.locked{opacity:.55}
+.pform{display:grid;gap:10px;margin:0 0 18px}
+.pform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.pform .two{grid-template-columns:1fr}}
+.pp{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 10px;background:var(--paper)}
+.pp h3{margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pp h3 small{font:400 14px var(--sans);color:var(--mute)}
+.pp p{margin:6px 0 0;font-size:15.5px;white-space:pre-wrap}
+.pp .ask{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:15px}
+.pp .ask b{color:var(--accent-text)}
+.pp .act{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+</style>
+<link rel="stylesheet" href="/assets/app.css?v=1">
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Smalltalk & Gesprächsführung</h1>
+  <p class="lead">Gute Gespräche sind keine Begabung, sondern Handwerk. Hier findest du die besten Methoden aus Büchern und Forschung: wie du ein Gespräch beginnst, am Laufen hältst, vertiefst und elegant beendest. Mit Spickzettel, Trainer und kleinen Mutproben für den Alltag.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="zettel">Spickzettel</button>
+      <button type="button" role="tab" data-t="methoden">Methoden</button>
+      <button type="button" role="tab" data-t="trainer">Trainer</button>
+      <button type="button" role="tab" data-t="leiter">Mut-Leiter</button>
+      <button type="button" role="tab" data-t="personen">Personen</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+<div><h3>Nachfragen machen sympathisch</h3><p>In Studien mit Gesprächen unter Fremden und bei Speed-Datings mochten die Teilnehmenden Menschen mehr, die mehr Fragen stellten. Den größten Effekt hatten Nachfragen, also Fragen, die direkt an das Gesagte anknüpfen. Die meisten Menschen stellen weniger Fragen, als gut für sie wäre.</p><small>Huang, Yeomans, Brooks, Minson &amp; Gino (2017), Journal of Personality and Social Psychology</small></div>
+    <div><h3>Sie mögen dich mehr, als du denkst</h3><p>Nach einem ersten Gespräch unterschätzen Menschen regelmäßig, wie sympathisch ihr Gegenüber sie fand. Diese „Sympathie-Lücke“ hielt in Studien teils über Monate an. Wer das weiß, traut sich leichter, das nächste Gespräch anzufangen.</p><small>Boothby, Cooney, Sandstrom &amp; Clark (2018), Psychological Science</small></div>
+    <div><h3>Tiefe Gespräche sind weniger peinlich als gedacht</h3><p>Fremde, die über persönliche Fragen sprachen, fanden das Gespräch angenehmer und weniger unangenehm, als sie vorher erwartet hatten. Wir unterschätzen, wie sehr sich andere für unsere Gedanken interessieren.</p><small>Kardas, Kumar &amp; Epley (2022), Journal of Personality and Social Psychology</small></div>
+    <div><h3>Fremde ansprechen macht froh</h3><p>Pendler, die in der Bahn mit Fremden sprechen sollten, hatten eine angenehmere Fahrt als die, die für sich blieben, obwohl sie vorher das Gegenteil erwartet hatten. Eine Woche mit kleinen Gesprächsaufgaben senkte in einer Studie die Angst davor deutlich. Darauf baut die Mut-Leiter auf.</p><small>Epley &amp; Schroeder (2014), Journal of Experimental Psychology: General; Sandstrom, Boothby &amp; Cooney (2022), Journal of Experimental Social Psychology</small></div>
+    <div><h3>Die Bücher hinter den Methoden</h3><p>Dale Carnegie: Wie man Freunde gewinnt · Debra Fine: The Fine Art of Small Talk · Alan Garner: Conversationally Speaking · Chris Voss: Kompromisslos verhandeln · Charles Duhigg: Supercommunicators · Celeste Headlee: We Need to Talk · Charles Derber: The Pursuit of Attention · Vanessa Van Edwards: Captivate. Die Methoden sind in eigenen Worten zusammengefasst. Viele stammen aus der Praxis und sind nicht einzeln in Studien geprüft. Die Kennzeichnung zeigt, wie gut die Belege sind.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Notizen, Favoriten und Fortschritte bleiben nur in diesem Browser.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='smalltalk';
+const S=Object.assign({sit:'feier',fav:[],seed:1,tr:{n:0,g:0,miss:{}},lad:{},people:[]},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+let cur='zettel';
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* seeded pick, so the sheet stays stable until "Neu mischen" */
+function pick(arr,n,salt){const r=[],used=new Set();let x=(S.seed*9301+salt*49297)%233280;for(let k=0;k<arr.length*3&&r.length<Math.min(n,arr.length);k++){x=(x*9301+49297)%233280;const i=x%arr.length;if(!used.has(i)){used.add(i);r.push(arr[i])}}return r}
+
+/* ---------- Spickzettel ---------- */
+const SIT={
+ feier:['Party oder Feier',['Woher kennt ihr euch, du und die Gastgeber?','Ich kenne hier kaum jemanden. Darf ich mich zu euch stellen?','Hast du schon was vom Buffet probiert? Was lohnt sich?','Was war bisher der beste Moment des Abends?','Wie bist du heute hier gelandet, eher spontan oder lange geplant?']],
+ netz:['Konferenz oder Networking',['Welcher Vortrag hat dich heute am meisten zum Nachdenken gebracht?','Woran arbeitest du gerade, das dich richtig begeistert?','Was hat dich zu diesem Event gebracht?','Bist du zum ersten Mal hier? Wie ist dein Eindruck bisher?','Was nimmst du von heute mit in deine Arbeit?']],
+ job:['Neue Kollegen',['Wie bist du eigentlich hier gelandet?','Was sollte ich als Neue oder Neuer unbedingt wissen, was nirgends steht?','Wo gehst du hier am liebsten Mittag essen?','Woran arbeitest du gerade am liebsten?','Was machst du, wenn du nicht hier bist?']],
+ date:['Date oder Kennenlernen',['Was war das Highlight deiner Woche?','Worauf freust du dich gerade?','Über welches Thema könntest du stundenlang reden?','Was wolltest du als Kind werden?','Was hast du zuletzt zum ersten Mal gemacht?']],
+ familie:['Familienfeier',['Was beschäftigt dich gerade, im Guten?','Was hat sich seit dem letzten Mal bei dir getan?','Welche Familiengeschichte erzählst du am liebsten?','Was hast du dir für dieses Jahr vorgenommen?','Was war früher bei diesen Treffen anders?']],
+ alltag:['Nachbarn, Bahn, Warteschlange',['Ist es hier um diese Zeit immer so voll?','Was für ein schöner Hund. Wie heißt er?','Kennst du dich hier aus? Ich suche ein gutes Café in der Nähe.','Wohnst du schon lange hier?','Das Buch sieht spannend aus. Lohnt es sich?']]};
+const FOLLOW=['Wie kam es dazu?','Was hat dir daran am besten gefallen?','Und wie ging es dann weiter?','Was war das Schwierigste daran?','Was hat dich daran gereizt?','Wie meinst du das genau?','Erzähl mal mehr!','Was würdest du beim nächsten Mal anders machen?','Wie hast du dich dabei gefühlt?','Was hat dich am meisten überrascht?'];
+const DEEP=['Was hat dich in letzter Zeit überrascht?','Wofür bist du gerade dankbar?','Welche Entscheidung hat dein Leben am meisten verändert?','Was würdest du tun, wenn Geld keine Rolle spielte?','Was hast du dieses Jahr gelernt, das du gern früher gewusst hättest?','Worauf bist du stolz, ohne dass es viele wissen?','Wer hat dich besonders geprägt?','Was gibt dir gerade Energie, und was raubt sie dir?','Was möchtest du in den nächsten Jahren unbedingt noch erleben?','Welcher Rat hat dir wirklich geholfen?','Wie sieht für dich ein perfekter Sonntag aus?','Worüber würdest du gern mehr wissen?'];
+const EXIT=['Ich hol mir noch was zu trinken. Schön, dich kennengelernt zu haben, und viel Erfolg mit [Thema]!','Ich will noch kurz [Name] Hallo sagen. Danke für den Tipp mit [Thema]!','Lass uns Nummern tauschen, dann schick ich dir den Link zu [Thema].','Ich hab dich lang genug in Beschlag genommen. Erzähl mir nächstes Mal, wie [Thema] gelaufen ist!','Ich schau mich noch ein bisschen um. Das mit [Thema] merk ich mir!'];
+function lineRow(t,sub){const on=S.fav.includes(t);return '<li><span>'+esc(t)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><button type="button" class="star" data-fav="'+esc(t)+'" aria-pressed="'+on+'" aria-label="'+(on?'Aus Spickzettel entfernen':'In meinen Spickzettel')+'">'+(on?'★':'☆')+'</button></li>'}
+function V_zettel(){const s=SIT[S.sit];
+ $('#stage').innerHTML='<div class="st">'
+ +'<div class="sits" role="group" aria-label="Situation">'+Object.keys(SIT).map(k=>'<button type="button" data-sit="'+k+'" aria-pressed="'+(S.sit===k)+'">'+SIT[k][0]+'</button>').join('')+'</div>'
+ +'<ul class="prep"><li><b>Haltung</b>Neugierig sein, nicht beeindrucken.</li><li><b>Ziel</b>Mehr fragen als erzählen.</li><li><b>Merken</b>Den Namen einmal wiederholen.</li><li><b>Ausstieg</b>Einen Schlusssatz parat haben.</li></ul>'
+ +'<div class="ph"><h3><i>1</i>Einsteigen</h3><p>Frag nach etwas, das ihr gerade teilt: der Ort, der Anlass, die Situation.</p><ul class="lines">'+pick(s[1],3,1).map(t=>lineRow(t)).join('')+'</ul></div>'
+ +'<div class="ph"><h3><i>2</i>Am Laufen halten</h3><p>Knüpf an das an, was gerade gesagt wurde. Nachfragen wirken am stärksten.</p><ul class="lines">'+pick(FOLLOW,4,2).map(t=>lineRow(t)).join('')+'</ul></div>'
+ +'<div class="ph"><h3><i>3</i>Tiefer gehen</h3><p>Wenn es gut läuft, trau dich eine Ebene tiefer. Die meisten mögen das mehr, als du denkst.</p><ul class="lines">'+pick(DEEP,2,3).map(t=>lineRow(t)).join('')+'</ul></div>'
+ +'<div class="ph"><h3><i>4</i>Elegant beenden</h3><p>Grund nennen, an etwas Gesagtes anknüpfen, gut wünschen. Das Ende bleibt am stärksten in Erinnerung.</p><ul class="lines">'+pick(EXIT,1,4).map(t=>lineRow(t,'[Thema]: etwas, das dein Gegenüber erzählt hat')).join('')+'</ul></div>'
+ +'<div class="row"><button type="button" class="btn alt" id="mix">Neu mischen</button></div>'
+ +'<h2 style="margin-top:30px">Mein Spickzettel</h2>'
+ +(S.fav.length?'<ul class="lines">'+S.fav.map(t=>lineRow(t)).join('')+'</ul><div class="row" style="margin-top:12px"><button type="button" class="btn alt sm" id="cp">Kopieren</button></div>':'<p class="empty">Tippe auf ☆ neben einem Satz, um ihn hier zu sammeln. So hast du vor dem nächsten Treffen deine Lieblingsfragen griffbereit.</p>')
+ +'</div>';
+ $$('[data-sit]').forEach(b=>b.onclick=()=>{const x=$('.sits').scrollLeft;S.sit=b.dataset.sit;save();V_zettel();$('.sits').scrollLeft=x});
+ $('#mix').onclick=()=>{S.seed=(S.seed%9973)+1+rnd(500);save();V_zettel()};
+ const cp=$('#cp');if(cp)cp.onclick=()=>copyText(S.fav.map(t=>'• '+t).join('\n'));
+ bindFav(V_zettel);
+}
+function bindFav(re){$$('[data-fav]').forEach(b=>b.onclick=()=>{const t=b.dataset.fav,i=S.fav.indexOf(t);if(i<0){S.fav.push(t);toast('Im Spickzettel')}else S.fav.splice(i,1);save();re()})}
+
+/* ---------- Methoden ---------- */
+const EVL={g:'gut belegt',s:'Studien',w:'Praxis'};
+const PH=[['start','Einsteigen'],['lauf','Am Laufen halten'],['tief','Vertiefen'],['ende','Abschließen und merken']];
+const M=[
+['mut','start','Die Sympathie-Lücke kennen','s','Der wichtigste Gedanke vor dem ersten Satz.',
+ 'Nach einem Gespräch glauben wir fast immer, schlechter angekommen zu sein, als es stimmt. Andere sind meist froh, angesprochen zu werden, und erwarten keine geschliffenen Sätze.',
+ ['Erinnere dich vor dem Ansprechen: Der andere wird dich vermutlich sympathischer finden, als du denkst.','Der erste Satz muss nicht originell sein. Er muss nur freundlich sein.','Rechne mit einem holprigen Start. Das ist normal und vergeht nach ein, zwei Minuten.'],
+ null,'Sprich heute eine Person an, die du sonst nur grüßt.','Boothby u. a. (2018); Epley &amp; Schroeder (2014)'],
+['funken','start','Gesprächsfunken statt Standardfragen','w','Fragen, auf die es keine Autopilot-Antwort gibt.',
+ 'Auf „Was machst du beruflich?“ oder „Wie geht’s?“ haben alle eine eingeübte Antwort parat. Fragen, die ein kleines Nachdenken auslösen, bringen das Gespräch schneller auf Themen, die dein Gegenüber wirklich bewegen.',
+ ['Frag nach dem, was Freude macht, nicht nur nach Fakten.','Frag nach Gegenwart und Zukunft: „gerade“, „zuletzt“, „als Nächstes“.','Halte zwei, drei Funkenfragen pro Situation bereit (siehe Spickzettel).'],
+ ['Was machst du beruflich?','Woran arbeitest du gerade am liebsten?'],'Ersetze heute einmal „Wie geht’s?“ durch „Was war das Beste an deinem Tag bisher?“','Vanessa Van Edwards: Captivate'],
+['ford','start','FORD: vier Themen, die immer gehen','w','Familie, Beruf, Freizeit, Träume.',
+ 'Wenn dir nichts einfällt, helfen vier Themenfelder, über die fast jeder gern spricht: Familie (und Herkunft), Beruf, Freizeit und Träume. Die Träume führen am tiefsten, Familie und Beruf sind der sicherste Einstieg.',
+ ['Familie: „Kommst du ursprünglich von hier?“','Beruf: „Wie bist du zu deinem Job gekommen?“','Freizeit: „Was machst du am liebsten, wenn du frei hast?“','Träume: „Gibt es etwas, worauf du gerade hinarbeitest?“'],
+ null,'Geh im nächsten Gespräch bewusst von einem Thema zum nächsten, bis du bei den Träumen ankommst.','Verbreitete Faustregel aus Smalltalk-Ratgebern'],
+['offen','start','Offene Fragen stellen','w','Fragen, auf die ein Ja oder Nein nicht reicht.',
+ 'Geschlossene Fragen beenden ein Thema, offene Fragen öffnen es. Sie beginnen meist mit Was, Wie, Warum oder „Erzähl mal“.',
+ ['Mach aus „Hattest du ein schönes Wochenende?“ ein „Was war das Beste an deinem Wochenende?“.','Hänge an eine geschlossene Frage eine offene: „Warst du schon mal hier? Wie gefällt es dir?“','Vermeide Verhörfragen in Serie. Lass Raum für Antworten.'],
+ ['War der Urlaub schön?','Was war der schönste Moment im Urlaub?'],'Formuliere heute drei geschlossene Fragen bewusst in offene um.','Debra Fine: The Fine Art of Small Talk'],
+['nachfragen','lauf','Nachfragen stellen','s','Die wirksamste Gesprächstechnik, die es gibt.',
+ 'Eine Nachfrage greift auf, was der andere gerade gesagt hat. Sie zeigt: Ich habe zugehört und will mehr wissen. In Studien machten vor allem Nachfragen Menschen sympathischer, deutlich mehr als Fragen zu neuen Themen.',
+ ['Hör auf das letzte Detail und frag genau dort weiter.','Nutze einfache Formeln: „Wie kam es dazu?“, „Und dann?“, „Was war das Schwierigste daran?“','Zwei, drei Nachfragen pro Thema sind ideal, bevor du etwas von dir erzählst.'],
+ ['Ich war am Wochenende wandern. → „Ich auch!“','Ich war am Wochenende wandern. → „Wo warst du? Wie war die Aussicht?“'],'Stell im nächsten Gespräch drei Nachfragen, bevor du von dir erzählst.','Huang u. a. (2017)'],
+['frei','lauf','Freie Informationen aufgreifen','w','Menschen erzählen mehr, als du gefragt hast.',
+ 'Fast jede Antwort enthält ein Detail, nach dem du gar nicht gefragt hast: eine Stadt, ein Hobby, eine Lebenslage. Das ist eine Einladung. Wer sie aufgreift, zeigt echtes Zuhören. Umgekehrt gilt: Gib selbst ein, zwei solcher Details preis, damit der andere anknüpfen kann.',
+ ['Achte auf Nebensätze: „eigentlich“, „gerade“, „seit Kurzem“.','Greif das lebendigste Detail auf, nicht das erste.','Antworte selbst nicht nur „gut“, sondern mit einem kleinen Haken: „Gut, ich hab heute endlich mein Rad repariert.“'],
+ ['Ich bin Lehrerin, gerade aber in Elternzeit. → „Welche Fächer?“','… → „Elternzeit! Wie alt ist euer Kind?“'],'Gib heute auf „Wie geht’s?“ eine Antwort mit einem konkreten Detail.','Alan Garner: Conversationally Speaking; Debra Fine'],
+['support','lauf','Den Ball zurückspielen','s','Unterstützen statt das Gespräch auf dich lenken.',
+ 'Der Soziologe Charles Derber unterscheidet zwei Arten zu antworten. Die Shift-Antwort lenkt auf dich („Ich war auch mal in Lissabon …“). Die Support-Antwort bleibt beim anderen („Wie war’s?“). Shift-Antworten sind meist unbewusst und lassen den anderen ins Leere laufen.',
+ ['Merk dir den Impuls „Ich auch!“ und mach daraus eine Frage.','Eigene Erfahrungen nur, wenn sie dem anderen helfen, und dann kurz.','Bei Sorgen und Verlust nie „Ich weiß genau, wie du dich fühlst“: Jede Erfahrung ist anders.'],
+ ['Ich bin total gestresst. → „Ich erst!“','… → „Was ist gerade am meisten los?“'],'Zähl im nächsten Gespräch, wie oft du den Ball zurückspielst und wie oft du ihn nimmst.','Charles Derber: The Pursuit of Attention; Celeste Headlee: We Need to Talk'],
+['spiegeln','lauf','Spiegeln','w','Die letzten Worte als Frage wiederholen.',
+ 'Der frühere FBI-Verhandler Chris Voss empfiehlt, die letzten ein bis drei wichtigen Worte des anderen fragend zu wiederholen und dann zu schweigen. Fast jeder erzählt daraufhin weiter, und zwar mehr als vorher.',
+ ['Nimm die bedeutsamsten Worte, nicht einfach die letzten.','Sprich mit leicht fragendem Ton und warte danach ab.','Sparsam einsetzen, sonst wirkt es wie ein Trick.'],
+ ['Das Projekt war echt chaotisch. → „Ach so.“','… → „Chaotisch?“'],'Spiegle heute einmal bewusst und zähl still bis vier.','Chris Voss: Kompromisslos verhandeln'],
+['kurz','lauf','Kurz halten und ehrlich bleiben','w','Kleine Regeln für faire Gespräche.',
+ 'Die Radiomoderatorin Celeste Headlee hat aus tausenden Interviews einfache Regeln abgeleitet: kurz sprechen, sich nicht wiederholen, nicht so tun, als wüsste man etwas, und das Handy weglegen.',
+ ['Erzähl in zwei, drei Sätzen und gib dann zurück.','Sag ruhig „Das weiß ich nicht. Wie ist das?“','Leg das Handy außer Sicht. Schon ein Handy auf dem Tisch kann Gespräche oberflächlicher machen.'],
+ null,'Leg im nächsten Gespräch das Handy außer Sicht.','Celeste Headlee: We Need to Talk'],
+['interesse','lauf','Interessiert sein statt interessant','s','Die älteste Regel der Gesprächsratgeber.',
+ 'Schon Dale Carnegie riet 1936: Wer echtes Interesse an anderen zeigt, gewinnt mehr Freunde als jemand, der versucht, andere für sich zu interessieren. Die moderne Forschung zu Fragen und Zuhören bestätigt das.',
+ ['Geh mit einer Frage im Kopf ins Gespräch: „Was kann ich von dieser Person lernen?“','Lass den anderen ausreden, auch wenn dir etwas einfällt.','Zeig Anerkennung, wenn sie ehrlich ist.'],
+ null,'Überleg vor dem nächsten Treffen: Was möchte ich über diese Person wirklich wissen?','Dale Carnegie: Wie man Freunde gewinnt'],
+['tief','tief','Tiefer gehen trauen','s','Persönliche Fragen sind willkommener als gedacht.',
+ 'Wir bleiben oft beim Wetter, weil wir tiefe Fragen für aufdringlich halten. In Experimenten empfanden Fremde persönliche Gespräche aber als angenehmer und verbindender, als sie erwartet hatten.',
+ ['Steigere dich schrittweise: von Fakten zu Meinungen zu Gefühlen.','Gib selbst etwas Persönliches preis. Offenheit wird meist erwidert.','Merk, wenn jemand ausweicht, und geh dann wieder einen Schritt zurück.'],
+ ['Viel zu tun gerade? → „Ja, total.“','… → „Was davon macht dir eigentlich am meisten Freude?“'],'Stell heute einer bekannten Person eine Frage aus dem Abschnitt „Tiefer gehen“.','Kardas, Kumar &amp; Epley (2022)'],
+['benennen','tief','Gefühle benennen','s','„Klingt, als …“ statt Rat.',
+ 'Wer ein Gefühl des anderen in Worte fasst, zeigt Verständnis und beruhigt. Chris Voss nennt das Labeling. Hirnforschung zeigt, dass das Benennen von Gefühlen ihre Wucht dämpfen kann.',
+ ['Beginn mit „Klingt, als …“, „Scheint, dass …“ oder „Ich könnte mir vorstellen, dass …“.','Benenne, nicht bewerte: kein „Du musst …“.','Lieg ruhig mal daneben. Der andere korrigiert dich, und das Gespräch geht weiter.'],
+ ['Die Kleine hat die ganze Nacht geschrien. → „Probier mal weißes Rauschen.“','… → „Klingt nach einer richtig harten Nacht.“'],'Benenne heute einmal ein Gefühl, statt einen Rat zu geben.','Chris Voss: Kompromisslos verhandeln; Lieberman u. a. (2007)'],
+['drei','tief','Welches Gespräch führen wir gerade?','w','Praktisch, emotional oder sozial.',
+ 'Charles Duhigg beschreibt drei Arten von Gesprächen: praktische (Was ist zu tun?), emotionale (Wie fühlen wir uns?) und soziale (Wer sind wir, was verbindet uns?). Missverständnisse entstehen, wenn einer Lösungen sucht und der andere Verständnis.',
+ ['Hör hin: Geht es um Fakten, um Gefühle oder um Zugehörigkeit?','Passe dich an. Auf ein Gefühl antwortest du mit Verständnis, nicht mit einem Plan.','Im Zweifel frag: „Willst du einen Rat oder erst mal Dampf ablassen?“'],
+ null,'Frag bei der nächsten Klage: „Brauchst du einen Rat oder ein offenes Ohr?“','Charles Duhigg: Supercommunicators'],
+['schleife','tief','Verständnisschleife','w','Zusammenfassen und nachfragen, ob es stimmt.',
+ 'Bei wichtigen Themen hilft eine Schleife: Frag nach, fass in eigenen Worten zusammen, was du gehört hast, und frag, ob du es richtig verstanden hast. Das verlangsamt das Gespräch auf gute Weise und zeigt Respekt.',
+ ['„Lass mich kurz sehen, ob ich dich richtig verstehe: …“','Dann: „Stimmt das so?“','Erst wenn der andere „Ja, genau“ sagt, bringst du deine Sicht ein.'],
+ null,'Mach bei der nächsten Meinungsverschiedenheit einmal die Schleife.','Charles Duhigg: Supercommunicators'],
+['ende','ende','Gut beenden','w','Das Ende prägt die Erinnerung.',
+ 'Viele bleiben in Gesprächen hängen, weil ihnen kein Ausstieg einfällt. Dabei ist ein gutes Ende einfach: kurzer Grund, Bezug auf etwas Gesagtes, ein guter Wunsch. Weil das Ende einer Begegnung stark in Erinnerung bleibt, lohnt sich ein warmer Schlusssatz.',
+ ['Beende das Gespräch auf einem Hoch, nicht erst, wenn es versandet.','Greif ein Detail auf: „Viel Erfolg beim Marathon!“','Wenn du die Person wiedersehen willst, schlag einen konkreten nächsten Schritt vor.'],
+ ['„Okay … ich muss dann mal.“','„Ich hol mir noch was zu trinken. Erzähl mir unbedingt, wie der Marathon lief!“'],'Beende heute ein Gespräch bewusst mit einem Bezug auf etwas Gesagtes.','Debra Fine; Leil Lowndes: How to Talk to Anyone'],
+['namen','ende','Namen merken und nutzen','w','Für die meisten Menschen ist der eigene Name das schönste Wort.',
+ 'Dale Carnegie betonte, wie viel es Menschen bedeutet, beim Namen genannt zu werden. Namen vergessen wir meist, weil wir beim Vorstellen schon an unseren nächsten Satz denken.',
+ ['Wiederhole den Namen sofort: „Freut mich, Lena.“','Verknüpfe ihn mit einem Bild oder einer Person, die du kennst.','Nutze ihn einmal beim Abschied und schreib ihn danach auf (siehe Personen).'],
+ null,'Merk dir heute einen neuen Namen und benutze ihn beim Abschied.','Dale Carnegie: Wie man Freunde gewinnt']];
+function V_methoden(){let h='<div class="st"><p class="intro" style="margin-top:0">Tippe auf eine Methode, um Erklärung, Beispiel und eine kleine Übung zu sehen.</p>';
+ PH.forEach(([p,l])=>{h+='<h3 class="mph">'+l+'</h3>';M.filter(m=>m[1]===p).forEach(m=>{
+  h+='<details class="mc" id="m-'+m[0]+'"><summary><div><b>'+m[2]+'</b><small>'+m[4]+'</small></div><span class="ev '+m[3]+'">'+EVL[m[3]]+'</span></summary><div class="in"><p>'+m[5]+'</p><ul>'+m[6].map(x=>'<li>'+x+'</li>').join('')+'</ul>'
+  +(m[7]?'<div class="ex"><b>Beispiel</b><div class="bad">'+m[7][0]+'</div><div class="good">'+m[7][1]+'</div></div>':'')
+  +'<div class="task">'+m[8]+'</div><p class="src">Quelle: '+m[9]+'</p></div></details>'})});
+ $('#stage').innerHTML=h+'</div>';
+ const id=location.hash.match(/^#m-(\w+)/);if(id){const d=$('#m-'+id[1]);if(d)d.open=true}
+}
+
+/* ---------- Trainer ---------- */
+const KIND={support:['Nachfrage','Du bleibst beim Thema deines Gegenübers und lädst zum Weitererzählen ein.'],frei:['Freie Info','Du greifst ein Detail auf, nach dem du nicht gefragt hattest. Das zeigt echtes Zuhören.'],spiegel:['Spiegeln','Mit einem Wort lädst du zum Weitererzählen ein, ohne die Richtung vorzugeben.'],label:['Gefühl benannt','Dein Gegenüber fühlt sich verstanden, bevor es um Lösungen geht.'],tief:['Tiefer','Du gehst eine Ebene tiefer. Das mögen die meisten mehr, als wir denken.'],funke:['Funke','Die Frage weckt Gedanken statt einer Standardantwort.'],geben:['Haken geben','Du gibst ein Detail preis, an das der andere anknüpfen kann.'],ende:['Guter Abschluss','Kurzer Grund, Bezug auf das Gespräch, guter Wunsch: So bleibt das Ende warm in Erinnerung.'],ford:['Themenwechsel','Ein neues FORD-Thema öffnet das Gespräch, wenn das erste versandet.'],
+ shift:['Shift','Du lenkst das Gespräch auf dich. Dein Gegenüber verliert seinen Faden.'],zu:['Geschlossen','Darauf reicht ein kurzes Wort. Das Gespräch kommt leicht ins Stocken.'],rat:['Ratschlag','Gut gemeint, aber ungefragt wirkt ein Rat schnell belehrend.'],urteil:['Bewertung','Du urteilst, bevor du verstanden hast.'],trost:['Schnelltrost','Gut gemeint, übergeht aber das Gefühl.'],floskel:['Floskel','Freundlich, aber ohne Anknüpfungspunkt.'],abrupt:['Abrupt','Ehrlich, aber das Gespräch endet kühl.'],flucht:['Ausweichen','Die Chance auf ein Gespräch ist vertan.'],wetter:['Wetter','Ein klassischer, harmloser Einstieg. Er führt selten weiter, außer du hängst eine offene Frage an.'],nett:['Nett, aber zu','Freundlich, doch ohne Frage ist das Gespräch hier schon vorbei.']};
+const TR=[
+['Jemand erzählt dir:','Ich bin gerade erst aus Lissabon zurückgekommen.',[['Oh, Lissabon! Da war ich auch schon, das Essen war der Wahnsinn.','shift',0],['Was hat dich an Lissabon am meisten überrascht?','support',2],['War es schön?','zu',1]]],
+['Auf deine Frage nach dem Beruf:','Ich bin Lehrerin, aber gerade in Elternzeit.',[['Elternzeit! Wie alt ist euer Kind?','frei',2],['Welche Fächer unterrichtest du?','support',1],['Lehrerin, das wäre mir zu anstrengend.','urteil',0]]],
+['Eine Kollegin seufzt:','Das Projekt war die letzten Wochen echt chaotisch.',[['Chaotisch?','spiegel',2],['Das solltest du mal mit deinem Chef klären.','rat',0],['Bei uns ist es auch immer chaotisch.','shift',0]]],
+['Ein Bekannter erzählt:','Ich laufe im April meinen ersten Marathon.',[['Ist das nicht schlecht für die Knie?','urteil',0],['Wie bist du auf die Idee gekommen?','support',2],['Cool. Ich jogge auch manchmal.','shift',0]]],
+['Ein Freund sagt:','Ich hab mich letzte Woche endlich selbstständig gemacht.',[['Klingt, als wäre das ein großer Schritt für dich gewesen.','label',2],['Mutig, in der jetzigen Wirtschaftslage.','urteil',0],['In welcher Branche?','support',1]]],
+['Jemand fragt dich:','Wie geht’s dir?',[['Gut, und dir?','floskel',1],['Gut! Ich hab heute endlich mein Fahrrad repariert, ein kleines Erfolgserlebnis. Und wie war dein Tag?','geben',2],['Geht so.','floskel',0]]],
+['Eine Bekannte erzählt leise:','Meine Oma ist letzten Monat gestorben.',[['Das tut mir leid. Wie geht es dir damit?','label',2],['Meine ist vor zwei Jahren gestorben, ich weiß genau, wie das ist.','shift',0],['Sie hatte bestimmt ein langes, schönes Leben.','trost',0]]],
+['Auf einem Netzwerk-Event:','Ich arbeite im Controlling.',[['Oh, Zahlen, das wäre nichts für mich.','urteil',0],['Seit wann?','zu',1],['Was macht dir daran am meisten Spaß?','support',2]]],
+['Neue Nachbarn sagen:','Wir sind gerade erst hierher gezogen.',[['Willkommen! Wenn ihr was braucht, klingelt einfach.','nett',1],['Woher kommt ihr, und was hat euch hierher gebracht?','support',2],['Hier ist es ganz schön teuer geworden, oder?','zu',0]]],
+['Ihr redet seit 20 Minuten, du willst weiter. Was sagst du?','(Dein Gegenüber hat von seinem Marathon erzählt.)',[['Okay, ich muss dann mal.','abrupt',1],['Ich hol mir noch was zu trinken. Erzähl mir unbedingt, wie der Marathon lief!','ende',2],['Nichts. Ich warte, bis das Gespräch von selbst versandet.','flucht',0]]],
+['Auf einer Feier sagt jemand:','Ich hab eigentlich Kunst studiert, mache jetzt aber was ganz anderes.',[['Wie kam es zu dem Wechsel?','frei',2],['Was machst du jetzt?','support',1],['Kunst, davon kann man ja auch schwer leben.','urteil',0]]],
+['Eine Kollegin gähnt:','Ich bin total müde, die Kleine hat die ganze Nacht geschrien.',[['Habt ihr es schon mal mit weißem Rauschen probiert?','rat',0],['Klingt nach einer richtig harten Nacht.','label',2],['Ich hab auch schlecht geschlafen.','shift',0]]],
+['Du fragst nach dem Job und hörst:','Ach, nichts Spannendes, Büro halt.',[['Okay.','floskel',0],['Welche Abteilung?','zu',1],['Und was machst du am liebsten, wenn du nicht im Büro bist?','ford',2]]],
+['Ein Freund erzählt:','Ich überlege, mit dem Klettern anzufangen.',[['Was reizt dich daran?','support',2],['Ist das nicht gefährlich?','urteil',0],['Mach das! Ich klettere seit Jahren, ich zeig dir alles.','shift',1]]],
+['Eine Bekannte sagt nachdenklich:','Eigentlich mag ich meinen Job, aber manchmal frag ich mich, ob das alles war.',[['Was würdest du machen, wenn du ganz frei wählen könntest?','tief',2],['Das geht doch jedem mal so.','trost',0],['Du könntest ja kündigen.','rat',0]]],
+['Kaffeepause auf einer Konferenz, ihr steht schweigend nebeneinander.','Was sagst du?',[['Schönes Wetter heute, oder?','wetter',1],['Welcher Vortrag hat dich heute am meisten zum Nachdenken gebracht?','funke',2],['Ich schau aufs Handy.','flucht',0]]]];
+let T=null;
+function newRound(){T={order:shuffle(TR.map((_,i)=>i)).slice(0,8),i:0,res:[],opt:null,picked:null}}
+function V_trainer(){if(!T)newRound();
+ if(T.i>=T.order.length)return trEnd();
+ const sc=TR[T.order[T.i]];if(!T.opt)T.opt=shuffle(sc[2]);
+ const done=T.picked!==null;
+ let h='<div class="st"><div class="tbar"><span>Situation '+(T.i+1)+' von '+T.order.length+'</span><span class="dots" aria-hidden="true">'+T.order.map((_,k)=>'<i class="'+(k<T.res.length?['b','m','g'][T.res[k]]:k===T.i?'c':'')+'"></i>').join('')+'</span></div>'
+ +'<div class="tq"><small>'+esc(sc[0])+'</small><p>'+esc(sc[1])+'</p></div><p style="margin:0 0 10px;color:var(--mute);font-size:15px">'+(done?'So wirken die Antworten:':'Welche Antwort führt das Gespräch am besten weiter?')+'</p><div class="opts">';
+ T.opt.forEach((o,k)=>{const kd=KIND[o[1]];h+='<button type="button" data-o="'+k+'"'+(done?' disabled class="q'+o[2]+(T.picked===k?' pick':'')+'"':'')+'>'+(done?'<span class="tg">'+(o[2]===2?'Stark':o[2]===1?'Geht':'Eher nicht')+'</span>':'')+esc(o[0])+(done?'<span class="fb"><b>'+kd[0]+':</b> '+kd[1]+(T.picked===k?' (deine Wahl)':'')+'</span>':'')+'</button>'});
+ h+='</div>'+(done?'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="nx">'+(T.i+1<T.order.length?'Weiter':'Auswertung')+'</button></div>':'')+'</div>';
+ $('#stage').innerHTML=h;
+ if(!done)$$('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o,o=T.opt[k];T.picked=k;T.res.push(o[2]);S.tr.n++;if(o[2]===2)S.tr.g++;else S.tr.miss[o[1]]=(S.tr.miss[o[1]]||0)+1;save();V_trainer()});
+ else{$('#nx').onclick=()=>{T.i++;T.opt=null;T.picked=null;V_trainer();$('#stage').scrollIntoView({block:'start'})};$('#nx').focus({preventScroll:true})}
+}
+function trEnd(){const g=T.res.filter(x=>x===2).length;const top=Object.entries(S.tr.miss).sort((a,b)=>b[1]-a[1])[0];
+ const tip={shift:'support',urteil:'support',rat:'benennen',trost:'benennen',zu:'offen',floskel:'frei',wetter:'funken',abrupt:'ende',flucht:'mut',nett:'offen'};
+ $('#stage').innerHTML='<div class="st"><div class="ustats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 18px"><div><b>'+g+' / '+T.res.length+'</b><span>starke Antworten in dieser Runde</span></div><div><b>'+(S.tr.n?Math.round(S.tr.g/S.tr.n*100):0)+' %</b><span>insgesamt ('+S.tr.n+' Antworten)</span></div></div>'
+ +(top?'<div class="box" style="padding:16px 18px;margin:0 0 16px"><b>Deine häufigste Falle: '+KIND[top[0]][0]+'</b><p style="margin:6px 0 0">'+KIND[top[0]][1]+(tip[top[0]]?' Lies dazu die Methode <a href="#m-'+tip[top[0]]+'" id="tm">„'+M.find(m=>m[0]===tip[top[0]])[2]+'“</a>.':'')+'</p></div>':'')
+ +'<div class="row"><button type="button" class="btn" id="again">Neue Runde</button>'+(S.tr.n?'<button type="button" class="btn alt" id="rs">Statistik zurücksetzen</button>':'')+'</div></div>';
+ $('#again').onclick=()=>{newRound();V_trainer()};
+ const rs=$('#rs');if(rs)rs.onclick=()=>{if(confirm('Statistik wirklich zurücksetzen?')){S.tr={n:0,g:0,miss:{}};save();trEnd()}};
+ const tm=$('#tm');if(tm)tm.onclick=e=>{e.preventDefault();show('methoden');const d=$('#m-'+tip[top[0]]);if(d){d.open=true;d.scrollIntoView({block:'center'})}};
+}
+
+/* ---------- Mut-Leiter ---------- */
+const LAD=[
+['Drei Menschen grüßen, die du sonst nicht grüßt','Kassiererin, Busfahrer, Nachbar. Mit Blickkontakt und Lächeln.'],
+['Ein ehrliches Kompliment machen','Am besten zu etwas, das jemand selbst gewählt hat: Jacke, Hund, Buch.'],
+['Jemanden nach einer Empfehlung fragen','Ein Café, ein Buch, der beste Weg. Menschen helfen gern.'],
+['Drei Nachfragen stellen, bevor du von dir erzählst','In irgendeinem Gespräch heute. Zähl still mit.'],
+['Einmal bewusst spiegeln','Wiederhol die letzten wichtigen Worte als Frage und warte.'],
+['„Wie geht’s?“ durch eine Funkenfrage ersetzen','Zum Beispiel: „Was war das Beste an deinem Tag bisher?“'],
+['Eine fremde Person ansprechen','In der Bahn, in der Schlange, im Café. Ein Satz zur gemeinsamen Situation reicht.'],
+['Einen Namen merken und beim Abschied nutzen','Danach in „Personen“ notieren.'],
+['Eine tiefere Frage stellen','An eine Person, die du schon kennst. Fragen findest du im Spickzettel.'],
+['Ein Gespräch elegant beenden','Grund, Bezug auf etwas Gesagtes, guter Wunsch.']];
+function V_leiter(){const nDone=LAD.filter((_,i)=>S.lad[i]).length,next=LAD.findIndex((_,i)=>!S.lad[i]);
+ let h='<div class="st"><p class="intro" style="margin-top:0">Zehn kleine Mutproben, von leicht bis anspruchsvoll. Eine pro Tag reicht. Eine ähnliche Woche voller Gesprächsaufgaben senkte in einer Studie die Angst vor Gesprächen mit Fremden deutlich.</p>'
+ +'<div class="umeter" style="margin:0 0 6px" role="progressbar" aria-valuenow="'+nDone+'" aria-valuemin="0" aria-valuemax="10"><i style="width:'+nDone*10+'%"></i></div><p style="margin:0 0 14px;font-size:14px;color:var(--mute)">'+nDone+' von 10 geschafft</p><ol class="lad">';
+ LAD.forEach((l,i)=>{const d=S.lad[i];h+='<li class="'+(d?'done':i===next?'next':'')+'"><span class="n">'+(d?'✓':i+1)+'</span><div class="t"><b>'+l[0]+'</b><small>'+l[1]+'</small>'
+  +(d?'<em>Geschafft am '+dfmt(d.d)+(d.note?': '+esc(d.note):'')+'</em>':'')
+  +(i===next?'<div class="row" style="margin-top:10px"><input type="text" id="ln" placeholder="Wie lief es? (optional)" style="flex:1;min-width:0"><button type="button" class="btn sm" id="lok">Geschafft</button></div>':'')
+  +'</div>'+(d?'<button type="button" class="udel" data-un="'+i+'" aria-label="Zurücknehmen">↺</button>':'')+'</li>'});
+ h+='</ol>'+(nDone===10?'<div class="box" style="padding:16px 18px;margin-top:16px"><b>Alle zehn geschafft.</b> Fang ruhig von vorn an, diesmal in einer Umgebung, die dir schwerer fällt.</div><div class="row" style="margin-top:12px"><button type="button" class="btn alt" id="lr">Von vorn beginnen</button></div>':'')+'</div>';
+ $('#stage').innerHTML=h;
+ const ok=$('#lok');if(ok)ok.onclick=()=>{S.lad[next]={d:dkey(),note:$('#ln').value.trim()};save();toast('Stark!');V_leiter()};
+ const ln=$('#ln');if(ln)ln.onkeydown=e=>{if(e.key==='Enter')ok.click()};
+ $$('[data-un]').forEach(b=>b.onclick=()=>{delete S.lad[b.dataset.un];save();V_leiter()});
+ const lr=$('#lr');if(lr)lr.onclick=()=>{S.lad={};save();V_leiter()};
+}
+
+/* ---------- Personen ---------- */
+let edit=null,q='';
+function V_personen(){const p=edit!=null?S.people.find(x=>x.id===edit):null;
+ const list=S.people.filter(x=>!q||(x.name+' '+x.wo+' '+x.det+' '+x.ask).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.t-a.t);
+ $('#stage').innerHTML='<div class="st"><p class="intro" style="margin-top:0">Notier dir nach einem Gespräch Namen und Details. Beim nächsten Treffen kannst du anknüpfen: „Wie lief eigentlich der Marathon?“ Kaum etwas zeigt so deutlich, dass du zugehört hast.</p>'
+ +'<form class="pform" id="pf"><div class="two"><label class="f">Name<input type="text" id="pn" required value="'+esc(p?p.name:'')+'" placeholder="z. B. Lena"></label><label class="f">Wo kennengelernt <small>(optional)</small><input type="text" id="pw" value="'+esc(p?p.wo:'')+'" placeholder="z. B. Sommerfest bei Tom"></label></div>'
+ +'<label class="f">Was du dir merken willst<textarea id="pd" placeholder="z. B. Läuft im April ihren ersten Marathon, hat einen Hund namens Bruno">'+esc(p?p.det:'')+'</textarea></label>'
+ +'<label class="f">Nächstes Mal fragen <small>(optional)</small><input type="text" id="pa" value="'+esc(p?p.ask:'')+'" placeholder="z. B. Wie lief der Marathon?"></label>'
+ +'<div class="row"><button class="btn" type="submit">'+(p?'Änderungen sichern':'Person speichern')+'</button>'+(p?'<button type="button" class="btn alt" id="pc">Abbrechen</button>':'')+'</div></form>'
+ +(S.people.length>3?'<input type="search" id="pq" placeholder="Personen durchsuchen" value="'+esc(q)+'" style="width:100%;margin:0 0 12px">':'')
+ +(list.length?list.map(x=>'<div class="pp"><h3>'+esc(x.name)+(x.wo?'<small>'+esc(x.wo)+'</small>':'')+'</h3>'+(x.det?'<p>'+esc(x.det)+'</p>':'')+(x.ask?'<div class="ask"><b>Nächstes Mal:</b> '+esc(x.ask)+'</div>':'')+'<div class="act"><button type="button" class="btn link sm" data-ed="'+x.id+'">Bearbeiten</button><button type="button" class="udel" data-dl="'+x.id+'" aria-label="'+esc(x.name)+' löschen">✕</button></div></div>').join(''):S.people.length?'<p class="empty">Keine Treffer.</p>':'<p class="empty">Noch niemand notiert.</p>')
+ +'</div>';
+ $('#pf').onsubmit=e=>{e.preventDefault();const o={name:$('#pn').value.trim(),wo:$('#pw').value.trim(),det:$('#pd').value.trim(),ask:$('#pa').value.trim(),t:Date.now()};if(!o.name)return;
+  if(p)Object.assign(p,o);else S.people.push(Object.assign({id:Date.now().toString(36)},o));edit=null;save();toast('Gespeichert');V_personen()};
+ const pc=$('#pc');if(pc)pc.onclick=()=>{edit=null;V_personen()};
+ const pq=$('#pq');if(pq)pq.oninput=()=>{q=pq.value;const pos=pq.selectionStart;V_personen();const n=$('#pq');n.focus();n.setSelectionRange(pos,pos)};
+ $$('[data-ed]').forEach(b=>b.onclick=()=>{edit=b.dataset.ed;V_personen();$('#pn').focus()});
+ $$('[data-dl]').forEach(b=>b.onclick=()=>{const x=S.people.find(y=>y.id===b.dataset.dl);if(x&&confirm(x.name+' wirklich löschen?')){S.people=S.people.filter(y=>y!==x);save();V_personen()}});
+}
+
+const views={zettel:()=>{cur='zettel';V_zettel()},methoden:()=>{cur='methoden';V_methoden()},trainer:()=>{cur='trainer';V_trainer()},leiter:()=>{cur='leiter';V_leiter()},personen:()=>{cur='personen';V_personen()}};
+const show=makeTabs(views,'zettel');
+}
+</script>
+</body>
+</html>
