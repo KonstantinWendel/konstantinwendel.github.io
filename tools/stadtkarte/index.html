@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkzeuge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
+<script src="/assets/app.js?v=1" defer></script>
+<title>Stadt im Kopf: Deine Stadt auswendig kennen, mit Richtungsquiz und Kartenskizze</title>
+<meta name="description" content="Stadt im Kopf: Speichere wichtige Orte deiner Stadt und trainiere deine innere Karte mit Richtungsquiz, Kartenskizze aus dem Gedächtnis und der Navi-Leiter. Vorlagen für Berlin, Hamburg, München, Köln und Frankfurt. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.de/tools/stadtkarte/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+/* VOICE practical: "your city, in your head"
+   IDEA a personal set of anchor places; you quiz yourself on directions and sketch the map from memory
+   PICTURE chips for city sets, a north-up compass dial, a plain dot map, a sketch canvas with true positions overlaid
+   COLOUR paper, accent blue for you, green for the truth
+   LAYOUT question left, dial right; stacked on phones */
+.st{max-width:820px;margin:0 auto}
+.dial{width:100%;max-width:280px;display:block;margin:0 auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:50%}
+.dial:focus-visible,.sk:focus-visible{outline:3px solid var(--focus,#ffe94d);outline-offset:4px}
+.dial.lock{cursor:default}
+.dial .ring{fill:var(--soft);stroke:var(--line-strong,var(--line));stroke-width:1.5}
+.dial .tk{stroke:var(--mute);stroke-width:1.5}
+.dial .lb{font:700 15px var(--sans);fill:var(--ink)}
+.dial .lb2{font:600 11.5px var(--sans);fill:var(--mute)}
+.dial .you{stroke:var(--accent,#1d2bd8);stroke-width:5;stroke-linecap:round}
+.dial .youd{fill:var(--accent,#1d2bd8)}
+.dial .true{stroke:var(--ok,#2e9e5b);stroke-width:5;stroke-linecap:round}
+.dial .trued{fill:var(--ok,#2e9e5b)}
+.dial .arc{fill:none;stroke:var(--warn);stroke-width:3;stroke-dasharray:4 4}
+.dhint{font-size:14px;color:var(--mute);margin:6px 0 0;text-align:center}
+.task{font:600 clamp(19px,2.4vw,22px)/1.4 var(--serif);margin:0 0 12px;text-wrap:pretty}
+.task em{font-style:normal;background:var(--mark);color:var(--on-mark,#14110f);padding:0 4px;border-radius:3px}
+.res{border-radius:10px;padding:12px 16px;margin:12px 0}
+.res b{display:block;font:700 18px/1.3 var(--serif)}
+.res.ok{background:var(--ok-soft,#e3f5e9)}
+.res.mid{background:var(--caution-soft,#fbf1dc)}
+.res.bad{background:var(--warn-soft,#fde4e1)}
+.mapsvg{width:100%;max-width:560px;display:block;margin:0 auto;border-radius:12px;background:var(--soft)}
+.mapsvg text{font-family:var(--sans)}
+.prog{display:flex;gap:4px;margin:0 0 14px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--fill,#e6e4de)}
+.prog i.d{background:var(--accent,#1d2bd8)}
+.prog i.c{background:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pl li{display:flex;gap:8px;align-items:center}
+.pl li span{flex:1}
+.pl li small{color:var(--mute);font-variant-numeric:tabular-nums}
+.addf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.addf .full{grid-column:1/-1}
+.big{width:100%;min-height:60px;font-size:18px;margin-top:10px}
+.hist{font-size:14px;color:var(--mute);margin-top:10px}
+.hist b{color:var(--ink)}
+.sk{width:100%;max-width:460px;display:block;margin:0 auto;border-radius:12px;background:var(--soft);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.sk text{font-family:var(--sans)}
+.tok{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tok .chip.placed{opacity:.55}
+.tok .chip[aria-pressed=true]{outline:none}
+details.mapd{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+details.mapd summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+details.mapd[open]{padding-bottom:14px}
+.lad{list-style:none;margin:0;padding:0}
+.lad li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.lad .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--sans);background:var(--fill);color:var(--ink-2)}
+.lad li.done .n{background:var(--ok);color:var(--paper)}
+.lad li.next .n{background:var(--accent);color:var(--accent-ink)}
+.lad .t{flex:1}
+.lad .t b{display:block;font-weight:600}
+.lad .t small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.lad .t em{display:block;font-style:normal;font-size:14px;color:var(--ink-2);margin-top:6px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.addf{grid-template-columns:minmax(0,1fr)}.dial{max-width:240px}.task{font-size:18px}}
+</style>
+<link rel="stylesheet" href="/assets/app.css?v=1">
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Stadt im Kopf</h1>
+  <p class="lead">Wer sich in einer Stadt gut auskennt, hat eine Karte im Kopf: Wo liegt der Bahnhof von hier, wo der Fluss? Diese Karte kannst du gezielt aufbauen. Speicher die wichtigsten Orte deiner Stadt, frag dich die Richtungen ab und zeichne die Stadt aus dem Gedächtnis.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="orte">Orte</button>
+      <button type="button" role="tab" data-t="quiz">Richtungsquiz</button>
+      <button type="button" role="tab" data-t="skizze">Skizze</button>
+      <button type="button" role="tab" data-t="leiter">Navi-Leiter</button>
+    </div>
+    <div id="stage" role="tabpanel" aria-live="polite"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">Gut zu wissen</h2>
+  <div class="sci">
+    <div><h3>Die Karte im Kopf</h3><p>Menschen und Tiere bauen beim Erkunden eine innere Karte auf, in der Orte zueinander in Beziehung stehen. Mit ihr findet man auch Abkürzungen und Wege, die man nie gegangen ist. Im Gehirn sind dafür vor allem Hippocampus und benachbarte Regionen zuständig.</p><small>Tolman (1948); O’Keefe &amp; Nadel (1978); Nobelpreis 2014 an O’Keefe, May-Britt und Edvard Moser</small></div>
+    <div><h3>Abrufen festigt</h3><p>Wer Wissen aktiv abruft, statt es nur erneut anzusehen, behält es deutlich besser. Das gilt auch für Orte: Erst raten, dann nachsehen. Deshalb verrät die Karte die Lösung erst nach deiner Antwort.</p><small>Roediger &amp; Karpicke (2006), Psychological Science</small></div>
+    <div><h3>Gekrümmte Städte sind schwerer</h3><p>Typische Fehler in Skizzen: Straßen werden gerader und Winkel rechtwinkliger gezeichnet, als sie sind, und Orte rücken zu großen Achsen hin. Wer das weiß, kann seine innere Karte gezielt korrigieren.</p><small>Tversky (1981), Cognitive Psychology</small></div>
+    <div><h3>Gerundete Koordinaten</h3><p>Die Orte in den Vorlagen sind auf etwa 50 bis 100 Meter genau. Für das Richtungsquiz werden nur Paare verwendet, die mindestens 400 Meter auseinanderliegen. Dadurch spielt die Rundung kaum eine Rolle.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Orte und Ergebnisse bleiben nur in diesem Browser. Standort und Kompass werden nur auf deinem Gerät ausgewertet.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='stadtkarte';
+const S=Object.assign({sets:[],cur:'p:berlin',mode:'desk',stat:{},qh:[],sk:[],lad:{}},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+let cur='orte';
+
+/* ---------- Vorlagen (gerundet) ---------- */
+const PRE={
+berlin:['Berlin',[['Brandenburger Tor',52.5163,13.3777],['Fernsehturm',52.5208,13.4094],['Hauptbahnhof',52.5251,13.3694],['Checkpoint Charlie',52.5075,13.3904],['East Side Gallery',52.5050,13.4397],['Potsdamer Platz',52.5096,13.3759],['Tempelhofer Feld',52.4730,13.4010],['Gedächtniskirche',52.5049,13.3350],['Schloss Charlottenburg',52.5209,13.2957],['Olympiastadion',52.5146,13.2395],['Berliner Dom',52.5191,13.4010],['Siegessäule',52.5145,13.3501],['Mauerpark',52.5435,13.4025],['Oberbaumbrücke',52.5019,13.4456]]],
+hamburg:['Hamburg',[['Rathaus',53.5503,9.9925],['Elbphilharmonie',53.5413,9.9841],['Hauptbahnhof',53.5528,10.0067],['Landungsbrücken',53.5458,9.9690],['Michel',53.5481,9.9787],['Jungfernstieg',53.5532,9.9930],['Reeperbahn',53.5497,9.9640],['Planten un Blomen',53.5613,9.9822],['Stadtpark',53.5965,10.0223],['Volksparkstadion',53.5872,9.8986],['Fischmarkt',53.5450,9.9520],['Außenalster',53.5650,10.0050]]],
+muenchen:['München',[['Marienplatz',48.1374,11.5755],['Hauptbahnhof',48.1402,11.5600],['Chinesischer Turm',48.1528,11.5922],['Olympiaturm',48.1745,11.5537],['Allianz Arena',48.2188,11.6247],['Theresienwiese',48.1316,11.5499],['Schloss Nymphenburg',48.1583,11.5033],['Deutsches Museum',48.1299,11.5834],['Odeonsplatz',48.1424,11.5776],['Friedensengel',48.1400,11.5967],['Alte Pinakothek',48.1483,11.5700],['Ostbahnhof',48.1273,11.6046]]],
+koeln:['Köln',[['Dom',50.9413,6.9583],['Hohenzollernbrücke',50.9414,6.9653],['Schokoladenmuseum',50.9322,6.9640],['Rudolfplatz',50.9366,6.9399],['Neumarkt',50.9359,6.9478],['Kranhäuser',50.9278,6.9660],['KölnTriangle',50.9410,6.9726],['Lanxess Arena',50.9385,6.9830],['RheinEnergieStadion',50.9335,6.8752],['Zoo',50.9583,6.9758],['Ebertplatz',50.9512,6.9570],['Zülpicher Platz',50.9311,6.9395]]],
+frankfurt:['Frankfurt',[['Römer',50.1106,8.6821],['Hauptbahnhof',50.1071,8.6636],['Hauptwache',50.1141,8.6788],['Main Tower',50.1125,8.6722],['Alte Oper',50.1159,8.6720],['Messeturm',50.1123,8.6528],['Palmengarten',50.1226,8.6574],['Zoo',50.1165,8.6998],['EZB',50.1096,8.7029],['Städel Museum',50.1031,8.6741],['Konstablerwache',50.1146,8.6867],['Kaiserdom',50.1106,8.6851]]]};
+function allSets(){return S.sets.map(s=>({id:s.id,n:s.n,pts:s.pts,ro:false})).concat(Object.keys(PRE).map(k=>({id:'p:'+k,n:PRE[k][0],ro:true,pts:PRE[k][1].map((p,i)=>({id:k+i,n:p[0],lat:p[1],lon:p[2]}))})))}
+const getSet=id=>allSets().find(s=>s.id===id)||allSets()[0];
+
+/* ---------- Mathe ---------- */
+const norm=a=>((a%360)+360)%360,diff=(a,b)=>{let d=norm(a-b);return d>180?d-360:d};
+const R2D=180/Math.PI,D2R=Math.PI/180,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pickR=a=>a[Math.floor(Math.random()*a.length)];
+const D16=['Norden','Nordnordosten','Nordosten','Ostnordosten','Osten','Ostsüdosten','Südosten','Südsüdosten','Süden','Südsüdwesten','Südwesten','Westsüdwesten','Westen','Westnordwesten','Nordwesten','Nordnordwesten'];
+const dirName=a=>D16[Math.round(norm(a)/22.5)%16],deg=a=>Math.round(a)+'°';
+const fmtM=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
+function geo(a,b){const R=6371000,p1=a.lat*D2R,p2=b.lat*D2R,dp=p2-p1,dl=(b.lon-a.lon)*D2R;
+  const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2,d=2*R*Math.asin(Math.min(1,Math.sqrt(h)));
+  const y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return{d,b:norm(Math.atan2(y,x)*R2D)}}
+function proj(pts){/* lokale Projektion in Meter, y nach unten */const la=avg(pts.map(p=>p.lat)),lo=avg(pts.map(p=>p.lon)),c=Math.cos(la*D2R);return pts.map(p=>({p,x:(p.lon-lo)*111320*c,y:-(p.lat-la)*110540}))}
+function verdict(err){const e=Math.abs(err);
+  if(e<=15)return['ok','Sehr genau','Nur '+deg(e)+' daneben.'];if(e<=30)return['ok','Gut',deg(e)+' daneben.'];if(e<=60)return['mid','Grob richtig',deg(e)+' daneben.'];
+  if(e>=135)return['bad','Fast entgegengesetzt',deg(e)+' daneben.'];return['bad','Daneben',deg(e)+' daneben.']}
+function parseLL(s){s=(s||'').trim();if(!s)return null;
+  const m=s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|sll|query|center|destination|daddr|mlat)=(-?\d+\.\d+)(?:,|%2C|&mlon=)\s*(-?\d+\.\d+)/i)||s.match(/#map=\d+(?:\.\d+)?\/(-?\d+\.\d+)\/(-?\d+\.\d+)/)||s.match(/^(-?\d+(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d+(?:[.,]\d+)?)$/);
+  if(!m)return null;const lat=+m[1].replace(',','.'),lon=+m[2].replace(',','.');return isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{lat,lon}:null}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- Drehscheibe (Norden oben) ---------- */
+function dial(host,o){let a=null,tr=null,lock=false,drag=false;
+  host.innerHTML='<svg class="dial" viewBox="0 0 300 300" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-label="'+esc(o.aria||'Himmelsrichtung wählen')+'"></svg>';
+  const sv=host.firstChild,P=(r,t)=>[150+r*Math.sin(t*D2R),150-r*Math.cos(t*D2R)];
+  function draw(){let h='<circle class="ring" cx="150" cy="150" r="128"/>';
+    for(let t=0;t<360;t+=22.5){const[x1,y1]=P(128,t),[x2,y2]=P(t%90===0?114:120,t);h+=`<line class="tk" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+    [['N',0],['O',90],['S',180],['W',270]].forEach(([l,t])=>{const[x,y]=P(100,t);h+=`<text class="lb" x="${x}" y="${y+5}" text-anchor="middle"${l==='N'?' style="fill:var(--warn)"':''}>${l}</text>`});
+    [['NO',45],['SO',135],['SW',225],['NW',315]].forEach(([l,t])=>{const[x,y]=P(100,t);h+=`<text class="lb2" x="${x}" y="${y+4}" text-anchor="middle">${l}</text>`});
+    h+='<circle cx="150" cy="150" r="6" fill="var(--ink)"/>';
+    if(tr!=null&&a!=null){const d=diff(tr,a);if(Math.abs(d)>2){const[x1,y1]=P(62,a),[x2,y2]=P(62,tr);h+=`<path class="arc" d="M${x1} ${y1} A62 62 0 0 ${d>0?1:0} ${x2} ${y2}"/>`}}
+    if(tr!=null){const[x,y]=P(118,tr);h+=`<line class="true" x1="150" y1="150" x2="${x}" y2="${y}"/><circle class="trued" cx="${x}" cy="${y}" r="8"/>`}
+    if(a!=null){const[x,y]=P(118,a);h+=`<line class="you" x1="150" y1="150" x2="${x}" y2="${y}"/><circle class="youd" cx="${x}" cy="${y}" r="8"/>`}
+    sv.innerHTML=h;sv.classList.toggle('lock',lock);sv.setAttribute('aria-valuenow',a==null?0:Math.round(a));sv.setAttribute('aria-valuetext',a==null?'noch keine Richtung gewählt':dirName(a)+', '+deg(a))}
+  const fromE=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300-150,y=(e.clientY-r.top)/r.height*300-150;return norm(Math.round(Math.atan2(x,-y)*R2D))};
+  const set=v=>{a=norm(v);draw();o.onSet&&o.onSet(a)};
+  sv.addEventListener('pointerdown',e=>{if(lock)return;e.preventDefault();drag=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}set(fromE(e))});
+  sv.addEventListener('pointermove',e=>{if(drag&&!lock)set(fromE(e))});
+  const up=()=>{drag=false};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+  sv.addEventListener('keydown',e=>{if(lock)return;const s=e.shiftKey?15:5,k={ArrowRight:s,ArrowUp:s,ArrowLeft:-s,ArrowDown:-s}[e.key];if(k==null)return;e.preventDefault();set((a==null?0:a)+k)});
+  draw();return{get:()=>a,set(v){a=norm(v);draw()},reveal(t){tr=t;lock=true;draw()}}}
+
+/* ---------- Sensoren ---------- */
+const CMP={h:null,t:0,on:false};
+function onOri(e){let h=null;if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
+  const sa=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);CMP.h=norm(h+sa);CMP.t=Date.now()}
+async function startCompass(){if(CMP.on&&CMP.h!=null)return true;if(typeof DeviceOrientationEvent==='undefined')return false;
+  try{if(typeof DeviceOrientationEvent.requestPermission==='function')await DeviceOrientationEvent.requestPermission()}catch(e){}/* Ergebnis egal: entscheidend ist, ob Messwerte ankommen */
+  if(!CMP.on){addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);CMP.on=true}
+  for(let i=0;i<20&&CMP.h==null;i++)await new Promise(r=>setTimeout(r,100));return CMP.h!=null}
+const compassFresh=()=>CMP.h!=null&&Date.now()-CMP.t<3000;
+const getPos=()=>new Promise((res,rej)=>{if(!navigator.geolocation)return rej({code:0});navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy}),rej,{enableHighAccuracy:true,timeout:20000,maximumAge:3000})});
+const posErr=e=>e&&e.code===1?'Standort nicht freigegeben. Erlaube ihn in den Browser-Einstellungen für diese Seite.':e&&e.code===3?'Kein GPS-Signal. Geh ein Stück ins Freie und versuch es noch einmal.':'Standort nicht verfügbar.';
+
+/* ---------- Karte ---------- */
+function mapSvg(pts,o){o=o||{};if(!pts.length)return'';const P=proj(pts),xs=P.map(q=>q.x),ys=P.map(q=>q.y);
+  const rx=Math.max(Math.max(...xs)-Math.min(...xs),150),ry=Math.max(Math.max(...ys)-Math.min(...ys),150),W=400,H=Math.round(Math.max(240,Math.min(440,W*ry/rx+70)));
+  const sc=Math.min((W-90)/rx,(H-70)/ry),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
+  const X=q=>W/2+(q.x-cx)*sc,Y=q=>H/2+6+(q.y-cy)*sc;
+  const nice=[100,200,500,1000,2000,5000,10000,20000].find(n=>n*sc>=60)||20000;
+  let h='<svg class="mapsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Karte der Orte, Norden oben">';
+  h+='<g fill="var(--mute)" font-size="12"><path d="M'+(W-18)+' 10 l5 12 h-10z" fill="var(--warn)"/><text x="'+(W-18)+'" y="35" text-anchor="middle" font-weight="700">N</text>'
+   +`<line x1="12" y1="${H-10}" x2="${12+nice*sc}" y2="${H-10}" stroke="var(--mute)" stroke-width="2"/><text x="12" y="${H-16}">${fmtM(nice)}</text></g>`;
+  const byId={};P.forEach(q=>byId[q.p.id]=q);
+  if(o.a&&o.b){const A=byId[o.a],B=byId[o.b];if(A&&B)h+=`<line x1="${X(A)}" y1="${Y(A)}" x2="${X(B)}" y2="${Y(B)}" stroke="var(--ok)" stroke-width="3.5" stroke-dasharray="7 5"/>`}
+  /* Punkte zuerst, dann Beschriftungen, die einander ausweichen */
+  const hi=q=>q.p.id===o.a||q.p.id===o.b,order=P.slice().sort((a,b)=>hi(b)-hi(a));
+  const boxes=P.map(q=>[X(q)-6,Y(q)-6,12,12]),ov=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+  let lab='';
+  order.forEach(q=>{const x=X(q),y=Y(q),big=hi(q),fs=big?13:11.5,w=q.p.n.length*fs*.56,hh=fs+2;
+    const C=[[x-w/2,y-10-hh,'middle',x,y-12],[x-w/2,y+9,'middle',x,y+9+fs],[x+9,y-hh/2,'start',x+9,y+fs/2-1],[x-9-w,y-hh/2,'end',x-9,y+fs/2-1],[x+6,y-8-hh,'start',x+6,y-10],[x-6-w,y+8,'end',x-6,y+8+fs]];
+    let best=null,bs=1e9;C.forEach(c=>{const bx=[c[0],c[1],w,hh];let sc2=boxes.reduce((a,b)=>a+ov(bx,b),0);if(c[0]<2||c[0]+w>W-2||c[1]<2||c[1]+hh>H-22)sc2+=500;if(sc2<bs){bs=sc2;best=c}});
+    boxes.push([best[0],best[1],w,hh]);
+    lab+=`<text x="${best[3]}" y="${best[4]}" text-anchor="${best[2]}" font-size="${fs}" font-weight="${big?700:500}" fill="var(--ink)"${big?'':bs>40?' opacity=".55"':' opacity=".85"'}>${esc(q.p.n)}</text>`});
+  P.forEach(q=>{const isA=q.p.id===o.a,isB=q.p.id===o.b;h+=`<circle cx="${X(q)}" cy="${Y(q)}" r="${isA||isB?8:5.5}" fill="${isB?'var(--ok)':isA?'var(--ink)':'var(--accent)'}"/>`});
+  return h+lab+'</svg>'}
+
+/* ---------- Sammlungs-Auswahl ---------- */
+function setChips(minPts,onPick){return'<div class="sets" role="group" aria-label="Sammlung">'+allSets().map(s=>{const dis=s.pts.length<minPts;return'<button type="button" class="chip" data-set="'+esc(s.id)+'" aria-pressed="'+(S.cur===s.id)+'"'+(dis?' disabled title="Mindestens '+minPts+' Orte nötig"':'')+'>'+esc(s.n)+' <small style="font-weight:400;opacity:.7">'+s.pts.length+'</small></button>'}).join('')+'</div>'}
+function bindChips(fn){$$('[data-set]').forEach(b=>b.onclick=()=>{S.cur=b.dataset.set;save();fn()})}
+
+/* =========================================================
+   1 · Orte
+   ========================================================= */
+let busy=false;
+function V_orte(){const s=getSet(S.cur);
+  let h='<div class="st"><p class="intro" style="margin-top:0">Fang mit einer Vorlage an oder leg eine eigene Sammlung für deine Stadt an: Bahnhof, Fluss, Lieblingscafé, Arbeit, Zuhause. Acht bis zwölf Orte, die über die Stadt verteilt sind, sind ideal.</p>'
+   +setChips(0)+'<div class="row" style="margin-bottom:16px"><button type="button" class="btn alt sm" id="newSet">+ Eigene Sammlung</button></div>';
+  if(s.ro){h+='<h2 style="font-size:24px">'+esc(s.n)+' <small style="font:500 15px var(--sans);color:var(--mute)">Vorlage</small></h2><ul class="list pl">'+s.pts.map(p=>'<li><span>'+esc(p.n)+'</span></li>').join('')+'</ul>'
+    +'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="qGo">Richtungsquiz starten</button><button type="button" class="btn alt" id="copy">Als eigene Sammlung kopieren</button></div>'}
+  else{h+='<div class="row" style="align-items:flex-end;gap:8px"><label class="f" style="flex:1;margin:0">Name der Sammlung<input type="text" id="sn" value="'+esc(s.n)+'" maxlength="40"></label><button type="button" class="btn alt sm" id="sdel">Sammlung löschen</button></div>'
+    +'<h3 style="margin-top:20px">Ort hinzufügen</h3><div class="addf"><label class="f full" style="margin:0">Name<input type="text" id="pn" maxlength="40" placeholder="z. B. Hauptbahnhof, Zuhause, Stadtpark"></label>'
+    +'<div><button type="button" class="btn" id="here" style="width:100%">Hier, wo ich gerade stehe</button><p class="note">Nutzt dein GPS. Nur auf deinem Gerät gespeichert.</p></div>'
+    +'<div><input type="text" id="pll" placeholder="Koordinaten oder Karten-Link" aria-label="Koordinaten oder Karten-Link"><button type="button" class="btn alt sm" id="addll" style="margin-top:6px">Hinzufügen</button><p class="note">Zum Beispiel „52.5163, 13.3777“ oder ein Link aus Google Maps oder OpenStreetMap, in dem die Koordinaten stehen.</p></div></div><p class="note" id="pmsg" role="status"></p>'
+    +'<ul class="list pl" style="margin-top:14px">'+(s.pts.length?s.pts.map(p=>'<li><span>'+esc(p.n)+'</span><small>'+p.lat.toFixed(4)+', '+p.lon.toFixed(4)+'</small><button type="button" class="udel" data-del="'+p.id+'" aria-label="'+esc(p.n)+' löschen">×</button></li>').join(''):'<li class="empty">Noch keine Orte. Füg mindestens drei hinzu.</li>')+'</ul>'
+    +(s.pts.length>=3?'<div class="row" style="margin-top:12px"><button type="button" class="btn" id="qGo">Richtungsquiz starten</button></div>':'')}
+  if(s.pts.length>=2)h+='<details class="mapd"><summary>Karte ansehen <span style="font-weight:400;color:var(--mute);margin-left:6px">verrät die Lösungen</span></summary>'+mapSvg(s.pts)+'</details>';
+  $('#stage').innerHTML=h+'</div>';
+  bindChips(V_orte);
+  $('#newSet').onclick=()=>{const n={id:'u:'+uid(),n:'Meine Stadt',pts:[]};S.sets.push(n);S.cur=n.id;save();V_orte();const i=$('#sn');i.focus();i.select()};
+  const qg=$('#qGo');if(qg)qg.onclick=()=>show('quiz');
+  const cp=$('#copy');if(cp)cp.onclick=()=>{const n={id:'u:'+uid(),n:s.n+' (eigene)',pts:s.pts.map(p=>({id:uid(),n:p.n,lat:p.lat,lon:p.lon}))};S.sets.push(n);S.cur=n.id;save();toast('Kopiert, jetzt kannst du Orte ändern');V_orte()};
+  if(s.ro)return;
+  const own=S.sets.find(x=>x.id===s.id),msg=t=>$('#pmsg').textContent=t;
+  $('#sn').onchange=e=>{own.n=e.target.value.trim()||'Meine Stadt';save();V_orte()};
+  $('#sdel').onclick=()=>{if(confirm('Sammlung „'+own.n+'“ mit '+own.pts.length+' Orten löschen?')){S.sets=S.sets.filter(x=>x!==own);S.cur='p:berlin';save();V_orte()}};
+  const name=()=>{const n=$('#pn').value.trim();if(!n){$('#pn').focus();msg('Gib dem Ort zuerst einen Namen.');return null}return n};
+  const add=(n,ll)=>{own.pts.push({id:uid(),n,lat:+ll.lat.toFixed(5),lon:+ll.lon.toFixed(5)});save();toast(n+' gespeichert');V_orte();$('#pn').focus()};
+  $('#here').onclick=async()=>{const n=name();if(!n||busy)return;busy=true;msg('Suche Standort …');try{const p=await getPos();busy=false;add(n,p);if(p.acc>50)toast('GPS nur auf '+Math.round(p.acc)+' m genau')}catch(e){busy=false;msg(posErr(e))}};
+  $('#addll').onclick=()=>{const n=name();if(!n)return;const ll=parseLL($('#pll').value);if(!ll){msg('Keine Koordinaten erkannt. Beispiel: 52.5163, 13.3777');$('#pll').focus();return}add(n,ll)};
+  $('#pll').onkeydown=e=>{if(e.key==='Enter')$('#addll').click()};
+  $$('[data-del]').forEach(b=>b.onclick=()=>{own.pts=own.pts.filter(p=>p.id!==b.dataset.del);save();V_orte()});
+}
+
+/* =========================================================
+   2 · Richtungsquiz
+   ========================================================= */
+let QG=null;/* {set, n, errs, q:{a,b,g}, here, rev, used} */
+function stat(setId,pid){const t=(S.stat[setId]||{})[pid];return t?t[0]/t[1]:30}
+function nextQ(){const s=QG.set;for(let t=0;t<300;t++){const b=pickWeighted(s.pts,p=>1+stat(s.id,p.id)/30);
+    if(QG.here){const g=geo(QG.here,b);if(g.d<300)continue;if(QG.used.includes(b.id)&&t<150)continue;QG.used.push(b.id);return{a:null,b,g}}
+    const a=pickR(s.pts);if(a===b)continue;const g=geo(a,b);if(g.d<400)continue;const key=a.id+'>'+b.id;if(QG.used.includes(key)&&t<150)continue;QG.used.push(key);return{a,b,g}}return null}
+function pickWeighted(arr,w){const ws=arr.map(w),sum=ws.reduce((x,y)=>x+y,0);let r=Math.random()*sum;for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
+function V_quiz(){if(QG&&QG.q)return quizQ();
+  const s=getSet(S.cur),ok=s.pts.length>=3,last=S.qh.filter(x=>x.set===s.id).slice(-8);
+  $('#stage').innerHTML='<div class="st"><p class="intro" style="margin-top:0">Von einem Ort aus: In welcher Himmelsrichtung liegt der andere? Erst antworten, dann siehst du die Karte. So entsteht nach und nach ein Bild der Stadt im Kopf. Orte, bei denen du oft danebenliegst, kommen häufiger dran.</p>'
+   +setChips(3)
+   +'<div class="chips" role="group" aria-label="Modus" style="margin-top:4px"><button type="button" class="chip" data-m="desk" aria-pressed="'+(S.mode==='desk')+'">Am Schreibtisch</button><button type="button" class="chip" data-m="here" aria-pressed="'+(S.mode==='here')+'">Vor Ort, von hier aus</button></div>'
+   +'<p class="note">'+(S.mode==='desk'?'Du stellst dir vor, an einem Ort zu stehen, und wählst die Richtung auf der Windrose.':'Du stehst irgendwo in der Stadt. Mit Kompass zeigst du mit dem Handy, sonst wählst du die Richtung auf der Windrose.')+'</p>'
+   +'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="qgo" '+(ok?'':'disabled')+'>8 Fragen starten</button></div><p class="note" id="qmsg" role="status"></p>'
+   +(last.length?'<p class="hist">'+esc(s.n)+', mittlerer Fehler: '+last.map(x=>dfmt(x.d)+' <b>'+Math.round(x.err)+'°</b>').join(' · ')+'</p>':'')
+   +hardest(s)+'</div>';
+  bindChips(V_quiz);
+  $$('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();V_quiz()});
+  $('#qgo').onclick=async()=>{const msg=t=>$('#qmsg').textContent=t;QG={set:s,n:8,errs:[],used:[],here:null,rev:false};
+    if(S.mode==='here'){if(busy)return;busy=true;const cp=startCompass();/* noch im Tipp starten, sonst fragt iOS nicht */msg('Suche Standort …');try{QG.here=await getPos();busy=false}catch(e){busy=false;QG=null;msg(posErr(e));return}
+      const near=s.pts.filter(p=>geo(QG.here,p).d>=300&&geo(QG.here,p).d<60000);if(near.length<2){QG=null;msg('Von hier aus passen zu wenige Orte dieser Sammlung (sie müssen 300 m bis 60 km entfernt sein). Nimm „Am Schreibtisch“ oder eine Sammlung deiner Stadt.');return}
+      await cp}
+    QG.q=nextQ();if(!QG.q){QG=null;msg('In dieser Sammlung liegen die Orte zu nah beieinander.');return}quizQ()};
+}
+function hardest(s){const st=S.stat[s.id];if(!st)return'';const arr=s.pts.filter(p=>st[p.id]&&st[p.id][1]>=2).map(p=>[p.n,st[p.id][0]/st[p.id][1]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  return arr.length?'<p class="hist">Am schwersten für dich: '+arr.map(x=>esc(x[0])+' <b>'+Math.round(x[1])+'°</b>').join(' · ')+'</p>':''}
+function quizQ(){const q=QG.q,done=QG.errs.length,useC=QG.here&&compassFresh();
+  $('#stage').innerHTML='<div class="two"><div><div class="prog">'+Array.from({length:QG.n},(_,i)=>'<i class="'+(i<done?'d':i===done?'c':'')+'"></i>').join('')+'</div>'
+   +'<p class="task">'+(q.a?'Du stehst hier: <em>'+esc(q.a.n)+'</em>.':'Von deinem Standort aus:')+' In welcher Richtung liegt <em>'+esc(q.b.n)+'</em>?</p>'
+   +'<label class="f" for="qd">Wie weit, Luftlinie? <small>(optional, in km)</small></label><input type="text" inputmode="decimal" id="qd" style="width:8em" placeholder="z. B. 2,5">'
+   +'<div id="qres"></div></div>'
+   +'<div>'+(useC?'<p class="note" style="text-align:center">Halt das Handy flach und zeig mit der Oberkante zum Ziel.</p><button type="button" class="btn big" id="qpt">Da liegt es</button><div id="dl" style="margin-top:14px" hidden></div>':'<div id="dl"></div><p class="dhint" id="dh">Tipp auf die Windrose. Norden ist oben.</p>')
+   +'<div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn" id="qok" '+(useC?'hidden':'disabled')+'>Prüfen</button></div><div id="qmap" style="margin-top:14px"></div></div></div>';
+  const D=dial($('#dl'),{aria:'Himmelsrichtung zum Ziel',onSet:a=>{$('#qok').disabled=false;const dh=$('#dh');if(dh)dh.textContent=dirName(a)+', '+deg(a)}});
+  let answered=false;
+  async function check(a){answered=true;let g=q.g;
+    if(QG.here){$('#qres').innerHTML='<p class="note">Prüfe Standort …</p>';try{const p=await getPos();QG.here=p;g=geo(p,q.b)}catch(e){}}
+    const err=diff(a,g.b),v=verdict(err),km=parseFloat(($('#qd').value||'').replace(',','.'));QG.errs.push(Math.abs(err));QG.rev=true;
+    const st=S.stat[QG.set.id]=S.stat[QG.set.id]||{},t=st[q.b.id]=st[q.b.id]||[0,0];t[0]+=Math.abs(err);t[1]++;if(t[1]>12){t[0]*=12/t[1];t[1]=12}save();
+    $('#dl').hidden=false;D.set(a);D.reveal(g.b);
+    const est=km>0?km*1000:null,dd=est?Math.round((est-g.d)/g.d*100):null;
+    $('#qres').innerHTML='<div class="res '+v[0]+'"><b>'+v[1]+'</b>'+esc(q.b.n)+' liegt im '+dirName(g.b)+' ('+deg(g.b)+'), '+fmtM(g.d)+' entfernt. Deine Antwort: '+dirName(a)+' ('+deg(a)+'). '+v[2]+(dd!=null?' Entfernung: '+(Math.abs(dd)<=20?'gut geschätzt.':dd>0?dd+' % zu weit geschätzt.':(-dd)+' % zu nah geschätzt.'):'')+'</div>';
+    $('#qmap').innerHTML=q.a?mapSvg(QG.set.pts,{a:q.a.id,b:q.b.id}):'';
+    const pt=$('#qpt');if(pt)pt.remove();const dh=$('#dh');if(dh)dh.textContent='Blau: deine Antwort. Grün: richtig.';
+    const ok=$('#qok');ok.hidden=false;ok.disabled=false;ok.textContent=QG.errs.length>=QG.n?'Ergebnis ansehen':'Nächste Frage';ok.focus()}
+  const pt=$('#qpt');if(pt)pt.onclick=()=>{if(answered)return;if(!compassFresh()){quizQ();return}check(CMP.h)};
+  $('#qok').onclick=()=>{if(QG.rev){QG.rev=false;if(QG.errs.length>=QG.n)return quizEnd();QG.q=nextQ();if(!QG.q)return quizEnd();return quizQ()}
+    if(answered)return;const a=D.get();if(a==null)return;check(a)};
+}
+function quizEnd(){const m=avg(QG.errs),s=QG.set;S.qh.push({d:dkey(),set:s.id,err:+m.toFixed(1),m:QG.here?'here':'desk'});S.qh=S.qh.slice(-200);save();QG=null;
+  const v=m<=20?['ok','Sehr gute Karte im Kopf','Du kennst die Lage der Orte zueinander gut.']:m<=40?['ok','Solide','Die groben Richtungen sitzen. Achte auf die Orte, bei denen du weit daneben lagst.']:m<=70?['mid','Lückenhaft','Typisch für Gegenden, durch die man meist mit Navi oder U-Bahn kommt. Wiederhol das Quiz in ein paar Tagen.']:['bad','Noch ein weißer Fleck','Schau dir die Karte einmal in Ruhe an, präg dir zwei, drei Anker ein und mach das Quiz morgen wieder.'];
+  $('#stage').innerHTML='<div class="st"><div class="res '+v[0]+'"><b>'+v[1]+': im Schnitt '+Math.round(m)+'° daneben</b>'+v[2]+'</div>'+hardest(s)
+   +'<details class="mapd" open><summary>Karte: '+esc(s.n)+'</summary>'+mapSvg(s.pts)+'</details>'
+   +'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="again">Noch eine Runde</button><button type="button" class="btn alt" id="sk">Jetzt aus dem Kopf skizzieren</button></div></div>';
+  $('#again').onclick=()=>V_quiz();$('#sk').onclick=()=>show('skizze');
+}
+
+/* =========================================================
+   3 · Skizze aus dem Gedächtnis
+   ========================================================= */
+let SK=null;/* {set, pts, pos:{id:[x,y]}, sel, done} */
+function skNew(){const s=getSet(S.cur),pts=s.pts.length>8?s.pts.slice().sort(()=>Math.random()-.5).slice(0,7):s.pts.slice();SK={set:s,pts,pos:{},sel:pts[0]&&pts[0].id,done:null}}
+function V_skizze(){const s=getSet(S.cur);if(!SK||SK.set.id!==s.id)skNew();
+  if(s.pts.length<3){$('#stage').innerHTML='<div class="st">'+setChips(3)+'<p>Diese Sammlung hat weniger als drei Orte. Wähl eine andere oder füg Orte hinzu.</p></div>';bindChips(V_skizze);return}
+  const placed=Object.keys(SK.pos).length,all=placed===SK.pts.length,last=S.sk.filter(x=>x.set===s.id).slice(-8);
+  let h='<div class="st"><p class="intro" style="margin-top:0">Zeichne die Stadt aus dem Gedächtnis: Wähl unten einen Ort und tipp auf die Fläche, wo er liegt. Norden ist oben, der Maßstab ist egal. Danach legt das Werkzeug die echte Karte darüber.</p>'+setChips(3);
+  if(!SK.done)h+='<div class="tok" role="group" aria-label="Orte zum Platzieren">'+SK.pts.map(p=>'<button type="button" class="chip'+(SK.pos[p.id]?' placed':'')+'" data-tk="'+p.id+'" aria-pressed="'+(SK.sel===p.id)+'">'+(SK.pos[p.id]?'✓ ':'')+esc(p.n)+'</button>').join('')+'</div>';
+  h+='<svg class="sk" id="skc" viewBox="0 0 300 300" role="application" aria-label="Zeichenfläche für die Skizze, Norden oben">'+skDraw()+'</svg>';
+  if(SK.done){const r=SK.done,v=r.score>=75?['ok','Sehr gute Skizze']:r.score>=50?['ok','Gute Skizze']:r.score>=25?['mid','Grobe Ähnlichkeit']:['bad','Noch viel Nebel'];
+    h+='<div class="res '+v[0]+'"><b>'+v[1]+': '+r.score+' von 100</b>Blau: deine Skizze. Grün: die echte Lage, auf deine Größe gebracht. '+(r.rot?'Deine Skizze ist insgesamt um etwa '+deg(Math.abs(r.rot))+(r.rot>0?' im':' gegen den')+' Uhrzeigersinn gedreht. Die Lage der Orte zueinander stimmt besser als die Himmelsrichtung. ':'')+'Am weitesten daneben: '+r.worst.map(esc).join(', ')+'.</div>'
+     +'<div class="row"><button type="button" class="btn" id="sknew">Neue Skizze</button><button type="button" class="btn alt" id="skq">Richtungsquiz</button></div>'}
+  else h+='<div class="row" style="margin-top:12px"><button type="button" class="btn" id="skev" '+(all?'':'disabled')+'>Auswerten</button><button type="button" class="btn alt" id="skclr" '+(placed?'':'disabled')+'>Leeren</button>'+(s.pts.length>8?'<button type="button" class="btn alt" id="skmix">Andere Orte</button>':'')+'</div><p class="note">'+placed+' von '+SK.pts.length+' platziert. Platzierte Punkte kannst du verschieben.</p>';
+  if(last.length)h+='<p class="hist">'+esc(s.n)+': '+last.map(x=>dfmt(x.d)+' <b>'+x.score+'</b>').join(' · ')+'</p>';
+  $('#stage').innerHTML=h+'</div>';
+  bindChips(()=>{SK=null;V_skizze()});
+  $$('[data-tk]').forEach(b=>b.onclick=()=>{SK.sel=b.dataset.tk;$$('[data-tk]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const sv=$('#skc');let drag=null;
+  const pt=e=>{const r=sv.getBoundingClientRect();return[Math.max(8,Math.min(292,(e.clientX-r.left)/r.width*300)),Math.max(8,Math.min(292,(e.clientY-r.top)/r.height*300))]};
+  if(!SK.done){
+    sv.addEventListener('pointerdown',e=>{e.preventDefault();const p=pt(e),placing=SK.sel&&!SK.pos[SK.sel],hit=Object.keys(SK.pos).find(id=>Math.hypot(SK.pos[id][0]-p[0],SK.pos[id][1]-p[1])<(placing?7:16));
+      if(hit){drag=hit;try{sv.setPointerCapture(e.pointerId)}catch(_){}return}
+      if(!SK.sel)return;SK.pos[SK.sel]=p;const nx=SK.pts.find(q=>!SK.pos[q.id]);SK.sel=nx?nx.id:null;V_skizze()});
+    sv.addEventListener('pointermove',e=>{if(!drag)return;SK.pos[drag]=pt(e);sv.innerHTML=skDraw()});
+    const up=()=>{if(drag){drag=null;V_skizze()}};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+    $('#skev').onclick=skEval;$('#skclr').onclick=()=>{SK.pos={};SK.sel=SK.pts[0].id;V_skizze()};
+    const mx=$('#skmix');if(mx)mx.onclick=()=>{skNew();V_skizze()}}
+  else{$('#sknew').onclick=()=>{skNew();V_skizze()};$('#skq').onclick=()=>show('quiz')}
+}
+function skDraw(){let h='<g fill="var(--mute)" font-size="11"><path d="M282 10 l5 12 h-10z" fill="var(--warn)"/><text x="282" y="34" text-anchor="middle" font-weight="700">N</text></g>';
+  if(SK.done)SK.pts.forEach(p=>{const u=SK.pos[p.id],t=SK.done.t[p.id];h+=`<line x1="${u[0]}" y1="${u[1]}" x2="${t[0]}" y2="${t[1]}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${t[0]}" cy="${t[1]}" r="7" fill="var(--ok)"/>`});
+  SK.pts.forEach(p=>{const u=SK.pos[p.id];if(!u)return;const anchor=u[0]>220?'end':u[0]<80?'start':'middle',dx=anchor==='end'?-9:anchor==='start'?9:0;
+    h+=`<circle cx="${u[0]}" cy="${u[1]}" r="8" fill="var(--accent)" stroke="var(--paper)" stroke-width="2"/><text x="${u[0]+dx}" y="${u[1]-12}" text-anchor="${anchor}" font-size="11.5" font-weight="600" fill="var(--ink)">${esc(p.n)}</text>`});
+  if(!Object.keys(SK.pos).length)h+='<text x="150" y="155" text-anchor="middle" font-size="14" fill="var(--mute)">Ort wählen, dann hier tippen</text>';
+  return h}
+function skEval(){const P=proj(SK.pts),n=P.length,U=SK.pts.map(p=>SK.pos[p.id]);
+  const tx=avg(P.map(q=>q.x)),ty=avg(P.map(q=>q.y)),ux=avg(U.map(u=>u[0])),uy=avg(U.map(u=>u[1]));
+  const T=P.map(q=>[q.x-tx,q.y-ty]),V=U.map(u=>[u[0]-ux,u[1]-uy]);
+  const tt=T.reduce((a,t)=>a+t[0]*t[0]+t[1]*t[1],0),uu=V.reduce((a,v)=>a+v[0]*v[0]+v[1]*v[1],0);
+  let s=T.reduce((a,t,i)=>a+t[0]*V[i][0]+t[1]*V[i][1],0)/tt;if(!(s>0))s=Math.sqrt(uu/tt);
+  const fit=T.map(t=>[ux+t[0]*s,uy+t[1]*s]),errs=fit.map((f,i)=>Math.hypot(f[0]-U[i][0],f[1]-U[i][1])),spread=Math.sqrt(fit.reduce((a,f)=>a+(f[0]-ux)**2+(f[1]-uy)**2,0)/n)||1;
+  const score=Math.round(100*Math.max(0,1-avg(errs)/spread));
+  /* Drehung: wie stark passt es besser, wenn man drehen darf? */
+  const th=Math.atan2(T.reduce((a,t,i)=>a+t[0]*V[i][1]-t[1]*V[i][0],0),T.reduce((a,t,i)=>a+t[0]*V[i][0]+t[1]*V[i][1],0));
+  const c=Math.cos(th),si=Math.sin(th),R=T.map(t=>[t[0]*c-t[1]*si,t[0]*si+t[1]*c]),s2=R.reduce((a,r,i)=>a+r[0]*V[i][0]+r[1]*V[i][1],0)/tt;
+  const e2=avg(R.map((r,i)=>Math.hypot(ux+r[0]*s2-U[i][0],uy+r[1]*s2-U[i][1])));
+  const rot=Math.abs(th*R2D)>20&&e2<avg(errs)*.7?Math.round(th*R2D):0;
+  const t={};SK.pts.forEach((p,i)=>t[p.id]=[Math.max(6,Math.min(294,fit[i][0])),Math.max(6,Math.min(294,fit[i][1]))]);
+  const worst=SK.pts.map((p,i)=>[p.n,errs[i]]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]);
+  SK.done={score,rot,t,worst};S.sk.push({d:dkey(),set:SK.set.id,score});S.sk=S.sk.slice(-100);save();V_skizze()}
+
+/* =========================================================
+   4 · Navi-Leiter
+   ========================================================= */
+const LAD=[
+['Karte nach Norden ausrichten','Stell deine Karten-App so ein, dass Norden immer oben ist. Ein Tag reicht, um sich daran zu gewöhnen.'],
+['Vorher eine Minute auf die Route schauen','Vor dem Losgehen: grobe Richtung, zwei Abbiegungen, ein Anker. Dann erst das Navi starten.'],
+['Drei Landmarken an Abzweigungen merken','Auf einem neuen Weg: An jeder Abbiegung ein auffälliges Gebäude oder Geschäft merken.'],
+['Einen bekannten Weg ohne Handy gehen','Und an jeder Kreuzung kurz in Richtung Ziel zeigen.'],
+['Einen neuen Weg zu einem bekannten Ziel','Nimm bewusst eine Straße, die du noch nie gegangen bist.'],
+['Aus dem Bahnhof ohne Handy','Ausgang nach Umgebungsplan wählen, oben erst stehen bleiben, Richtung bestimmen.'],
+['Neues Ziel: Navi nur vorher','Route ansehen, Handy wegstecken. Nachschauen nur, wenn du wirklich unsicher bist.'],
+['Jemandem den Weg erklären','Ohne aufs Handy zu schauen. Mit Landmarken statt Straßennamen.'],
+['Dein Viertel aus dem Kopf skizzieren','In der Skizze-Übung oder auf Papier. Danach mit der Karte vergleichen.'],
+['Ein unbekanntes Viertel ohne Navi erkunden','Eine Stunde treiben lassen und allein zurückfinden. Das Handy bleibt für den Notfall in der Tasche.']];
+function V_leiter(){const nDone=LAD.filter((_,i)=>S.lad[i]).length,next=LAD.findIndex((_,i)=>!S.lad[i]);
+  let h='<div class="st"><p class="intro" style="margin-top:0">Zehn Stufen, mit denen du dich vom blauen Punkt löst, ohne dich zu verlaufen. Eine Stufe pro Woche ist ein gutes Tempo. Das Navi bleibt dabei immer als Notfall in der Tasche.</p>'
+   +'<div class="umeter" style="margin:0 0 6px" role="progressbar" aria-valuenow="'+nDone+'" aria-valuemin="0" aria-valuemax="10"><i style="width:'+nDone*10+'%"></i></div><p style="margin:0 0 14px;font-size:14px;color:var(--mute)">'+nDone+' von 10 geschafft</p><ol class="lad">';
+  LAD.forEach((l,i)=>{const d=S.lad[i];h+='<li class="'+(d?'done':i===next?'next':'')+'"><span class="n">'+(d?'✓':i+1)+'</span><div class="t"><b>'+l[0]+'</b><small>'+l[1]+'</small>'
+   +(d?'<em>Geschafft am '+dfmt(d.d)+(d.note?': '+esc(d.note):'')+'</em>':'')
+   +(i===next?'<div class="row" style="margin-top:10px"><input type="text" id="ln" placeholder="Wie lief es? (optional)" style="flex:1;min-width:0"><button type="button" class="btn sm" id="lok">Geschafft</button></div>':'')
+   +'</div>'+(d?'<button type="button" class="udel" data-un="'+i+'" aria-label="Zurücknehmen">↺</button>':'')+'</li>'});
+  h+='</ol>'+(nDone===10?'<div class="box" style="margin-top:16px"><b>Alle zehn geschafft.</b> Probier die Leiter in einer fremden Stadt noch einmal, zum Beispiel im nächsten Urlaub.</div><div class="row" style="margin-top:12px"><button type="button" class="btn alt" id="lr">Von vorn beginnen</button></div>':'')
+   +'<p class="note" style="margin-top:16px">Mehr Hintergrund: <a href="/tools/orientierung/#strategien">Strategien im Werkzeug Orientierungssinn</a>.</p></div>';
+  $('#stage').innerHTML=h;
+  const ok=$('#lok');if(ok)ok.onclick=()=>{S.lad[next]={d:dkey(),note:$('#ln').value.trim()};save();toast('Stark!');V_leiter()};
+  const ln=$('#ln');if(ln)ln.onkeydown=e=>{if(e.key==='Enter')ok.click()};
+  $$('[data-un]').forEach(b=>b.onclick=()=>{delete S.lad[b.dataset.un];save();V_leiter()});
+  const lr=$('#lr');if(lr)lr.onclick=()=>{S.lad={};save();V_leiter()};
+}
+
+const views={orte:()=>{cur='orte';V_orte()},quiz:()=>{cur='quiz';V_quiz()},skizze:()=>{cur='skizze';V_skizze()},leiter:()=>{cur='leiter';V_leiter()}};
+const show=makeTabs(views,'orte');
+}
+</script>
+</body>
+</html>
