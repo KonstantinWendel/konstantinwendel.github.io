@@ -14,9 +14,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
 <script src="/assets/app.js?v=1" defer></script>
-<title>Koffein-Rechner: Wie viel Koffein ist zur Schlafenszeit noch im Körper?</title>
-<meta name="description" content="Koffein-Rechner: Trag deine Getränke ein und sieh, wie viel Koffein zur Schlafenszeit noch im Körper ist und wann dein letzter Kaffee sein sollte. Mit Tageskurve, Halbwertszeit und Grenzwerten der EFSA. Ohne Anmeldung.">
-<link rel="canonical" href="https://konstantinwendel.de/tools/koffein/">
+<title>Koffein-Rechner: Wie viel Koffein ist abends noch im Körper?</title>
+<meta name="description" content="Koffein-Rechner: Trag deine Getränke ein und sieh, wie viel Koffein beim Einschlafen noch wirkt und wann der letzte Kaffee sein sollte. Mit Tageskurve.">
+<link rel="canonical" href="https://konstantinwendel.github.io/tools/koffein/">
+<meta property="og:title" content="Koffein-Rechner: Wie viel Koffein ist abends noch im Körper?">
+<meta property="og:description" content="Koffein-Rechner: Trag deine Getränke ein und sieh, wie viel Koffein beim Einschlafen noch wirkt und wann der letzte Kaffee sein sollte. Mit Tageskurve.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Konstantin Wendel">
+<meta property="og:url" content="https://konstantinwendel.github.io/tools/koffein/">
+<meta property="og:image" content="https://konstantinwendel.github.io/assets/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Koffein-Rechner", "description": "Koffein-Rechner: Trag deine Getränke ein und sieh, wie viel Koffein beim Einschlafen noch wirkt und wann der letzte Kaffee sein sollte. Mit Tageskurve.", "url": "https://konstantinwendel.github.io/tools/koffein/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "de", "author": {"@type": "Person", "name": "Konstantin Wendel"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Werkzeuge", "item": "https://konstantinwendel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Koffein-Rechner"}]}]}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/tool.css?v=3">
 <style>
@@ -40,6 +49,7 @@
 .addrow input{width:auto}
 </style>
 <link rel="stylesheet" href="/assets/app.css?v=1">
+<style>.more-w{border-top:1px solid var(--line,#d9dcef)}.stab{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}.stab td{overflow-wrap:anywhere;hyphens:auto}.stab th,.stab td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line,#d9dcef)}.sfaq{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.sfaq h3{margin:0 0 6px}.sfaq p{margin:0 0 10px}.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line,#d9dcef);border-radius:10px;text-decoration:none;font-weight:600}</style>
 </head>
 <body>
 <header class="band desk" style="padding-bottom:8px"><div class="wrap">
@@ -64,6 +74,9 @@
     <div><h3>Nur eine Schätzung</h3><p>Der Rechner nutzt ein einfaches Modell mit Aufnahme in rund 45 Minuten und gleichmäßigem Abbau. Der Koffeingehalt schwankt je nach Bohne und Zubereitung stark. Bei Herzproblemen, Schwangerschaft oder Medikamenten frag deine Ärztin oder deinen Arzt.</p></div>
   </div>
 </div></section>
+
+<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">Wie viel Koffein steckt worin?</h2><div class="sfaq"><div><h3>Koffein in Getränken</h3><table class="stab"><tr><th>Getränk</th><th>Menge</th><th>Koffein etwa</th></tr><tr><td>Filterkaffee</td><td>200 ml</td><td>90 mg</td></tr><tr><td>Espresso</td><td>60 ml</td><td>80 mg</td></tr><tr><td>Schwarzer Tee</td><td>220 ml</td><td>50 mg</td></tr><tr><td>Cola</td><td>355 ml</td><td>40 mg</td></tr><tr><td>Energydrink</td><td>250 ml</td><td>80 mg</td></tr></table><p><small>Richtwerte der EFSA (2015)</small></p></div><div><h3>Rechenbeispiel</h3><p>Ein Filterkaffee mit 90 mg um 15 Uhr: Bei fünf Stunden Halbwertszeit sind um 20 Uhr noch etwa 45 mg übrig und um 1 Uhr nachts noch etwa 22 mg.</p></div><div><h3>Wann ist der letzte Kaffee sinnvoll?</h3><p>Wer um 23 Uhr schlafen will, liegt mit der letzten Tasse gegen 14 Uhr gut. Mehr dazu findest du unter <a href="/tools/schlaf/">Besser schlafen</a>.</p></div></div></div></section>
+<section class="band more-w" style="padding-top:24px"><div class="wrap"><h2>Passt dazu</h2><nav class="rel" aria-label="Verwandte Werkzeuge"><a href="/tools/schlaf/">Besser schlafen</a><a href="/tools/atmung/">Atemübungen</a><a href="/tools/morgenroutine/">Morgenroutine-Planer</a><a href="/tools/pausen/">Bildschirmpausen</a></nav></div></section>
 
 <footer class="band"><div class="wrap">
   <span>Deine Getränke und Einstellungen bleiben nur in diesem Browser.</span>
