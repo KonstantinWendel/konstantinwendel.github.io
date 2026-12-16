@@ -1,5 +1,5 @@
 /* sw.js · Offline für konstantinwendel.de — VERSION bei jeder CSS/JS/Icon-Änderung hochzählen */
-var VERSION = 'kw-2026-12-06-1';
+var VERSION = 'kw-2026-12-16-1';
 var CORE = VERSION + '-core', RUNTIME = VERSION + '-runtime';
 var PRECACHE = ['/', '/offline.html', '/coach/', '/erkenntnisse/',
   '/assets/app.css?v=1', '/assets/app.js?v=1', '/assets/site.css', '/assets/tool.css?v=3', '/assets/tool.js',
