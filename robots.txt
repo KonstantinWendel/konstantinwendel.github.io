@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://konstantinwendel.de/sitemap.xml
+Sitemap: https://konstantinwendel.github.io/werkzeuge/sitemap.xml
+Sitemap: https://konstantinwendel.github.io/vorlagen/sitemap.xml
