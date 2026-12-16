@@ -14,9 +14,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
 <script src="/assets/app.js?v=1" defer></script>
-<title>Fokus-Timer: Pomodoro, 50/10 und Deep-Work-Blöcke mit Ablenkungs-Parkplatz</title>
-<meta name="description" content="Fokus-Timer mit Pomodoro (25/5), 50/10 und 90-Minuten-Blöcken. Mit Tagesziel, Ablenkungs-Parkplatz für Gedanken, die dazwischenkommen, und Statistik deiner Fokuszeit. Ohne Anmeldung.">
-<link rel="canonical" href="https://konstantinwendel.de/tools/fokus/">
+<title>Pomodoro-Timer online: 25/5, 50/10 und 90 Minuten</title>
+<meta name="description" content="Kostenloser Pomodoro-Timer mit 25/5, 50/10 und 90-Minuten-Blöcken, Tagesziel, Platz für störende Gedanken und Statistik deiner Fokuszeit. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.github.io/tools/fokus/">
+<meta property="og:title" content="Pomodoro-Timer online: 25/5, 50/10 und 90 Minuten">
+<meta property="og:description" content="Kostenloser Pomodoro-Timer mit 25/5, 50/10 und 90-Minuten-Blöcken, Tagesziel, Platz für störende Gedanken und Statistik deiner Fokuszeit. Ohne Anmeldung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Konstantin Wendel">
+<meta property="og:url" content="https://konstantinwendel.github.io/tools/fokus/">
+<meta property="og:image" content="https://konstantinwendel.github.io/assets/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Pomodoro-Timer", "description": "Kostenloser Pomodoro-Timer mit 25/5, 50/10 und 90-Minuten-Blöcken, Tagesziel, Platz für störende Gedanken und Statistik deiner Fokuszeit. Ohne Anmeldung.", "url": "https://konstantinwendel.github.io/tools/fokus/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "de", "author": {"@type": "Person", "name": "Konstantin Wendel"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Werkzeuge", "item": "https://konstantinwendel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Pomodoro-Timer"}]}]}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/tool.css?v=3">
 <style>
@@ -50,11 +59,12 @@
 .custom input{width:72px}
 </style>
 <link rel="stylesheet" href="/assets/app.css?v=1">
+<style>.more-w{border-top:1px solid var(--line,#d9dcef)}.stab{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}.stab td{overflow-wrap:anywhere;hyphens:auto}.stab th,.stab td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line,#d9dcef)}.sfaq{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.sfaq h3{margin:0 0 6px}.sfaq p{margin:0 0 10px}.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line,#d9dcef);border-radius:10px;text-decoration:none;font-weight:600}</style>
 </head>
 <body>
 <header class="band desk" style="padding-bottom:8px"><div class="wrap">
   <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
-  <h1>Fokus-Timer</h1>
+  <h1>Pomodoro-Timer</h1>
   <p class="lead">Arbeite in klaren Blöcken mit echten Pausen. Setz dir ein Ziel für heute, parke Gedanken, die dazwischenkommen, und sieh am Ende der Woche, wie viel konzentrierte Zeit du wirklich hattest.</p>
 </div></header>
 
@@ -77,6 +87,9 @@
     <div><h3>Wechsel kosten Kraft</h3><p>Nach jedem Wechsel bleibt ein Teil der Aufmerksamkeit bei der alten Aufgabe hängen. Ein Block mit genau einer Aufgabe vermeidet diesen Rest.</p><small>Leroy 2009, „attention residue“</small></div>
   </div>
 </div></section>
+
+<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">So funktioniert die Pomodoro-Technik</h2><div class="sfaq"><div><h3>Der Ablauf</h3><p>Such dir eine Aufgabe aus und starte 25 Minuten. Arbeite nur daran. Danach machst du 5 Minuten Pause. Nach vier Runden folgt eine längere Pause von 15 bis 30 Minuten. Die Methode hat Francesco Cirillo Ende der 1980er-Jahre entwickelt, benannt nach seiner Küchenuhr in Tomatenform.</p></div><div><h3>25/5, 50/10 oder 90 Minuten?</h3><table class="stab"><tr><th>Rhythmus</th><th>Passt gut für</th></tr><tr><td>25/5</td><td>schweres Anfangen, Routineaufgaben, Lernen</td></tr><tr><td>50/10</td><td>Schreiben, Programmieren, Lesen</td></tr><tr><td>90 Minuten</td><td>tiefe Arbeit, bei der du schon gut im Thema bist</td></tr></table></div><div><h3>Was tun bei Unterbrechungen?</h3><p>Schreib den Gedanken in den Parkplatz und arbeite weiter. Wenn dich jemand anspricht, biete einen Zeitpunkt nach der Runde an. Lässt es sich nicht verschieben, brich die Runde ab und starte später neu.</p></div><div><h3>Was gehört in die Pause?</h3><p>Aufstehen, trinken, aus dem Fenster schauen. Ideen für Augen und Rücken findest du unter <a href="/tools/pausen/">Bildschirmpausen</a>. Welche Aufgabe in die erste Runde gehört, klärt die <a href="/tools/prioritaeten/">Eisenhower-Matrix</a>.</p></div></div></div></section>
+<section class="band more-w" style="padding-top:24px"><div class="wrap"><h2>Passt dazu</h2><nav class="rel" aria-label="Verwandte Werkzeuge"><a href="/tools/prioritaeten/">Eisenhower-Matrix</a><a href="/tools/pausen/">Bildschirmpausen</a><a href="/tools/gewohnheiten/">Gewohnheiten-Planer</a><a href="/tools/wochenrueckblick/">Wochenrückblick</a></nav></div></section>
 
 <footer class="band"><div class="wrap">
   <span>Deine Fokuszeiten und Notizen bleiben nur in diesem Browser.</span>

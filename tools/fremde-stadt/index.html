@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkzeuge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
+<script src="/assets/app.js?v=1" defer></script>
+<title>Orientierungssinn trainieren in 3D: Fremde Stadt</title>
+<meta name="description" content="Orientierung in fremden Umgebungen üben: Lauf durch immer neue 3D-Städte, finde zurück, merk dir Karten und zeig zum Hotel. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.github.io/tools/fremde-stadt/">
+<meta property="og:title" content="Orientierungssinn trainieren in 3D: Fremde Stadt">
+<meta property="og:description" content="Orientierung in fremden Umgebungen üben: Lauf durch immer neue 3D-Städte, finde zurück, merk dir Karten und zeig zum Hotel. Kostenlos, ohne Anmeldung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Konstantin Wendel">
+<meta property="og:url" content="https://konstantinwendel.github.io/tools/fremde-stadt/">
+<meta property="og:image" content="https://konstantinwendel.github.io/assets/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Fremde Stadt: Orientierung trainieren", "description": "Orientierung in fremden Umgebungen üben: Lauf durch immer neue 3D-Städte, finde zurück, merk dir Karten und zeig zum Hotel. Kostenlos, ohne Anmeldung.", "url": "https://konstantinwendel.github.io/tools/fremde-stadt/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "de", "author": {"@type": "Person", "name": "Konstantin Wendel"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Werkzeuge", "item": "https://konstantinwendel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Fremde Stadt: Orientierung trainieren"}]}]}</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/tool.css?v=3">
+<style>
+.task{font:600 clamp(18px,2.3vw,22px)/1.4 var(--serif);margin:0 0 12px;text-wrap:pretty}
+.task em{font-style:normal;background:var(--mark);color:var(--ink);padding:0 4px;border-radius:3px}.task s{color:var(--mute)}
+.view{position:relative;border-radius:8px;overflow:hidden;background:#bcd3e6}
+.v3{display:block;width:100%;aspect-ratio:16/9;max-height:68vh;touch-action:pan-y;cursor:grab}.v3:active{cursor:grabbing}.v3:focus-visible{outline:3px solid #ffe94d;outline-offset:-3px}
+.ov button{position:absolute;bottom:14%;transform:translateX(-50%);border:0;border-radius:8px;background:#14110fcc;color:#fff;font:600 14px/1.2 var(--sans);padding:6px 12px 8px;cursor:pointer;min-width:52px;min-height:48px;white-space:nowrap}.ov b{display:block;font-size:22px;line-height:1}.ov button:hover{background:#1d2bd8}
+.hud{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:10px;padding:10px;pointer-events:none}.hud span{background:#14110fcc;color:#fff;font:600 14px/1.3 var(--sans);padding:6px 10px;border-radius:6px}
+.cross{position:absolute;left:50%;top:12%;bottom:12%;width:3px;margin-left:-1.5px;background:#ffe94d;box-shadow:0 0 0 1px #14110f;pointer-events:none}
+.ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin:12px 0}.ctl .btn{min-height:52px;white-space:nowrap;padding:0 8px}.ext{min-height:36px}.tabs{scroll-margin-top:76px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px}.ck input{width:20px;height:20px}
+.pl{display:block;width:100%;max-height:66vh;background:var(--soft);border-radius:8px}.tap{cursor:crosshair}.st2{stroke:light-dark(#b9bfdc,#4a4f78);stroke-width:9;stroke-linecap:round;fill:none}.best{stroke:#2e9e5b;stroke-width:8;fill:none;stroke-linejoin:round;stroke-linecap:round}.tr{stroke:light-dark(#14110f,#ecebf5);stroke-width:2.5;stroke-dasharray:5 5;fill:none}.tr2{stroke:light-dark(#1d2bd8,#9aa4ff);stroke-width:3.5;fill:none;stroke-linejoin:round}
+.mk{fill:light-dark(#555970,#a3a6bf)}.mk.ho{fill:#f2b705}.mk.hi{fill:#d0453c}.pl text{font-family:var(--sans);font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--soft);stroke-width:.25em;stroke-linejoin:round}.you2{fill:#2e9e5b}.gs{fill:light-dark(#1d2bd8,#9aa4ff)}.nr path{fill:#d0453c}
+.leg{font-size:14px;color:var(--mute);margin:8px 0 0}.leg i{display:inline-block;width:20px;height:4px;vertical-align:middle;margin:0 5px 0 10px}.leg i:first-child{margin-left:0}.leg .a{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)}.leg .b{background:light-dark(#1d2bd8,#9aa4ff)}.leg .c{background:#2e9e5b}
+.sc{margin:0;font-size:17px;color:var(--mute)}.sc b{font:700 64px/1 var(--serif);color:var(--ink)}
+.cards .pick{display:grid;gap:6px;align-content:start}.pick b{font:700 19px/1.25 var(--serif)}.pick span{font-size:15.5px}.pick small{color:var(--mute);font-size:14px}.bars{display:flex;align-items:flex-end;gap:3px;height:44px}.bars i{width:10px;background:var(--btn);border-radius:2px 2px 0 0}
+.steps{padding-left:22px;max-width:70ch}.steps li{margin:0 0 12px;padding-left:4px}
+@media(max-width:600px){.v3{aspect-ratio:4/5;max-height:62vh}.sheet{padding:16px 14px}.tabs button{padding:0 10px;font-size:15px}.ov button{font-size:12.5px;padding:5px 8px 7px}}
+</style>
+<link rel="stylesheet" href="/assets/app.css?v=1">
+<style>.more-w{border-top:1px solid var(--line,#d9dcef)}.stab{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}.stab td{overflow-wrap:anywhere;hyphens:auto}.stab th,.stab td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line,#d9dcef)}.sfaq{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.sfaq h3{margin:0 0 6px}.sfaq p{margin:0 0 10px}.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line,#d9dcef);border-radius:10px;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+<header class="band desk" style="padding-bottom:8px"><div class="wrap">
+  <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
+  <h1>Fremde Stadt: Orientierung trainieren</h1>
+  <p class="lead">Lauf durch Städte, in denen du noch nie warst. Finde Wahrzeichen, merk dir Karten, zeig die Richtung zum Hotel und geh ohne Navi zurück. Nach jeder Runde siehst du auf dem Plan, wo du wirklich warst.</p>
+</div></header>
+
+<main class="band desk" style="padding-top:8px"><div class="wrap">
+  <section class="sheet">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-t="heute">Übersicht</button>
+      <button type="button" role="tab" data-t="rueck">Zurückfinden</button>
+      <button type="button" role="tab" data-t="karte">Karte merken</button>
+      <button type="button" role="tab" data-t="zeig">Zeig hin</button>
+      <button type="button" role="tab" data-t="woist">Wo bin ich?</button>
+      <button type="button" role="tab" data-t="echt">In echt</button>
+    </div>
+    <div id="stage" role="tabpanel"></div>
+  </section>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:14px">So trainierst du deinen Orientierungssinn</h2>
+  <div class="sci">
+    <div><h3>Was die vier Übungen schulen</h3><p>„Zurückfinden“ übt, sich einen Weg beim Gehen einzuprägen. „Karte merken“ verbindet Plan und Straße. „Zeig hin“ schult das Mitrechnen von Abbiegungen. „Wo bin ich?“ übt, den eigenen Standort aus Wahrzeichen abzuleiten.</p></div>
+    <div><h3>Wie oft üben?</h3><p>Besser kurz und regelmäßig als selten und lang. Alle vier Übungen zusammen dauern etwa 10 bis 15 Minuten. Die Stufe passt sich an: ab 80 Punkten wird die nächste Stadt größer und verwinkelter.</p></div>
+    <div><h3>Ist Orientierungssinn angeboren?</h3><p>Menschen starten unterschiedlich, aber Üben hilft. Eine Meta-Analyse über 217 Studien fand, dass sich räumliche Fähigkeiten durch Training deutlich verbessern.</p><small>Uttal u. a. (2013), Psychological Bulletin</small></div>
+    <div><h3>Hilft eine virtuelle Stadt im echten Leben?</h3><p>Das ist nicht sicher belegt. In einer Studie mit 80 jungen Erwachsenen half ein Training in virtuellen Umgebungen beim späteren Zurechtfinden, aber nur denen, die ihren Orientierungssinn schon gut einschätzten, und getestet wurde ebenfalls virtuell. Nimm die Übungen deshalb mit nach draußen.</p><small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6688987/">He, McNamara und Brown (2019), Scientific Reports</a></small></div>
+    <div><h3>Warum verlaufe ich mich auf dem Rückweg?</h3><p>Weil er anders aussieht. Auf dem Hinweg siehst du jede Kreuzung nur von einer Seite. Wer sich an Abzweigungen kurz umdreht, kennt beide Ansichten.</p></div>
+    <div><h3>Weiter üben</h3><p>Im Werkzeug <a href="/tools/orientierung/">Orientierungssinn</a> findest du Selbsttest, Kompass und Sonnenstand. Mit <a href="/tools/stadtkarte/">Stadt im Kopf</a> prägst du dir deine eigene Stadt ein.</p></div>
+  </div>
+</div></section>
+
+<section class="band more-w" style="padding-top:24px"><div class="wrap"><h2>Passt dazu</h2><nav class="rel" aria-label="Verwandte Werkzeuge"><a href="/tools/orientierung/">Orientierungssinn</a><a href="/tools/stadtkarte/">Stadt im Kopf</a><a href="/tools/gedaechtnis/">Gedächtnistraining</a><a href="/tools/reaktion/">Reaktionstest</a></nav></div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Deine Ergebnisse bleiben nur in diesem Browser. Die Städte sind erfunden und werden auf deinem Gerät erzeugt.</span>
+  <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const K='fremdestadt';
+const S=Object.assign({lvl:{rueck:1,karte:1,zeig:1,woist:1},hist:[],jump:matchMedia('(prefers-reduced-motion: reduce)').matches},LS.get(K,{}));
+const save=()=>LS.set(K,S);
+const R=Math.PI/180,norm=a=>((a%360)+360)%360,diff=(a,b)=>{const d=norm(a-b);return d>180?d-360:d};
+const MODES={rueck:['Zurückfinden','Finde die Ziele und geh ohne Hilfe zurück zum Hotel.'],karte:['Karte merken','Präg dir den Plan ein und lauf dann ohne ihn zum Ziel.'],zeig:['Zeig hin','Lass dich herumführen und zeig dann, wo das Hotel liegt.'],woist:['Wo bin ich?','Du stehst irgendwo. Schau dich um und finde dich auf dem Plan.']};
+const NAMES='Lindenweg,Hafenstraße,Marktgasse,Mühlenweg,Rosenstraße,Bachgasse,Schillerstraße,Gerberweg,Turmstraße,Kastanienallee,Am Wall,Brückenstraße,Färbergasse,Sonnenweg,Goethestraße,Nordring,Weberstraße,Kirschallee,Fischergasse,Ringstraße'.split(',');
+/* key: Nominativ, Akkusativ, "zu ..." */
+const MK={kirche:['die Kirche','die Kirche','zur Kirche','Kirche'],wasserturm:['der Wasserturm','den Wasserturm','zum Wasserturm','Wasserturm'],funkturm:['der Funkturm','den Funkturm','zum Funkturm','Funkturm'],brunnen:['der Brunnen','den Brunnen','zum Brunnen','Brunnen'],park:['der Park mit Teich','den Park mit Teich','zum Park','Park'],riesenrad:['das Riesenrad','das Riesenrad','zum Riesenrad','Riesenrad'],muehle:['die Windmühle','die Windmühle','zur Windmühle','Windmühle'],pyramide:['die Glaspyramide','die Glaspyramide','zur Glaspyramide','Glaspyramide'],halle:['die Markthalle','die Markthalle','zur Markthalle','Markthalle'],obelisk:['der Obelisk','den Obelisken','zum Obelisken','Obelisk'],hotel:['das Hotel','das Hotel','zum Hotel','Hotel']};
+const PAR=[null,{n:3,m:3,j:0,x:0,t:1,k:3},{n:4,m:4,j:5,x:.1,t:2,k:4},{n:4,m:4,j:8,x:.16,t:2,k:5},{n:5,m:5,j:11,x:.2,t:3,k:6},{n:6,m:6,j:13,x:.24,t:3,k:7},{n:7,m:6,j:14,x:.28,t:4,k:9}];
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- Stadt erzeugen ---------- */
+function makeCity(seed,lvl){
+  const P=PAR[lvl],n=P.n,r=rng(seed*7+lvl),B=54,W=6.5,pick=a=>a[Math.floor(r()*a.length)];
+  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const rot=lvl<2?0:r()*360*R,cs=Math.cos(rot),sn=Math.sin(rot);
+  const N=n+3,id=(i,j)=>(j+1)*N+i+1,real=(i,j)=>i>=0&&j>=0&&i<=n&&j<=n,pos=[];
+  for(let j=-1;j<=n+1;j++)for(let i=-1;i<=n+1;i++){const x=(i-n/2)*B+(r()-.5)*2*P.j,z=(j-n/2)*B+(r()-.5)*2*P.j;pos[id(i,j)]=[x*cs-z*sn,x*sn+z*cs]}
+  const cells=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++)cells.push([i,j]);
+  let ch=[],gap=2;while(ch.length<P.m+1){ch=[];for(const c of shuf(cells))if(ch.length<P.m+1&&ch.every(o=>Math.max(Math.abs(o[0]-c[0]),Math.abs(o[1]-c[1]))>=gap))ch.push(c);if(ch.length<P.m+1&&r()<.01)gap=1}
+  const kinds=['hotel',...shuf(shuf(Object.keys(MK).filter(k=>k!=='hotel')))].slice(0,P.m+1);
+  const marks=ch.map(([i,j],q)=>{const co=[id(i,j),id(i+1,j),id(i+1,j+1),id(i,j+1)];return{k:kinds[q],i,j,co,c:[0,1].map(a=>co.reduce((s,v)=>s+pos[v][a],0)/4)}});
+  const isM=(i,j)=>marks.find(m=>m.i===i&&m.j===j);
+  const hn=shuf(NAMES),edges=[],adj={};
+  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){adj[id(i,j)]=[];
+    if(i<n)edges.push({a:id(i,j),b:id(i+1,j),h:1,i,j,name:hn[j],open:1});if(j<n)edges.push({a:id(i,j),b:id(i,j+1),h:0,i,j,name:hn[10+i],open:1})}
+  const deg=v=>edges.filter(e=>e.open&&(e.a===v||e.b===v)).length;
+  const conn=()=>{const st=[edges[0].a],seen=new Set(st);while(st.length){const v=st.pop();for(const e of edges)if(e.open&&(e.a===v||e.b===v)){const o=e.a===v?e.b:e.a;if(!seen.has(o)){seen.add(o);st.push(o)}}}return seen.size===(n+1)*(n+1)};
+  let rem=Math.round(edges.length*P.x);
+  for(const e of shuf(edges)){if(!rem)break;if(isM(e.i,e.j)||(e.h?isM(e.i,e.j-1):isM(e.i-1,e.j)))continue;if(deg(e.a)<3||deg(e.b)<3)continue;e.open=0;if(conn())rem--;else e.open=1}
+  const brg=(p,q)=>norm(Math.atan2(q[0]-p[0],p[1]-q[1])/R),len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  for(const e of edges)if(e.open){const L=len(pos[e.a],pos[e.b]);e.deco=r()<.4?'baum':r()<.5?'auto':'';adj[e.a].push({to:e.b,L,d:brg(pos[e.a],pos[e.b]),name:e.name});adj[e.b].push({to:e.a,L,d:brg(pos[e.b],pos[e.a]),name:e.name})}
+  const nodes=Object.keys(adj).map(Number);
+  /* kürzester Weg von s zur nächsten Ecke aus goals */
+  const path=(s,goals)=>{const D={[s]:0},from={},Q=new Set([s]);while(Q.size){let v=null;for(const q of Q)if(v===null||D[q]<D[v])v=q;Q.delete(v);if(goals.includes(v)){const p=[v];while(v!==s){v=from[v];p.unshift(v)}return{L:D[p[p.length-1]],p}}for(const e of adj[v])if(D[e.to]===undefined||D[v]+e.L<D[e.to]-1e-9){D[e.to]=D[v]+e.L;from[e.to]=v;Q.add(e.to)}}return{L:Infinity,p:[s]}};
+  const hour=pick([9,10,11,13,14,16,17]),H=15*(hour-13.35)*R,ph=50.5*R,de=6*R;
+  const alt=Math.asin(Math.sin(ph)*Math.sin(de)+Math.cos(ph)*Math.cos(de)*Math.cos(H)),az=norm(180+Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(ph)-Math.tan(de)*Math.cos(ph))/R);
+  return{seed,lvl,n,W,id,pos,edges,adj,nodes,marks,isM,path,brg,len,hour,alt,az,r,hotel:marks[0],rot};
+}
+
+/* ---------- Geometrie ---------- */
+function mesh(C){
+  const V=[],r=C.r,pk=a=>a[Math.floor(r()*a.length)];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+  const tri=(a,b,c,col,m=0,ua=[0,0],ub=ua,uc=ua)=>{const u=sub(b,a),v=sub(c,a);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)||1;for(const[p,t]of[[a,ua],[b,ub],[c,uc]])V.push(...p,n[0]/l,n[1]/l,n[2]/l,...col,m,...t)};
+  const quad=(a,b,c,d,col,m=0,u=0,v0=0,v1=0)=>{tri(a,b,c,col,m,[0,v0],[u,v0],[u,v1]);tri(a,c,d,col,m,[0,v0],[u,v1],[0,v1])};
+  const P3=(p,y)=>[p[0],y,p[1]];
+  const wall=(a,b,y0,y1,col,m=0)=>{const L=C.len(a,b);quad(P3(a,y0),P3(b,y0),P3(b,y1),P3(a,y1),col,m,Math.max(1,Math.round(L/2.9)),y0/3.1,y1/3.1)};
+  const prism=(q,y0,y1,col,m,top)=>{q.forEach((p,i)=>wall(p,q[(i+1)%q.length],y0,y1,col,m));for(let i=1;i<q.length-1;i++)tri(P3(q[0],y1),P3(q[i],y1),P3(q[i+1],y1),top||col)};
+  const ring=(c,rad,k,o=0)=>[...Array(k)].map((_,i)=>[c[0]+Math.cos(i/k*2*Math.PI+o)*rad,c[1]+Math.sin(i/k*2*Math.PI+o)*rad]);
+  const cone=(c,r0,r1,y0,y1,k,col,o=0)=>{const a=ring(c,r0,k,o),b=ring(c,r1,k,o);for(let i=0;i<k;i++){const j=(i+1)%k;quad(P3(a[i],y0),P3(a[j],y0),P3(b[j],y1),P3(b[i],y1),col);if(r1>.05)tri(P3(c,y1),P3(b[i],y1),P3(b[j],y1),col)}};
+  const beam=(p,q,w,col)=>{for(const o of[[w,0,0],[0,w,0],[0,0,w]])quad(p.map((x,i)=>x-o[i]),p.map((x,i)=>x+o[i]),q.map((x,i)=>x+o[i]),q.map((x,i)=>x-o[i]),col)};
+  const rect=(c,w,d,o=C.rot)=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,z])=>[c[0]+(x*Math.cos(o)-z*Math.sin(o))/2,c[1]+(x*Math.sin(o)+z*Math.cos(o))/2]);
+  const gable=(q,y,h,col,end)=>{const m1=mix(q[0],q[3],.5),m2=mix(q[1],q[2],.5);quad(P3(q[0],y),P3(q[1],y),P3(m2,y+h),P3(m1,y+h),col);quad(P3(q[2],y),P3(q[3],y),P3(m1,y+h),P3(m2,y+h),col);tri(P3(q[0],y),P3(q[3],y),P3(m1,y+h),end);tri(P3(q[1],y),P3(q[2],y),P3(m2,y+h),end)};
+  const tree=(c,s=1)=>{const g=mix([.25,.5,.22],[.42,.62,.25],r());cone(c,.22*s,.18*s,0,2.4*s,5,[.4,.29,.2]);cone(c,1.2*s,1.9*s,1.9*s,3.4*s,7,g);cone(c,1.9*s,.2,3.4*s,6*s,7,mix(g,[1,1,1],.07))};
+  const car=(c,o)=>{const col=pk([[.75,.16,.14],[.15,.3,.6],[.85,.85,.86],[.2,.21,.24],[.35,.45,.4]]);prism(rect(c,1.8,4.2,o),.35,.95,col);prism(rect(c,1.6,2.2,o),.95,1.5,[.18,.22,.28],0,col)};
+  const inset=(q,w)=>{const L=q.map((p,i)=>{const b=q[(i+1)%4],dx=b[0]-p[0],dz=b[1]-p[1],l=Math.hypot(dx,dz);return{p:[p[0]-dz/l*w,p[1]+dx/l*w],d:[dx,dz]}});return q.map((_,i)=>{const A=L[(i+3)%4],Bb=L[i],cr=A.d[0]*Bb.d[1]-A.d[1]*Bb.d[0],t=((Bb.p[0]-A.p[0])*Bb.d[1]-(Bb.p[1]-A.p[1])*Bb.d[0])/cr;return[A.p[0]+A.d[0]*t,A.p[1]+A.d[1]*t]})};
+  const PAL=[[[.93,.86,.72],[.9,.78,.6],[.95,.92,.85],[.86,.72,.55]],[[.72,.36,.27],[.64,.3,.24],[.78,.45,.34],[.58,.33,.28]],[[.74,.82,.87],[.62,.73,.8],[.86,.9,.92],[.55,.66,.74]],[[.8,.85,.7],[.93,.84,.6],[.9,.7,.62],[.74,.8,.68]]];
+  const ROOF=[[.62,.27,.2],[.3,.31,.35],[.38,.42,.47],[.5,.24,.2]];
+  const {n,pos,id,W}=C,Q={};
+  const house=(q,z,hh)=>{const col=pk(PAL[z]),y=3.1*hh;prism(q,0,y,col,1);if(z===2)prism(q,y,y+.5,mix(col,[0,0,0],.25));else gable(q,y,2.6+r()*1.2,ROOF[z],col)};
+  /* Boden */
+  const E=(n+6)*54;quad([-E,0,-E],[E,0,-E],[E,0,E],[-E,0,E],[.74,.72,.68],2,E,0,E);
+  for(const e of C.edges)if(e.open){const a=pos[e.a],b=pos[e.b],l=C.len(a,b),nx=-(b[1]-a[1])/l*3.8,nz=(b[0]-a[0])/l*3.8;
+    tri([a[0]-nx,.07,a[1]-nz],[b[0]-nx,.07,b[1]-nz],[b[0]+nx,.07,b[1]+nz],[.33,.34,.37],3,[0,-1],[l,-1],[l,1]);tri([a[0]-nx,.07,a[1]-nz],[b[0]+nx,.07,b[1]+nz],[a[0]+nx,.07,a[1]+nz],[.33,.34,.37],3,[0,-1],[l,1],[0,1]);
+    const dir=Math.atan2(b[1]-a[1],b[0]-a[0])-Math.PI/2;
+    if(e.deco)for(const sd of[-1,1])for(let t=13;t<l-11;t+=e.deco==='baum'?10:7+r()*9){const p=mix(a,b,t/l),k=e.deco==='baum'?5.1:3.1;const c=[p[0]+nx/3.8*k*sd,p[1]+nz/3.8*k*sd];e.deco==='baum'?tree(c,.8+r()*.25):r()<.6&&car(c,dir)}}
+  for(const v of C.nodes){const c=pos[v],p=ring(c,4.3,10);for(let i=0;i<10;i++)tri([c[0],.14,c[1]],P3(p[i],.14),P3(p[(i+1)%10],.14),[.36,.37,.4])}
+  for(let j=-1;j<=n;j++)for(let i=-1;i<=n;i++){
+    const q=inset([pos[id(i,j)],pos[id(i+1,j)],pos[id(i+1,j+1)],pos[id(i,j+1)]],W);Q[i+','+j]=q;
+    const M=C.isM(i,j);if(M){mark(M,q);continue}
+    const z=(i<n/2?0:1)+(j<n/2?0:2),inn=inset(q,9.5);
+    for(let s=0;s<4;s++){const a=q[s],b=q[(s+1)%4],c=inn[(s+1)%4],d=inn[s],k=Math.max(2,Math.round(C.len(a,b)/(10+r()*5)));
+      for(let t=0;t<k;t++)house([mix(a,b,t/k),mix(a,b,(t+1)/k),mix(d,c,(t+1)/k),mix(d,c,t/k)],z,2+Math.floor(r()*(z===2?4:3)))}}
+  const R0=(i,j)=>i>=0&&j>=0&&i<=n&&j<=n;
+  for(let j=-1;j<=n+1;j++)for(let i=-1;i<=n+1;i++)for(const h of[1,0]){
+    const i2=i+h,j2=j+1-h;if(i2>n+1||j2>n+1)continue;if(!R0(i,j)&&!R0(i2,j2))continue;
+    const e=R0(i,j)&&R0(i2,j2)&&C.edges.find(e=>e.h===h&&e.i===i&&e.j===j);if(e&&e.open)continue;
+    const A=h?Q[i+','+(j-1)]:Q[(i-1)+','+j],Bq=Q[i+','+j];if(!A||!Bq)continue;
+    const q=h?[A[3],A[2],Bq[1],Bq[0]]:[A[1],Bq[0],Bq[3],A[2]];
+    house(h?[q[1],q[2],q[3],q[0]]:q,(i<n/2?0:1)+(j<n/2?0:2),2+Math.floor(r()*2));
+  }
+  function mark(M,q){
+    const c=M.c,k=M.k,at=(x,z)=>[c[0]+x*Math.cos(C.rot)-z*Math.sin(C.rot),c[1]+x*Math.sin(C.rot)+z*Math.cos(C.rot)],green=['park','muehle','pyramide'].includes(k);
+    const g=green?[.5,.68,.36]:[.83,.79,.7];tri(P3(q[0],.1),P3(q[1],.1),P3(q[2],.1),g);tri(P3(q[0],.1),P3(q[2],.1),P3(q[3],.1),g);
+    const w=[.95,.94,.9],st=[.72,.69,.63];
+    if(k==='hotel'){prism(rect(c,17,13),0,18.6,[1,.79,.12],1,[.6,.1,.1]);prism(rect(c,18,14),18.6,20,[.72,.1,.12]);beam(P3(c,20),P3(c,30),.15,[.3,.3,.3]);const f=at(6,0);tri(P3(c,29.8),P3(c,25.8),P3(f,27.8),[.85,.08,.1])}
+    if(k==='kirche'){const a=rect(at(5,0),20,10);prism(a,0,10,st,1);gable(a,10,6,[.45,.2,.17],st);prism(rect(at(-9,0),7,7),0,27,st,0);cone(at(-9,0),5.3,0,27,43,4,[.25,.5,.42],C.rot+Math.PI/4)}
+    if(k==='wasserturm'){cone(c,3.4,2.8,0,22,12,[.69,.36,.27]);cone(c,3,7,21,24,14,w);cone(c,7,7,24,31,14,w);cone(c,7.6,0,31,37,14,[.25,.33,.45])}
+    if(k==='funkturm'){cone(c,3.4,1.5,0,46,10,[.86,.86,.88]);cone(c,2,6.5,42,46,14,[.8,.12,.12]);cone(c,6.5,5.5,46,50,14,w);cone(c,.8,.15,50,74,6,[.8,.12,.12])}
+    if(k==='brunnen'){cone(c,9,9,0,1,18,st);cone(c,8.2,8.2,1,1.1,18,[.35,.65,.85]);cone(c,1,.7,1,5,8,st);cone(c,.6,3.2,4.4,5.2,12,st);cone(c,2.4,.1,5.2,9,10,[.75,.9,.98])}
+    if(k==='park'){cone(at(2,1),8,8,.1,.25,16,[.35,.62,.8]);for(let i=0;i<26;i++){const a=r()*6.28,d=10+r()*6.5;tree(at(Math.cos(a)*d,Math.sin(a)*d),1+r()*.7)}}
+    if(k==='riesenrad'){const y=18,R1=15,rim=i=>P3(at(Math.cos(i/16*6.2832)*R1,0),y+Math.sin(i/16*6.2832)*R1);for(let i=0;i<16;i++){beam(rim(i),rim(i+1),.28,[.2,.35,.75]);beam(P3(c,y),rim(i),.1,w);const a=rim(i);prism(rect([a[0],a[2]],2.2,2.2),a[1]-2.6,a[1]-.5,[[.9,.2,.2],[1,.8,.15],[.2,.6,.4],[.95,.5,.15]][i%4])}for(const s of[-1,1])for(const x of[-6,6])beam(P3(at(x,4*s),0),P3(at(0,1*s),y),.35,w)}
+    if(k==='muehle'){cone(c,5.2,3.4,0,15,10,w);cone(c,3.9,.2,15,19,10,[.3,.22,.18]);const o=P3(at(0,-4.6),15);beam(P3(c,15),o,.3,[.3,.2,.15]);for(let i=0;i<4;i++){const a=.5+i*Math.PI/2,e=at(Math.cos(a)*11,-4.6);beam(o,[e[0],15+Math.sin(a)*11,e[1]],.45,[.5,.2,.15])}}
+    if(k==='pyramide'){cone(c,15,0,0,17,4,[.45,.75,.88],C.rot+Math.PI/4);for(let i=0;i<4;i++){const p=ring(c,15.1,4,C.rot+Math.PI/4)[i];beam(P3(p,0),P3(c,17.1),.18,w)}}
+    if(k==='halle')for(let i=0;i<5;i++){const a=rect(at(-12+i*6,0),6,20);const b=[a[1],a[2],a[3],a[0]];prism(a,0,6,w,1);gable(b,6,4,i%2?w:[.82,.14,.16],w)}
+    if(k==='obelisk'){prism(rect(c,12,12),0,.8,st);prism(rect(c,8,8),.8,1.6,st);cone(c,2.6,1.5,1.6,24,4,[.62,.6,.62],C.rot+Math.PI/4);cone(c,1.5,0,24,27,4,[1,.8,.2],C.rot+Math.PI/4)}
+    if(!green&&k!=='halle'){const t=inset(q,2.5);t.forEach((p,i)=>tree(mix(p,t[(i+1)%4],.36),.85))}
+  }
+  return new Float32Array(V);
+}
+
+/* ---------- WebGL ---------- */
+const cv=document.createElement('canvas');cv.className='v3';cv.tabIndex=0;cv.setAttribute('role','application');cv.setAttribute('aria-label','Blick in die Stadt. Pfeil hoch läuft, Pfeil links und rechts drehen.');
+const gl=cv.getContext('webgl',{antialias:true});let G=null;
+function initGL(){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);return p};
+  const SKY='vec3 sky(vec3 d){float t=clamp(d.y*1.7,0.,1.);return mix(vec3(.86,.91,.95),vec3(.33,.58,.87),pow(t,.6));}';
+  const p=pr('attribute vec3 p,n;attribute vec4 c;attribute vec2 u;uniform mat4 m;varying vec3 P,N;varying vec4 C;varying vec2 U;void main(){P=p;N=n;C=c;U=u;gl_Position=m*vec4(p,1.);}',
+   'precision highp float;varying vec3 P,N;varying vec4 C;varying vec2 U;uniform vec3 e,s;'+SKY+'float h(vec2 a){return fract(sin(dot(a,vec2(12.9,78.2)))*43758.5);}void main(){vec3 v=e-P;float D=length(v);vec3 n=normalize(N);if(dot(n,v)<0.)n=-n;vec3 c=C.rgb;if(C.a>.5&&C.a<1.5){vec2 f=fract(U),i=floor(U);float g=step(i.y,.5);vec2 lo=mix(vec2(.27,.28),vec2(.14,.04),g),hi=mix(vec2(.73,.82),vec2(.86,.78),g);vec2 w=step(lo,f)*step(f,hi);float q=w.x*w.y;vec2 l2=lo-.05,h2=hi+.05;vec2 w2=step(l2,f)*step(f,h2);float far=smoothstep(170.,60.,D);c=mix(c,c*1.13,w2.x*w2.y*far);c=mix(c,mix(vec3(.2,.27,.36),vec3(.42,.52,.6),fract(h(i)+C.r*7.+C.g*3.)),q*(.45+.55*far));}else if(C.a>1.5&&C.a<2.5){vec2 f=abs(fract(P.xz*.5)-.5);c*=1.-.07*step(.46,max(f.x,f.y))*smoothstep(50.,10.,D);}else if(C.a>2.5){float d=step(abs(U.y),.035)*step(fract(U.x/5.),.5);c=mix(c,vec3(.92),d);c=mix(c,vec3(.8,.78,.74),step(.94,abs(U.y)));}float l=.56+.5*max(dot(n,s),0.)+.06*n.y;c*=l;c=mix(c,sky(-v/D),smoothstep(140.,620.,D)*.85);gl_FragColor=vec4(c,1.);}');
+  const q=pr('attribute vec2 p;varying vec2 U;void main(){U=p;gl_Position=vec4(p,.9999,1.);}','precision highp float;varying vec2 U;uniform vec3 f,r,up,s;'+SKY+'void main(){vec3 d=normalize(f+U.x*r+U.y*up);float a=dot(d,s);vec3 c=sky(d)+vec3(1.,.9,.6)*pow(max(a,0.),60.)*.5;c=mix(c,vec3(1.,.97,.8),smoothstep(.9988,.9992,a));gl_FragColor=vec4(c,1.);}');
+  G={p,q,buf:gl.createBuffer(),qb:gl.createBuffer(),n:0};
+  gl.bindBuffer(gl.ARRAY_BUFFER,G.qb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);
+}
+const V={x:0,z:0,h:0,t:0};let dirty=true,hf=80;
+function draw(){
+  if(!G||!cv.isConnected||!C)return;const b=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);if(!w)return;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);const as=w/h;hf=as>1?82:66;
+  const tx=Math.tan(hf/2*R),ty=tx/as,H=V.h*R,T=V.t*R,f=[Math.sin(H)*Math.cos(T),Math.sin(T),-Math.cos(H)*Math.cos(T)],r=[Math.cos(H),0,Math.sin(H)],u=[-Math.sin(H)*Math.sin(T),Math.cos(T),Math.cos(H)*Math.sin(T)],e=[V.x,1.75,V.z];
+  const s=[Math.sin(C.az*R)*Math.cos(C.alt),Math.sin(C.alt),-Math.cos(C.az*R)*Math.cos(C.alt)],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],n=.4,F=900,A=(F+n)/(F-n),Bb=-2*F*n/(F-n);
+  const m=[];for(let i=0;i<3;i++)m.push(r[i]/tx,u[i]/ty,f[i]*A,f[i]);m.push(-dot(r,e)/tx,-dot(u,e)/ty,-dot(f,e)*A+Bb,-dot(f,e));
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const U=(p,k)=>gl.getUniformLocation(p,k);
+  gl.useProgram(G.p);gl.uniformMatrix4fv(U(G.p,'m'),false,m);gl.uniform3fv(U(G.p,'e'),e);gl.uniform3fv(U(G.p,'s'),s);gl.bindBuffer(gl.ARRAY_BUFFER,G.buf);
+  for(const[k,c,o]of[['p',3,0],['n',3,12],['c',4,24],['u',2,40]]){const l=gl.getAttribLocation(G.p,k);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,48,o)}gl.drawArrays(gl.TRIANGLES,0,G.n);
+  for(let i=0;i<4;i++)gl.disableVertexAttribArray(i);
+  gl.useProgram(G.q);gl.uniform3fv(U(G.q,'f'),f);gl.uniform3fv(U(G.q,'r'),r.map(x=>x*tx));gl.uniform3fv(U(G.q,'up'),u.map(x=>x*ty));gl.uniform3fv(U(G.q,'s'),s);gl.bindBuffer(gl.ARRAY_BUFFER,G.qb);const l=gl.getAttribLocation(G.q,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);gl.depthFunc(gl.LEQUAL);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(l);
+  overlay();
+}
+function redraw(){if(dirty)return;dirty=true;requestAnimationFrame(()=>{dirty=false;draw()})}dirty=false;
+addEventListener('resize',redraw);
+
+/* ---------- Laufen ---------- */
+let C=null,at=0,busy=false,M=null,run=0,trace=[],walked=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function anim(ms,fn){const my=run;if(S.jump||ms<20){fn(1);redraw();await wait(S.jump?60:0);return my===run}const t0=performance.now();return new Promise(ok=>{const f=t=>{if(my!==run)return ok(false);const k=Math.max(0,Math.min(1,(t-t0)/ms));fn(k<.5?2*k*k:1-2*(1-k)*(1-k));draw();k<1?requestAnimationFrame(f):ok(true)};requestAnimationFrame(f)})}
+async function turn(to){const a=V.h,d=diff(to,a),t=V.t;return anim(Math.min(700,120+Math.abs(d)*5),k=>{V.h=norm(a+d*k);V.t=t*(1-k)})}
+async function walk(ex){if(busy)return false;busy=true;ui();const a=C.pos[at],b=C.pos[ex.to];let ok=await turn(ex.d);if(ok)ok=await anim(ex.L*38,k=>{V.x=a[0]+(b[0]-a[0])*k;V.z=a[1]+(b[1]-a[1])*k});if(!ok)return false;at=ex.to;walked+=ex.L;trace.push(at);busy=false;if(M.arrive)M.arrive();ui();redraw();return true}
+const ahead=()=>{let b=null;for(const e of C.adj[at]){const d=Math.abs(diff(e.d,V.h));if(d<55&&(!b||d<b.q))b={...e,q:d}}return b};
+function fwd(){if(busy||!M||M.lock)return;const e=ahead();e?walk(e):toast('Hier geht es nicht weiter. Dreh dich zu einer Straße.')}
+async function side(s){if(busy||!M||M.auto)return;busy=true;const c=C.adj[at].map(e=>s>0?norm(e.d-V.h):norm(V.h-e.d)).filter(d=>d>8&&d<352).sort((a,b)=>a-b)[0]||180;const d=M.lock?20:c;await turn(V.h+s*d);busy=false;ui();redraw()}
+const markAt=v=>C.marks.find(m=>m.co.includes(v));
+const here=()=>[...new Set(C.adj[at].map(e=>e.name))].slice(0,2).join(' / ');
+const rel=(b)=>{const d=diff(b,V.h),a=Math.abs(d);return a<25?'vor dir':a>155?'hinter dir':(a<70?'schräg vorn ':a>110?'schräg hinten ':'')+(d>0?'rechts':'links')};
+const to=m=>C.brg(C.pos[at],m.c);
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(M&&M.auto)return;drag={x:e.clientX,y:e.clientY,h:V.h,t:V.t};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag||busy)return;const k=hf/cv.clientWidth;V.h=norm(drag.h-(e.clientX-drag.x)*k);V.t=Math.max(-25,Math.min(45,drag.t+(e.clientY-drag.y)*k));redraw()});
+for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>{drag=null;if(C&&M)ui()});
+cv.addEventListener('keydown',e=>{const k=e.key,f={ArrowUp:fwd,w:fwd,ArrowLeft:()=>side(-1),a:()=>side(-1),ArrowRight:()=>side(1),d:()=>side(1),ArrowDown:()=>side(1)}[k];if(f){e.preventDefault();f()}else if((k==='Enter'||k===' ')&&M&&M.point){e.preventDefault();M.point()}});
+
+/* ---------- Oberfläche ---------- */
+function frame(){
+  const m=M.mode;
+  $('#stage').innerHTML='<div class="fs"><p class="task" id="task"></p><div class="view" id="view"><div class="ov" id="ov"></div><div class="cross" id="cross" hidden></div><div class="hud" id="hud"></div></div>'
+  +'<div class="ctl"><button type="button" class="btn alt" id="bl" aria-label="Nach links drehen">↶ Links</button><button type="button" class="btn" id="bf">Losgehen</button><button type="button" class="btn alt" id="br" aria-label="Nach rechts drehen">Rechts ↷</button></div>'
+  +'<div class="row ext" id="ext"></div>'
+  +'<div class="opts"><label>Stufe <select id="lv">'+[1,2,3,4,5,6].map(i=>'<option'+(i===C.lvl?' selected':'')+'>'+i+'</option>').join('')+'</select></label><label class="ck"><input type="checkbox" id="jp"'+(S.jump?' checked':'')+'> Springen statt laufen (bei Schwindel)</label><button type="button" class="btn alt sm" id="nw">Neue Stadt</button></div></div>';
+  $('#view').prepend(cv);$('#bl').onclick=()=>side(-1);$('#br').onclick=()=>side(1);$('#bf').onclick=()=>M.point?M.point():fwd();
+  $('#lv').onchange=e=>{S.lvl[m]=+e.target.value;save();start(m)};$('#jp').onchange=e=>{S.jump=e.target.checked;save()};$('#nw').onclick=()=>start(m);
+}
+function ui(){
+  if(!M||!$('#hud'))return;const k=markAt(at);
+  $('#task').innerHTML=M.task();$('#cross').hidden=!M.point;
+  $('#hud').innerHTML='<span>'+(busy?'…':esc(here())+(k&&M.mode!=='woist'?', '+MK[k.k][3]:''))+'</span><span>'+C.hour+' Uhr'+(C.lvl<3?', Blick '+['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'][Math.round(V.h/45)%8]:'')+'</span>';
+  const b=$('#bf');b.textContent=M.point?'Dort ist es':'Losgehen';b.disabled=busy||!!M.auto;$('#bl').disabled=$('#br').disabled=busy||!!M.auto;
+  const x=$('#ext'),h=M.ext?M.ext():'';if(x.dataset.h!==h){x.dataset.h=h;x.innerHTML=h;x.querySelectorAll('[data-x]').forEach(q=>q.onclick=()=>M[q.dataset.x]())}
+  overlay();
+}
+function overlay(){
+  const o=$('#ov');if(!o)return;if(busy||!M||M.lock||M.auto){o.innerHTML='';o._h='';return}
+  let h='';for(const[i,e]of C.adj[at].entries()){const d=diff(e.d,V.h);if(Math.abs(d)<hf/2-3)h+='<button type="button" tabindex="-1" data-i="'+i+'" style="left:'+(50+50*Math.tan(d*R)/Math.tan(hf/2*R)).toFixed(1)+'%"><b>↑</b>'+esc(e.name)+'</button>'}
+  if(h!==o._h){o._h=h;o.innerHTML=h;o.querySelectorAll('button').forEach(b=>b.onclick=()=>walk(C.adj[at][+b.dataset.i]))}
+}
+function map(o){
+  const q=C.nodes.map(v=>C.pos[v]),x0=Math.min(...q.map(p=>p[0]))-26,x1=Math.max(...q.map(p=>p[0]))+26,y0=Math.min(...q.map(p=>p[1]))-22,y1=Math.max(...q.map(p=>p[1]))+22,w=x1-x0,h=y1-y0,f=Math.max(w,h)/27,ln=p=>p.map(v=>C.pos[v].map(a=>a.toFixed(1)).join(',')).join(' ');
+  let s='<svg class="pl" viewBox="'+[x0,y0,w,h].map(a=>a.toFixed(1)).join(' ')+'" role="img" aria-label="Stadtplan, Norden ist oben">';
+  for(const e of C.edges)if(e.open)s+='<polyline class="st2" points="'+ln([e.a,e.b])+'"/>';
+  if(o.best)s+='<polyline class="best" points="'+ln(o.best)+'"/>';if(o.trace)s+='<polyline class="tr" points="'+ln(o.trace)+'"/>';if(o.trace2)s+='<polyline class="tr2" points="'+ln(o.trace2)+'"/>';
+  for(const m of C.marks){const t=o.hi===m;s+='<circle class="mk'+(m.k==='hotel'?' ho':'')+(t?' hi':'')+'" cx="'+m.c[0].toFixed(1)+'" cy="'+m.c[1].toFixed(1)+'" r="'+(f*.8).toFixed(1)+'"/><text font-size="'+f.toFixed(1)+'" x="'+m.c[0].toFixed(1)+'" y="'+(m.c[1]+f*1.75).toFixed(1)+'">'+MK[m.k][3]+'</text>'}
+  const arrow=(p,hd,c)=>'<g class="'+c+'" transform="translate('+p.map(a=>a.toFixed(1)).join(' ')+') rotate('+hd.toFixed(0)+') scale('+(f/10).toFixed(2)+')"><path d="M0-15 9 9 0 4-9 9z"/></g>';
+  if(o.you)s+=arrow(o.you.p,o.you.h,'you2');if(o.guess)s+=arrow(o.guess.p,o.guess.h,'gs');
+  return s+'<g transform="translate('+(x0+f*1.4).toFixed(1)+' '+(y0+f*2).toFixed(1)+') scale('+(f/10).toFixed(2)+')" class="nr"><path d="M0-12 5 3H-5z"/><text font-size="11" y="14">N</text></g></svg>';
+}
+const pct=x=>Math.max(0,Math.min(100,Math.round(x)));
+const TIPS={rueck:['Dreh dich an jeder Abzweigung kurz um. So siehst du den Weg schon einmal so, wie er auf dem Rückweg aussieht.','Merk dir Entscheidungen statt Strecken: „an der Kirche links“ reicht.','Frag dich alle paar Minuten: In welcher Richtung liegt das Hotel gerade?'],karte:['Merk dir nicht jede Straße, sondern die grobe Richtung und zwei, drei Punkte, an denen du vorbeikommst.','Such dir eine Auffanglinie: eine Straße oder einen Turm, an dem du merkst, dass du zu weit bist.','Erzähl dir den Weg in einem Satz, bevor du losgehst.'],zeig:['Zähl die Abbiegungen mit: zweimal links heißt, du läufst ungefähr zurück.','Such dir beim Losgehen einen hohen Punkt und behalte im Kopf, wo er steht.','Nutz die Sonne: Mittags steht sie im Süden, vormittags im Südosten, nachmittags im Südwesten.'],woist:['Such zwei Wahrzeichen und schätze, in welcher Richtung sie liegen. Nur wenige Stellen auf dem Plan passen zu beiden.','Dreh den Plan im Kopf so, dass deine Blickrichtung oben liegt.','Zähl die Straßen an der Kreuzung. Auch eine fehlende Abzweigung verrät, wo du bist.']};
+function finish(score,lines,mp){
+  const m=M.mode,l=S.lvl[m];score=pct(score);M.auto=M.lock=true;run++;busy=false;
+  S.hist.push({d:dkey(),m,s:score,l:C.lvl});S.hist=S.hist.slice(-200);let lt='Stufe '+l+' bleibt.';
+  if(C.lvl===l){if(score>=80&&l<6){S.lvl[m]++;lt='Ab jetzt Stufe '+(l+1)+'.'}else if(score<40&&l>1){S.lvl[m]--;lt='Die nächste Stadt ist etwas leichter.'}}save();
+  const t=TIPS[m],c=C;
+  $('#stage').innerHTML='<div class="fs"><div class="split"><div><p class="sc"><b>'+score+'</b> von 100 Punkten</p><p class="intro">'+lt+'</p><ul class="list">'+lines.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="box" style="margin-top:14px"><b>Tipp für die nächste Runde</b><br>'+t[S.hist.length%t.length]+'</div><div class="row" style="margin-top:16px"><button type="button" class="btn" id="again">Neue Stadt</button><button type="button" class="btn alt" id="same">Gleiche Stadt noch einmal</button><button type="button" class="btn alt" id="over">Zur Übersicht</button></div></div><div>'+map(mp)+(mp.leg?'<p class="leg">'+mp.leg+'</p>':'')+'</div></div></div>';
+  $('#again').onclick=()=>start(m);$('#same').onclick=()=>start(m,c.seed,c.lvl);$('#over').onclick=()=>show('heute');$('#again').focus({preventScroll:true});up();
+}
+const deg=a=>Math.round(a)+'°',met=x=>Math.round(x/10)*10+' m';
+
+function start(mode,seed,lvl){
+  if(!gl){$('#stage').innerHTML='<p>Dein Browser kann keine 3D-Ansicht darstellen (WebGL fehlt). Probiere es mit einem aktuellen Browser oder schalte die Hardwarebeschleunigung ein.</p>';return}
+  if(!G)initGL();run++;busy=false;C=makeCity(seed||Math.floor(Math.random()*99999)+1,lvl||S.lvl[mode]);
+  const v=mesh(C);gl.bindBuffer(gl.ARRAY_BUFFER,G.buf);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);G.n=v.length/12;
+  const P=PAR[C.lvl],ho=C.hotel;at=ho.co[Math.floor(C.r()*4)];const put=v=>{at=v;[V.x,V.z]=C.pos[v];V.t=0;trace=[v];walked=0};put(at);V.h=C.adj[at][Math.floor(C.r()*C.adj[at].length)].d;
+  const others=C.marks.slice(1);M={mode};
+  if(mode==='rueck'){
+    const far=others.map(m=>({m,L:C.path(at,m.co).L})).filter(x=>x.L>30).sort((a,b)=>a.L-b.L),T=far.slice(Math.max(0,Math.ceil((far.length-P.t)/2))).slice(0,P.t).map(x=>x.m),got=new Set();let ph='find',err=0,from=0,s0=0,help=0;
+    Object.assign(M,{task:()=>ph==='find'?'Du stehst vor deinem <em>Hotel</em>. Finde: '+T.map(m=>got.has(m)?'<s>'+MK[m.k][1]+'</s>':'<em>'+MK[m.k][1]+'</em>').join(', ')+'.':ph==='point'?'Alles gefunden. Dreh dich dorthin, wo du das <em>Hotel</em> vermutest, und bestätige.':'Jetzt zurück <em>zum Hotel</em>, auf dem kürzesten Weg, den du findest.',
+     ext:()=>ph==='find'?'<button type="button" class="btn alt sm" data-x="hint">Tipp: grobe Richtung</button>':ph==='home'?'<button type="button" class="btn alt sm" data-x="quit">Aufgeben und Karte zeigen</button>':'',
+     hint(){help++;const m=T.filter(m=>!got.has(m)).sort((a,b)=>C.path(at,a.co).L-C.path(at,b.co).L)[0];toast(MK[m.k][0][0].toUpperCase()+MK[m.k][0].slice(1)+' liegt '+rel(to(m))+'.')},
+     arrive(){const m=markAt(at);if(ph==='find'&&m&&T.includes(m)&&!got.has(m)){got.add(m);toast(MK[m.k][3]+' gefunden');if(got.size===T.length){ph='point';M.lock=true;M.point=()=>{err=Math.abs(diff(to(ho),V.h));ph='home';M.lock=false;M.point=null;s0=walked;from=trace.length-1;toast(err<20?'Gut gezeigt: '+deg(err)+' daneben':'Das waren '+deg(err)+' Abweichung');ui();redraw()}}}else if(ph==='home'&&m===ho)M.end(true)},
+     quit(){M.end(false)},
+     end(ok){const a=trace[from],b=C.path(a,ho.co),L=walked-s0;finish(ok?70*Math.min(1,b.L/L)+30*Math.max(0,1-err/90):30*Math.max(0,1-err/90),[ok?'Rückweg: '+met(L)+', kürzester Weg: '+met(b.L):'Rückweg abgebrochen. Kürzester Weg: '+met(b.L),'Richtung zum Hotel: '+deg(err)+' daneben','Hinweg: '+met(s0)+(help?', mit '+help+(help===1?' Tipp':' Tipps'):', ohne Tipp')],{trace:trace.slice(0,from+1),trace2:trace.slice(from),best:b.p,leg:'<i class="a"></i>Hinweg <i class="b"></i>Rückweg <i class="c"></i>kürzester Rückweg'})}});
+  }
+  if(mode==='karte'){
+    const far=others.map(m=>({m,L:C.path(at,m.co).L})).filter(x=>x.L>30).sort((a,b)=>b.L-a.L),T=far[Math.floor(C.r()*Math.min(2,far.length))].m,b=C.path(at,T.co),s=at;let peeks=0;
+    const plan=first=>{M.lock=true;$('#stage').innerHTML='<div class="fs"><p class="task">'+(first?'Du stehst vor deinem <em>Hotel</em> und willst <em>'+MK[T.k][2]+'</em>. Präg dir den Plan ein. Unterwegs kostet jeder Blick darauf 10 Punkte.':'Wo musst du lang? Der Plan zeigt nicht, wo du gerade stehst.')+'</p>'+map({hi:T,best:first&&C.lvl===1?b.p:null,you:first&&C.lvl<3?{p:C.pos[at],h:V.h}:null})+'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="go">Plan weglegen und losgehen</button></div></div>';$('#go').onclick=()=>{M.lock=false;frame();ui();redraw();cv.focus({preventScroll:true})};if(!first)up()};
+    Object.assign(M,{task:()=>'Geh <em>'+MK[T.k][2]+'</em>.',ext:()=>'<button type="button" class="btn alt sm" data-x="peek">Auf den Plan schauen</button><button type="button" class="btn alt sm" data-x="quit">Aufgeben</button>',peek(){if(busy)return;peeks++;plan(false)},quit(){M.end(false)},
+     arrive(){if(markAt(at)===T)M.end(true)},end(ok){finish(ok?100*Math.min(1,b.L/walked)-10*peeks:0,[ok?'Dein Weg: '+met(walked)+', kürzester Weg: '+met(b.L):'Abgebrochen nach '+met(walked),peeks?peeks+' mal auf den Plan geschaut':'Ohne weiteren Blick auf den Plan'],{trace2:trace,best:b.p,hi:T,leg:'<i class="b"></i>dein Weg <i class="c"></i>kürzester Weg'})}});
+    plan(true);return;
+  }
+  if(mode==='zeig'){
+    const R0=C.r,Z=[at];let prev=null;for(let i=0;i<P.k;i++){const v=Z[Z.length-1];let o=C.adj[v].filter(e=>e.to!==prev);const f=o.filter(e=>!Z.includes(e.to));if(f.length)o=f;const e=o[Math.floor(R0()*o.length)];prev=v;Z.push(e.to)}
+    let qs=[],i=0;const errs=[];M.auto=true;M.lock=true;
+    Object.assign(M,{task:()=>M.auto?'Du startest am <em>Hotel</em> und wirst durch die Stadt geführt. Behalte im Kopf, wo es liegt.':'Wo liegt <em>'+MK[qs[i].k][0]+'</em>? Dreh dich dorthin und bestätige.',ext:()=>M.auto?'':'Frage '+(i+1)+' von '+qs.length,
+     point:null});
+    const ask=()=>{const seen=others.filter(m=>m.co.some(v=>Z.includes(v))&&!m.co.includes(at));qs=[ho,...seen].filter(m=>!m.co.includes(at)).slice(0,3);if(!qs.length)qs=[ho];M.auto=false;M.point=()=>{const e=Math.abs(diff(to(qs[i]),V.h));errs.push(e);toast(deg(e)+' daneben, es liegt '+rel(to(qs[i])));if(++i>=qs.length){i--;const mean=errs.reduce((a,b)=>a+b)/errs.length;finish(100*(1-mean/90),qs.map((q,j)=>MK[q.k][3]+': '+deg(errs[j])+' daneben').concat('Im Schnitt '+deg(mean)+'. Reines Raten ergibt etwa 90°.'),{trace:Z,you:{p:C.pos[at],h:V.h},leg:'<i class="a"></i>dein Weg, der Pfeil zeigt deinen letzten Blick'})}else ui()};ui();redraw()};
+    (async()=>{const my=run;await wait(1600);for(let q=1;q<Z.length;q++){if(my!==run)return;const e=C.adj[at].find(e=>e.to===Z[q]);if(!await walk(e))return;await wait(S.jump?900:250)}if(my===run)ask()})();
+  }
+  if(mode==='woist'){
+    const c=C.nodes.filter(v=>!markAt(v)),near=c.filter(v=>C.adj[v].some(e=>markAt(e.to)));put((C.lvl<4&&near.length?near:c.length?c:C.nodes)[Math.floor(C.r()*(C.lvl<4&&near.length?near:c.length?c:C.nodes).length)]);V.h=C.r()*360;let g=null;
+    const plan=()=>{M.lock=true;const paint=()=>{$('#pw').innerHTML=map({guess:g});$('#ok').disabled=!g;$('#rl').disabled=$('#rr').disabled=!g};
+      $('#stage').innerHTML='<div class="fs"><p class="task">Wo stehst du, und wohin schaust du? Tipp auf die <em>Kreuzung</em>, dann dorthin, wohin du blickst.</p><div id="pw" class="tap"></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="ok">Festlegen</button><button type="button" class="btn alt" id="rl" aria-label="Pfeil nach links drehen">↶</button><button type="button" class="btn alt" id="rr" aria-label="Pfeil nach rechts drehen">↷</button><button type="button" class="btn alt" id="wg">Andere Kreuzung</button><button type="button" class="btn alt" id="bk">Zurück in die Stadt</button></div></div>';
+      paint();up();$('#pw').onclick=e=>{const s=$('#pw svg'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse()),q=[p.x,p.y];if(!g){const v=C.nodes.slice().sort((a,b)=>C.len(C.pos[a],q)-C.len(C.pos[b],q))[0];g={v,p:C.pos[v],h:0}}else g.h=C.brg(g.p,q);paint()};
+      $('#rl').onclick=()=>{g.h=norm(g.h-15);paint()};$('#rr').onclick=()=>{g.h=norm(g.h+15);paint()};$('#wg').onclick=()=>{g=null;paint()};
+      $('#bk').onclick=()=>{M.lock=false;frame();ui();redraw()};
+      $('#ok').onclick=()=>{const L=C.path(at,[g.v]).p.length-1,e=Math.abs(diff(g.h,V.h)),st=trace.length-1;finish(([60,30,12][L]||0)+40*Math.max(0,1-e/90)*(L<3?1:.25)-3*st,[L?'Position: '+L+(L===1?' Kreuzung':' Kreuzungen')+' daneben':'Position: genau richtig','Blickrichtung: '+deg(e)+' daneben',st?st+(st===1?' Straße':' Straßen')+' gelaufen (je 3 Punkte Abzug)':'Ohne einen Schritt gelöst'],{you:{p:C.pos[at],h:V.h},guess:g,leg:'<i class="c"></i>hier warst du <i class="b"></i>deine Antwort'})}};
+    Object.assign(M,{task:()=>'Du hast dich <em>verlaufen</em>. Schau dich um und such nach Wahrzeichen. Laufen ist erlaubt, kostet aber je Straße 3 Punkte.',ext:()=>'<button type="button" class="btn sm" data-x="plan">Auf dem Plan zeigen</button>',plan(){if(!busy)plan()}});
+  }
+  trace=[at];walked=0;frame();ui();redraw();cv.focus({preventScroll:true});
+}
+function V_heute(){
+  run++;M=null;const t=dkey(),done=m=>S.hist.some(h=>h.d===t&&h.m===m),nx=Object.keys(MODES).find(m=>!done(m)),days=new Set(S.hist.map(h=>h.d)).size;
+  $('#stage').innerHTML='<div class="fs"><p class="intro">'+(S.hist.length?'Bisher '+S.hist.length+(S.hist.length===1?' Runde':' Runden')+' an '+days+(days===1?' Tag':' Tagen')+'. ':'Jede Runde baut eine neue Stadt, in der du noch nie warst. ')+(nx?'Heute fehlt noch: '+MODES[nx][0]+'.':'Alle vier Übungen für heute sind geschafft.')+'</p><button type="button" class="btn" id="nx">'+(nx?'Weiter mit „'+MODES[nx][0]+'“':'Noch eine Runde')+'</button><div class="cards" style="margin-top:20px">'
+  +Object.entries(MODES).map(([m,[n,d]])=>{const h=S.hist.filter(x=>x.m===m).slice(-12);return'<button type="button" class="pick" data-m="'+m+'"><b>'+n+(done(m)?' ✓':'')+'</b><span>'+d+'</span><span class="bars">'+h.map(x=>'<i style="height:'+Math.max(6,x.s)+'%" title="'+dfmt(x.d)+' '+x.s+' Punkte"></i>').join('')+'</span><small>Stufe '+S.lvl[m]+' von 6'+(h.length?', zuletzt '+h[h.length-1].s+' Punkte':'')+'</small></button>'}).join('')+'</div>'+(S.hist.length?'<p class="note"><button type="button" class="btn alt sm" id="del">Fortschritt löschen</button></p>':'')+'</div>';
+  $('#nx').onclick=()=>show(nx||'rueck');$$('[data-m]').forEach(b=>b.onclick=()=>show(b.dataset.m));
+  const d=$('#del');if(d)d.onclick=()=>{if(d.dataset.s){S.hist=[];S.lvl={rueck:1,karte:1,zeig:1,woist:1};save();V_heute()}else{d.dataset.s=1;d.textContent='Wirklich löschen?'}};
+}
+function V_echt(){run++;M=null;$('#stage').innerHTML='<div class="fs"><p class="intro">So nimmst du das Training mit in eine echte fremde Stadt. Die ersten 30 Minuten entscheiden, ob du dich später auskennst.</p><ol class="steps"><li><b>Vor der Tür stehen bleiben.</b> Wo ist Norden? Welche hohe Landmarke siehst du? Präg dir die Fassade deiner Unterkunft von beiden Seiten ein.</li><li><b>Den Rahmen suchen.</b> Schau auf den Plan und nenne vier Grenzen: Fluss, Bahnlinie, große Straße, Park. Wenn du eine davon erreichst, weißt du, dass du zu weit bist.</li><li><b>Eine Schleife laufen.</b> Geh 10 Minuten weg und auf einem anderen Weg zurück. Schleifen verbinden Straßen im Kopf, Hin und Zurück auf derselben Straße nicht.</li><li><b>An Abzweigungen umdrehen.</b> Zwei Sekunden reichen. Du brauchst den Blick für den Rückweg.</li><li><b>Alle 10 Minuten zeigen.</b> Zeig mit der Hand zur Unterkunft und prüf danach auf der Karte, wie weit du daneben lagst.</li><li><b>Navi nur als Auflösung.</b> Erst selbst entscheiden, dann nachsehen. Stell die Karte auf Norden oben, damit sie sich nicht ständig dreht.</li><li><b>Abends skizzieren.</b> Zeichne deinen Weg aus dem Kopf auf einen Zettel und vergleiche ihn mit der Karte.</li></ol><div class="box"><b>Wenn du dich verlaufen hast</b><br>Stehen bleiben. Zum letzten Punkt zurückgehen, den du sicher kennst. Von dort neu entscheiden. Wenn du dich unwohl fühlst oder es spät ist, nimm das Navi.</div><div class="row" style="margin-top:16px"><a class="btn" href="/tools/orientierung/#draussen">Kompass-Übung für draußen</a><a class="btn alt" href="/tools/stadtkarte/">Eigene Stadt einprägen</a></div></div>'}
+const up=()=>{if(scrollY>0||innerHeight<980)$('.tabs').scrollIntoView({block:'start',behavior:S.jump?'auto':'smooth'})};
+const go=m=>()=>{start(m);up()};
+const show=makeTabs({heute:V_heute,rueck:go('rueck'),karte:go('karte'),zeig:go('zeig'),woist:go('woist'),echt:V_echt},'heute');
+window.__fs={makeCity,mesh,st:()=>({C,at,V,M,walked,busy}),walk,start,diff};
+}
+</script>
+</body>
+</html>

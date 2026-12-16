@@ -14,9 +14,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
 <script src="/assets/app.js?v=1" defer></script>
-<title>Prioritäten setzen: Eisenhower-Matrix und „die eine Sache“ für heute</title>
-<meta name="description" content="Prioritäten setzen mit der Eisenhower-Matrix: Aufgaben sammeln, nach wichtig und dringend sortieren und „die eine Sache“ für heute bestimmen. Mit Leitfragen und Erledigt-Liste. Ohne Anmeldung.">
-<link rel="canonical" href="https://konstantinwendel.de/tools/prioritaeten/">
+<title>Eisenhower-Matrix online: Aufgaben sortieren, Prioritäten setzen</title>
+<meta name="description" content="Eisenhower-Matrix online ausfüllen: Aufgaben eintragen, nach wichtig und dringend sortieren und die eine Sache für heute finden. Mit Beispiel, ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.github.io/tools/prioritaeten/">
+<meta property="og:title" content="Eisenhower-Matrix online: Aufgaben sortieren, Prioritäten setzen">
+<meta property="og:description" content="Eisenhower-Matrix online ausfüllen: Aufgaben eintragen, nach wichtig und dringend sortieren und die eine Sache für heute finden. Mit Beispiel, ohne Anmeldung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Konstantin Wendel">
+<meta property="og:url" content="https://konstantinwendel.github.io/tools/prioritaeten/">
+<meta property="og:image" content="https://konstantinwendel.github.io/assets/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Eisenhower-Matrix: Prioritäten setzen", "description": "Eisenhower-Matrix online ausfüllen: Aufgaben eintragen, nach wichtig und dringend sortieren und die eine Sache für heute finden. Mit Beispiel, ohne Anmeldung.", "url": "https://konstantinwendel.github.io/tools/prioritaeten/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "de", "author": {"@type": "Person", "name": "Konstantin Wendel"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Werkzeuge", "item": "https://konstantinwendel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Eisenhower-Matrix: Prioritäten setzen"}]}]}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/tool.css?v=3">
 <style>
@@ -43,11 +52,12 @@
 @media(max-width:640px){.mx{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="/assets/app.css?v=1">
+<style>.more-w{border-top:1px solid var(--line,#d9dcef)}.stab{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}.stab td{overflow-wrap:anywhere;hyphens:auto}.stab th,.stab td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line,#d9dcef)}.sfaq{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.sfaq h3{margin:0 0 6px}.sfaq p{margin:0 0 10px}.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line,#d9dcef);border-radius:10px;text-decoration:none;font-weight:600}</style>
 </head>
 <body>
 <header class="band desk" style="padding-bottom:8px"><div class="wrap">
   <nav class="site" aria-label="Website"><a href="/">← Konstantin Wendel</a><span class="sitelinks"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
-  <h1>Prioritäten-Sortierer</h1>
+  <h1>Eisenhower-Matrix: Prioritäten setzen</h1>
   <p class="lead">Schreib alles auf, was dir im Kopf herumgeht. Sortier es dann mit zwei Fragen: Ist es wichtig? Ist es dringend? Am Ende steht eine einzige Sache, die heute zuerst drankommt.</p>
 </div></header>
 
@@ -71,6 +81,9 @@
     <div><h3>Raus aus dem Kopf</h3><p>Offene Aufgaben belasten das Arbeitsgedächtnis. Alles aufzuschreiben und einzuordnen schafft Ruhe, auch bevor etwas erledigt ist.</p><small>Allen, „Getting Things Done“; Masicampo &amp; Baumeister 2011</small></div>
   </div>
 </div></section>
+
+<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">So füllst du die Eisenhower-Matrix aus</h2><div class="sfaq"><div><h3>Die vier Felder</h3><table class="stab"><tr><th></th><th>Dringend</th><th>Nicht dringend</th></tr><tr><th>Wichtig</th><td><b>Sofort selbst tun</b><br>Abgabe heute, Rohrbruch, kranker Kollege</td><td><b>Termin eintragen</b><br>Weiterbildung, Sport, Planung, Beziehungen</td></tr><tr><th>Nicht wichtig</th><td><b>Abgeben oder kürzen</b><br>manche Anrufe, Anfragen, Statusmails</td><td><b>Streichen</b><br>zielloses Scrollen, unnötige Meetings</td></tr></table></div><div><h3>In vier Schritten</h3><p>Schreib zuerst alles auf, ohne zu sortieren. Frag dann bei jeder Aufgabe: Bringt sie mich einem Ziel näher oder hat sie ernste Folgen? Dann ist sie wichtig.</p><p>Frag danach: Muss sie heute oder morgen passieren? Dann ist sie dringend. Nimm dir zum Schluss aus dem Feld „wichtig“ eine Sache für heute vor.</p></div><div><h3>Alles ist wichtig und dringend. Was nun?</h3><p>Dann fehlt ein Vergleich. Stell immer zwei Aufgaben gegenüber: Welche würdest du erledigen, wenn heute nur eine möglich wäre? So entsteht eine Reihenfolge, auch wenn sich alles gleich eilig anfühlt.</p></div><div><h3>Wofür sich die Methode nicht eignet</h3><p>Die Matrix sortiert Aufgaben, sie schätzt keinen Aufwand. Für große Projekte zerlegst du die Arbeit zuerst in Schritte. Einen festen Block für die wichtigste Aufgabe legst du am besten mit dem <a href="/tools/fokus/">Pomodoro-Timer</a> an.</p></div></div></div></section>
+<section class="band more-w" style="padding-top:24px"><div class="wrap"><h2>Passt dazu</h2><nav class="rel" aria-label="Verwandte Werkzeuge"><a href="/tools/fokus/">Pomodoro-Timer</a><a href="/tools/wochenrueckblick/">Wochenrückblick</a><a href="/tools/entscheidung/">Entscheidungshelfer</a><a href="/tools/7-wege/">Die 7 Wege zur Effektivität</a></nav></div></section>
 
 <footer class="band"><div class="wrap">
   <span>Deine Aufgaben bleiben nur in diesem Browser.</span>

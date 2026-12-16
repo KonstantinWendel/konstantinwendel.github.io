@@ -14,9 +14,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>(function(d){var t,c,p=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);c=t==='dark'?'#0E0E10':'#F5F4F0';[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){m.setAttribute('content',c)})}d.setAttribute('data-page',p[0]==='tools'?(p[1]||'tools'):(p[0]||'home'));d.classList.add('kw-shell')})(document.documentElement)</script>
 <script src="/assets/app.js?v=1" defer></script>
-<title>Lesegeschwindigkeit testen und trainieren – Lesetempo-Trainer</title>
-<meta name="description" content="Kostenloser Lesetest mit Verständnisfragen: Miss deine Lesegeschwindigkeit in Wörtern pro Minute und trainiere mit Textmarker-Taktgeber. Ohne Anmeldung, ohne Tracking.">
-<link rel="canonical" href="https://konstantinwendel.de/tools/lesetempo/">
+<title>Lesegeschwindigkeit testen: kostenloser Lesetest online</title>
+<meta name="description" content="Teste deine Lesegeschwindigkeit in Wörtern pro Minute, mit Verständnisfragen. Danach trainierst du mit einem Textmarker als Taktgeber. Ohne Anmeldung.">
+<link rel="canonical" href="https://konstantinwendel.github.io/tools/lesetempo/">
+<meta property="og:title" content="Lesegeschwindigkeit testen: kostenloser Lesetest online">
+<meta property="og:description" content="Teste deine Lesegeschwindigkeit in Wörtern pro Minute, mit Verständnisfragen. Danach trainierst du mit einem Textmarker als Taktgeber. Ohne Anmeldung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Konstantin Wendel">
+<meta property="og:url" content="https://konstantinwendel.github.io/tools/lesetempo/">
+<meta property="og:image" content="https://konstantinwendel.github.io/assets/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Lesegeschwindigkeit testen und trainieren", "description": "Teste deine Lesegeschwindigkeit in Wörtern pro Minute, mit Verständnisfragen. Danach trainierst du mit einem Textmarker als Taktgeber. Ohne Anmeldung.", "url": "https://konstantinwendel.github.io/tools/lesetempo/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "de", "author": {"@type": "Person", "name": "Konstantin Wendel"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Werkzeuge", "item": "https://konstantinwendel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Lesegeschwindigkeit testen und trainieren"}]}]}</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
 /* VOICE everyday learning tool, calm and honest, no miracle promises
@@ -127,11 +136,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 @media(prefers-reduced-motion:reduce){.mk{transition:none}}
 </style>
 <link rel="stylesheet" href="/assets/app.css?v=1">
+<style>.more-w{border-top:1px solid var(--line,#d9dcef)}.stab{border-collapse:collapse;width:100%;font-size:15.5px;margin:6px 0}.stab td{overflow-wrap:anywhere;hyphens:auto}.stab th,.stab td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line,#d9dcef)}.sfaq{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.sfaq h3{margin:0 0 6px}.sfaq p{margin:0 0 10px}.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line,#d9dcef);border-radius:10px;text-decoration:none;font-weight:600}</style>
 </head>
 <body>
 <header class="band top"><div class="wrap">
   <nav class="site" aria-label="Website" style="flex-wrap:wrap;column-gap:12px"><a href="/">← Konstantin Wendel</a><span style="display:flex;flex-wrap:wrap;gap:0 18px"><a href="/#tools">Alle Werkzeuge</a><a href="/erkenntnisse/">Erkenntnisse</a><a href="/coach/">Coach</a></span></nav>
-  <h1>Lesetempo-Trainer</h1>
+  <h1>Lesegeschwindigkeit testen und trainieren</h1>
   <p>Miss dein Lesetempo mit Verständnis-Check, trainiere mit einem Textmarker als Taktgeber und übe gezieltes Überfliegen. Ohne Wundertricks.</p>
   <nav class="tabs" aria-label="Modus">
     <a href="#test" data-m="test">Lesetest</a>
@@ -164,6 +174,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   <p class="lead">Tempo und Verständnis hängen zusammen: Wer doppelt so schnell liest, versteht fast immer weniger. Messbar hilft regelmäßiges Üben mit Verständnis-Check, bewusstes Überfliegen, wenn ein Überblick reicht, und das Abfragen nach dem Lesen. Genau darauf ist dieses Tool gebaut.</p>
   <div class="ev" id="ev"></div>
 </div></section>
+
+<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">Lesegeschwindigkeit: häufige Fragen</h2><div class="sfaq"><div><h3>Wie viele Wörter pro Minute sind normal?</h3><p>Eine Auswertung von 190 Studien kommt auf im Schnitt 238 Wörter pro Minute beim stillen Lesen von Sachtexten. Sie beruht überwiegend auf englischen Texten. Deutsche Wörter sind länger, deshalb liegen Werte hier oft etwas niedriger. <small>Brysbaert (2019), Journal of Memory and Language</small></p></div><div><h3>So berechnest du dein Lesetempo</h3><p>Teile die Zahl der gelesenen Wörter durch die Minuten. 600 Wörter in 2,5 Minuten sind 240 Wörter pro Minute. Wie viele Wörter ein eigener Text hat, zeigt <a href="/werkzeuge/woerter-zaehlen.html">Wörter zählen</a>.</p></div><div><h3>Wie lange brauche ich für ein Buch?</h3><p>Ein Buch mit 300 Seiten hat rund 75.000 bis 90.000 Wörter. Bei 240 Wörtern pro Minute sind das etwa fünf bis sechs Stunden.</p></div><div><h3>Kann man 1.000 Wörter pro Minute lesen?</h3><p>Überfliegen geht so schnell, gründliches Verstehen nach heutigem Stand nicht. Sinnvoll ist, das Tempo an den Zweck anzupassen: Überblick schnell, Wichtiges langsam.</p></div></div></div></section>
+<section class="band more-w" style="padding-top:24px"><div class="wrap"><h2>Passt dazu</h2><nav class="rel" aria-label="Verwandte Werkzeuge"><a href="/tools/logiktest/">Logiktest</a><a href="/tools/gedaechtnis/">Gedächtnistraining</a><a href="/tools/reaktion/">Reaktionstest</a><a href="/tools/karteikarten/">Karteikarten</a></nav></div></section>
 
 <footer class="band"><div class="wrap">
   <span>Alle Texte und Fragen sind eigene Übungstexte. Deine Ergebnisse bleiben nur in diesem Browser. · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
